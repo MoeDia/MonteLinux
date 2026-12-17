@@ -75,7 +75,8 @@ def desktop(px):
     check("bar frame rows 1043-1075", frame[:1] + frame[-1:] == [1043, 1075], frame[:1] + frame[-1:])
     left = run(px, -1, 1059, 1, 0, lambda c: near(c, STRONG))
     check("bar left edge at x 8", left and left[0] == 8, left)
-    here = box(px, ACCENT, 900, 1044, 1020, 1075)
+    lit = [(x, y) for y in range(1044, 1075) for x in range(900, 1020) if px[x, y][1] > 60 and px[x, y][1] > px[x, y][0] + 30]
+    here = (min(p[0] for p in lit), min(p[1] for p in lit), max(p[0] for p in lit), max(p[1] for p in lit)) if lit else None
     check("current workspace 20 x 7", here and (here[2] - here[0] + 1, here[3] - here[1] + 1) == (20, 7), here)
     check("workspace marks on row 1059", here and (here[1] + here[3]) / 2 == 1059, here)
     marks = ink(px, 880, 1050, 1040, 1068, 40)
