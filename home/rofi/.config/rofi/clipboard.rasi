@@ -1,0 +1,6 @@
+@import "base.rasi"
+window { width: 300px; }
+inputbar { enabled: false; }
+mainbox { children: [ listview ]; }
+listview { lines: 4; fixed-height: false; }
+element-icon { size: 64px; }

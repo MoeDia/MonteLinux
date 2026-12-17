@@ -1,0 +1,6 @@
+@import "base.rasi"
+window { width: 280px; }
+inputbar { children: [ entry ]; }
+entry { placeholder: "what now?"; }
+listview { lines: 5; }
+element { children: [ element-icon, element-text ]; }

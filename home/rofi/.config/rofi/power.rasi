@@ -1,0 +1,7 @@
+@import "base.rasi"
+window { width: 160px; }
+inputbar { enabled: false; }
+mainbox { children: [ listview ]; }
+listview { lines: 4; }
+element { children: [ element-text ]; }
+element-text { horizontal-align: 0.5; }
