@@ -35,4 +35,4 @@ alias ls='eza --group-directories-first' ll='eza -l --git --group-directories-fi
 update() { sudo xbps-install -Su && icons; }   # updates only when you ask
 
 # shellcheck source=/dev/null
-[ -f ~/.bashrc.local ] && . ~/.bashrc.local
+if [ -f ~/.bashrc.local ]; then . ~/.bashrc.local; fi

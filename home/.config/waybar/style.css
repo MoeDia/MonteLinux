@@ -60,7 +60,7 @@ window#waybar {
 #workspaces button.persistent { background: @faint; }
 #workspaces button:not(.persistent):not(.empty) { background: @ink; }
 #workspaces button.visible { background: @ink; }
-#workspaces button.focused {
+#workspaces button.active {
     min-width: 20px;
     background: @accent;
 }
@@ -69,7 +69,7 @@ window#waybar {
     box-shadow: inset 0 0 0 1px @accent;
 }
 #workspaces button:hover { box-shadow: none; background: @accent; }
-#workspaces button.focused:hover { background: @accent; }
+#workspaces button.active:hover { background: @accent; }
 
 #custom-recording { color: #f58e84; }
 tooltip { background: @ground; border: 1px solid @strong; border-radius: 0; }
