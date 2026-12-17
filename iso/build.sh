@@ -19,6 +19,9 @@ git -C "$here" archive --format=tar --prefix=montelinux/ HEAD | tar -x -C "$inc/
 install -m 755 "$here/iso/monte-install" "$inc/usr/local/bin/monte-install"
 
 cd "$work/void-mklive"
-./mklive.sh -a x86_64 -T "MonteLinux" -k us -l en_US.UTF-8 \
+# test builds (FAST=1) compress quickly; the release uses xz
+if [ "${FAST:-0}" = 1 ]; then comp="-s lzo -i lz4"; else comp="-s xz -i xz"; fi
+# shellcheck disable=SC2086  # $comp is two options on purpose
+./mklive.sh -a x86_64 -T "MonteLinux" -k us -l en_US.UTF-8 $comp \
     -p "dosfstools e2fsprogs grub-x86_64-efi efibootmgr curl" \
     -I "$inc" -o "$out"
