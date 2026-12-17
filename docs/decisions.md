@@ -4,6 +4,17 @@ All decided with the owner on 16 Dec 2026, unless a line says otherwise. MonteLi
 what FK 1.0 taught (the study is in `~/repos/FK1.0-DISSECTION.md`). Nothing from FK is copied in except
 lesson text, and nothing FK-specific stays in it.
 
+## Non-negotiables for the build (owner, 17 Dec 2026)
+1. **Zero layout defects.** No alignment, spacing, layout or border problem may ship; the GRUB box is the example. Every real screen is measured against the approved design by script, and fixed without asking the owner to look.
+2. **Zero problems.** No warnings, errors, instability, build issues, unclean or unoptimised code, or unreliable methods. It is the owner's daily driver and must work 100 %.
+3. **Precise, token-efficient, solid work.**
+4. **Run rules (17 Dec 2026):**
+   - Everything gets finished, even if it takes longer than 12 hours.
+   - Parts that need the real PC (GPU, 144 Hz, RGB, cooler, Steam) ship with a one-command test the owner runs on the PC at the end.
+   - Each milestone is merged to main once all its checks pass.
+   - The Void logo stays in the repo; the owner will ask the Void project before sharing widely.
+5. **Original target:** Target: all done in about 12 hours of uninterrupted work.
+
 ## What it is
 - A system for one machine, the owner's own PC. Only two hard rules: **pure speed** and **rock-solid**.
 - **Keep our own code to the bare minimum.** Use stock, maintained apps, set up case by case.

@@ -1,0 +1,30 @@
+# MonteLinux: progress
+
+**Done when:** `make check` exits 0. That means:
+- the ISO builds twice, byte for byte the same;
+- it installs in the QEMU VM, asking only for name, password and disk;
+- every app in docs/decisions.md starts and does its job (scripted checks);
+- the layout audit of real VM screenshots against docs/design/ has 0 FAIL;
+- shellcheck and the linters show 0 warnings;
+- the learning site has the full course, typing and chess, with 0 broken links.
+
+After that, the owner runs `monte-check` on the real PC (GPU, 144 Hz, RGB, cooler, Steam).
+
+Rules: docs/decisions.md (non-negotiables at the top). The design is in docs/design/README.md. Work on branch `build/<milestone>`; merge to main when a milestone's checks pass.
+
+## Milestones
+| # | Milestone | Check | State |
+|---|---|---|---|
+| M0 | Tools: QEMU on the Mac, the official Void x86_64 glibc live ISO (checksum and signature checked), a Void build VM for void-mklive, FK1.0 re-cloned read-only | VM boots; `xbps-query` works inside it | next |
+| M1 | Tools and lessons inventory: every program, its reason, its lesson; gaps closed in decisions.md | table complete, no program without a lesson | — |
+| M2 | Base install: ISO (void-mklive), installer (name, password, disk; no default disk), Void base, runit services, dhcpcd, PipeWire, auto-login into Sway | VM install from ISO boots to Sway with no errors in the logs | — |
+| M3 | Desktop: Sway, Waybar, rofi + modes, fnott, gtklock, swayidle, avizo pictures, foot, fonts, GTK/Qt theme, cursor, icons, wallpaper picker | screenshot audit 0 FAIL against docs/design | — |
+| M4 | Apps and tools: Firefox (policies), Neovim, herdr, Claude Code, dune tools, rmpc/mpd, Thunar, Transmission, LibreOffice, zathura, mpv/imv, satty/grim/slurp/wf-recorder, cliphist, bluetui, Steam, Syncplay, ddcutil | scripted start-and-do test per app | — |
+| M5 | Lights and cooler: the cleaned-up kawa-rgb as a runit service, following the monitor | unit tests + the `monte-check` hardware test | — |
+| M6 | Learning site: engine (days, review, progress), typing, chess (Stockfish WASM, Chessnut) | browser tests, audit 0 FAIL | — |
+| M7 | Course content: the system part written fresh for Void; FK's programming, agents, projects and Harmony lessons cleaned; a lesson for every tool | lesson checker 0 errors, every tool covered | — |
+| M8 | Wallpapers: 200 links with credits, the downloader, 1080p cache | download + cache test | — |
+| M9 | Final: reproducible ISO, full VM run, `monte-check`, docs, release | `make check` exits 0 | — |
+
+## Log
+- 2026-12-17: design approved and committed (`design` branch, 0d6ed98). Build starts at M0.
