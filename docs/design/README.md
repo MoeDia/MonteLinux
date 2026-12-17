@@ -1,0 +1,274 @@
+# Ensō: the MonteLinux design system
+
+This is the single reference the build follows. It describes design round D13, which the owner approved on 17 Dec 2026. Every number below was measured on the renders in `screens/`. The audit that checks them lives in `source/chk/` (988 checks pass, 0 fail; 308 surfaces covered). Decisions and their history are in `../decisions.md`.
+
+Screen size is 1920 × 1080 at scale 1. All values are pixels.
+
+## 1. Principles
+- **Calm:** dark ground, warm ivory text, one orange.
+- **One orange means "here":** the focused window, the active workspace, the text cursor. Nothing else is orange (one exception, see Thunar).
+- **No grey highlight boxes:** the chosen item is lit (ink, weight 500); the rest stay quiet.
+- **Stock apps only:** every surface comes from a stock Void package, configured. No patches.
+- **Everything on the grid:**
+  - placement on 8;
+  - padding and inner elements on 4 (Material Design spacing methods, see §4);
+  - terminal text on foot's 20 px rows.
+- **Symmetric boxes:** padding is equal top and bottom, and left and right. Text is measured optically, from cap top and from baseline.
+- **No animation.**
+
+## 2. Colour tokens
+| Token | Hex | Use |
+|---|---|---|
+| ground | `#111314` | every surface background |
+| sunk | `#0b0c0d` | code wells on the learning site |
+| surface | `#1b1c1a` | chess light squares |
+| raised | `#22221f` | spare; not used on screens |
+| band | `#2d2c26` | chess dark squares |
+| line | `#36342c` | window frames (unfocused), pane rules, level-line track |
+| line-strong | `#524d3f` | bar frame, pop-up frames, inactive slider tracks |
+| ink (Ivory Buff) | `#ebd3a2` | primary text, the lit item, level fill |
+| muted | `#aa9977` | secondary text, small caps, the lock quote |
+| faint | `#6d6450` | hints, inactive items, muted level |
+| accent (orange) | `#f37420` | "here" only: focused frame, active workspace, caret, critical notice frame |
+| bwhite (Sulpher Yellow) | `#f5ecc2` | terminal bright white; lesson body text and inline code on the learning site (owner's decision, round 5) |
+
+**Terminal ANSI colours** (terminal only): red `#f58e84`, green `#96d1aa`, yellow `#e2b540`, blue `#97acc8`, magenta `#ca92a8`, cyan `#78cdd0`.
+
+**Red** is also the recording dot and timer, because it means "live", not "here".
+
+**Contrast** (WCAG 2.2, on ground): ink 12.75, muted 6.68, faint 3.18, accent 6.50. At 98 % opacity over the brightest wallpaper pixel, faint stays at least 3.0 and muted at least 6.39.
+
+## 3. Type
+| Family | Where | Package |
+|---|---|---|
+| IBM Plex Sans | interface: pop-ups, GRUB, notices, lock, site | `font-ibm-plex-sans` (verify name) |
+| IBM Plex Mono 13 / 500 | the bar | `font-ibm-plex-mono` (verify name) |
+| Fira Mono 13 | every terminal (foot) | `font-fira-otf` |
+| IBM Plex Sans Arabic | the ع layout label | `font-ibm-plex-sans-arabic` (verify name) |
+
+**Scale:**
+
+| Size | Use |
+|---|---|
+| 11 | small caps: weight 500, letter-spacing 0.16em, `muted` |
+| 13 | secondary text, the bar, terminals |
+| 14 | pop-up rows and fields |
+| 15 | the lock quote |
+| 17 | site body and menu rows |
+| 20 | site lead |
+| 24 | the calculator result |
+| 48 | site title |
+| 56 | typing figures |
+
+**Weights:** 400, and 500 for the lit item.
+
+**Optical rules:**
+- Plex Sans capitals sit 1 px low in a centred line, so row text is lifted 1 px.
+- A centred caps label carries `padding-left: 0.16em` to balance its trailing letter-spacing.
+
+## 4. Spacing, radii, strokes, opacity
+- **Standard:** Material Design 2, "Spacing methods" (https://m2.material.io/design/layout/spacing-methods.html, read 17 Dec 2026):
+  - "All components align to an 8dp square baseline grid";
+  - "Icons, type, and some elements within components can align to a 4dp grid";
+  - padding "in increments of 8dp or 4dp".
+- **Scale:** 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64.
+- **Window gap and outer margin:** 8.
+- **Bar to screen edge and bar to windows:** 4. This is the one agreed exception to the 8 rule.
+- **Strokes:** every frame and rule is 1 px.
+- **Radii:**
+  - square (0) for pop-ups, menus, notices, windows;
+  - 16.5 for the bar and the level pop-ups (equal by measurement);
+  - 20 for the lock capsule (200 × 40);
+  - 3.5 for the active-workspace capsule (20 × 7).
+- **Opacity:** 98 % (`--alpha: .98`) for every surface over the wallpaper: windows, bar, pop-ups, notices, level pop-ups. GTK apps stay opaque.
+- **Centring:** pop-ups centre on the screen, not the window area, which is rofi's default `location: center`. Sizes are even, so centres land exactly on (959.5, 539.5).
+
+## 5. The shape rule and the accent rule
+- **Shape:**
+  - capsules mean "always there": the bar, the lock capsule, the active workspace;
+  - square corners mean "pop-up": menus, notices, windows.
+  - The level pop-up deliberately borrows the bar's 16.5 corner: it is the bar's own control speaking for a moment.
+- **Accent:** orange appears only for "here".
+  - Known exception (approved): Thunar's Papirus `folder-orange` icons.
+
+## 6. Surfaces
+Each subsection: what it looks like, its measurements, then the stock app and keys that make it.
+
+### 6.1 Bar (Waybar)
+- **Frame:** x 8–1911, rows 1043–1075 (33 tall), radius 16.5, 1 px `line-strong`, background ground at 98 %. 4 px to the screen edge, 4 px to the windows.
+- **Text:** IBM Plex Mono 13/500. Every glyph is centred on row 1059 (±0.5); digits and capitals span rows 1055–1063.
+- **Groups**, mirrored around the centre (left reads outer → inner, right reads inner → outer):
+
+  | Left | Centre | Right |
+  |---|---|---|
+  | pause / play | workspaces | date `Wed 16/12` |
+  | volume `40` + line | | brightness `60` + tick |
+  | clock `9:41:07 PM` (seconds in `muted`) | | layout `EN ع` (active in ink, other in `faint`) |
+  | while recording: ● `0:42` in red | | |
+
+- **Rhythm:** 8 between items inside a group, 24 between groups, 24 from each end to the first and last ink.
+- **Recording:** a 7 px red dot centred on the timer's cap height (row 1059), 8 from the timer. It is its own group, right of the clock. The workspaces stay at 959.5 because the centre column is independent.
+- **States:**
+  - **Muted:** number `faint`, line empty.
+  - **Nothing playing:** the media group is hidden.
+  - **Arabic layout:** ع lit, EN `faint`.
+  - All 8 states keep the rhythm. Volume 0 and 100 may sit ±1 from it, because of the digits' side bearings.
+- **Optical corrections:** text sits in whole-pixel boxes (`W(n)` in `gen.py`, Plex Mono advance 7.8). Per-pair 1–3 px corrections are listed in `source/base.css` under "optical corrections".
+- **Make it:**
+  - `waybar` config: `modules-left` media, pulseaudio, clock, custom/recording; `modules-center` sway/workspaces; `modules-right` clock (date), backlight, sway/language.
+  - CSS: `window#waybar { background: transparent; }` and `.modules … { … }`. The bar box gets `background: rgba(17,19,20,0.98); border: 1px solid #524d3f; border-radius: 16.5px; margin: 0 8px 4px;`.
+  - Group margins 24, item spacing 8.
+  - Recording is a `custom` module fed by a script that watches `wf-recorder`.
+
+### 6.2 Workspaces
+- **Marks:** active is a 20 × 7 capsule in accent; occupied a 7 px `ink` dot; empty a 7 px `faint` dot; urgent a 7 px accent ring.
+- **Gap:** 11, so 7 + 11 = 18, an even step. The group stays centred on 959.5 with any count (measured with 3, 4 and 6 workspaces).
+- **Make it:** Waybar `sway/workspaces`, `"persistent-workspaces": {"1": [], "2": [], "3": []}`. Workspaces 4 and up appear only while they exist. Text replaced by CSS marks (`format: ""` plus per-state CSS).
+
+### 6.3 Windows (sway)
+- **Layout:** left x 8–1143; right column x 1152–1911, split at rows 518 / 527. Rows 8–1038.
+- **Frames:** 1 px, `line`; the focused window is accent.
+- **Make it:** `gaps inner 8`, `gaps outer 0`, `default_border pixel 1`, `client.focused #f37420 …`, `client.unfocused #36342c …`. Floating pop-ups use `move absolute position center`.
+
+### 6.4 Launcher (rofi)
+- **Box:** 280 × 218, centred, 1 px `line-strong`, square.
+- **Field:** 40 tall (39 + a 1 px `line` rule). Placeholder "what now?"; the caret is accent.
+- **List:** padding 8 top and bottom, 12 at the sides. Rows 32; Papirus icon 18 px with a 12 gap. The chosen row is lit, with no background.
+- **Measured:** field 11/12 (odd ±1); list 16/17.
+- **Make it:** `rofi -show drun`, rasi theme: `window { width: 280px; border: 1px; border-color: #524d3f; border-radius: 0; background-color: rgba(17,19,20,98%); location: center; }`, `entry { placeholder: "what now?"; }`, `element { padding: 0 12px; spacing: 12px; }`, `element-icon { size: 18px; }`, `listview { lines: 5; padding: 8px 0; }`.
+
+### 6.5 Calculator
+- **Box:** 240 × 106. Centred field; result 24 px Plex Mono with `AED` in 13.
+- **The text alone is centred;** the caret hangs after it. Measured 14/14, 24/24, 61/61.
+- **Make it:** rofi with `rofi-calc` or a script mode (verify the package); `horizontal-align: 0.5` on the entry.
+
+### 6.6 Clipboard
+- **Box:** 300 × 226. Picture rows 56 with 64 × 36 thumbnails; text rows 32; time right-aligned in `faint` mono.
+- **Make it:** `cliphist list | rofi -dmenu` with a thumbnail helper script. Same theme as the launcher.
+
+### 6.7 Power menu
+- **Box:** 160 × 146. Four centred rows of 32: Lock, Sleep, Restart, Power off. Opened with Super+Shift+E.
+- **Make it:** rofi `-dmenu` script, `element-text { horizontal-align: 0.5; }`.
+
+### 6.8 Bluetooth
+- **Window:** bluetui in a floating foot window, 560 × 296, accent frame, centred on the screen.
+- **Make it:** sway `for_window [app_id="bluetui"] floating enable, resize set 560 296, move absolute position center`. foot `pad` gives 15 top and 19 bottom, so the cell text is optically centred (see §8).
+
+### 6.9 Notices
+- **Box:** 320 wide, 16 from the screen top, centred on x. Padding 12 / 16. Title 14/500, body 13 `muted`.
+- **Frames:** normal is `line-strong`; critical is accent.
+- **Make it:** fnott: `anchor=top`, `edge-margin-vertical=16`, `min-width=320`, `max-width=320`, `border-size=1`, `border-radius=0`, `padding-vertical=12`, `padding-horizontal=16`, `background=111314fa`, `border-color=524d3fff`. Critical uses `border-color=f37420ff`.
+
+### 6.10 Level pop-ups (volume, brightness, muted)
+- **Shape:** 240 × 48, corner 16.5 (pixel-identical to the bar's corner).
+- **Layout:** the icon in a 20 px slot at x 20–39, then a 16 gap, then a 2 px line at x 56–219, ending 20 from the right edge. Icon centre and line centre share row 23.5.
+- **States:**
+  - volume: ink icon and fill;
+  - brightness: the sun icon, also ink;
+  - muted: the crossed speaker and fill in `faint`.
+- **The picture method:** avizo can't put its bar beside the icon, and its radius is a whole number only (`src/avizo_service.vala`).
+  - So a script draws every pop-up as a PNG once: frame, icon and line, in **5 % steps** (21 per state, 63 files). It uses `rsvg-convert` from `librsvg-utils`.
+  - avizo only shows the PNG: `avizo-client --image-path=<png> --progress=<level>` with `width=240`, `height=48`, `border-width=0`, `background`, `bar-fg-color` and `bar-bg-color` all `rgba(0,0,0,0)`, `fade-in=0`, `fade-out=0`.
+- **Icons:** `assets/icons/vol.svg`, `sun.svg`, `mute.svg`.
+
+### 6.11 Lock (gtklock 5)
+- **Background:** the wallpaper, dimmed by ground at 50 %.
+- **Capsule:** 200 × 40, radius 20, centred at (959.5, 539.5). The frame is ink at 22 % while waiting and accent at 85 % while typing. Password dots are `*`, 22 px.
+- **Quote:** "A cage went in search of a bird." Upright, 15 px Plex Sans, `muted`, 16 above the capsule.
+- **Wrong password:** no message; the box just clears.
+- **Make it:** gtklock `-x` custom layout (.ui) for the label and entry, `-s` CSS for colours and radius. Entry `invisible-char` 42 for `*`.
+
+### 6.12 Wallpaper picker
+- **Box:** 722 × 138, centred. Five 128 × 72 tiles with 12 gaps. Top padding 20, so the chosen tile's 1 px ink ring (offset 3) sits 16 from the frame. Others dimmed to 45 %. The caption, the work's name, is centred below.
+- **Make it:** rofi with an image-grid theme (`listview { columns: 5; }`, `element-icon { size: 128px; }`) or a script. The chosen wallpaper is set with `swaybg` (verify which).
+
+### 6.13 Terminals and apps (foot)
+- **foot:** `font=Fira Mono:size=…` so cells are 20 px tall (verify), `pad=16x16 center`, `[colors] alpha=0.98`, palette from §2. All terminal text is 13, with no tracking and no second size.
+- **herdr:**
+  - sidebar 208 wide: SPACES / AGENTS in caps lines, items on whole cell rows, `herdr  ctrl a ?` on the last row;
+  - panes split by 1 px `line` rules.
+- **Neovim:** our colorscheme. `Normal` and `NormalNC` backgrounds `NONE`, so foot's alpha shows. The status line sits on the last cell row with no rule above it.
+- **Claude Code:** an ANSI-only theme (no tinted diff backgrounds); the prompt box is 3 cell rows.
+- **lazygit:**
+  - panels 320 + 16 + 390 with 16 margins inside the 758 px window;
+  - frames run through the middle of their cell row;
+  - titles sit in the top border; text 12 from each frame;
+  - selected panel frame `muted`.
+- **rmpc:**
+  - title row centred;
+  - tab row with a rule through the next row;
+  - sixel album art 200 × 200 (10 rows);
+  - queue rows on the cell grid;
+  - progress line on the last rows.
+- **bluetui:** see §6.8.
+- **fastfetch:** Void's ASCII logo (`source/void.txt`), info in two columns with no divider.
+
+### 6.14 Thunar and GTK apps
+- **Window:** opaque ground.
+- **Path bar:** 40 tall with a rule below.
+- **Sidebar:** 208 wide, list padding 8, rows 32, caps headers 11, text inset 12.
+- **Folder grid:** padding 16, 112 px tiles, 8 gaps.
+- **Status bar:** 32, 13 `faint`.
+- **Folder icons:** Papirus `folder-orange`, the one approved orange exception.
+- **Make it:** a GTK3 theme CSS (our palette, 1 px borders, no shadows), `gtk-icon-theme-name=Papirus-Dark`, Papirus folder colour `orange` (`papirus-folders -C orange`).
+
+### 6.15 GRUB
+- **Menu:** 400 × 114, centred on the screen. Rows 32, list padding 8, the chosen entry lit. Measured 19/19.
+- **Logo:** Void Linux's official logo, recoloured (`assets/logo/voidlogo-enso.png`): 58 × 48, its box centred, 24 above the menu.
+- **Key hint:** `enter start · ↑↓ choose · 5 s`, 11 mono `faint`, its cap top 24 below the menu.
+- **Make it:** GRUB `theme.txt`: `+ boot_menu { left = 50%-200; top = 50%-57; width = 400; height = 114; item_height = 32; … }`, `+ image { file = "voidlogo-enso.png" … }`, `+ label` for the hint. Fonts converted with `grub-mkfont`.
+
+### 6.16 Learning site (our own)
+- **Header:** 72 tall with a rule. `LEARN` left, day counter centred, date right; insets 64.
+- **Columns:** nav at 228, reading column 536–1383 (848, centred on 959.5), outline at 1460.
+- **Body:** lesson text 20/36 in `bwhite` (Sulpher Yellow), at most 680 wide; menu rows and buttons 17; code 17/30; title 48.
+- **Code wells:** `sunk`, framed, with a small-caps header.
+- **Answer buttons:** two of 416 × 52 with a 16 gap, square ("Had it" in ink, "Missed it" `muted`).
+- **Make it:** its own HTML and CSS, built from these tokens.
+
+### 6.17 Typing
+- **Prompt:** the prompt text centred, typed letters in ink, a typo in red, remaining text `faint`.
+- **Stats:** three 240 columns split by 1 px rules: speed, accuracy, time. Figures 56, labels in caps 11. Labels at 718.5 / 959.5 / 1200.5.
+
+### 6.18 Chess
+- **Board:** 8 × 104 = 832, x 544–1375, centred on 959.5. Light squares `surface`, dark squares `band`.
+- **Last move:** marked in `line`. The selected piece shows dots on its target squares.
+- **Panels:** puzzle list at 152 and side panel at 1440, each 64 from the board group.
+- **Pieces:** Chessnut, recoloured (`assets/chess/`):
+  - white: ink with ground lines;
+  - black: ground with `muted` lines, using the white set's outline geometry.
+
+## 7. Unverified: test these first in the build
+1. Package names for IBM Plex Sans, Mono and Sans Arabic on Void.
+2. Waybar (GTK3 CSS) renders `border-radius: 16.5px` and the 1 px optical text corrections like the mockup. GTK's text layout may need re-measuring.
+3. Plex Mono 13 advance = 7.8 px in Pango.
+4. foot with Fira Mono 13 gives 20 px rows; `line-height` may be needed. Also `pad … center` behaviour.
+5. foot `alpha=0.98` with Neovim `Normal` background NONE; herdr panes use the default background.
+6. fnott accepts RRGGBBAA in `background`.
+7. avizo shows a transparent window (all colours alpha 0, `border-width=0`) and the PNG pixel-exact.
+8. gtklock `-x` places the label 16 above the entry, and the entry can be styled as a 200 × 40 capsule.
+9. rofi: placeholder with the caret before it; centred entry text with the cursor after it; 18 px icons.
+10. lazygit can match frame placement, titles and colours (its border styles are fixed sets).
+11. Claude Code has an ANSI-only theme.
+12. rmpc sixel art aligns to whole cell rows in foot.
+13. bluetui's columns and wording as drawn.
+14. The recording module: the update interval and the click target.
+15. rofi image grid for the wallpaper picker; which wallpaper setter.
+16. GRUB theme: exact `boot_menu` placement and `item_height`.
+
+## 8. What can't be exact (measured limits)
+- **A box with an odd number of spare pixels** splits them 1 px unevenly (marked "odd ±1" in the audit).
+- **Text ink insets** include the font's side bearing (≤ 2 px).
+- **Bar digits:** volume 0 and 100 sit ±1 from the rhythm (digit side bearings change with the value).
+- **Odd-width icons** (speaker 19, muted 15) sit ±0.5 from their slot centre.
+- **The Kafka line** centres at 959.0, because of its glyph shapes.
+- **The typing prompt's ink** is within ±3 of the axis; its box is centred.
+- **The Void logo** is asymmetric; its box is centred.
+- **Terminal text** sits in cells: the font's cap and baseline offsets inside a 20 px row are fixed by foot. bluetui compensates with pad 15 / 19.
+- **Window-derived widths** (758 inside the right column) are not multiples of 4; margins and gaps inside them are.
+
+## 9. Files here
+- `screens/`: the final renders (D13, JPEG 85).
+- `source/`: the generator, styles, recolour scripts and the audit. See `source/README.md`.
+- `assets/`: the recoloured Void logo, Chessnut pieces as used, and the level icons.
+- `CREDITS.md`: sources and licences.

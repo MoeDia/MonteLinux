@@ -1,0 +1,193 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&family=Fira+Mono:wght@400;500&family=Source+Code+Pro:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap");
+/* Ensō D3 · 1920×1080 · one grid: margin = gap = 12, every frame 1px, content inset 16 */
+:root{
+  --ground:#111314;--sunk:#0b0c0d;--surface:#1b1c1a;--raised:#22221f;--band:#2d2c26;
+  --line:#36342c;--line-strong:#524d3f;--ink:#ebd3a2;--muted:#aa9977;--faint:#6d6450;--accent:#f37420;
+  --red:#f58e84;--green:#96d1aa;--yellow:#e2b540;--blue:#97acc8;--magenta:#ca92a8;--cyan:#78cdd0;--bwhite:#f5ecc2;
+  --sans:"Inter",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ar:"IBM Plex Sans Arabic",sans-serif;--plex:"IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+i,b{display:block;font-style:normal;font-weight:inherit}
+.screen{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--ground) center/cover no-repeat}
+.mono{font-family:var(--mono)}
+.cap{font-size:11px;line-height:16px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* bar: a frame on the window grid — x 12…1908, bottom 12, 1px border, 30px inside */
+.bar{font-family:var(--mono);font-weight:500;position:absolute;left:8px;top:1039px;width:1904px;height:33px;border:1px solid var(--line);background:var(--ground);
+     display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;font-size:13px;line-height:31px}
+.bar .side{display:flex;align-items:center;height:31px;min-width:0}
+.bar .l{padding-left:16px}.bar .r{padding-right:16px;justify-content:flex-end}
+.bar .l .song{margin-left:auto;padding-right:24px}.bar .r .song{margin-right:auto;padding-left:24px}
+.song{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap}.song.paused{color:var(--faint)}
+.gap{width:24px;flex:none}
+/* workspaces: marks lying on a 2px thread, centred at x 960 */
+.ws{position:relative;height:31px;display:flex;align-items:center;justify-content:center;gap:12px}
+.ws:before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line-strong)}
+.mk{position:relative;height:3px;background:var(--faint);width:2px}
+.mk.on{width:24px;background:var(--accent)}
+.mk.occ{width:12px;background:var(--ink)}
+.mk.urgent{width:12px;background:transparent;box-shadow:inset 0 0 0 1px var(--accent)}
+.num{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.num .s{color:var(--muted)}
+.lab{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--muted)}
+/* volume: rising steps */
+.vol{display:flex;align-items:center;gap:10px}
+.stairs{display:flex;align-items:flex-end;gap:2px;height:10px}
+.stairs i{width:2px;background:var(--ink)}.stairs i.off{background:var(--line-strong)}
+.vol.muted .stairs i{background:var(--line-strong)}.vol.muted .num{color:var(--faint)}
+/* brightness: a disc riding a horizon */
+.sun{position:relative;width:64px;height:10px}
+.sun:before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:var(--line-strong)}
+.sun i{position:absolute;top:4px;height:2px;left:0;background:var(--ink)}
+.sun b{position:absolute;top:0;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ink)}
+/* keyboard */
+.kb{display:flex;align-items:center;gap:12px}
+.kb span{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0;color:var(--faint);line-height:31px}
+.kb span.on{color:var(--ink)}
+.kb span.ar{font-family:var(--ar);font-size:13px;font-weight:500;letter-spacing:0;position:relative;top:-2px}
+/* windows: 1px frames */
+.win{position:absolute;border:1px solid var(--line);background:var(--ground);overflow:hidden}
+.win.f{border-color:var(--accent)}
+.term{font-family:var(--mono);font-size:13px;line-height:20px;white-space:pre;padding:16px}
+.p-d{color:var(--muted)}.p-b{color:var(--faint)}.p-ok{color:var(--ink)}.p-err{color:var(--red)}
+.beam{display:inline-block;width:2px;height:16px;background:var(--accent);vertical-align:-3px;margin-left:1px}
+/* floating menus: compact, 1px line-strong frame, rows 28 */
+.panel{position:absolute;background:var(--ground);border:1px solid var(--line-strong)}
+.field{height:40px;display:flex;align-items:center;gap:0;padding:0 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:14px}
+.field .hint{margin-left:auto;font-size:11px;color:var(--faint)}
+.caret{display:inline-block;width:2px;height:18px;background:var(--accent);margin-left:1px}
+.list{padding:4px}
+.row{height:28px;display:flex;align-items:center;gap:10px;padding:0 8px;font-size:13px;color:var(--muted)}
+.row.sel{background:var(--band);color:var(--ink)}
+.row .v{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--faint)}
+.row.sel .v{color:var(--muted)}
+.mhead{height:28px;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid var(--line)}
+
+.track{position:relative;width:24px;height:1px;background:var(--line-strong)}
+.track i{position:absolute;left:0;top:0;height:1px;background:var(--ink)}
+.vol2{display:flex;align-items:center;gap:8px}
+.vol2.muted .num{color:var(--faint)}.vol2.muted .track i{display:none}
+.tick{position:relative;width:24px;height:1px;background:var(--line-strong)}
+.tick i{position:absolute;top:-3px;width:1px;height:7px;background:var(--ink)}
+/* floating menus in IBM Plex Sans */
+.panel{font-family:var(--plex)}
+.row{font-family:var(--plex);font-size:14px}
+
+.bar .num,.bar .lab,.bar .song,.bar .kb span{position:relative;top:-1px}
+.bar .kb span.ar{top:-2px}
+
+/* ===== D5 ===== */
+:root{--ui:"Fira Sans",system-ui,sans-serif;--tmono:"Fira Mono",ui-monospace,monospace}
+/* highlight: no box — the chosen text is lit, the rest quiet */
+.row{font-family:var(--ui);font-size:14px;color:var(--faint);background:none}
+.row.sel{background:none;color:var(--ink);font-weight:500}
+.row.sel .v{color:var(--muted)}
+.panel{font-family:var(--ui)}
+.term,.mono{font-family:var(--tmono)}
+/* workspaces: pebbles */
+.ws:before{display:none}
+.mk{width:7px;height:7px;border-radius:50%;background:none;box-shadow:inset 0 0 0 1px var(--faint)}
+.mk.on{width:7px;background:var(--accent);box-shadow:none}
+.mk.occ{width:7px;background:var(--muted);box-shadow:none}
+.mk.empty{width:7px}
+.mk.urgent{width:7px;background:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
+/* media button */
+.media{display:flex;align-items:center;gap:3px;height:9px;position:relative;top:0}
+.media.pause i{width:2px;height:9px;background:var(--ink)}
+.media.play i{width:0;height:0;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;border-left:7px solid var(--ink)}
+
+/* ===== D6 ===== */
+:root{--ui:"IBM Plex Sans",system-ui,sans-serif;--tmono:"Fira Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif;--plex:"IBM Plex Sans",system-ui,sans-serif}
+html,body{font-family:var(--ui)}
+.term,.tm{font-family:var(--tmono)}
+/* workspaces: capsule */
+.ws{gap:10px}
+.mk{width:7px;height:7px;border-radius:50%;box-shadow:none;background:var(--faint)}
+.mk.on{width:20px;height:7px;border-radius:3.5px;background:var(--accent)}
+.mk.occ{width:7px;background:var(--ink)}
+.mk.empty{width:7px;background:var(--faint)}
+.mk.urgent{width:7px;background:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
+
+/* capsule bar, 4px from the screen bottom and the windows */
+.bar{top:1043px;border-radius:16.5px;border-color:var(--line-strong)}
+.bar .l{padding-left:20px}.bar .r{padding-right:20px}
+
+/* ===== D7 ===== */
+/* foot's agreed light transparency: terminal windows let the wallpaper breathe through */
+.win{background:rgba(17,19,20,.965)}
+.win.gtk{background:var(--ground)}
+/* proposal: softer notices — no box, a hairline on top only */
+.notice-soft{position:absolute;background:rgba(17,19,20,.94);border:0;border-top:1px solid var(--line-strong)}
+/* D8: recording item, bar-centred */
+.rec{display:inline-flex;align-items:center;gap:6px;color:var(--red)}
+.rec i{display:block;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.rec{margin-left:24px}
+/* D8: dot+gap = 18 (even), so the group's width stays even and its centre stays on 959.5 for any count */
+.ws{gap:11px}
+.rec{margin-left:0;margin-right:23px}
+
+/* ===== D10 bar rhythm: groups on the 4px scale; --in inside a group, --out between groups, --edge from the frame ===== */
+.bar{grid-template-columns:1fr auto 1fr}
+.bar .side.l,.bar .side.r{padding:0;gap:var(--out)}
+.bar .side.l{padding-left:var(--pl)}.bar .side.r{padding-right:var(--pr)}
+.bar .bg{display:flex;align-items:center;gap:var(--in)}
+.bar.oA{--in:8px;--out:24px}.bar.oB{--in:8px;--out:32px}.bar.oC{--in:12px;--out:40px}
+.bar{--pl:23px;--pr:23px}
+.bar .gap{display:none}
+.bar .rec{margin:0;gap:var(--in)}.bar .rec .num{color:var(--red)}
+.bar .num.mut{color:var(--faint)}.bar .track.mut i{display:none}
+.bar .kbi{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--faint);position:relative;top:-1px}
+.bar .kbi.on{color:var(--ink)}
+.bar .kbi.ar{font-family:var(--ar);top:-2px}
+.bar .lab{margin:0}
+/* optical: Plex Mono letters carry ~1px side bearing; pull the next item in so INK gaps equal the token */
+/* optical corrections, measured on the rendered ink (chk/bargaps.py): letters carry 1–2px side bearing */
+.bar .num+.track,.bar .num+.tick{margin-left:-1px}
+.bar .num+.lab,.bar .lab+.num{margin-left:-2px}
+.bar .rec{margin-right:-1px}
+.bar .g-kb{margin-left:-1px}
+.bar .kbi.ar{margin-left:-2px}
+.bar .rec .lab,.bar .rec .num{color:var(--red)}
+.bar .rec i+.lab{margin-left:-1px}
+/* re-tuned against chk/audit.py (50% ink coverage) */
+
+.bar .kbi.ar{margin-left:-1px}
+.bar .rec .lab+.num{margin-left:-3px}
+/* fidelity: a terminal (foot) draws one font at one size on a cell grid — no small caps, no tracking, no second size */
+.win:not(.gtk) *{font-size:13px!important;letter-spacing:0!important;font-family:var(--tmono)!important}
+.bar .media.play{margin-right:-1px}
+.bar .kbi.ar.on{margin-left:-2px}
+/* D10 spacing on the 4px scale (was 10) */
+.row{gap:12px}
+
+/* ===== D11 ===== */
+/* one opacity for every surface drawn over the wallpaper (windows, bar, pop-ups, notices, level pop-up):
+   faint text keeps >= 3.0:1 even over the brightest wallpaper pixel (venus/wave, near white) */
+:root{--alpha:.98}
+.win{background:rgba(17,19,20,var(--alpha))}
+.win.gtk{background:var(--ground)}
+.bar{background:rgba(17,19,20,var(--alpha))}
+.panel{background:rgba(17,19,20,var(--alpha))}
+/* recording: dot + timer only, its own group to the right of the clock */
+.bar .rec{gap:var(--in);margin:0}
+.bar .rec .num{color:var(--red)}
+.bar .rec i+.num{margin-left:0}
+.bar .g-rec .rec{margin-left:-1px}
+.bar .rec i+.num{margin-left:-1px}
+/* D11 re-tune against the corrected measure (a 1px line must be a real run of 4 token pixels, not an AA edge) */
+.bar .g-clock{margin-left:-1px}
+.bar .g-date .lab+.num{margin-left:-3px}
+.bar .g-bri{margin-left:-2px}
+.bar .kbi.ar{margin-left:-2px}
+.bar .kbi.ar.on{margin-left:-2px}
+
+/* ===== D12: tightened bar rhythm, 8dp between groups' edges, 4dp inside (Material: padding in 8dp or 4dp steps) ===== */
+.bar.oT{--in:8px;--out:24px}
+/* D12 coherence: one list padding (8) for every rofi/grub list; rows 32 everywhere (8dp) */
+.list{padding:8px 0}
+.row{padding:0 12px}
+/* optical: Plex Sans caps sit 1px low in a centred line box; lift row text so cap-top and baseline padding match */
+.row>span,.field{position:relative}
+.row>span{top:-1px}
