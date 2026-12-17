@@ -43,7 +43,8 @@ done
     for d in $(printf '%s' "$dirs" | tr ',' ' '); do
         sz=${d%%x*}
         case ${d##*/} in mimetypes) ctx=MimeTypes ;; apps) ctx=Applications ;; *) ctx=Places ;; esac
-        printf '[%s]\nContext=%s\nSize=%s\nType=Fixed\n\n' "$d" "$ctx" "$sz"
+        case $d in *@2x/*) scale=2 ;; *) scale=1 ;; esac
+        printf '[%s]\nContext=%s\nSize=%s\nScale=%s\nType=Fixed\n\n' "$d" "$ctx" "$sz" "$scale"
     done
 } > "$dst/index.theme"
 gtk-update-icon-cache -qf "$dst" 2>/dev/null || true
