@@ -1,0 +1,82 @@
+#!/bin/sh
+# MonteLinux installer: asks for a name, a password and a disk, then installs.
+# UEFI only. The chosen disk is erased. Packages come from Void's official, signed repo.
+set -eu
+
+REPO=https://repo-default.voidlinux.org/current
+SRC=/opt/montelinux                 # this repo, copied onto the live image by iso/build.sh
+LOG=/tmp/monte-install.log
+
+say()  { printf '\n  %s\n' "$*"; }
+die()  { printf '\n  stopped: %s\n  details: %s\n\n' "$1" "$LOG"; exit 1; }
+ask()  { printf '  %s ' "$1"; read -r REPLY; }
+
+[ "$(id -u)" -eq 0 ] || die "run as root"
+[ -d /sys/firmware/efi ] || die "this PC did not start in UEFI mode (Secure Boot off, UEFI on)"
+ping -c1 -W5 repo-default.voidlinux.org >/dev/null 2>&1 || die "no network: plug in the ethernet cable"
+
+clear
+say "MonteLinux"
+
+# name: lower-case letters, digits, - and _; starts with a letter
+while :; do
+    ask "your name (lower case):"; user=$REPLY
+    printf '%s' "$user" | grep -Eq '^[a-z][a-z0-9_-]{0,30}$' && break
+    say "use lower-case letters and digits, starting with a letter"
+done
+
+while :; do
+    stty -echo; ask "password:"; p1=$REPLY; printf '\n'; ask "again:"; p2=$REPLY; stty echo; printf '\n'
+    [ -n "$p1" ] && [ "$p1" = "$p2" ] && break
+    say "the two did not match (or were empty); again"
+done
+
+# disks: internal, not removable, not the live medium; no default
+live=$(findmnt -no SOURCE /run/initramfs/live 2>/dev/null | sed 's/[0-9]*$//; s/p$//') || live=""
+say "disks:"
+lsblk -dpno NAME,SIZE,MODEL,TRAN,RM | awk -v live="$live" '$NF==0 && $4!="usb" && $1!=live {printf "    %-14s %8s  %s\n",$1,$2,$3}'
+while :; do
+    ask "type the disk to ERASE (e.g. /dev/nvme0n1):"; disk=$REPLY
+    lsblk -dpno NAME,RM,TRAN "$disk" 2>/dev/null | awk -v live="$live" '$2==0 && $3!="usb" && $1!=live {ok=1} END {exit !ok}' && break
+    say "not an internal disk from the list"
+done
+ask "everything on $disk will be erased. type its name again to confirm:"
+[ "$REPLY" = "$disk" ] || die "not confirmed; nothing was changed"
+
+exec >"$LOG" 2>&1
+case $disk in *nvme*|*mmcblk*) part=${disk}p ;; *) part=$disk ;; esac
+
+# partitions: 512 MiB EFI + the rest ext4
+wipefs -af "$disk"
+printf 'label: gpt\n,512M,U\n,,L\n' | sfdisk -q "$disk"
+udevadm settle
+mkfs.vfat -F32 -n EFI "${part}1"
+mkfs.ext4 -qF -L monte "${part}2"
+mount "${part}2" /mnt
+mkdir -p /mnt/boot/efi /mnt/var/db/xbps/keys
+mount "${part}1" /mnt/boot/efi
+cp /var/db/xbps/keys/* /mnt/var/db/xbps/keys/
+
+pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/system/packages.txt")
+repos=$(printf '%s\n' "$pkgs" | grep '^void-repo-' | tr '\n' ' ')
+# shellcheck disable=SC2086  # word lists on purpose
+XBPS_ARCH=x86_64 xbps-install -Sy -r /mnt -R "$REPO" base-system $repos
+for d in dev proc sys sys/firmware/efi/efivars; do mount --rbind "/$d" "/mnt/$d"; done
+cp /etc/resolv.conf /mnt/etc/
+# shellcheck disable=SC2086
+chroot /mnt xbps-install -Sy $pkgs
+
+mkdir -p /mnt/opt
+cp -a "$SRC" /mnt/opt/montelinux
+uuid_root=$(blkid -s UUID -o value "${part}2")
+uuid_efi=$(blkid -s UUID -o value "${part}1")
+printf 'UUID=%s / ext4 defaults,noatime 0 1\nUUID=%s /boot/efi vfat defaults,umask=0077 0 2\n' "$uuid_root" "$uuid_efi" > /mnt/etc/fstab
+
+printf '%s\n%s\n' "$user" "$p1" | chroot /mnt /opt/montelinux/system/setup.sh
+unset p1 p2
+
+umount -R /mnt
+exec >/dev/tty 2>&1
+say "done. remove the USB stick and press Enter to restart."
+read -r _
+reboot

@@ -1,0 +1,9 @@
+# MonteLinux Sway configuration (styled in M3 from docs/design/README.md)
+set $mod Mod4
+set $term foot
+output * mode 1920x1080@144Hz
+input type:keyboard xkb_layout us,ara
+input type:keyboard xkb_options grp:alt_shift_toggle
+bindsym $mod+Return exec $term
+bindsym $mod+Shift+q kill
+include /etc/sway/config.d/*
