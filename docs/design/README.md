@@ -219,22 +219,35 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Key hint:** `enter start · ↑↓ choose · 5 s`, 11 mono `faint`, its cap top 24 below the menu.
 - **Make it:** GRUB `theme.txt`: `+ boot_menu { left = 50%-200; top = 50%-57; width = 400; height = 114; item_height = 32; … }`, `+ image { file = "logo.png" … }`, `+ label` for the hint. Fonts converted with `grub-mkfont`.
 
-### 6.16 Learning site (our own)
-- **Header:** 72 tall with a rule. `LEARN` left, day counter centred, date right; insets 64.
-- **Columns:** nav at 228, reading column 536–1383 (848, centred on 959.5), outline at 1460.
-- **Body:** lesson text 20/36 in `bwhite`, at most 680 wide; menu rows and buttons 17; code 17/30; title 48.
-- **Code wells:** `sunk`, framed, with a small-caps header.
-- **Answer buttons:** two of 416 × 52 with a 16 gap, square ("Had it" in ink, "Missed it" `muted`).
-- **Make it:** its own HTML and CSS, built from these tokens.
+### 6.16 Learning site
+The site is a page in Firefox, built only from patterns the desktop already uses, so it reads as part of the system. All of §2–§5 applies: the palette, the 8 px grid, 1 px frames, square pop-ups, capsules for what is always there, and one green for "here".
+
+- **Header (like the bar):** a 33 px capsule, radius 16.5, 1 px `line-strong`, 16 from the window's top and sides, IBM Plex Mono 13/500.
+  - Left, 24 in: `learn`. Right, 24 in: the date `Wed 16/12`.
+  - Centre: the week as workspace marks. Today is the 20 × 7 green capsule; finished days 7 px `ink` dots; days ahead 7 px `faint` dots; 11 apart.
+- **Columns:** nav at 228, reading column 536–1383 (848, centred on 959.5), outline at 1460. Content starts 32 below the header.
+- **Nav and outline (like rofi lists):** rows 32, text 17 `muted`, no boxes. The current lesson (nav) and the current section (outline) are green, weight 500. Group headings are small caps 11 `muted`, 24 above their first row.
+- **Reading:** title 48 `ink`; lead 20/32 `muted`; body 20/36 `bwhite`, at most 680 wide; headings 24 `ink`, 48 above and 16 below.
+- **Links:** `ink` with a 1 px `muted` underline 3 below the baseline; hovered or focused, the text and underline turn green.
+- **Code (like a foot window):** ground with a 1 px `line` frame, padding 16, Fira Mono 17/30, coloured with the Neovim scheme's colours (§2 ANSI). A small-caps 11 label (`bash`, `python`) sits in the top frame line, 16 in, on a ground patch. Inline code is Fira Mono in `bwhite`, no box.
+- **Exercises:** the question in body text; the answer hidden under a square button "show answer".
+- **Buttons (like pop-ups):** square, 1 px `line-strong`, 52 tall, label 17 `muted`, centred. Hovered or focused: label and frame turn green. Pressed: no change in size or fill.
+  - Review: "Had it" and "Missed it", 416 × 52 each, 16 apart, equal in weight; keys `1` and `2`.
+- **Keyboard focus:** everywhere a 1 px green frame, offset 3, square. No glow.
+- **Notices (like fnott):** a 320-wide square box, 16 from the top of the reading column, 1 px `line-strong`, padding 12 / 16, title 14/500, text 13 `muted`. Example: "back in 3 days".
+- **Scrollbars:** 4 px `line-strong` thumb, no track, like GTK.
+- **Make it:** static HTML and one CSS file built from these tokens; no web fonts beyond the packaged ones.
 
 ### 6.17 Typing
-- **Prompt:** the prompt text centred, typed letters in ink, a typo in red, remaining text `faint`.
-- **Stats:** three 240 columns split by 1 px rules: speed, accuracy, time. Figures 56, labels in caps 11. Labels at 718.5 / 959.5 / 1200.5.
+- **Prompt:** the text centred in the reading column, Fira Mono 24/40: typed letters `ink`, a typo red, the rest `faint`, the caret a 2 px green bar (the terminal's cursor, "here").
+- **Stats:** three 240 columns split by 1 px `line` rules: speed, accuracy, time. Figures IBM Plex Mono 56/500 `ink`, labels small caps 11. Label centres at 718.5 / 959.5 / 1200.5.
+- **Lessons:** chosen like the nav: the current stage green.
 
 ### 6.18 Chess
-- **Board:** 8 × 104 = 832, x 544–1375, centred on 959.5. Light squares `surface`, dark squares `band`.
-- **Last move:** marked in `line`. The selected piece shows dots on its target squares.
-- **Panels:** puzzle list at 152 and side panel at 1440, each 64 from the board group.
+- **Board:** 8 × 104 = 832, x 544–1375, centred on 959.5. Light squares `surface`, dark squares `band`. Square, no frame shadow; a 1 px `line` frame.
+- **Here:** the selected piece's square gets a 2 px green inset frame; its legal targets show 16 px `muted` dots (rings of 2 px on captures).
+- **Last move:** both squares framed 1 px `line-strong`, inset.
+- **Panels:** puzzle list at 152 and side panel at 1440, each 64 from the board group, styled like the nav (rows 32, the current puzzle green). The move list in Fira Mono 17, the current move green.
 - **Pieces:** Chessnut, recoloured (`assets/chess/`):
   - white: ink with ground lines;
   - black: ground with `muted` lines, using the white set's outline geometry.

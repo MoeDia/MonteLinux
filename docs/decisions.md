@@ -99,6 +99,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 
 ## Learning site
 - **Form:** one offline static website, opened in Firefox from the launcher ("learn"), in the desktop's look.
+- **Look (17 Dec 2026):** built only from the desktop's own patterns: the header is a bar capsule with the week as workspace marks, menus are rofi lists, code is a terminal window, buttons are square pop-ups, and green marks only "here" (the current lesson, section, move or focus).
 - **Order:** Linux and the system, then programming, then typing, then chess.
 - **Programming:** Python, Bash, Lua, git, Neovim, SQL, the web, Textual, C and Rust, plus an agents track and weekly projects.
 - **Lessons:** read, then exercises with the answer hidden until revealed. Nothing grades the work.
