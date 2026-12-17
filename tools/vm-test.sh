@@ -2,12 +2,13 @@
 # The UEFI test PC (x86_64 under QEMU TCG): 1920x1080 virtio display, 60 GB disk.
 #   vm-test.sh new ISO   fresh disk and UEFI variables, boot the ISO (serial: $VM/test.sock)
 #   vm-test.sh boot      boot the installed disk
+#   vm-test.sh rescue ISO   boot the ISO, keeping the installed disk and UEFI variables
 # Port 8088 on the Mac reaches port 8088 in the guest (screenshots are fetched from there).
 # The screen is drawn with VNC on 127.0.0.1:5901 (vncdo/viewer), so keys can be typed in.
 set -eu
 VM=${VM:-$HOME/vm/void}
 FW=/opt/homebrew/share/qemu
-mode=${1:?new ISO | boot}
+mode=${1:?new ISO | boot | rescue ISO}
 [ -f "$VM/test.pid" ] && kill "$(cat "$VM/test.pid")" 2>/dev/null && sleep 2
 rm -f "$VM/test.sock"
 if [ "$mode" = new ]; then
@@ -16,6 +17,8 @@ if [ "$mode" = new ]; then
     qemu-img create -q -f qcow2 "$VM/test.qcow2" 60G
     : > "$VM/test-vars.fd"; truncate -s 540672 "$VM/test-vars.fd"
     set -- -cdrom "$iso" -boot d
+elif [ "$mode" = rescue ]; then
+    set -- -cdrom "${2:?ISO path}" -boot d
 else
     set -- -boot c
 fi

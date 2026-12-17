@@ -73,4 +73,6 @@ GRUB_THEME=$theme/theme.txt
 GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3 mitigations=off"
 EOF
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=void --recheck
+# also at the fallback path every UEFI firmware tries, for boards that lose their boot list
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable --recheck
 xbps-reconfigure -fa
