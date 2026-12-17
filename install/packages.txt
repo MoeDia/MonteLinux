@@ -110,6 +110,7 @@ fastfetch
 git
 gcc
 make
+kernel-libc-headers
 gdb
 valgrind
 rust

@@ -2,14 +2,17 @@
 # Build the installer ISO inside the Void build host. Usage: iso/build.sh OUTPUT.iso
 # void-mklive is pinned to one exact commit (1 Nov 2026), new enough for Void's current kernel.
 set -eu
-out=${1:?usage: iso/build.sh OUTPUT.iso}
+out=$(realpath -m "${1:?usage: iso/build.sh OUTPUT.iso}")
 here=$(cd "$(dirname "$0")/.." && pwd)
+# the ISO is built from the last commit: refuse to silently leave out uncommitted work
+[ -z "$(git -C "$here" status --porcelain)" ] || { echo "commit or stash your changes first" >&2; exit 1; }
 MKLIVE_SHA=92e580a90a5e806649f95b772650f03a598c9f35
 work=${WORK:-/var/tmp/iso}
 mkdir -p "$work"
 if [ ! -d "$work/void-mklive" ]; then
     git clone -q https://github.com/void-linux/void-mklive "$work/void-mklive"
 fi
+git -C "$work/void-mklive" fetch -q origin "$MKLIVE_SHA"
 git -C "$work/void-mklive" checkout -q "$MKLIVE_SHA"
 [ "$(git -C "$work/void-mklive" rev-parse HEAD)" = "$MKLIVE_SHA" ] || { echo "void-mklive is not at $MKLIVE_SHA"; exit 1; }
 
