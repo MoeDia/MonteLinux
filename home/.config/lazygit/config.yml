@@ -18,7 +18,7 @@ gui:
     cherryPickedCommitBgColor: ["default"]
     markedBaseCommitFgColor: ["#e2b540"]
     markedBaseCommitBgColor: ["default"]
-    unstagedChangesColor: ["#f58e84"]
+    unstagedChangesColor: ["#e2b540"]
     defaultFgColor: ["#cccccc"]
 git:
   paging:

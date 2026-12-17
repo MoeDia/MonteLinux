@@ -1,5 +1,5 @@
 /* Waybar. Rhythm: 24 px from each end to the first and last ink, 24 between groups, 8 inside a group. */
-@define-color ground  #252525;
+@define-color ground  #000000;
 @define-color line    #333333;
 @define-color strong  #4a4a4a;
 @define-color ink     #cccccc;
@@ -19,7 +19,7 @@
 }
 
 window#waybar {
-    background: rgba(37, 37, 37, 0.98);
+    background: #000000;
     border: 1px solid @strong;
     border-radius: 16.5px;
     color: @ink;

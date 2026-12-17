@@ -37,7 +37,7 @@ make -C "$src/src/lights" install PREFIX=/usr/local
 make -C "$src/src/lights" clean
 
 # --- services -----------------------------------------------------------------
-for sv in dbus seatd turnstiled dhcpcd chronyd bluetoothd agetty-autologin-tty1 lights; do
+for sv in dbus seatd turnstiled socklog-unix nanoklogd dhcpcd chronyd bluetoothd agetty-autologin-tty1 lights; do
     ln -sf "/etc/sv/$sv" /etc/runit/runsvdir/default/
 done
 rm -f /etc/runit/runsvdir/default/agetty-tty1
@@ -45,9 +45,10 @@ rm -f /etc/runit/runsvdir/default/agetty-tty1
 # --- the user -----------------------------------------------------------------
 if ! id "$user" >/dev/null 2>&1; then
     skel=$(mktemp -d)   # empty: every dotfile comes from home/
-    useradd -m -k "$skel" -G wheel,audio,video,input,_seatd,bluetooth -s /bin/bash "$user"
+    useradd -m -k "$skel" -s /bin/bash "$user"
     rmdir "$skel"
 fi
+usermod -G wheel,audio,video,input,_seatd,bluetooth,socklog "$user"
 printf '%s:%s\n' "$user" "$pass" | chpasswd
 unset pass
 home=$(getent passwd "$user" | cut -d: -f6)
@@ -69,7 +70,7 @@ GRUB_TIMEOUT=1
 GRUB_TIMEOUT_STYLE=hidden
 GRUB_GFXMODE=1920x1080
 GRUB_THEME=$theme/theme.txt
-GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3 mitigations=off"
 EOF
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=void --recheck
 xbps-reconfigure -fa

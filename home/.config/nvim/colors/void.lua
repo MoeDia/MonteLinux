@@ -7,7 +7,7 @@ vim.o.background = "dark"
 
 local c = {
   ink = "#cccccc", muted = "#8f8f8f", faint = "#727272", line = "#333333", strong = "#4a4a4a",
-  band = "#383838", accent = "#62b086", bwhite = "#eeeeee",
+  band = "#2a2a2a", accent = "#62b086", bwhite = "#eeeeee",
   red = "#f58e84", green = "#62b086", yellow = "#e2b540", blue = "#97acc8",
   magenta = "#ca92a8", cyan = "#78cdd0",
 }
@@ -36,28 +36,28 @@ hi("Underlined", { fg = c.blue, underline = true })
 hi("Error", { fg = c.red })
 hi("Todo", { fg = c.bwhite, bold = true })
 
-hi("Cursor", { fg = "#252525", bg = c.accent })
+hi("Cursor", { fg = "#000000", bg = c.accent })
 hi("CursorLine", { bg = "NONE" })
 hi("CursorLineNr", { fg = c.accent, bold = true })
 hi("LineNr", { fg = c.faint })
 hi("SignColumn", { bg = "NONE" })
 hi("Visual", { bg = c.band })
-hi("Search", { fg = "#252525", bg = c.yellow })
-hi("IncSearch", { fg = "#252525", bg = c.accent })
+hi("Search", { fg = "#000000", bg = c.yellow })
+hi("IncSearch", { fg = c.accent, bg = "NONE", bold = true })
 hi("MatchParen", { fg = c.bwhite, bold = true })
 hi("WinSeparator", { fg = c.line })
 hi("VertSplit", { fg = c.line })
 hi("StatusLine", { fg = c.muted, bg = "NONE" })
 hi("StatusLineNC", { fg = c.faint, bg = "NONE" })
 hi("ModeMsg", { fg = c.accent, bold = true })
-hi("Pmenu", { fg = c.muted, bg = "#252525" })
+hi("Pmenu", { fg = c.muted, bg = "#000000" })
 hi("PmenuSel", { fg = c.accent, bg = "NONE", bold = true })
-hi("PmenuSbar", { bg = "#252525" })
+hi("PmenuSbar", { bg = "#000000" })
 hi("PmenuThumb", { bg = c.strong })
 hi("Folded", { fg = c.faint, bg = "NONE" })
 hi("NonText", { fg = c.line })
 hi("Whitespace", { fg = c.line })
-hi("EndOfBuffer", { fg = "#252525" })
+hi("EndOfBuffer", { fg = "#000000" })
 hi("Title", { fg = c.ink, bold = true })
 hi("Directory", { fg = c.blue })
 hi("DiagnosticError", { fg = c.red })

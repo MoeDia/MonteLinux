@@ -73,12 +73,15 @@ mount "${part}2" /mnt
 mkdir -p /mnt/boot/efi /mnt/var/db/xbps/keys
 mount "${part}1" /mnt/boot/efi
 cp /var/db/xbps/keys/* /mnt/var/db/xbps/keys/
+# the kernel hold must be in place before the first package lands
+mkdir -p /mnt/etc/xbps.d
+cp "$SRC/rootfs/etc/xbps.d/"*.conf /mnt/etc/xbps.d/
 
 step "2/4 downloading and installing programs"
 pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/install/packages.txt")
 repos=$(printf '%s\n' "$pkgs" | grep '^void-repo-' | tr '\n' ' ')
 # shellcheck disable=SC2086  # word lists on purpose
-XBPS_ARCH=x86_64 xbps-install -Sy -r /mnt -R "$REPO" base-system $repos
+XBPS_ARCH=x86_64 xbps-install -Sy -r /mnt -R "$REPO" base-system linux6.18 $repos
 for d in dev proc sys sys/firmware/efi/efivars; do mount --rbind "/$d" "/mnt/$d"; done
 cp /etc/resolv.conf /mnt/etc/
 # shellcheck disable=SC2086

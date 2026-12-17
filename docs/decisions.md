@@ -25,7 +25,14 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Boot:** quiet. GRUB stays hidden unless a key is held, and when shown matches the palette.
 - **Session:** seatd for the seat, turnstile for `XDG_RUNTIME_DIR`, dbus system and session buses.
 - **Drivers:** AMD per Void's AMD page (firmware with CPU microcode, mesa, radeon Vulkan, `mesa-vaapi`); the 32-bit stack and Proton's open-file limit per the steam package's README.voidlinux. Codecs through ffmpeg.
-- **Performance extras:** none (no zram, no gamemode).
+- **Kernel (owner, 17 Dec 2026: "rock solid"):** held on the 6.18 long-term series (kernel.org LTS, projected end Dec 2028) as `linux6.18`; the `linux` meta package is ignored so an update never jumps series. 6.12 LTS is passed over because it likely predates the RX 9060 XT's driver (inference; unverified).
+- **Performance (owner, 17 Dec 2026: "squeeze out maximum performance"):**
+  - CPU mitigations off (`mitigations=off`), accepting the security cost;
+  - the Ryzen's amd-pstate energy preference set to `performance` at boot (Void's `/etc/rc.local`);
+  - a host-only initramfs (dracut), so boot loads only this PC's drivers;
+  - only the services that are needed run (runit); nothing else starts.
+- **Logs:** Void's socklog (`socklog-unix`, `nanoklogd`), so problems can be read back in `/var/log/socklog/`.
+- **Not used:** zram, gamemode.
 - **Files on the PC:** plain files. `rootfs/` is copied to `/`, `home/` into the user's home; the installer keeps nothing else.
 
 ## Desktop
@@ -86,13 +93,13 @@ What the system is and why, as it stands. The design's measurements are in `desi
 
 ## Look
 - **Dark only, Void's colours.** From Void's handbook theme (`void-docs/src/theme/css/variables.css`) and Void's deep green `#295340`:
-  - ground `#252525`, text `#cccccc` (9.5 : 1), muted `#8f8f8f` (4.7 : 1);
-  - accent, meaning "here": Void's dark-mode green `#62b086` (5.9 : 1);
+  - ground pitch black `#000000` (owner, 17 Dec 2026), text `#cccccc` (13.1 : 1), muted `#8f8f8f` (6.5 : 1), faint `#727272` (4.4 : 1);
+  - accent, meaning "here": Void's dark-mode green `#62b086` (8.1 : 1);
   - Void's logo greens (`#478061`, `#295340`): only Void's logo and the PC's lights.
 - **One accent means "here":** the focused window, the active workspace, the text cursor, and the chosen item in any list or menu. No exceptions: folders are grey (owner, 17 Dec 2026).
 - **Red means live or wrong:** recording, critical notices (owner, 17 Dec 2026), typos, a failed command.
 - **Shapes:** capsules for what is always there (bar, lock, workspaces, level pop-up); square corners for pop-ups. Pop-ups centred on the screen. No grey box behind a chosen item; its text turns accent green instead (owner, 17 Dec 2026).
-- **Spacing:** an 8 px grid; the bar 4 px from the screen edges and windows. Opacity 98 % for windows, bar and pop-ups.
+- **Spacing:** an 8 px grid; the bar 4 px from the screen edges and windows. Everything opaque pitch black except the terminal, which stays 98 % (owner, 17 Dec 2026).
 - **Fonts:** IBM Plex Sans for the interface, IBM Plex Mono for the bar, Fira Mono for terminals, IBM Plex Sans Arabic for Arabic. Packaged fonts only.
 - **Icons:** each app's own icon; folders and file types from Papirus, folders grey.
 - **Lock screen:** the wallpaper dimmed, a password capsule, the quote "A cage went in search of a bird." above it in muted; a wrong password just clears the box.

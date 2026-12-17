@@ -2,6 +2,8 @@
 
 # base
 base-system
+linux6.18
+socklog-void
 grub-x86_64-efi
 grub-utils
 efibootmgr

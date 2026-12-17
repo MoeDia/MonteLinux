@@ -9,8 +9,8 @@ Every surface is built from these few parts, used the same way everywhere. A new
 
 | Part | Looks like | Used for |
 |---|---|---|
-| **Capsule** | radius = half its height, 1 px `line-strong`, ground at 98 % | what is always there or speaks for it: the bar, the level pop-up, the lock field, the site header |
-| **Pop-up** | square, 1 px `line-strong`, ground at 98 %, centred on the screen | anything summoned: rofi menus, the calculator, clipboard, power, the boot menu |
+| **Capsule** | radius = half its height, 1 px `line-strong`, opaque ground | what is always there or speaks for it: the bar, the level pop-up, the lock field, the site header |
+| **Pop-up** | square, 1 px `line-strong`, opaque ground, centred on the screen | anything summoned: rofi menus, the calculator, clipboard, power, the boot menu |
 | **Window** | square, 1 px `line`; `accent` while focused | apps: terminals, editors, Thunar, the site's code examples |
 | **Notice** | square, 320 wide, 1 px `line-strong`; `red` when critical | messages that arrive on their own |
 | **List** | rows 32, text `muted`, no boxes; the chosen row `accent`, weight 500 | every list: menus, Thunar's sidebar, the boot menu, the site's nav, rmpc, btop, lazygit |
@@ -24,9 +24,10 @@ Every surface is built from these few parts, used the same way everywhere. A new
 - `red` means **live or wrong**: recording, a critical notice, a typo, a failed command.
 - `ink` is content; `muted` is secondary; `faint` is inactive or waiting.
 - Void's logo greens appear only in Void's logo and in the PC's lights.
+- **Scope:** the grammar governs the interface (frames, bars, menus, chosen items). Text inside a terminal uses the terminal's 16 colours, where green keeps the terminal convention of added or OK (diffs, strings, success); terminal apps' own chrome still follows the grammar (the chosen line green, frames `line`, square corners).
 
 **Also everywhere:**
-- **Calm:** Void's charcoal ground, light grey text, one green.
+- **Calm:** pitch-black ground, light grey text, one Void green.
 - **Stock apps only:** every surface comes from a stock Void package, configured. No patches.
 - **Everything on the grid:** placement on 8; padding and inner elements on 4 (Material Design spacing methods, see §4); terminal text on foot's 20 px rows.
 - **Symmetric boxes:** padding is equal top and bottom, and left and right. Text is measured optically, from cap top and from baseline.
@@ -35,11 +36,9 @@ Every surface is built from these few parts, used the same way everywhere. A new
 ## 2. Colour tokens
 | Token | Hex | Use |
 |---|---|---|
-| ground | `#252525` | every surface background |
-| sunk | `#1c1c1c` | code wells on the learning site |
-| surface | `#2a2a2a` | chess light squares |
-| raised | `#2f2f2f` | spare; not used on screens |
-| band | `#383838` | chess dark squares |
+| ground | `#000000` | every surface background |
+| surface | `#1a1a1a` | chess light squares |
+| band | `#2a2a2a` | chess dark squares |
 | line | `#333333` | window frames (unfocused), pane rules, level-line track |
 | line-strong | `#4a4a4a` | bar frame, pop-up frames, inactive slider tracks |
 | ink | `#cccccc` | primary text, level fill |
@@ -52,7 +51,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
 
 **Red** is also the recording dot and timer, because it means "live", not "here".
 
-**Contrast** (WCAG 2.2, on ground): ink 9.54, muted 4.74, faint 3.19, accent 5.89. At 98 % opacity over the brightest wallpaper pixel (`#292929`), faint stays at least 3.02, muted 4.50 and accent 5.59.
+**Contrast** (WCAG 2.2, on pitch-black ground): ink 13.08, muted 6.49, faint 4.37, accent 8.07. Surfaces are opaque, so these hold everywhere.
 
 ## 3. Type
 | Family | Where | Package |
@@ -96,7 +95,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
   - 16.5 for the bar and the level pop-ups (equal by measurement);
   - 20 for the lock capsule (200 × 40);
   - 3.5 for the active-workspace capsule (20 × 7).
-- **Opacity:** 98 % (`--alpha: .98`) for every surface over the wallpaper: windows, bar, pop-ups, notices, level pop-ups. GTK apps stay opaque.
+- **Opacity:** every surface is opaque pitch black. The one exception is the terminal (foot, 98 %), so a hint of the wallpaper shows behind text.
 - **Centring:** pop-ups centre on the screen, not the window area, which is rofi's default `location: center`. Sizes are even, so centres land exactly on (959.5, 539.5).
 
 ## 5. The shape rule and the accent rule
@@ -110,7 +109,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
 Each subsection: what it looks like, its measurements, then the stock app and keys that make it.
 
 ### 6.1 Bar (Waybar)
-- **Frame:** x 8–1911, rows 1043–1075 (33 tall), radius 16.5, 1 px `line-strong`, background ground at 98 %. 4 px to the screen edge, 4 px to the windows.
+- **Frame:** x 8–1911, rows 1043–1075 (33 tall), radius 16.5, 1 px `line-strong`, opaque ground. 4 px to the screen edge, 4 px to the windows.
 - **Text:** IBM Plex Mono 13/500. Every glyph is centred on row 1059 (±0.5); digits and capitals span rows 1055–1063.
 - **Groups**, mirrored around the centre (left reads outer → inner, right reads inner → outer):
 
@@ -132,7 +131,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Optical corrections:** text sits in whole-pixel boxes (Plex Mono advance 7.8); a pair of glyphs may need a 1–3 px nudge to look centred.
 - **Make it:**
   - `waybar` config: `modules-left` media, pulseaudio, clock, custom/recording; `modules-center` sway/workspaces; `modules-right` clock (date), backlight, sway/language.
-  - CSS: `window#waybar { background: transparent; }` and `.modules … { … }`. The bar box gets `background: rgba(37, 37, 37,0.98); border: 1px solid #4a4a4a; border-radius: 16.5px; margin: 0 8px 4px;`.
+  - CSS: `window#waybar { background: transparent; }` and `.modules … { … }`. The bar box gets `background: #000000; border: 1px solid #4a4a4a; border-radius: 16.5px; margin: 0 8px 4px;`.
   - Group margins 24, item spacing 8.
   - Recording is a `custom` module fed by a script that watches `wf-recorder`.
 
@@ -151,7 +150,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Field:** 40 tall (39 + a 1 px `line` rule). Placeholder "what now?"; the caret is accent.
 - **List:** padding 8 top and bottom, 12 at the sides. Rows 32; Papirus icon 18 px with a 12 gap. The chosen row is accent green, with no background.
 - **Measured:** field 11/12 (odd ±1); list 16/17.
-- **Make it:** `rofi -show drun`, rasi theme: `window { width: 280px; border: 1px; border-color: #4a4a4a; border-radius: 0; background-color: rgba(37, 37, 37,98%); location: center; }`, `entry { placeholder: "what now?"; }`, `element { padding: 0 12px; spacing: 12px; }`, `element-icon { size: 18px; }`, `listview { lines: 5; padding: 8px 0; }`.
+- **Make it:** `rofi -show drun`, rasi theme: `window { width: 280px; border: 1px; border-color: #4a4a4a; border-radius: 0; background-color: #000000; location: center; }`, `entry { placeholder: "what now?"; }`, `element { padding: 0 12px; spacing: 12px; }`, `element-icon { size: 18px; }`, `listview { lines: 5; padding: 8px 0; }`.
 
 ### 6.5 Calculator
 - **Box:** 240 × 106. Centred field; result 24 px Plex Mono with `AED` in 13.
@@ -173,7 +172,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 ### 6.9 Notices
 - **Box:** 320 wide, 16 from the screen top, centred on x. Padding 12 / 16. Title 14/500, body 13 `muted`.
 - **Frames:** normal is `line-strong`; critical is `red`.
-- **Make it:** fnott: `anchor=top`, `edge-margin-vertical=16`, `min-width=320`, `max-width=320`, `border-size=1`, `border-radius=0`, `padding-vertical=12`, `padding-horizontal=16`, `background=252525fa`, `border-color=4a4a4aff`. Critical uses `border-color=f58e84ff`.
+- **Make it:** fnott: `anchor=top`, `edge-margin-vertical=16`, `min-width=320`, `max-width=320`, `border-size=1`, `border-radius=0`, `padding-vertical=12`, `padding-horizontal=16`, `background=000000fa`, `border-color=4a4a4aff`. Critical uses `border-color=f58e84ff`.
 
 ### 6.10 Level pop-ups (volume, brightness, muted)
 - **Shape:** 240 × 48, corner 16.5 (pixel-identical to the bar's corner).
@@ -195,8 +194,8 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Make it:** gtklock `-x` custom layout (.ui) for the label and entry, `-s` CSS for colours and radius. Entry `invisible-char` 42 for `*`.
 
 ### 6.12 Wallpaper picker
-- **Box:** 722 × 138, centred. Five 128 × 72 tiles with 12 gaps. Top padding 20, so the chosen tile's 1 px ink ring (offset 3) sits 16 from the frame. Others dimmed to 45 %. The caption, the work's name, is centred below.
-- **Make it:** rofi with an image-grid theme (`listview { columns: 5; }`, `element-icon { size: 128px; }`) or a script. The chosen wallpaper is set with `swaybg` (verify which).
+- **Box:** a pop-up, 722 wide, centred. Five 128 × 72 tiles. Every tile carries a 1 px ring at offset 3; only the chosen tile's ring shows, in green. Gaps between rings 4, so tiles sit 12 apart; outer padding 16 to the rings (20 to the tiles). The caption, the work's name, is centred below in `muted`.
+- **Make it:** rofi, `listview { columns: 5; spacing: 4px; padding: 16px 16px 0 16px; }`, `element { padding: 3px; border: 1px; border-color: transparent; }`, `element selected.normal { border-color: @accent; }`. The chosen wallpaper is set with `swaybg`.
 
 ### 6.13 Terminals and apps (foot)
 - **foot:** `font=Fira Mono:size=…` so cells are 20 px tall (verify), `pad=16x16 center`, `[colors] alpha=0.98`, palette from §2. All terminal text is 13, with no tracking and no second size.
@@ -231,7 +230,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 ### 6.15 GRUB
 - **Menu:** a pop-up: 400 × 114, centred on the screen, square, 1 px `line-strong`. Rows 32, list padding 8, the chosen entry `accent`. Measured 19/19.
 - **Logo:** Void Linux's official logo in Void greens (`rootfs/boot/grub/themes/void/logo.png`): 58 × 48, its box centred, 24 above the menu.
-- **Key hint:** `enter start · ↑↓ choose · 5 s`, 11 mono `faint`, its cap top 24 below the menu.
+- **Key hint:** `enter start · ↑↓ choose` (no countdown: the menu shows only while a key is held), 11 mono `faint`, its cap top 24 below the menu.
 - **Make it:** GRUB `theme.txt`: `+ boot_menu { left = 50%-200; top = 50%-57; width = 400; height = 114; item_height = 32; … }`, `+ image { file = "logo.png" … }`, `+ label` for the hint. Fonts converted with `grub-mkfont`.
 
 ### 6.16 Learning site

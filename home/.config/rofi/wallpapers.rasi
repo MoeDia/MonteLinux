@@ -2,8 +2,10 @@
 window { width: 722px; }
 inputbar { enabled: false; }
 mainbox { children: [ listview, message ]; }
-listview { columns: 5; lines: 1; padding: 20px 20px 0 20px; spacing: 12px; flow: horizontal; }
-element { children: [ element-icon ]; padding: 0; orientation: vertical; }
+listview { columns: 5; lines: 1; padding: 16px 16px 0 16px; spacing: 4px; flow: horizontal; }
+/* each tile carries a 1 px ring at offset 3, shown only when chosen */
+element { children: [ element-icon ]; padding: 3px; border: 1px; border-color: transparent; orientation: vertical; }
 element-icon { size: 128px; }
+element selected.normal { border-color: @accent; }
 message { padding: 12px 0 16px 0; }
 textbox { horizontal-align: 0.5; text-color: @muted; }
