@@ -4,7 +4,7 @@
 set -eu
 
 REPO=https://repo-default.voidlinux.org/current
-SRC=/opt/desktop                 # this repo, copied onto the live image by iso/build.sh
+SRC=/usr/share/installer         # rootfs/, home/, src/ and install/, placed by iso/build.sh
 LOG=/tmp/installer.log
 
 say()  { printf '\n  %s\n' "$*"; }
@@ -75,7 +75,7 @@ mount "${part}1" /mnt/boot/efi
 cp /var/db/xbps/keys/* /mnt/var/db/xbps/keys/
 
 step "2/4 downloading and installing programs"
-pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/system/packages.txt")
+pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/install/packages.txt")
 repos=$(printf '%s\n' "$pkgs" | grep '^void-repo-' | tr '\n' ' ')
 # shellcheck disable=SC2086  # word lists on purpose
 XBPS_ARCH=x86_64 xbps-install -Sy -r /mnt -R "$REPO" base-system $repos
@@ -85,14 +85,14 @@ cp /etc/resolv.conf /mnt/etc/
 chroot /mnt xbps-install -Sy $pkgs
 
 step "3/4 setting up the system"
-mkdir -p /mnt/opt
-cp -a "$SRC" /mnt/opt/desktop
+cp -a "$SRC" /mnt/tmp/setup
 uuid_root=$(blkid -s UUID -o value "${part}2")
 uuid_efi=$(blkid -s UUID -o value "${part}1")
 printf 'UUID=%s / ext4 defaults,noatime 0 1\nUUID=%s /boot/efi vfat defaults,umask=0077 0 2\n' "$uuid_root" "$uuid_efi" > /mnt/etc/fstab
 
-printf '%s\n%s\n%s\n' "$user" "$host" "$p1" | chroot /mnt /opt/desktop/system/setup.sh
+printf '%s\n%s\n%s\n' "$user" "$host" "$p1" | chroot /mnt /tmp/setup/install/setup.sh
 unset p1 p2
+rm -rf /mnt/tmp/setup
 
 step "4/4 finishing"
 umount -R /mnt

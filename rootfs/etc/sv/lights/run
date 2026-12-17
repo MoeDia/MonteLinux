@@ -1,0 +1,15 @@
+#!/bin/sh
+# lights: every light and the cooler display. Root only for the setup
+# below; the daemon itself runs as _lights, which udev (60-lights.rules) gives the
+# four device nodes it needs and nothing else. Wheel members may send it on/off through the
+# socket in /run/lights.
+exec 2>&1
+getent group _lights >/dev/null || groupadd -r _lights
+getent passwd _lights >/dev/null ||
+    useradd -r -g _lights -d /var/empty -s /bin/false -c "lights" _lights
+modprobe -q i2c-dev
+# re-apply the udev rules to device nodes created before the group existed
+udevadm trigger --subsystem-match=hidraw --subsystem-match=i2c-dev --action=change
+udevadm settle --timeout=5
+install -d -m 2750 -o _lights -g wheel /run/lights
+exec chpst -u _lights:_lights /usr/local/bin/lights daemon

@@ -1,0 +1,111 @@
+# Sway
+set $mod Mod4
+set $term foot
+set $left h
+set $down j
+set $up k
+set $right l
+set $bin ~/.local/bin
+
+# --- output, input -------------------------------------------------------------
+output * bg #111314 solid_color
+input type:keyboard {
+    xkb_layout us,ara
+    xkb_options grp:alt_shift_toggle
+}
+seat * xcursor_theme Void-cursor 24
+
+# --- look: 1 px frames, 8 px gaps, one orange (the focused window) ----------------
+default_border pixel 1
+default_floating_border pixel 1
+titlebar_border_thickness 1
+gaps inner 8
+gaps outer 0
+#                       border   background text     indicator child_border
+client.focused          #f37420  #111314    #ebd3a2  #f37420   #f37420
+client.focused_inactive #36342c  #111314    #aa9977  #36342c   #36342c
+client.unfocused        #36342c  #111314    #aa9977  #36342c   #36342c
+client.urgent           #f37420  #111314    #ebd3a2  #f37420   #f37420
+font pango:IBM Plex Sans 11
+focus_follows_mouse no
+
+# pop-up windows float, centred on the screen
+for_window [app_id="^popup$"] floating enable, border pixel 1, move position center
+for_window [app_id="^bluetui$"] floating enable, resize set 560 296, move position center
+# games open on workspace 3
+assign [class="^steam_app_.*$"] workspace number 3
+
+# --- programs ----------------------------------------------------------------
+bindsym $mod+Return exec $term
+bindsym $mod+d exec rofi -show drun -theme ~/.config/rofi/launcher.rasi
+bindsym $mod+c exec rofi -show calc -modi calc -no-show-match -no-sort -theme ~/.config/rofi/calc.rasi
+bindsym $mod+v exec $bin/clipboard
+bindsym $mod+s exec $bin/shot region
+bindsym $mod+Shift+s exec $bin/shot screen
+bindsym $mod+r exec $bin/record toggle
+bindsym $mod+Escape exec $bin/lock
+bindsym $mod+Shift+e exec $bin/power
+bindsym $mod+slash exec $bin/keys
+bindsym $mod+Shift+b exec foot --app-id bluetui bluetui
+bindsym $mod+minus exec $bin/level volume -5
+bindsym $mod+equal exec $bin/level volume +5
+bindsym $mod+0 exec $bin/level volume mute
+bindsym $mod+Shift+minus exec $bin/level brightness -5
+bindsym $mod+Shift+equal exec $bin/level brightness +5
+bindsym $mod+bracketleft exec $bin/media previous
+bindsym $mod+bracketright exec $bin/media next
+bindsym $mod+backslash exec $bin/media toggle
+
+# --- windows (Sway defaults) -------------------------------------------------------
+bindsym $mod+Shift+q kill
+floating_modifier $mod normal
+bindsym $mod+Shift+c reload
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+b splith
+bindsym $mod+e layout toggle split
+bindsym $mod+w layout tabbed
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+mode "resize" {
+    bindsym $left resize shrink width 10px
+    bindsym $down resize grow height 10px
+    bindsym $up resize shrink height 10px
+    bindsym $right resize grow width 10px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+Shift+r mode "resize"
+
+# --- session -----------------------------------------------------------------------
+bar swaybar_command waybar
+# the session bus's programs (portals for screen sharing) need to find this display
+exec dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec_always $bin/session
+include /etc/sway/config.d/*

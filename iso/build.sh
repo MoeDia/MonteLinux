@@ -14,8 +14,9 @@ git -C "$work/void-mklive" checkout -q "$MKLIVE_SHA"
 [ "$(git -C "$work/void-mklive" rev-parse HEAD)" = "$MKLIVE_SHA" ] || { echo "void-mklive is not at $MKLIVE_SHA"; exit 1; }
 
 inc="$work/include"
-rm -rf "$inc"; mkdir -p "$inc/opt" "$inc/usr/local/bin"
-git -C "$here" archive --format=tar --prefix=desktop/ HEAD | tar -x -C "$inc/opt"
+rm -rf "$inc"; mkdir -p "$inc/usr/share/installer" "$inc/usr/local/bin"
+# only the files that get installed
+git -C "$here" archive --format=tar HEAD rootfs home src install | tar -x -C "$inc/usr/share/installer"
 install -m 755 "$here/iso/installer" "$inc/usr/local/bin/installer"
 install -Dm 644 "$here/iso/issue" "$inc/etc/issue"   # the live login text
 

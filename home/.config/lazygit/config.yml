@@ -1,0 +1,28 @@
+# lazygit: thin frames, the active panel muted, the chosen line lit with no background.
+gui:
+  border: single
+  showIcons: false
+  showRandomTip: false
+  showCommandLog: false
+  showBottomLine: false
+  nerdFontsVersion: ""
+  theme:
+    activeBorderColor: ["#aa9977"]
+    inactiveBorderColor: ["#36342c"]
+    searchingActiveBorderColor: ["#aa9977"]
+    optionsTextColor: ["#6d6450"]
+    selectedLineBgColor: ["default"]
+    inactiveViewSelectedLineBgColor: ["default"]
+    cherryPickedCommitFgColor: ["#78cdd0"]
+    cherryPickedCommitBgColor: ["default"]
+    markedBaseCommitFgColor: ["#e2b540"]
+    markedBaseCommitBgColor: ["default"]
+    unstagedChangesColor: ["#f58e84"]
+    defaultFgColor: ["#ebd3a2"]
+git:
+  paging:
+    pager: delta --paging=never
+update:
+  method: never
+disableStartupPopups: true
+notARepository: skip

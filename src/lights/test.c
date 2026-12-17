@@ -53,8 +53,8 @@ static void test_gpu(void)
     CHECK(p[11] == 0 && p[63] == 0);
     gpu_zone_packet(p, 0, off);
     CHECK(p[2] == 0x00 && p[9] == 0);
-    CHECK(gpu_packet(p, big, sizeof big) == -1);               /* audit fix: no overflow */
-    CHECK(feature_set(-1, big, REPORT_MAX + 1) == -1);         /* audit fix: refused before the copy */
+    CHECK(gpu_packet(p, big, sizeof big) == -1);               /* no overflow */
+    CHECK(feature_set(-1, big, REPORT_MAX + 1) == -1);         /* refused before the copy */
 }
 
 static void test_disp(void)

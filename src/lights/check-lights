@@ -1,5 +1,5 @@
 #!/bin/sh
-# Hardware test for the owner's PC: lights on, read back which devices acknowledged, lights off,
+# Hardware test: lights on, read back which devices acknowledged, lights off,
 # read back again, then PASS/FAIL per device. Needs the lights service running.
 # "ok" means the device accepted the transfer (USB control transfer or I2C write acknowledged,
 # the card's controller having answered its identity check first). Whether the colour looks

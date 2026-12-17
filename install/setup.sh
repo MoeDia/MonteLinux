@@ -1,0 +1,75 @@
+#!/bin/sh
+# Configure a freshly installed system. Runs as root inside it (chroot), from the
+# directory holding rootfs/, home/, src/ and install/. Reads the user name, the
+# computer name and the password from stdin, one per line.
+# No file owned by a package is replaced: package updates never undo this.
+set -eu
+src=$(cd "$(dirname "$0")/.." && pwd)
+IFS= read -r user
+IFS= read -r host
+IFS= read -r pass
+
+# --- locale, time, name ---------------------------------------------------------
+echo "$host" > /etc/hostname
+ln -sf /usr/share/zoneinfo/Asia/Dubai /etc/localtime
+printf 'LANG=en_US.UTF-8\n' > /etc/locale.conf
+# libc-locales is a configuration file: xbps keeps local edits on update
+sed -i 's/^#\(en_US.UTF-8 UTF-8\)/\1/' /etc/default/libc-locales
+xbps-reconfigure -f glibc-locales
+
+# --- system files -------------------------------------------------------------
+cp -a "$src/rootfs/." /
+sed "s/@USER@/$user/" "$src/install/autologin.conf.in" > /etc/sv/agetty-autologin-tty1/conf
+chmod 440 /etc/sudoers.d/20-power
+printf '%%wheel ALL=(ALL:ALL) ALL\n' > /etc/sudoers.d/10-wheel
+chmod 440 /etc/sudoers.d/10-wheel
+visudo -cq
+
+# sound: PipeWire with its session manager, the PulseAudio bridge and ALSA
+mkdir -p /etc/pipewire/pipewire.conf.d /etc/alsa/conf.d
+ln -sf /usr/share/examples/wireplumber/10-wireplumber.conf /etc/pipewire/pipewire.conf.d/
+ln -sf /usr/share/examples/pipewire/20-pipewire-pulse.conf /etc/pipewire/pipewire.conf.d/
+ln -sf /usr/share/alsa/alsa.conf.d/50-pipewire.conf /etc/alsa/conf.d/
+ln -sf /usr/share/alsa/alsa.conf.d/99-pipewire-default.conf /etc/alsa/conf.d/
+
+# the lights and cooler display
+make -C "$src/src/lights" install PREFIX=/usr/local
+make -C "$src/src/lights" clean
+
+# --- services -----------------------------------------------------------------
+for sv in dbus seatd turnstiled dhcpcd chronyd bluetoothd agetty-autologin-tty1 lights; do
+    ln -sf "/etc/sv/$sv" /etc/runit/runsvdir/default/
+done
+rm -f /etc/runit/runsvdir/default/agetty-tty1
+
+# --- the user -----------------------------------------------------------------
+if ! id "$user" >/dev/null 2>&1; then
+    skel=$(mktemp -d)   # empty: every dotfile comes from home/
+    useradd -m -k "$skel" -G wheel,audio,video,input,_seatd,bluetooth -s /bin/bash "$user"
+    rmdir "$skel"
+fi
+printf '%s:%s\n' "$user" "$pass" | chpasswd
+unset pass
+home=$(getent passwd "$user" | cut -d: -f6)
+cp -a "$src/home/." "$home/"
+chown -R "$user:$user" "$home"
+su - "$user" -c "sh '$src/install/user.sh'"
+
+# --- boot ---------------------------------------------------------------------
+theme=/boot/grub/themes/void
+for f in IBMPlexSans-Regular:14 IBMPlexSans-Medium:14 IBMPlexMono-Regular:11; do
+    name=${f%:*} size=${f#*:}
+    grub-mkfont -s "$size" -o "$theme/$name-$size.pf2" "/usr/share/fonts/TTF/$name.ttf"
+done
+# /etc/default/grub is a configuration file: xbps keeps local edits on update
+sed -i -e '/^GRUB_TIMEOUT=/d' -e '/^GRUB_TIMEOUT_STYLE=/d' -e '/^GRUB_THEME=/d' \
+       -e '/^GRUB_GFXMODE=/d' -e '/^GRUB_CMDLINE_LINUX_DEFAULT=/d' /etc/default/grub
+cat >> /etc/default/grub <<EOF
+GRUB_TIMEOUT=1
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_GFXMODE=1920x1080
+GRUB_THEME=$theme/theme.txt
+GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3"
+EOF
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=void --recheck
+xbps-reconfigure -fa

@@ -1,0 +1,2 @@
+# Monitor brightness over DDC/CI (ddcutil) for the video group: the i2c buses of display adapters.
+SUBSYSTEM=="i2c-dev", KERNEL=="i2c-[0-9]*", ATTRS{class}=="0x03*", GROUP="video", MODE="0660"

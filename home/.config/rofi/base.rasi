@@ -1,0 +1,31 @@
+/* rofi: shared look for every pop-up. Square, 1 px frame, 98 % opaque. */
+* {
+    ground: #111314fa;  line: #36342c;  strong: #524d3f;
+    ink: #ebd3a2;  muted: #aa9977;  faint: #6d6450;  accent: #f37420;
+    font: "IBM Plex Sans 10.5";
+    background-color: transparent;
+    text-color: @muted;
+    spacing: 0;  margin: 0;  padding: 0;
+}
+window {
+    location: center;  anchor: center;
+    border: 1px;  border-color: @strong;  border-radius: 0;
+    background-color: @ground;
+}
+mainbox { children: [ inputbar, listview ]; }
+inputbar {
+    children: [ entry ];
+    border: 0 0 1px 0;  border-color: @line;
+    padding: 0 12px;
+}
+entry {
+    expand: true;  vertical-align: 0.5;  text-color: @ink;
+    placeholder-color: @faint;  cursor-color: @accent;  cursor-width: 2px;
+}
+listview { padding: 8px 0; scrollbar: false; fixed-height: true; dynamic: false; }
+element { padding: 0 12px; spacing: 12px; children: [ element-icon, element-text ]; }
+element-icon { size: 18px; vertical-align: 0.5; }
+element-text { vertical-align: 0.5; text-color: inherit; highlight: none; }
+element normal.normal, element alternate.normal { text-color: @muted; }
+element selected.normal { text-color: @ink; background-color: transparent; }
+element normal.urgent, element selected.urgent { text-color: @accent; }

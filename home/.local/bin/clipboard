@@ -1,0 +1,10 @@
+#!/bin/sh
+# Clipboard history in rofi, pictures as thumbnails (cliphist's own rofi-img recipe).
+set -eu
+tmp=${XDG_RUNTIME_DIR:?}/clipboard; rm -rf "$tmp"; mkdir -p "$tmp"
+pick=$(cliphist list | awk -F'\t' -v d="$tmp" '
+    $2 ~ /^\[\[ binary data .* (png|jpe?g|bmp|webp) / {
+        system("echo " $1 " | cliphist decode > " d "/" $1 ".png")
+        printf "%s\t \0icon\x1f%s/%s.png\n", $1, d, $1; next }
+    { print }' | rofi -dmenu -display-columns 2 -theme ~/.config/rofi/clipboard.rasi) || exit 0
+printf '%s' "$pick" | cliphist decode | wl-copy

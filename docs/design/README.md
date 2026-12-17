@@ -169,7 +169,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **The picture method:** avizo can't put its bar beside the icon, and its radius is a whole number only (`src/avizo_service.vala`).
   - So a script draws every pop-up as a PNG once: frame, icon and line, in **5 % steps** (21 per state, 63 files). It uses `rsvg-convert` from `librsvg-utils`.
   - avizo only shows the PNG: `avizo-client --image-path=<png> --progress=<level>` with `width=240`, `height=48`, `border-width=0`, `background`, `bar-fg-color` and `bar-bg-color` all `rgba(0,0,0,0)`, `fade-in=0`, `fade-out=0`.
-- **Icons:** `assets/icons/vol.svg`, `sun.svg`, `mute.svg`.
+- **Icons:** `home/.local/share/levels/vol.svg`, `sun.svg`, `mute.svg`.
 
 ### 6.11 Lock (gtklock 5)
 - **Background:** the wallpaper, dimmed by ground at 50 %.

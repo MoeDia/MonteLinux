@@ -38,4 +38,4 @@ The licences were read through the Commons API (`extmetadata.LicenseShortName`) 
 | Papirus icon theme | GPL-3.0 |
 
 ## Level-pop-up icons
-`assets/icons/vol.svg`, `sun.svg` and `mute.svg` were drawn for this project. They use simple geometric paths.
+`home/.local/share/levels/vol.svg`, `sun.svg` and `mute.svg` were drawn for this project. They use simple geometric paths.

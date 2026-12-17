@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Learn
-Comment=the daily lessons, typing and chess
-Exec=xdg-open /opt/desktop/site/index.html
-Icon=accessories-dictionary
-Terminal=false
-Categories=Utility;
