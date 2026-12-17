@@ -32,3 +32,15 @@ Rules: docs/decisions.md (non-negotiables at the top). The design is in docs/des
   - The Void live ISO 20250202's checksum and signature were verified with Void's minisign key.
   - The build host is installed on ~/vm/monte/build.qcow2, started by tools/vm-build-host.sh, root password `build`, and driven by tools/vmctl.py.
 - 2026-12-17: M1 done: docs/tools-and-lessons.md. The gap defaults are recorded in decisions.md.
+- 2026-12-17 M2/M3 in progress:
+  - **Done:** package list (all names verified in Void), installer (iso/monte-install), system/setup.sh, the autologin service, the ISO build (void-mklive pinned at 92e580a, after the v20250202 tag failed on kernel 6.18), Sway, Waybar (+ the level pictures renderer), the rofi themes, fnott, foot, the gtklock layout, GTK, and the icon theme (monte-icons).
+  - **Still to do in M2/M3:**
+    - GRUB theme (logo, menu 400×114) and hidden menu in /etc/default/grub;
+    - recoloured cursor theme "MonteCursor";
+    - monte-wallpaper (rofi picker + swaybg + restore + 1080p cache);
+    - sudoers rule for zzz/reboot/poweroff without a password (the power menu uses `sudo -n`);
+    - monte-lights (M5) is called by monte-power;
+    - screen-share picker (xdg-desktop-portal-wlr chooser);
+    - OCR, timer, shrink/convert, Thunar archive actions, drives (udiskie), key-help sheet;
+    - then: build the ISO → install in the UEFI test VM → screenshots → layout audit.
+  - **Note:** in this tool shell, `ls` (aliased to eza) can hang; use /bin/ls.
