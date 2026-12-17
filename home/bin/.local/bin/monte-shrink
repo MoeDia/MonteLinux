@@ -1,0 +1,12 @@
+#!/bin/sh
+# Shrink or convert a picture or PDF: monte-shrink FILE [jpg|png|webp|pdf-small]
+# Writes FILE-small.EXT next to it; never overwrites the original.
+set -eu
+f=${1:?file}; to=${2:-same}
+base=${f%.*}; ext=${f##*.}
+case $to in
+    pdf-small) gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/ebook -sOutputFile="$base-small.pdf" "$f" ;;
+    same) magick "$f" -resize '1920x1920>' -quality 82 "$base-small.$ext" ;;
+    jpg|png|webp) magick "$f" -resize '1920x1920>' -quality 82 "$base-small.$to" ;;
+    *) echo "monte-shrink: jpg, png, webp or pdf-small" >&2; exit 2 ;;
+esac

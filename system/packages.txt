@@ -50,6 +50,8 @@ xdg-user-dirs
 udiskie
 stow
 jq
+libnotify
+ghostscript
 playerctl
 mpc
 tesseract-ocr

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Every key, read from the Sway config itself, in a rofi list.
+set -eu
+# shellcheck disable=SC2016  # the sed matches the literal text $mod
+grep -E '^\s*bindsym' "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config" |
+    sed -E 's/^\s*bindsym (--[a-z-]+ )*//; s/\$mod/Super/g; s/\$left/H/; s/\$right/L/; s/\$up/K/; s/\$down/J/' |
+    awk '{k=$1; $1=""; sub(/^ /,""); printf "%-22s %s\n", k, $0}' |
+    rofi -dmenu -i -theme ~/.config/rofi/launcher.rasi -p keys >/dev/null || true

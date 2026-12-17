@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Read text
+Comment=copy the text in a screen region
+Exec=monte-ocr
+Icon=edit-find
+Terminal=false
+Categories=Utility;

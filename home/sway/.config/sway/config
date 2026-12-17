@@ -45,6 +45,7 @@ bindsym $mod+Shift+s exec $bin/monte-shot screen
 bindsym $mod+r exec $bin/monte-record toggle
 bindsym $mod+Escape exec $bin/monte-lock
 bindsym $mod+Shift+e exec $bin/monte-power
+bindsym $mod+slash exec $bin/monte-keys
 bindsym $mod+Shift+b exec foot --app-id bluetui bluetui
 bindsym $mod+minus exec $bin/monte-level volume -5
 bindsym $mod+equal exec $bin/monte-level volume +5
