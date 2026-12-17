@@ -46,6 +46,7 @@ sway
 swaybg
 swayidle
 gtklock
+dconf
 Waybar
 rofi
 rofi-calc

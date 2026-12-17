@@ -1,0 +1,7 @@
+# GTK apps on Wayland take these from dconf, not from gtk-3.0/settings.ini.
+[org/gnome/desktop/interface]
+gtk-theme='Adwaita-dark'
+color-scheme='prefer-dark'
+icon-theme='Void'
+font-name='IBM Plex Sans 10'
+enable-animations=false
