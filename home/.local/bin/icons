@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build the Void icon theme in ~/.local/share/icons/Void: apps keep their own icons
-# (hicolor); folders (green) and file types come from Papirus-Dark; system symbols from Adwaita. Only links, no copies, and
+# (hicolor); folders (grey) and file types come from Papirus-Dark; system symbols from Adwaita. Only links, no copies, and
 # nothing in the Papirus package is edited, so xbps updates never undo it. Re-run after
 # an update to pick up new folder icons.
 set -eu
@@ -15,10 +15,10 @@ for size in "$src"/*x*; do
     s=${size##*/}
     mkdir -p "$dst/$s/places"
     [ -d "$size/mimetypes" ] && ln -sfn "$size/mimetypes" "$dst/$s/mimetypes" && dirs="$dirs${dirs:+,}$s/mimetypes"
-    for f in "$size"/places/folder-green*.svg; do
+    for f in "$size"/places/folder-grey*.svg; do
         [ -e "$f" ] || continue
         name=${f##*/}
-        plain=$(printf '%s' "$name" | sed 's/^folder-green/folder/')
+        plain=$(printf '%s' "$name" | sed 's/^folder-grey/folder/')
         ln -sf "$f" "$dst/$s/places/$plain"
     done
     dirs="$dirs${dirs:+,}$s/places"

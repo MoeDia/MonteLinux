@@ -24,7 +24,7 @@ statusbar { min-height: 32px; border-top: 1px solid #333333; color: #727272; }
 entry { background-color: #252525; border: 1px solid #4a4a4a; color: #cccccc; caret-color: #62b086; min-height: 32px; }
 entry:focus { border-color: #62b086; }
 button { background-image: none; background-color: #252525; border: 1px solid #4a4a4a; color: #cccccc; }
-button:hover { border-color: #8f8f8f; }
+button:hover, button:focus { border-color: #62b086; color: #62b086; }
 menu, .menu, .context-menu, popover, tooltip {
     background-color: #252525; border: 1px solid #4a4a4a; color: #cccccc;
 }

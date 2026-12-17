@@ -88,12 +88,13 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Dark only, Void's colours.** From Void's handbook theme (`void-docs/src/theme/css/variables.css`) and Void's deep green `#295340`:
   - ground `#252525`, text `#cccccc` (9.5 : 1), muted `#8f8f8f` (4.7 : 1);
   - accent, meaning "here": Void's dark-mode green `#62b086` (5.9 : 1);
-  - Void's logo green `#478061`: the GRUB frame and logo, and the PC's lights.
-- **One accent means "here":** the focused window, the active workspace, the text cursor, and the chosen item in any list or menu. The one exception: Thunar's green folders.
+  - Void's logo greens (`#478061`, `#295340`): only Void's logo and the PC's lights.
+- **One accent means "here":** the focused window, the active workspace, the text cursor, and the chosen item in any list or menu. No exceptions: folders are grey (owner, 17 Dec 2026).
+- **Red means live or wrong:** recording, critical notices (owner, 17 Dec 2026), typos, a failed command.
 - **Shapes:** capsules for what is always there (bar, lock, workspaces, level pop-up); square corners for pop-ups. Pop-ups centred on the screen. No grey box behind a chosen item; its text turns accent green instead (owner, 17 Dec 2026).
 - **Spacing:** an 8 px grid; the bar 4 px from the screen edges and windows. Opacity 98 % for windows, bar and pop-ups.
 - **Fonts:** IBM Plex Sans for the interface, IBM Plex Mono for the bar, Fira Mono for terminals, IBM Plex Sans Arabic for Arabic. Packaged fonts only.
-- **Icons:** each app's own icon; folders and file types from Papirus, folders green.
+- **Icons:** each app's own icon; folders and file types from Papirus, folders grey.
 - **Lock screen:** the wallpaper dimmed, a password capsule, the quote "A cage went in search of a bird." above it in muted; a wrong password just clears the box.
 - **Launcher:** the empty field reads "what now?".
 

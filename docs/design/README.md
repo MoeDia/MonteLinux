@@ -4,15 +4,31 @@ The single reference the build follows. Real screens are measured against the nu
 
 Screen size is 1920 × 1080 at scale 1. All values are pixels.
 
-## 1. Principles
-- **Calm:** Void's charcoal ground, light grey text, one Void green.
-- **One green means "here":** the focused window, the active workspace, the text cursor. Nothing else is accent green (one exception, see Thunar).
-- **No grey highlight boxes:** the chosen item turns accent green (weight 500); the rest stay quiet.
+## 1. The system grammar
+Every surface is built from these few parts, used the same way everywhere. A new surface picks its parts from this list; it never invents a new one.
+
+| Part | Looks like | Used for |
+|---|---|---|
+| **Capsule** | radius = half its height, 1 px `line-strong`, ground at 98 % | what is always there or speaks for it: the bar, the level pop-up, the lock field, the site header |
+| **Pop-up** | square, 1 px `line-strong`, ground at 98 %, centred on the screen | anything summoned: rofi menus, the calculator, clipboard, power, the boot menu |
+| **Window** | square, 1 px `line`; `accent` while focused | apps: terminals, editors, Thunar, the site's code examples |
+| **Notice** | square, 320 wide, 1 px `line-strong`; `red` when critical | messages that arrive on their own |
+| **List** | rows 32, text `muted`, no boxes; the chosen row `accent`, weight 500 | every list: menus, Thunar's sidebar, the boot menu, the site's nav, rmpc, btop, lazygit |
+| **Level** | the icon, the number, a 2 px line filled to the level | volume and brightness, in the bar and the pop-up alike |
+| **Marks** | 7 px dots; the current one a 20 × 7 `accent` capsule | workspaces, and the site's week |
+| **Label** | small caps 11/500, tracking 0.16em, `muted` | group headings everywhere |
+| **Focus** | 1 px `accent` frame, offset 3 | keyboard focus wherever there is no list or caret |
+
+**Colour has one meaning each:**
+- `accent` green means **here**: the focused window, the chosen item, the active workspace, today, the caret, the selected chess piece. Nothing else is green; there are no exceptions.
+- `red` means **live or wrong**: recording, a critical notice, a typo, a failed command.
+- `ink` is content; `muted` is secondary; `faint` is inactive or waiting.
+- Void's logo greens appear only in Void's logo and in the PC's lights.
+
+**Also everywhere:**
+- **Calm:** Void's charcoal ground, light grey text, one green.
 - **Stock apps only:** every surface comes from a stock Void package, configured. No patches.
-- **Everything on the grid:**
-  - placement on 8;
-  - padding and inner elements on 4 (Material Design spacing methods, see §4);
-  - terminal text on foot's 20 px rows.
+- **Everything on the grid:** placement on 8; padding and inner elements on 4 (Material Design spacing methods, see §4); terminal text on foot's 20 px rows.
 - **Symmetric boxes:** padding is equal top and bottom, and left and right. Text is measured optically, from cap top and from baseline.
 - **No animation.**
 
@@ -29,7 +45,7 @@ Screen size is 1920 × 1080 at scale 1. All values are pixels.
 | ink | `#cccccc` | primary text, level fill |
 | muted | `#8f8f8f` | secondary text, small caps, the lock quote |
 | faint | `#727272` | hints, inactive items, muted level |
-| accent (Void dark-mode green) | `#62b086` | "here" only: the chosen item in any list or menu, focused frame, active workspace, caret, critical notice frame |
+| accent (Void dark-mode green) | `#62b086` | "here" only: the chosen item in any list or menu, focused frame, active workspace, caret |
 | bwhite | `#eeeeee` | terminal bright white; lesson body text and inline code on the learning site |
 
 **Terminal ANSI colours** (terminal only): red `#f58e84`, green `#62b086`, yellow `#e2b540`, blue `#97acc8`, magenta `#ca92a8`, cyan `#78cdd0`.
@@ -89,7 +105,6 @@ Screen size is 1920 × 1080 at scale 1. All values are pixels.
   - square corners mean "pop-up": menus, notices, windows.
   - The level pop-up deliberately borrows the bar's 16.5 corner: it is the bar's own control speaking for a moment.
 - **Accent:** green appears only for "here".
-  - Known exception: Thunar's Papirus `folder-green` icons.
 
 ## 6. Surfaces
 Each subsection: what it looks like, its measurements, then the stock app and keys that make it.
@@ -157,8 +172,8 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 
 ### 6.9 Notices
 - **Box:** 320 wide, 16 from the screen top, centred on x. Padding 12 / 16. Title 14/500, body 13 `muted`.
-- **Frames:** normal is `line-strong`; critical is accent.
-- **Make it:** fnott: `anchor=top`, `edge-margin-vertical=16`, `min-width=320`, `max-width=320`, `border-size=1`, `border-radius=0`, `padding-vertical=12`, `padding-horizontal=16`, `background=252525fa`, `border-color=4a4a4aff`. Critical uses `border-color=62b086ff`.
+- **Frames:** normal is `line-strong`; critical is `red`.
+- **Make it:** fnott: `anchor=top`, `edge-margin-vertical=16`, `min-width=320`, `max-width=320`, `border-size=1`, `border-radius=0`, `padding-vertical=12`, `padding-horizontal=16`, `background=252525fa`, `border-color=4a4a4aff`. Critical uses `border-color=f58e84ff`.
 
 ### 6.10 Level pop-ups (volume, brightness, muted)
 - **Shape:** 240 × 48, corner 16.5 (pixel-identical to the bar's corner).
@@ -210,11 +225,11 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Sidebar:** 208 wide, list padding 8, rows 32, caps headers 11, text inset 12.
 - **Folder grid:** padding 16, 112 px tiles, 8 gaps.
 - **Status bar:** 32, 13 `faint`.
-- **Folder icons:** Papirus `folder-green`, the one accent exception.
-- **Make it:** a GTK3 theme CSS (our palette, 1 px borders, no shadows), `gtk-icon-theme-name=Papirus-Dark`, Papirus folder colour green (links to `folder-green`, built by `icons`).
+- **Folder icons:** Papirus `folder-grey`, so green keeps its one meaning.
+- **Make it:** a GTK3 theme CSS (our palette, 1 px borders, no shadows), `gtk-icon-theme-name=Papirus-Dark`, Papirus folder colour grey (links to `folder-grey`, built by `icons`).
 
 ### 6.15 GRUB
-- **Menu:** 400 × 114, centred on the screen. Rows 32, list padding 8, the chosen entry accent green. Measured 19/19.
+- **Menu:** a pop-up: 400 × 114, centred on the screen, square, 1 px `line-strong`. Rows 32, list padding 8, the chosen entry `accent`. Measured 19/19.
 - **Logo:** Void Linux's official logo in Void greens (`rootfs/boot/grub/themes/void/logo.png`): 58 × 48, its box centred, 24 above the menu.
 - **Key hint:** `enter start · ↑↓ choose · 5 s`, 11 mono `faint`, its cap top 24 below the menu.
 - **Make it:** GRUB `theme.txt`: `+ boot_menu { left = 50%-200; top = 50%-57; width = 400; height = 114; item_height = 32; … }`, `+ image { file = "logo.png" … }`, `+ label` for the hint. Fonts converted with `grub-mkfont`.
