@@ -12,8 +12,12 @@ swaymsg -t get_outputs -r |
 # the bar asks for the volume once at start; tell it again once PipeWire (a user service) answers
 ( for _ in $(seq 40); do wpctl get-volume @DEFAULT_AUDIO_SINK@ >/dev/null 2>&1 && break; sleep 0.5; done
   pkill -RTMIN+8 -x waybar ) &
-fnott &
-avizo-service &
-wl-paste --watch cliphist store &
-udiskie --tray=never --notify &
+# one copy of each, tied to this display: stop any left from an earlier Sway first.
+# Their own chatter goes nowhere; errors still reach the session log.
+start() { pkill -x "$1" 2>/dev/null || true; "$@" >/dev/null & }
+start fnott
+start avizo-service
+pkill -f "^wl-paste --watch cliphist" 2>/dev/null || true
+wl-paste --watch cliphist store >/dev/null &
+start udiskie --tray=never --notify
 wallpaper restore
