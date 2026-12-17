@@ -5,7 +5,7 @@ inputbar { children: [ entry ]; }
    letter-spacing of one leading space (Pango units, tuned by measuring the screen) */
 entry {
     placeholder-markup: true;
-    placeholder: "<span letter_spacing='68736'> </span>what now?";
+    placeholder: "<span letter_spacing='184656'> </span>what now?";
 }
 listview { lines: 5; }
 element { children: [ element-icon, element-text ]; }
