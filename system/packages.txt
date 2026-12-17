@@ -20,6 +20,17 @@ linux-firmware-amd
 mesa-dri
 mesa-vulkan-radeon
 vulkan-loader
+mesa-vaapi
+# 32-bit graphics for Steam games (the steam package's README.voidlinux)
+libgcc-32bit
+libstdc++-32bit
+libdrm-32bit
+libglvnd-32bit
+libva-32bit
+mesa-dri-32bit
+mesa-vulkan-radeon-32bit
+vulkan-loader-32bit
+libpulseaudio-32bit
 pipewire
 wireplumber
 alsa-pipewire
