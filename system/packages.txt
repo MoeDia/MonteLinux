@@ -105,3 +105,10 @@ postgresql
 postgresql-client
 tldr
 nodejs
+
+# language servers for Neovim
+rust-analyzer
+lua-language-server
+bash-language-server
+pyright
+clang-tools-extra
