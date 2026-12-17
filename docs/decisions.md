@@ -258,6 +258,8 @@ These are technical defaults I chose; the owner may override any of them.
 ## Build notes (17 Dec 2026)
 - **Bar level lines:** volume and brightness are drawn as pre-rendered pictures in 5 % steps, using Waybar's `image` module, the same method as the level pop-up. Exact pixels, no visual change from the design.
 - **Brightness:** ddcutil from user space, not the ddcci-dkms kernel module, so kernel updates can never break it.
+- **Drivers and codecs (17 Dec):** AMD per Void's AMD page (firmware incl. CPU microcode, mesa, radeon Vulkan, `mesa-vaapi` for GPU video decoding); the 32-bit stack and Proton's open-file limit per the steam package's README.voidlinux. Codecs come with ffmpeg (pulled in by mpv, used by Firefox).
+- **Performance extras (17 Dec, owner):** none. No zram, no gamemode; stock Void.
 
 ## Done for v1 (checklist, all must pass)
 - **Install:** the ISO installs cleanly in the Mac VM and asks only for name, password and disk.
