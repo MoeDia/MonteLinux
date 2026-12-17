@@ -1,0 +1,19 @@
+# MonteLinux git defaults (dune's delta setup). Included from ~/.gitconfig, which stays yours.
+[core]
+    pager = delta
+[interactive]
+    diffFilter = delta --color-only
+[delta]
+    navigate = true
+    line-numbers = true
+    syntax-theme = ansi
+    minus-style = "#f58e84"
+    plus-style = "#96d1aa"
+    zero-style = syntax
+    line-numbers-minus-style = "#f58e84"
+    line-numbers-plus-style = "#96d1aa"
+    hunk-header-style = "#e2b540"
+[merge]
+    conflictStyle = zdiff3
+[init]
+    defaultBranch = main
