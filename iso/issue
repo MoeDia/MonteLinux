@@ -1,0 +1,9 @@
+
+  MonteLinux installer
+
+  log in as root (password: voidlinux), then type
+
+      monte-install
+
+  it asks for your name, a password and the disk to use.
+

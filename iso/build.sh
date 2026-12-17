@@ -17,6 +17,7 @@ inc="$work/include"
 rm -rf "$inc"; mkdir -p "$inc/opt" "$inc/usr/local/bin"
 git -C "$here" archive --format=tar --prefix=montelinux/ HEAD | tar -x -C "$inc/opt"
 install -m 755 "$here/iso/monte-install" "$inc/usr/local/bin/monte-install"
+install -Dm 644 "$here/iso/issue" "$inc/etc/issue"   # the live login text
 
 cd "$work/void-mklive"
 # test builds (FAST=1) compress quickly; the release uses xz
