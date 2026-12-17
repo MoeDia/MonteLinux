@@ -17,7 +17,7 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
 | M0 | Tools: QEMU, the verified Void live ISO, a Void build VM | `xbps-query` works in the VM | done |
 | M1 | Every program, its reason and its lesson (`docs/tools-and-lessons.md`) | no program without a lesson | done |
 | M2 | Base install: ISO, installer, services, sound, auto-login into Sway | VM install boots to Sway, clean logs | in progress |
-| M3 | Desktop: Sway, Waybar, rofi, fnott, gtklock, avizo, foot, fonts, GTK, cursor, icons, wallpaper | screenshots pass the measurements | — |
+| M3 | Desktop: Sway, Waybar, rofi, fnott, gtklock, eww, foot, fonts, GTK, cursor, icons, wallpaper | screenshots pass the measurements | — |
 | M4 | Apps: Firefox, Neovim, herdr, Claude Code, terminal tools, mpd/rmpc, Thunar, Transmission, LibreOffice, zathura, mpv/imv, screenshots and recording, cliphist, bluetui, Steam, ddcutil | a start-and-do test per app | — |
 | M5 | Lights and cooler display (`src/lights`) | 48 unit tests; `check-lights` on the PC | code done |
 | M6 | Learning site engine, typing, chess | browser tests | — |

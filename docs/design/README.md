@@ -181,9 +181,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   - volume: ink icon and fill;
   - brightness: the sun icon, also ink;
   - muted: the crossed speaker and fill in `faint`.
-- **The picture method:** avizo can't put its bar beside the icon, and its radius is a whole number only (`src/avizo_service.vala`).
-  - So a script draws every pop-up as a PNG once: frame, icon and line, in **5 % steps** (21 per state, 63 files). It uses `rsvg-convert` from `librsvg-utils`.
-  - avizo only shows the PNG: `avizo-client --image-path=<png> --progress=<level>` with `width=240`, `height=48`, `border-width=0`, `background`, `bar-fg-color` and `bar-bg-color` all `rgba(0,0,0,0)`, `fade-in=0`, `fade-out=0`.
+- **The picture method:** a script draws every pop-up as a PNG once: frame, icon and line, in **5 % steps**, with `rsvg-convert` from `librsvg-utils`. eww shows the picture as an overlay that never takes focus, opened fresh for each change (`eww open level --arg picture=<png> --duration 1s`), 240 × 48, centred, 270 below the screen's middle.
 - **Icons:** `home/.local/share/levels/vol.svg`, `sun.svg`, `mute.svg`.
 
 ### 6.11 Lock (gtklock 5)
@@ -273,7 +271,7 @@ The site is a page in Firefox, built only from patterns the desktop already uses
 4. foot with Fira Mono 13 gives 20 px rows; `line-height` may be needed. Also `pad … center` behaviour.
 5. foot `alpha=0.98` with Neovim `Normal` background NONE; herdr panes use the default background.
 6. fnott accepts RRGGBBAA in `background`.
-7. avizo shows a transparent window (all colours alpha 0, `border-width=0`) and the PNG pixel-exact.
+7. eww shows a transparent window and the PNG pixel-exact.
 8. gtklock `-x` places the label 16 above the entry, and the entry can be styled as a 200 × 40 capsule.
 9. rofi: placeholder with the caret before it; centred entry text with the cursor after it; 18 px icons.
 10. lazygit can match frame placement, titles and colours (its border styles are fixed sets).

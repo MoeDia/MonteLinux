@@ -69,6 +69,8 @@ def main() -> int:
     png("icon-volume.png", bar_icon("vol", INK))
     png("icon-muted.png", bar_icon("mute", FAINT))
     png("icon-brightness.png", bar_icon("sun", INK))
+    png("icon-brightness-none.png", bar_icon("sun", FAINT))
+    png("line-none.png", bar(0, FAINT))
     for level in range(0, 101, 5):
         png(f"volume-lit-{level}.png", bar(level, INK))
         png(f"volume-muted-{level}.png", bar(level, FAINT))

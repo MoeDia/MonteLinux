@@ -52,7 +52,7 @@ rofi
 rofi-calc
 libqalculate
 fnott
-avizo
+eww
 librsvg-utils
 foot
 wl-clipboard

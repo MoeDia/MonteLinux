@@ -43,7 +43,14 @@ else
         mv "$run/brightness.new" "$run/brightness"
     fi
     level=$(cat "$run/brightness")
-    [ -n "$level" ] || { echo "level: the monitor gave no brightness reading" >&2; exit 1; }
+    if [ -z "$level" ]; then   # no reading (yet): the group stays, faint, so the bar never shifts
+        case $act in
+            status) printf '{"text":"–","class":"none"}\n' ;;
+            line)   echo "$pics/line-none.png" ;;
+            icon)   echo "$pics/icon-brightness-none.png" ;;
+        esac
+        exit 0
+    fi
     case $act in
         +5|-5)
             level=$((level + ${act%5}5))
@@ -64,8 +71,5 @@ case $act in
         if [ "$what" = volume ]; then pkill -RTMIN+8 -x waybar || true; else pkill -RTMIN+9 -x waybar || true; fi
         icon=$what; [ "$state" = muted ] && icon=muted
         [ -f "$pics/osd-$icon-$level.png" ] || exit 0   # pictures not drawn yet
-        avizo-client --image-path="$pics/osd-$icon-$level.png" --progress=0 \
-            --background="rgba(0,0,0,0)" --border-width=0 --bar-bg-color="rgba(0,0,0,0)" \
-            --bar-fg-color="rgba(0,0,0,0)" --width=240 --height=48 --padding=0 \
-            --fade-in=0 --fade-out=0 --time=1 ;;
+        eww open level --arg "picture=$pics/osd-$icon-$level.png" --duration 1s >/dev/null ;;
 esac

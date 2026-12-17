@@ -1,0 +1,10 @@
+; The level pop-up: one of the pictures render-levels draws (frame, icon and line),
+; shown over everything, never taking focus. level opens it with the picture to show.
+(defwindow level
+  :monitor 0
+  :geometry (geometry :anchor "center" :y "270px" :width "240px" :height "48px")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "level"
+  (image :path picture :image-width 240 :image-height 48))

@@ -20,7 +20,7 @@ Sections cited are from `decisions.md`: **Base**, **Desktop**, **Features**, **K
 | fnott | notifications (Desktop) | `when-a-notice-asks.md` adapt | system |
 | gtklock | styled lock screen (Desktop, Features) | `lock-screen.md` adapt | system |
 | swayidle | idle handling (Desktop) | `lock-screen.md` adapt (same lesson) | system |
-| avizo | volume and brightness pop-up (Desktop) | NEW: Volume and brightness, keys and pop-up | system |
+| eww | volume and brightness pop-up (Desktop) | NEW: Volume and brightness, keys and pop-up | system |
 | foot | the terminal (Desktop) | `terminal-first-steps.md` adapt | system |
 | Bash (shell) | the shell everything is typed in (Learn) | `how-a-command-runs.md`, `six-keys.md`, `bash-moves.md`, `tab-history-ctrl-r.md`, `copy-move-remove.md`, `files-and-paths.md`, `home-folders.md` adapt; `bash-*.md` (9) adapt | system / programming |
 | man + tldr | help pages | `help-man-tldr.md` adapt | system |
@@ -52,7 +52,7 @@ Sections cited are from `decisions.md`: **Base**, **Desktop**, **Features**, **K
 | bluetui | Bluetooth, Super+Shift+B pop-up (Desktop) | NEW: Bluetooth with bluetui | system |
 | dhcpcd | wired network only (Desktop) | NEW: The network, one cable and dhcpcd | system |
 | udiskie | drives menu: notice, open, eject (Own) | NEW: USB drives, plug to eject | system |
-| ddcutil | real monitor brightness (Own) | NEW: same lesson as avizo | system |
+| ddcutil | real monitor brightness (Own) | NEW: same lesson as the pop-up | system |
 | lights/cooler service | lights follow the monitor (Own) | `lights-and-cooler.md` adapt | system |
 | Steam (multilib) | games on workspace 3 (Desktop) | `steam-games.md` adapt | system |
 | Settings files | ~/.config and friends, plain files (Base) | NEW: Your settings are plain files | system |
@@ -99,7 +99,7 @@ Sections cited are from `decisions.md`: **Base**, **Desktop**, **Features**, **K
 2. Services with runit
 3. How this system was installed
 4. The boot, from GRUB to the desktop
-5. Volume and brightness (avizo, ddcutil)
+5. Volume and brightness (eww, ddcutil)
 6. lazygit, git in one screen
 7. delta, diffs you can read
 8. btop, what the PC is doing

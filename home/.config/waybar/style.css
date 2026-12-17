@@ -41,7 +41,7 @@ window#waybar {
 #image.volume { margin: 0 0 0 8px; }
 #image.brightness { margin: 0 24px 0 8px; }
 #custom-layout { margin: 0 24px 0 0; }
-#custom-volume.muted { color: @faint; }
+#custom-volume.muted, #custom-brightness.none { color: @faint; }
 
 /* workspaces: a 20 x 7 green capsule for here, 7 px dots for the rest, 11 px apart */
 #workspaces { margin: 0; padding: 0; }

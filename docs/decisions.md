@@ -60,7 +60,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 | Network / Bluetooth | dhcpcd / bluetui |
 | Torrents | Transmission (GTK) |
 | Office | LibreOffice + zathura |
-| Level pop-up | avizo, showing pre-drawn pictures |
+| Level pop-up | eww, showing pre-drawn pictures (avizo replaced: it did not draw reliably, 18 Dec 2026) |
 | Wallpaper | swaybg, picked in rofi |
 | Brightness | ddcutil over DDC/CI, from user space |
 | Terminal tools | fzf, zoxide, eza, bat, ripgrep, fd, delta, lazygit (`lg`), btop, fastfetch |
