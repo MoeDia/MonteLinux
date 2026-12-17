@@ -5,6 +5,7 @@ once() { pgrep -x "$1" >/dev/null || "$@" & }
 once pipewire
 once fnott
 once avizo-service
+mkdir -p ~/.local/share/mpd/playlists ~/.local/state/mpd
 once mpd
 pgrep -f "wl-paste --watch cliphist" >/dev/null || wl-paste --watch cliphist store &
 pgrep -x udiskie >/dev/null || udiskie --tray=never --notify &
