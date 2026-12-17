@@ -1,5 +1,0 @@
-#!/bin/sh
-# zzz: back from sleep. The service reopens every device (USB may have renumbered) and shows
-# what the monitor's state asks for. Always exits 0.
-/usr/local/bin/monte-lights wake >/dev/null 2>&1 || true
-exit 0

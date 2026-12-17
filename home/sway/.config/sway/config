@@ -1,4 +1,4 @@
-# MonteLinux · Sway. Measurements: docs/design/README.md §4–6. Keys: docs/decisions.md "Keys".
+# Sway. Measurements: docs/design/README.md §4–6. Keys: docs/decisions.md "Keys".
 set $mod Mod4
 set $term foot
 set $left h
@@ -13,7 +13,7 @@ input type:keyboard {
     xkb_layout us,ara
     xkb_options grp:alt_shift_toggle
 }
-seat * xcursor_theme MonteCursor 24
+seat * xcursor_theme Void-cursor 24
 
 # --- look: 1 px frames, 8 px gaps, one orange (the focused window) ----------------
 default_border pixel 1
@@ -30,7 +30,7 @@ font pango:IBM Plex Sans 11
 focus_follows_mouse no
 
 # pop-up windows float, centred on the screen
-for_window [app_id="^monte-popup$"] floating enable, border pixel 1, move position center
+for_window [app_id="^popup$"] floating enable, border pixel 1, move position center
 for_window [app_id="^bluetui$"] floating enable, resize set 560 296, move position center
 # games open on workspace 3
 assign [class="^steam_app_.*$"] workspace number 3
@@ -39,22 +39,22 @@ assign [class="^steam_app_.*$"] workspace number 3
 bindsym $mod+Return exec $term
 bindsym $mod+d exec rofi -show drun -theme ~/.config/rofi/launcher.rasi
 bindsym $mod+c exec rofi -show calc -modi calc -no-show-match -no-sort -theme ~/.config/rofi/calc.rasi
-bindsym $mod+v exec $bin/monte-clipboard
-bindsym $mod+s exec $bin/monte-shot region
-bindsym $mod+Shift+s exec $bin/monte-shot screen
-bindsym $mod+r exec $bin/monte-record toggle
-bindsym $mod+Escape exec $bin/monte-lock
-bindsym $mod+Shift+e exec $bin/monte-power
-bindsym $mod+slash exec $bin/monte-keys
+bindsym $mod+v exec $bin/clipboard
+bindsym $mod+s exec $bin/shot region
+bindsym $mod+Shift+s exec $bin/shot screen
+bindsym $mod+r exec $bin/record toggle
+bindsym $mod+Escape exec $bin/lock
+bindsym $mod+Shift+e exec $bin/power
+bindsym $mod+slash exec $bin/keys
 bindsym $mod+Shift+b exec foot --app-id bluetui bluetui
-bindsym $mod+minus exec $bin/monte-level volume -5
-bindsym $mod+equal exec $bin/monte-level volume +5
-bindsym $mod+0 exec $bin/monte-level volume mute
-bindsym $mod+Shift+minus exec $bin/monte-level brightness -5
-bindsym $mod+Shift+equal exec $bin/monte-level brightness +5
-bindsym $mod+bracketleft exec $bin/monte-media previous
-bindsym $mod+bracketright exec $bin/monte-media next
-bindsym $mod+backslash exec $bin/monte-media toggle
+bindsym $mod+minus exec $bin/level volume -5
+bindsym $mod+equal exec $bin/level volume +5
+bindsym $mod+0 exec $bin/level volume mute
+bindsym $mod+Shift+minus exec $bin/level brightness -5
+bindsym $mod+Shift+equal exec $bin/level brightness +5
+bindsym $mod+bracketleft exec $bin/media previous
+bindsym $mod+bracketright exec $bin/media next
+bindsym $mod+backslash exec $bin/media toggle
 
 # --- windows (Sway defaults) -------------------------------------------------------
 bindsym $mod+Shift+q kill
@@ -105,5 +105,5 @@ bindsym $mod+Shift+r mode "resize"
 
 # --- session -----------------------------------------------------------------------
 bar swaybar_command waybar
-exec_always $bin/monte-session
+exec_always $bin/session
 include /etc/sway/config.d/*

@@ -1,6 +1,6 @@
 # Tools and lessons (17 Dec 2026)
 
-Every program in MonteLinux, why it is there, and the lesson that teaches it (rule: decisions.md "Learning site").
+Every program in ma, why it is there, and the lesson that teaches it (rule: decisions.md "Learning site").
 "adapt" = an FK lesson in `~/repos/FK1.0/docs/lessons/` to rewrite for Void + Sway + runit. Matching to FK lessons was done from titles and a keyword search, not full reads.
 Sections cited: **Base**, **Desktop**, **Own** (Our own features), **Keys**, **Look**, **Learn** (Learning site), **R5–R12** (Design rounds), **HW** (Hardware).
 

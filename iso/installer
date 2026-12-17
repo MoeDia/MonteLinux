@@ -1,0 +1,103 @@
+#!/bin/sh
+# installer: asks for a name, a computer name, a password and a disk, then installs.
+# UEFI only. The chosen disk is erased. Packages come from Void's official, signed repo.
+set -eu
+
+REPO=https://repo-default.voidlinux.org/current
+SRC=/opt/desktop                 # this repo, copied onto the live image by iso/build.sh
+LOG=/tmp/installer.log
+
+say()  { printf '\n  %s\n' "$*"; }
+die()  { printf '\n  stopped: %s\n  details: %s\n\n' "$1" "$LOG"; exit 1; }
+ask()  { printf '  %s ' "$1"; read -r REPLY; }
+
+[ "$(id -u)" -eq 0 ] || die "run as root"
+[ -d /sys/firmware/efi ] || die "this PC did not start in UEFI mode (Secure Boot off, UEFI on)"
+# The live image starts no network service: ask the router for an address, then reach the repo.
+ip route | grep -q '^default' || dhcpcd -w -t 30 -q >>"$LOG" 2>&1 || true
+curl -fsS -m 20 -o /dev/null "$REPO/" >>"$LOG" 2>&1 || die "no network: plug in the ethernet cable"
+
+clear
+say "Void Linux"
+
+# name: lower-case letters, digits, - and _; starts with a letter
+while :; do
+    ask "your name (lower case):"; user=$REPLY
+    printf '%s' "$user" | grep -Eq '^[a-z][a-z0-9_-]{0,30}$' && break
+    say "use lower-case letters and digits, starting with a letter"
+done
+
+# computer name (how the router and other devices see this PC): RFC 1123 hostname label
+while :; do
+    ask "computer name:"; host=$REPLY
+    printf '%s' "$host" | grep -Eq '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$' && break
+    say "use lower-case letters, digits and -, not at the start or end"
+done
+
+while :; do
+    stty -echo; ask "password:"; p1=$REPLY; printf '\n'; ask "again:"; p2=$REPLY; stty echo; printf '\n'
+    [ -n "$p1" ] && [ "$p1" = "$p2" ] && break
+    say "the two did not match (or were empty); again"
+done
+
+# disks: internal, not removable, not the live medium; no default
+live=$(findmnt -no SOURCE /run/initramfs/live 2>/dev/null | sed 's/[0-9]*$//; s/p$//') || live=""
+say "disks:"
+disks() {   # internal disks as "NAME SIZE MODEL"; -P keeps empty columns in place
+    lsblk -dpnP -o NAME,TYPE,RM,TRAN,SIZE,MODEL | awk -F'"' -v live="$live" \
+        '$4=="disk" && $6=="0" && $8!="usb" && $2!=live {printf "%s %s %s\n",$2,$10,$12}'
+}
+disks | awk '{n=$1; s=$2; $1=$2=""; sub(/^ +/,""); printf "    %-14s %8s  %s\n",n,s,$0}'
+while :; do
+    ask "type the disk to ERASE (e.g. /dev/nvme0n1):"; disk=$REPLY
+    disks | awk -v d="$disk" '$1==d {ok=1} END {exit !ok}' && break
+    say "not an internal disk from the list"
+done
+ask "everything on $disk will be erased. type its name again to confirm:"
+[ "$REPLY" = "$disk" ] || die "not confirmed; nothing was changed"
+
+exec 3>&1 >"$LOG" 2>&1
+step() { printf '  %s\n' "$*" >&3; printf '== %s\n' "$*"; }
+trap 'printf "\n  stopped: something failed. details: %s\n\n" "$LOG" >&3' EXIT
+say "installing. this takes a while." >&3
+case $disk in *nvme*|*mmcblk*) part=${disk}p ;; *) part=$disk ;; esac
+
+# partitions: 512 MiB EFI + the rest ext4
+step "1/4 preparing the disk"
+wipefs -af "$disk"
+printf 'label: gpt\n,512M,U\n,,L\n' | sfdisk -q "$disk"
+udevadm settle
+mkfs.vfat -F32 -n EFI "${part}1"
+mkfs.ext4 -qF -L void "${part}2"
+mount "${part}2" /mnt
+mkdir -p /mnt/boot/efi /mnt/var/db/xbps/keys
+mount "${part}1" /mnt/boot/efi
+cp /var/db/xbps/keys/* /mnt/var/db/xbps/keys/
+
+step "2/4 downloading and installing programs"
+pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/system/packages.txt")
+repos=$(printf '%s\n' "$pkgs" | grep '^void-repo-' | tr '\n' ' ')
+# shellcheck disable=SC2086  # word lists on purpose
+XBPS_ARCH=x86_64 xbps-install -Sy -r /mnt -R "$REPO" base-system $repos
+for d in dev proc sys sys/firmware/efi/efivars; do mount --rbind "/$d" "/mnt/$d"; done
+cp /etc/resolv.conf /mnt/etc/
+# shellcheck disable=SC2086
+chroot /mnt xbps-install -Sy $pkgs
+
+step "3/4 setting up the system"
+mkdir -p /mnt/opt
+cp -a "$SRC" /mnt/opt/desktop
+uuid_root=$(blkid -s UUID -o value "${part}2")
+uuid_efi=$(blkid -s UUID -o value "${part}1")
+printf 'UUID=%s / ext4 defaults,noatime 0 1\nUUID=%s /boot/efi vfat defaults,umask=0077 0 2\n' "$uuid_root" "$uuid_efi" > /mnt/etc/fstab
+
+printf '%s\n%s\n%s\n' "$user" "$host" "$p1" | chroot /mnt /opt/desktop/system/setup.sh
+unset p1 p2
+
+step "4/4 finishing"
+umount -R /mnt
+trap - EXIT
+exec >&3 2>&1
+say "done. remove the USB stick and press Enter to restart."
+read -r _
+reboot

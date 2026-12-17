@@ -1,4 +1,4 @@
-/* MonteLinux · Waybar. docs/design/README.md §6.1–6.2.
+/* Waybar. docs/design/README.md §6.1–6.2.
    Rhythm: 24 px from each end to the first and last ink, 24 between groups, 8 inside a group. */
 @define-color ground  #111314;
 @define-color line    #36342c;

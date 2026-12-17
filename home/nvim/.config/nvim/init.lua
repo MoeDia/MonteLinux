@@ -1,4 +1,4 @@
--- MonteLinux · Neovim: a small config of its own (docs/decisions.md). Plugins are pinned in
+-- Neovim: a small config of its own (docs/decisions.md). Plugins are pinned in
 -- lazy-lock.json, so an update never changes them unless you run :Lazy update.
 vim.g.mapleader = " "
 local o = vim.o
@@ -50,13 +50,13 @@ require("lazy").setup({
     } },
   { "stevearc/conform.nvim", opts = { format_on_save = { timeout_ms = 1000, lsp_format = "fallback" } } },
 }, {
-  install = { colorscheme = { "monte" } },
+  install = { colorscheme = { "void" } },
   change_detection = { notify = false },
   ui = { border = "single" },
   rocks = { enabled = false },
 })
 
-vim.cmd.colorscheme("monte")
+vim.cmd.colorscheme("void")
 
 -- language servers that Void packages; enabled only when installed
 for _, server in ipairs({ "clangd", "rust_analyzer", "lua_ls", "bashls", "pyright" }) do

@@ -1,0 +1,35 @@
+#!/bin/sh
+# Build ~/.local/share/icons/Void (docs/decisions.md, Look; design §6.14): apps keep their
+# own official icons (hicolor); folders (Papirus orange, the one approved orange exception)
+# and file types come from Papirus-Dark; system symbols from Adwaita. Only links, no copies, and
+# nothing in the Papirus package is edited, so xbps updates never undo it. Re-run after
+# an update to pick up new folder icons.
+set -eu
+src=/usr/share/icons/Papirus-Dark
+dst=${XDG_DATA_HOME:-$HOME/.local/share}/icons/Void
+[ -d "$src" ] || { echo "icons: Papirus-Dark is not installed" >&2; exit 1; }
+rm -rf "$dst"
+mkdir -p "$dst"
+dirs=""
+for size in "$src"/*x*; do
+    [ -d "$size/places" ] || continue
+    s=${size##*/}
+    mkdir -p "$dst/$s/places"
+    [ -d "$size/mimetypes" ] && ln -sfn "$size/mimetypes" "$dst/$s/mimetypes" && dirs="$dirs${dirs:+,}$s/mimetypes"
+    for f in "$size"/places/folder-orange*.svg; do
+        [ -e "$f" ] || continue
+        name=${f##*/}
+        plain=$(printf '%s' "$name" | sed 's/^folder-orange/folder/')
+        ln -sf "$f" "$dst/$s/places/$plain"
+    done
+    dirs="$dirs${dirs:+,}$s/places"
+done
+{
+    printf '[Icon Theme]\nName=Void\nInherits=hicolor,Adwaita\nDirectories=%s\n\n' "$dirs"
+    for d in $(printf '%s' "$dirs" | tr ',' ' '); do
+        sz=${d%%x*}
+        ctx=$([ "${d##*/}" = mimetypes ] && echo MimeTypes || echo Places)
+        printf '[%s]\nContext=%s\nSize=%s\nType=Fixed\n\n' "$d" "$ctx" "$sz"
+    done
+} > "$dst/index.theme"
+gtk-update-icon-cache -qf "$dst" 2>/dev/null || true

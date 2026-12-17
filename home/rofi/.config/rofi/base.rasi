@@ -1,4 +1,4 @@
-/* MonteLinux · rofi base. docs/design/README.md §4, §6.4–6.7. Square pop-ups, 1 px line-strong, 98 %. */
+/* rofi base. docs/design/README.md §4, §6.4–6.7. Square pop-ups, 1 px line-strong, 98 %. */
 * {
     ground: #111314fa;  line: #36342c;  strong: #524d3f;
     ink: #ebd3a2;  muted: #aa9977;  faint: #6d6450;  accent: #f37420;

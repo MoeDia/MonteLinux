@@ -1,0 +1,25 @@
+#!/bin/sh
+# Media: mpd (mpc) first, then any MPRIS player (playerctl: Firefox, mpv).
+#   media toggle|next|previous   control
+#   media status                 Waybar: pause while playing, play while paused, hidden otherwise
+set -eu
+mpd_state() { mpc status '%state%' 2>/dev/null || true; }
+mpris_state() { playerctl status 2>/dev/null || true; }
+case ${1:?toggle|next|previous|status} in
+    toggle|next|previous)
+        if [ -n "$(mpd_state)" ] && [ "$(mpd_state)" != stopped ]; then
+            case $1 in toggle) mpc -q toggle ;; next) mpc -q next ;; previous) mpc -q prev ;; esac
+        else
+            case $1 in toggle) playerctl play-pause ;; next) playerctl next ;; previous) playerctl previous ;; esac
+        fi ;;
+    status)
+        while :; do
+            s=$(mpd_state); [ "$s" = playing ] || [ "$s" = paused ] || s=$(mpris_state | tr '[:upper:]' '[:lower:]')
+            case $s in
+                playing) printf '{"text":"⏸","class":"playing"}\n' ;;
+                paused)  printf '{"text":"▶","class":"paused"}\n' ;;
+                *)       printf '{"text":""}\n' ;;
+            esac
+            sleep 1
+        done ;;
+esac

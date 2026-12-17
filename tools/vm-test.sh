@@ -5,7 +5,7 @@
 # Port 8088 on the Mac reaches port 8088 in the guest (screenshots are fetched from there).
 # The screen is drawn with VNC on 127.0.0.1:5901 (vncdo/viewer), so keys can be typed in.
 set -eu
-VM=${VM:-$HOME/vm/monte}
+VM=${VM:-$HOME/vm/void}
 FW=/opt/homebrew/share/qemu
 mode=${1:?new ISO | boot}
 [ -f "$VM/test.pid" ] && kill "$(cat "$VM/test.pid")" 2>/dev/null && sleep 2

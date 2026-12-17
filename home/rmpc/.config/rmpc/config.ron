@@ -1,11 +1,11 @@
-// MonteLinux · rmpc (from rmpc 0.11's example config): monte theme, sixel album art in foot.
+// rmpc (from rmpc 0.11's example config): void theme, sixel album art in foot.
 #![enable(implicit_some)]
 #![enable(unwrap_newtypes)]
 #![enable(unwrap_variant_newtypes)]
 (
     address: "127.0.0.1:6600",
     password: None,
-    theme: Some("monte"),
+    theme: Some("void"),
     cache_dir: None,
     on_song_change: None,
     volume_step: 5,

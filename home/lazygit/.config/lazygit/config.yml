@@ -1,4 +1,4 @@
-# MonteLinux · lazygit. docs/design/README.md §6.13: frames line, the active panel muted,
+# lazygit. docs/design/README.md §6.13: frames line, the active panel muted,
 # the chosen line lit (no background), one orange nowhere but the terminal cursor.
 gui:
   border: single

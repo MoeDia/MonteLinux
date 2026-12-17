@@ -1,4 +1,4 @@
-# MonteLinux · bash (interactive). The dune setup, in bash: a one-line prompt
+# bash (interactive). The dune setup, in bash: a one-line prompt
 # (folder · branch · ❯, the ❯ coral after a failed command), fzf, zoxide, eza, bat, delta.
 case $- in *i*) ;; *) return ;; esac
 
@@ -8,7 +8,7 @@ HISTCONTROL=ignoreboth:erasedups
 shopt -s histappend checkwinsize autocd cdspell
 PROMPT_COMMAND='history -a'
 
-_monte_prompt() {
+_prompt() {
     local s=$? dir=${PWD/#$HOME/\~} branch
     dir=${dir##*/}; [ -z "$dir" ] && dir=/
     branch=$(git symbolic-ref --short HEAD 2>/dev/null)
@@ -16,7 +16,7 @@ _monte_prompt() {
     [ "$s" -ne 0 ] && mark='\[\e[38;2;245;142;132m\]❯'
     PS1="\[\e[38;2;243;116;32m\]${dir}\[\e[0m\]${branch:+ \[\e[38;2;170;153;119m\]$branch} ${mark}\[\e[0m\] "
 }
-PROMPT_COMMAND="_monte_prompt; $PROMPT_COMMAND"
+PROMPT_COMMAND="_prompt; $PROMPT_COMMAND"
 
 export EDITOR=nvim VISUAL=nvim PAGER=less MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
@@ -32,7 +32,7 @@ command -v zoxide >/dev/null && eval "$(zoxide init bash --cmd cd)"
 alias ls='eza --group-directories-first' ll='eza -l --git --group-directories-first' \
       la='eza -la --git --group-directories-first' tree='eza --tree --level 2' \
       cat='bat --paging=never' lg=lazygit top=btop vim=nvim vi=nvim g=git
-update() { sudo xbps-install -Su && monte-icons; }   # updates only when you ask
+update() { sudo xbps-install -Su && icons; }   # updates only when you ask
 
 # shellcheck source=/dev/null
 [ -f ~/.bashrc.local ] && . ~/.bashrc.local

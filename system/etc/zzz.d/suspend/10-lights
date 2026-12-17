@@ -1,0 +1,5 @@
+#!/bin/sh
+# zzz: every light and the cooler display off before the sleep. lights answers once the
+# devices took it. Always exits 0: zzz must sleep even if the lights service is down.
+/usr/local/bin/lights sleep >/dev/null 2>&1 || true
+exit 0

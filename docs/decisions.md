@@ -1,6 +1,6 @@
-# MonteLinux: decisions
+# ma: decisions
 
-All decided with the owner on 16 Dec 2026, unless a line says otherwise. MonteLinux is a fresh start built on
+All decided with the owner on 16 Dec 2026, unless a line says otherwise. ma is a fresh start built on
 what FK 1.0 taught (the study is in `~/repos/FK1.0-DISSECTION.md`). Nothing from FK is copied in except
 lesson text, and nothing FK-specific stays in it.
 

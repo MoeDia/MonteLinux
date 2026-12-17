@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Keys
-Comment=every key
-Exec=monte-keys
-Icon=input-keyboard
-Terminal=false
-Categories=Utility;

@@ -1,0 +1,2 @@
+# power menu: these three, for wheel, without a password. Nothing else.
+%wheel ALL=(root) NOPASSWD: /usr/bin/zzz, /usr/bin/reboot, /usr/bin/poweroff

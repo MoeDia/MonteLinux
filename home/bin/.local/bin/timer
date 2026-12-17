@@ -1,0 +1,14 @@
+#!/bin/sh
+# Timer: pick minutes (or type a number); a notice when it ends. Stopwatch: start/stop.
+set -eu
+run=${XDG_RUNTIME_DIR:?}/desktop; mkdir -p "$run"
+choice=$(printf '5\n10\n25\n45\n60\nstopwatch\n' | rofi -dmenu -theme ~/.config/rofi/power.rasi) || exit 0
+case $choice in
+    stopwatch)
+        if [ -f "$run/stopwatch" ]; then
+            s=$(( $(date +%s) - $(cat "$run/stopwatch") )); rm -f "$run/stopwatch"
+            notify-send "stopwatch" "$((s/60)) min $((s%60)) s"
+        else date +%s > "$run/stopwatch"; notify-send "stopwatch started"; fi ;;
+    *[!0-9]*|'') exit 0 ;;
+    *) ( sleep $((choice * 60)) && notify-send -u critical "time" "$choice minutes are up" ) & ;;
+esac

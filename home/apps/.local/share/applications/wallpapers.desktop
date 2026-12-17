@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wallpapers
+Comment=pick a wallpaper
+Exec=wallpaper
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Utility;

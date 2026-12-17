@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Timer
-Comment=a timer or the stopwatch
-Exec=monte-timer
-Icon=alarm
-Terminal=false
-Categories=Utility;

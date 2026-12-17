@@ -1,6 +1,6 @@
 configuration {
     show-icons: true;
-    icon-theme: "Monte";
+    icon-theme: "Void";
     drun-display-format: "{name}";
     disable-history: false;
 }

@@ -1,4 +1,4 @@
-# Ensō: the MonteLinux design system
+# Ensō: the ma design system
 
 This is the single reference the build follows. It describes design round D13, which the owner approved on 17 Dec 2026. Every number below was measured on the renders in `screens/`. The audit that checks them lives in `source/chk/` (988 checks pass, 0 fail; 308 surfaces covered). Decisions and their history are in `../decisions.md`.
 
