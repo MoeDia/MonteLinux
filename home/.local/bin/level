@@ -71,5 +71,6 @@ case $act in
         if [ "$what" = volume ]; then pkill -RTMIN+8 -x waybar || true; else pkill -RTMIN+9 -x waybar || true; fi
         icon=$what; [ "$state" = muted ] && icon=muted
         [ -f "$pics/osd-$icon-$level.png" ] || exit 0   # pictures not drawn yet
-        eww open level --arg "picture=$pics/osd-$icon-$level.png" --duration 1s >/dev/null ;;
+        # the first call also starts the eww daemon, which keeps these outputs: eww has its own log
+        eww open level --arg "picture=$pics/osd-$icon-$level.png" --duration 1s >/dev/null 2>&1 ;;
 esac
