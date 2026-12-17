@@ -15,7 +15,8 @@ ask()  { printf '  %s ' "$1"; read -r REPLY; }
 [ -d /sys/firmware/efi ] || die "this PC did not start in UEFI mode (Secure Boot off, UEFI on)"
 # The live image starts no network service: ask the router for an address, then reach the repo.
 ip route | grep -q '^default' || dhcpcd -w -t 30 -q >>"$LOG" 2>&1 || true
-curl -fsS -m 20 -o /dev/null "$REPO/" >>"$LOG" 2>&1 || die "no network: plug in the ethernet cable"
+curl -fsS -m 20 --retry 5 --retry-connrefused --retry-delay 2 -o /dev/null "$REPO/" >>"$LOG" 2>&1 ||
+    die "no network: plug in the ethernet cable"
 
 clear
 say "Void Linux"
