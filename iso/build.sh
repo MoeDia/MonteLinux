@@ -1,17 +1,17 @@
 #!/bin/sh
 # Build the MonteLinux ISO inside the Void build host. Usage: iso/build.sh OUTPUT.iso
-# void-mklive is pinned to the tag that made Void's 20250202 images.
+# void-mklive is pinned to one exact commit (1 Nov 2026), new enough for Void's current kernel.
 set -eu
 out=${1:?usage: iso/build.sh OUTPUT.iso}
 here=$(cd "$(dirname "$0")/.." && pwd)
-MKLIVE_TAG=v20250202
-MKLIVE_SHA=97416b732b5e3277580e21c8c2aa1bcc501ee527
+MKLIVE_SHA=92e580a90a5e806649f95b772650f03a598c9f35
 work=${WORK:-/var/tmp/monte-iso}
 mkdir -p "$work"
 if [ ! -d "$work/void-mklive" ]; then
-    git clone -q --branch "$MKLIVE_TAG" https://github.com/void-linux/void-mklive "$work/void-mklive"
+    git clone -q https://github.com/void-linux/void-mklive "$work/void-mklive"
 fi
-[ "$(git -C "$work/void-mklive" rev-parse HEAD)" = "$MKLIVE_SHA" ] || { echo "void-mklive is not $MKLIVE_TAG"; exit 1; }
+git -C "$work/void-mklive" checkout -q "$MKLIVE_SHA"
+[ "$(git -C "$work/void-mklive" rev-parse HEAD)" = "$MKLIVE_SHA" ] || { echo "void-mklive is not at $MKLIVE_SHA"; exit 1; }
 
 inc="$work/include"
 rm -rf "$inc"; mkdir -p "$inc/opt" "$inc/usr/local/bin"
