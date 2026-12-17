@@ -2,6 +2,8 @@
 <interface>
 	<object class="GtkBox" id="window-box">
 		<property name="name">window-box</property>
+		<!-- an even width: GTK rounds odd half-widths down, which put everything 1 px left -->
+		<property name="width-request">240</property>
 		<property name="margin">0</property>
 		<property name="halign">center</property>
 		<property name="valign">center</property>
