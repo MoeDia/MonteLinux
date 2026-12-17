@@ -1,19 +1,33 @@
 #!/bin/sh
-# Screen recording with wf-recorder to ~/Videos/Recordings.
-#   record toggle   start or stop
-#   record status   Waybar: a red dot and the elapsed time while recording
+# Screen recording with wf-recorder into ~/Videos/Recordings.
+#   record toggle   start, or stop the recording this script started
+#   record status   for Waybar: a red dot and the elapsed time while recording
 set -eu
-run=${XDG_RUNTIME_DIR:?}/record; mkdir -p "$run"
-case ${1:?toggle|status} in
+run=${XDG_RUNTIME_DIR:?}/record
+pid=$run/pid start=$run/start
+
+recording() { [ -s "$pid" ] && kill -0 "$(cat "$pid")" 2>/dev/null; }
+
+case ${1:-} in
     toggle)
-        if pkill -INT -x wf-recorder; then rm -f "$run/rec-start"; pkill -RTMIN+10 -x waybar || true; exit 0; fi
-        dir=$(xdg-user-dir VIDEOS)/Recordings; mkdir -p "$dir"
-        date +%s > "$run/rec-start"
-        wf-recorder -f "$dir/$(date +%Y-%m-%d_%H-%M-%S).mp4" >/dev/null 2>&1 &
+        mkdir -p "$run"
+        if recording; then
+            kill -INT "$(cat "$pid")"
+            rm -f "$pid" "$start"
+        else
+            dir=$(xdg-user-dir VIDEOS)/Recordings
+            mkdir -p "$dir"
+            date +%s > "$start"
+            wf-recorder -f "$dir/$(date +%Y-%m-%d_%H-%M-%S).mp4" >/dev/null 2>&1 &
+            echo $! > "$pid"
+        fi
         pkill -RTMIN+10 -x waybar || true ;;
     status)
-        if [ -f "$run/rec-start" ] && pgrep -x wf-recorder >/dev/null; then
-            s=$(( $(date +%s) - $(cat "$run/rec-start") ))
-            printf '{"text":"● %d:%02d","class":"recording"}\n' $((s/60)) $((s%60))
-        else printf '{"text":""}\n'; fi ;;
+        if recording; then
+            s=$(( $(date +%s) - $(cat "$start") ))
+            printf '{"text":"● %d:%02d","class":"recording"}\n' $((s / 60)) $((s % 60))
+        else
+            printf '{"text":""}\n'
+        fi ;;
+    *) echo "usage: record toggle|status" >&2; exit 2 ;;
 esac

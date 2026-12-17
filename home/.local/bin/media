@@ -1,25 +1,46 @@
 #!/bin/sh
-# Media: mpd (mpc) first, then any MPRIS player (playerctl: Firefox, mpv).
-#   media toggle|next|previous   control
-#   media status                 Waybar: pause while playing, play while paused, hidden otherwise
+# Media keys and the bar's play/pause sign. mpd (mpc) comes first, then any MPRIS
+# player (playerctl: Firefox, mpv).
+#   media toggle|next|previous   control the active player
+#   media status                 for Waybar: ⏸ while playing, ▶ while paused, hidden otherwise
 set -eu
+
 mpd_state() { mpc status '%state%' 2>/dev/null || true; }
-mpris_state() { playerctl status 2>/dev/null || true; }
-case ${1:?toggle|next|previous|status} in
+
+state() {   # playing, paused or nothing
+    s=$(mpd_state)
+    case $s in
+        playing|paused) echo "$s" ;;
+        *) playerctl status 2>/dev/null | tr '[:upper:]' '[:lower:]' || true ;;
+    esac
+}
+
+events() {   # one line per player change, from mpd and from every MPRIS player
+    while :; do mpc idleloop player 2>/dev/null || sleep 2; done &
+    playerctl --all-players --follow status 2>/dev/null &
+    wait
+}
+
+case ${1:-} in
     toggle|next|previous)
-        if [ -n "$(mpd_state)" ] && [ "$(mpd_state)" != stopped ]; then
-            case $1 in toggle) mpc -q toggle ;; next) mpc -q next ;; previous) mpc -q prev ;; esac
-        else
-            case $1 in toggle) playerctl play-pause ;; next) playerctl next ;; previous) playerctl previous ;; esac
-        fi ;;
+        case $(mpd_state) in
+            playing|paused) cmd=$1; [ "$cmd" = previous ] && cmd=prev; mpc -q "$cmd" ;;
+            *) case $1 in
+                   toggle) playerctl play-pause ;;
+                   *) playerctl "$1" ;;
+               esac ;;
+        esac ;;
     status)
-        while :; do
-            s=$(mpd_state); [ "$s" = playing ] || [ "$s" = paused ] || s=$(mpris_state | tr '[:upper:]' '[:lower:]')
-            case $s in
+        show() {
+            case $(state) in
                 playing) printf '{"text":"⏸","class":"playing"}\n' ;;
                 paused)  printf '{"text":"▶","class":"paused"}\n' ;;
                 *)       printf '{"text":""}\n' ;;
             esac
-            sleep 1
-        done ;;
+        }
+        # Waybar runs this in its own process group: stop the watchers with it
+        trap 'trap - TERM; kill 0' TERM INT
+        show
+        events | while read -r _; do show; done ;;
+    *) echo "usage: media toggle|next|previous|status" >&2; exit 2 ;;
 esac
