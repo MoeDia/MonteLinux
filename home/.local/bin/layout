@@ -8,7 +8,7 @@ lit='#cccccc' faint='#727272'
 
 show() {   # $1: active layout index (0 English, 1 Arabic)
     if [ "$1" = 1 ]; then en=$faint ar=$lit; else en=$lit ar=$faint; fi
-    printf '{"text":"<span foreground=\\"%s\\">EN</span> <span font_family=\\"IBM Plex Sans Arabic\\" size=\\"7488\\" rise=\\"2304\\" foreground=\\"%s\\">ع</span>"}\n' "$en" "$ar"
+    printf '{"text":"<span foreground=\\"%s\\">EN</span> <span font_family=\\"IBM Plex Sans Arabic\\" size=\\"7488\\" rise=\\"3072\\" foreground=\\"%s\\">ع</span>"}\n' "$en" "$ar"
 }
 
 show "$(swaymsg -t get_inputs -r | jq '[.[] | select(.type == "keyboard")][0].xkb_active_layout_index')"
