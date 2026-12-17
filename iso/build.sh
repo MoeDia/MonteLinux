@@ -19,10 +19,20 @@ git -C "$here" archive --format=tar --prefix=desktop/ HEAD | tar -x -C "$inc/opt
 install -m 755 "$here/iso/installer" "$inc/usr/local/bin/installer"
 install -Dm 644 "$here/iso/issue" "$inc/etc/issue"   # the live login text
 
+# Test builds (TEST=1) compress quickly and add a root console on the serial port,
+# which tools/vmctl.py drives in the test VM. The release uses xz and no serial console.
+if [ "${TEST:-0}" = 1 ]; then
+    comp="-s lzo -i lz4"
+    cmdline="console=tty0 console=ttyS0,115200"
+    mkdir -p "$inc/etc/runit/runsvdir/default"
+    ln -s /etc/sv/agetty-ttyS0 "$inc/etc/runit/runsvdir/default/agetty-ttyS0"
+else
+    comp="-s xz -i xz"
+    cmdline=""
+fi
+
 cd "$work/void-mklive"
-# test builds (FAST=1) compress quickly; the release uses xz
-if [ "${FAST:-0}" = 1 ]; then comp="-s lzo -i lz4"; else comp="-s xz -i xz"; fi
 # shellcheck disable=SC2086  # $comp is two options on purpose
-./mklive.sh -a x86_64 -T "Void Linux" -k us -l en_US.UTF-8 $comp \
+./mklive.sh -a x86_64 -T "Void Linux" -k us -l en_US.UTF-8 $comp -C "$cmdline" \
     -p "dosfstools e2fsprogs grub-x86_64-efi efibootmgr curl" \
     -I "$inc" -o "$out"

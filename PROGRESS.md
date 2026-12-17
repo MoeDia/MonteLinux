@@ -51,7 +51,7 @@ Rules: docs/decisions.md (non-negotiables at the top). The design is in docs/des
     - fastfetch; delta; lazygit; btop; mpd + rmpc;
     - OCR, timer, shrink, keys, launcher entries; Thunar actions; screen-share portal; herdr (pinned sha256) + Claude Code;
     - display mode picked at session start.
-  - **ISO:** FAST=1 builds use lzo/lz4 (xz takes hours under emulation); a build is running in the build host.
+  - **ISO:** TEST=1 builds use lzo/lz4 (xz takes hours under emulation) and add a serial root console for tools/vmctl.py.
   - **M5:** the lights work is with a subagent (src/lights).
   - **Next:**
     1. ISO done → `tools/vm-test.sh new` → install over VNC (vncdotool in ~/vm/ma/venv);
