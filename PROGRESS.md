@@ -19,7 +19,7 @@ Rules: docs/decisions.md (non-negotiables at the top). The design is in docs/des
 | M1 | Tools and lessons inventory: every program, its reason, its lesson; gaps closed in decisions.md | table complete, no program without a lesson | done 17 Dec (docs/tools-and-lessons.md; 19 new lessons) |
 | M2 | Base install: ISO (void-mklive), installer (name, password, disk; no default disk), Void base, runit services, dhcpcd, PipeWire, auto-login into Sway | VM install from ISO boots to Sway with no errors in the logs | next |
 | M3 | Desktop: Sway, Waybar, rofi + modes, fnott, gtklock, swayidle, avizo pictures, foot, fonts, GTK/Qt theme, cursor, icons, wallpaper picker | screenshot audit 0 FAIL against docs/design | — |
-| M4 | Apps and tools: Firefox (policies), Neovim, herdr, Claude Code, dune tools, rmpc/mpd, Thunar, Transmission, LibreOffice, zathura, mpv/imv, satty/grim/slurp/wf-recorder, cliphist, bluetui, Steam, Syncplay, ddcutil | scripted start-and-do test per app | — |
+| M4 | Apps and tools: Firefox (policies), Neovim, herdr, Claude Code, terminal tools, rmpc/mpd, Thunar, Transmission, LibreOffice, zathura, mpv/imv, satty/grim/slurp/wf-recorder, cliphist, bluetui, Steam, Syncplay, ddcutil | scripted start-and-do test per app | — |
 | M5 | Lights and cooler: the cleaned-up kawa-rgb as a runit service, following the monitor | unit tests + the `system-check` hardware test | code done 17 Dec: 0 warnings, 48 tests pass; hardware proof waits for the PC (`check-lights`) |
 | M6 | Learning site: engine (days, review, progress), typing, chess (Stockfish WASM, Chessnut) | browser tests, audit 0 FAIL | — |
 | M7 | Course content: the system part written fresh for Void; FK's programming, agents, projects and Harmony lessons cleaned; a lesson for every tool | lesson checker 0 errors, every tool covered | — |
@@ -47,7 +47,7 @@ Rules: docs/decisions.md (non-negotiables at the top). The design is in docs/des
 - 2026-12-17 (later):
   - **Written and linted (0 shellcheck findings):**
     - GRUB theme; power sudo rule; wallpaper picker + cache (tested on the Mac);
-    - dune bash + tools; Firefox policy; Neovim + colour scheme;
+    - bash + terminal tools; Firefox policy; Neovim + colour scheme;
     - fastfetch; delta; lazygit; btop; mpd + rmpc;
     - OCR, timer, shrink, keys, launcher entries; Thunar actions; screen-share portal; herdr (pinned sha256) + Claude Code;
     - display mode picked at session start.
@@ -59,6 +59,6 @@ Rules: docs/decisions.md (non-negotiables at the top). The design is in docs/des
     3. audit against docs/design (write tools/audit-shots.py);
     4. fix → M4 per-app tests → M6–M8.
   - **Open, for the owner's report:**
-    - Firefox: extension updates kept on (dune had them off), Firefox's own updater off;
+    - Firefox: extension updates kept on, Firefox's own updater off;
     - GRUB hint without "5 s" (no countdown when the menu is opened by a key);
     - clangd package name (clang-tools-extra) to check.

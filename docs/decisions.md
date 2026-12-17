@@ -14,7 +14,7 @@ lesson text, and nothing FK-specific stays in it.
    - Each milestone is merged to main once all its checks pass.
    - The Void logo stays in the repo; the owner will ask the Void project before sharing widely.
 5. **Survives updates (17 Dec 2026):**
-   - Firefox is hardened the way dune does it.
+   - Firefox is hardened by enterprise policy (`system/etc/firefox/policies/policies.json`).
    - Every setting lives where xbps updates never overwrite it (/etc policy files, our own config folders, xbps.d `noextract` and `preserve` where needed). No package-owned files are edited.
    - A full `xbps-install -Su` in the VM is part of the checks: the system must come back clean after it.
 6. **Original target:** Target: all done in about 12 hours of uninterrupted work.
@@ -160,8 +160,8 @@ lesson text, and nothing FK-specific stays in it.
 - **Rule (16 Dec 2026): every tool in the system is intentional and taught.**
   - Each program installed has a reason in this file, and a lesson that teaches it.
   - Before the build, list every program against the lessons and close any gaps.
-  - lazygit is kept (from dune's tools), opened by typing `lg`, themed, with a lesson.
-  - So are the other dune tools: fzf, zoxide, eza, bat, ripgrep, fd, delta, btop and fastfetch.
+  - lazygit is kept, opened by typing `lg`, themed, with a lesson.
+  - So are the other terminal tools: fzf, zoxide, eza, bat, ripgrep, fd, delta, btop and fastfetch.
 - **Form:** one offline website of static files, opened in Firefox from rofi ("learn"). Same look as the desktop.
 - **Order:** Linux and the system, then programming, then typing, then chess.
 - **Programming:** Python, Bash, Lua, git, Neovim, SQL, the web, Textual, C and Rust, plus the agents track, weekly projects and Harmony.

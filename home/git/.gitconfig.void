@@ -1,4 +1,4 @@
-# git defaults (dune's delta setup). Included from ~/.gitconfig, which stays yours.
+# git defaults: diffs through delta. Included from ~/.gitconfig, which stays yours.
 [core]
     pager = delta
 [interactive]

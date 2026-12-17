@@ -24,17 +24,17 @@ Sections cited: **Base**, **Desktop**, **Own** (Our own features), **Keys**, **L
 | foot | the terminal (Desktop) | `terminal-first-steps.md` adapt | system |
 | Bash (shell) | the shell everything is typed in (Learn) | `how-a-command-runs.md`, `six-keys.md`, `bash-moves.md`, `tab-history-ctrl-r.md`, `copy-move-remove.md`, `files-and-paths.md`, `home-folders.md` adapt; `bash-*.md` (9) adapt | system / programming |
 | man + tldr | help pages | `help-man-tldr.md` adapt | system |
-| Firefox (hardened, dune-style) | the browser (Desktop, Non-negotiable 5) | `firefox-keys.md`, `firefox-search-tabs.md`, `firefox-reading-mode.md`, `firefox-extensions-privacy.md` adapt | system |
+| Firefox (hardened by policy) | the browser (Desktop, Non-negotiable 5) | `firefox-keys.md`, `firefox-search-tabs.md`, `firefox-reading-mode.md`, `firefox-extensions-privacy.md` adapt | system |
 | Neovim (~10 plugins) | the editor (Desktop) | `nvim-never-stuck.md`, `nvim-moves.md`, `nvim-daily-keys.md`, `nvim-use-cases.md`, `nvim-his-config.md` adapt | programming |
 | herdr | room for several agents (HW) | `agents-herdr.md` adapt | programming |
 | Claude Code | official installer (Desktop) | `agents-*.md` (12) adapt | programming |
 | git | version control (Learn) | `git-*.md` (6) adapt | programming |
-| lazygit (`lg`) | dune tool, kept (Learn) | NEW: lazygit, git in one screen | programming |
-| delta | dune tool: readable diffs (Learn) | NEW: delta, diffs you can read (or fold into the lazygit lesson) | programming |
-| fzf, fd, ripgrep | dune tools (Learn) | `fzf-fd-ripgrep.md` adapt | system |
-| zoxide, eza, bat | dune tools (Learn) | `zoxide-eza-bat.md` adapt | system |
-| btop | dune tool (Learn) | NEW: btop, what the PC is doing | system |
-| fastfetch | dune tool; full Void logo in our colours (Learn, HW) | NEW: fastfetch, the system at a glance (could merge with btop) | system |
+| lazygit (`lg`) | terminal tool (Learn) | NEW: lazygit, git in one screen | programming |
+| delta | readable diffs (Learn) | NEW: delta, diffs you can read (or fold into the lazygit lesson) | programming |
+| fzf, fd, ripgrep | terminal tools (Learn) | `fzf-fd-ripgrep.md` adapt | system |
+| zoxide, eza, bat | terminal tools (Learn) | `zoxide-eza-bat.md` adapt | system |
+| btop | terminal tool (Learn) | NEW: btop, what the PC is doing | system |
+| fastfetch | full Void logo in our colours (Learn, HW) | NEW: fastfetch, the system at a glance (could merge with btop) | system |
 | mpd + rmpc | music, shown in Waybar (Desktop, R5) | NEW: Music with mpd and rmpc | system |
 | mpv | video; new videos open in the running mpv (Desktop, Own) | `syncplay-and-mpv.md` adapt | system |
 | Syncplay 1.7.6 | watch together (Own) | `syncplay-and-mpv.md` adapt (same lesson) | system |

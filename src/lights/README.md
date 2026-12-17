@@ -4,8 +4,7 @@ Every light in the PC (MSI Mystic Light board, Redragon K617, Gigabyte RX 9060 X
 Orange `#f37420` at 50 %, and the cooler display (USB 1a2c:4184) showing the CPU temperature,
 while the monitor is on. Monitor off or asleep: all of it off, at the same moment. No fades.
 
-Built from FK 1.0's `kawa-rgb`: same device bytes, without the dimming, the per-device red, the
-flash writes and the test path override.
+It never writes a device's flash: before the service starts, each device shows its own stored effect.
 
 ## Commands
 

@@ -95,7 +95,7 @@ syncplay
 steam
 lazygit
 
-# terminal tools (from dune)
+# terminal tools
 fzf
 zoxide
 eza

@@ -17,8 +17,7 @@
  *   Redragon K617 keyboard   hidraw feature report, 382-byte live frame (interface 1)
  *   Gigabyte RX 9060 XT logo RGB controller at 0x75 on the card's "AMDGPU DM i2c OEM bus"
  *   cooler display 1a2c:4184 hidraw output report 07 ff ff d d d, every 200 ms (interface 1)
- * The byte layouts are FK 1.0's kawa-rgb's, unchanged. Unlike kawa-rgb this never writes a
- * device's flash: what a device shows before the service starts is its own stored effect.
+ * It never writes a device's flash: what a device shows before the service starts is its own stored effect.
  */
 #define _GNU_SOURCE
 #include <dirent.h>
@@ -160,7 +159,7 @@ static int temp_parse(const char *s)
     return (int)((m + 500) / 1000);
 }
 
-/* Tctl jumps by several degrees between reads: a running average, as FK did (a quarter each read) */
+/* Tctl jumps by several degrees between reads: a running average (a quarter each read) */
 static int temp_smooth(int *avg_x4, int t)
 {
     if (*avg_x4 < 0)

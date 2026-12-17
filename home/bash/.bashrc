@@ -1,4 +1,4 @@
-# bash (interactive). The dune setup, in bash: a one-line prompt
+# bash (interactive): a one-line prompt
 # (folder · branch · ❯, the ❯ coral after a failed command), fzf, zoxide, eza, bat, delta.
 case $- in *i*) ;; *) return ;; esac
 
