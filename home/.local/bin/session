@@ -11,6 +11,9 @@ swaymsg -t get_outputs -r |
 
 mkdir -p ~/.local/share/mpd/playlists ~/.local/state/mpd
 pipewire &
+# the bar asks for the volume once at start; tell it again once PipeWire answers
+( for _ in $(seq 40); do wpctl get-volume @DEFAULT_AUDIO_SINK@ >/dev/null 2>&1 && break; sleep 0.5; done
+  pkill -RTMIN+8 -x waybar ) &
 fnott &
 avizo-service &
 mpd &

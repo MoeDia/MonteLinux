@@ -48,7 +48,7 @@ if ! id "$user" >/dev/null 2>&1; then
     useradd -m -k "$skel" -s /bin/bash "$user"
     rmdir "$skel"
 fi
-usermod -G wheel,audio,video,input,_seatd,bluetooth,socklog "$user"
+usermod -G wheel,audio,video,input,_seatd,_pipewire,bluetooth,socklog "$user"
 printf '%s:%s\n' "$user" "$pass" | chpasswd
 unset pass
 home=$(getent passwd "$user" | cut -d: -f6)
