@@ -17,8 +17,12 @@ xbps-reconfigure -f glibc-locales
 # system files of ours (each path is absent from every package)
 cp -a "$M/system/etc/." /etc/
 
-# the user
-useradd -m -G wheel,audio,video,input,_seatd,bluetooth -s /bin/bash "$user"
+# the user, with an empty skeleton: the home folder's dotfiles all come from stow below
+if ! id "$user" >/dev/null 2>&1; then
+    skel=$(mktemp -d)
+    useradd -m -k "$skel" -G wheel,audio,video,input,_seatd,bluetooth -s /bin/bash "$user"
+    rmdir "$skel"
+fi
 printf '%s:%s\n' "$user" "$pass" | chpasswd
 unset pass
 printf '%%wheel ALL=(ALL:ALL) ALL\n' > /etc/sudoers.d/10-wheel
