@@ -31,5 +31,5 @@ menu, .menu, .context-menu, popover, tooltip {
 menuitem:hover, modelbutton:hover { background-color: transparent; color: #62b086; font-weight: 500; }
 scrollbar slider { background-color: #4a4a4a; min-width: 4px; min-height: 4px; }
 scrollbar { background-color: transparent; border: none; }
-/* the lock screen's password field is a capsule: this file outranks gtklock's own CSS */
-#input-field { border-radius: 20px; }
+/* the lock screen's password field, a 200 x 40 capsule: this file outranks gtklock's own CSS */
+#input-field { border-radius: 20px; min-height: 38px; }

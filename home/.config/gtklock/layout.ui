@@ -49,8 +49,8 @@
 				<property name="reveal-child">1</property>
 				<child>
 					<object class="GtkGrid" id="body-grid">
-						<property name="row-spacing">5</property>
-						<property name="column-spacing">5</property>
+						<property name="row-spacing">0</property>
+						<property name="column-spacing">0</property>
 						<child>
 							<object class="GtkLabel" id="input-label">
 								<property name="name">input-label</property>
@@ -82,6 +82,7 @@
 						</child>
 						<child>
 							<object class="GtkRevealer" id="message-revealer">
+								<property name="no-show-all">1</property>
 								<property name="transition-type">none</property>
 								<property name="no-show-all">1</property>
 								<child>
@@ -110,6 +111,7 @@
 						</child>
 						<child>
 							<object class="GtkBox">
+								<property name="no-show-all">1</property>
 								<property name="halign">end</property>
 								<property name="spacing">5</property>
 								<child>
