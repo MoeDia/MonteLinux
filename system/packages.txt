@@ -59,6 +59,7 @@ ImageMagick
 font-ibm-plex-ttf
 font-fira-otf
 papirus-icon-theme
+adwaita-icon-theme
 
 # apps
 firefox

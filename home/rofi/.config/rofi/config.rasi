@@ -1,0 +1,7 @@
+configuration {
+    show-icons: true;
+    icon-theme: "Monte";
+    drun-display-format: "{name}";
+    disable-history: false;
+}
+@theme "launcher.rasi"
