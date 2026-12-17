@@ -32,7 +32,7 @@ Screen size is 1920 × 1080 at scale 1. All values are pixels.
 | accent (Void dark-mode green) | `#62b086` | "here" only: focused frame, active workspace, caret, critical notice frame |
 | bwhite | `#eeeeee` | terminal bright white; lesson body text and inline code on the learning site |
 
-**Terminal ANSI colours** (terminal only): red `#f58e84`, green `#96d1aa`, yellow `#e2b540`, blue `#97acc8`, magenta `#ca92a8`, cyan `#78cdd0`.
+**Terminal ANSI colours** (terminal only): red `#f58e84`, green `#62b086`, yellow `#e2b540`, blue `#97acc8`, magenta `#ca92a8`, cyan `#78cdd0`.
 
 **Red** is also the recording dot and timer, because it means "live", not "here".
 

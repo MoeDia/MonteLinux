@@ -8,10 +8,10 @@
     line-numbers = true
     syntax-theme = ansi
     minus-style = "#f58e84"
-    plus-style = "#96d1aa"
+    plus-style = "#62b086"
     zero-style = syntax
     line-numbers-minus-style = "#f58e84"
-    line-numbers-plus-style = "#96d1aa"
+    line-numbers-plus-style = "#62b086"
     hunk-header-style = "#e2b540"
 [merge]
     conflictStyle = zdiff3

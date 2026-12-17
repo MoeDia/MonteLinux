@@ -8,7 +8,7 @@ vim.o.background = "dark"
 local c = {
   ink = "#cccccc", muted = "#8f8f8f", faint = "#727272", line = "#333333", strong = "#4a4a4a",
   band = "#383838", accent = "#62b086", bwhite = "#eeeeee",
-  red = "#f58e84", green = "#96d1aa", yellow = "#e2b540", blue = "#97acc8",
+  red = "#f58e84", green = "#62b086", yellow = "#e2b540", blue = "#97acc8",
   magenta = "#ca92a8", cyan = "#78cdd0",
 }
 local function hi(group, spec) vim.api.nvim_set_hl(0, group, spec) end
