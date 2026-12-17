@@ -3,6 +3,6 @@ Type=Application
 Name=Keys
 Comment=every key
 Exec=keys
-Icon=input-keyboard
+Icon=preferences-desktop-keyboard-shortcuts
 Terminal=false
 Categories=Utility;

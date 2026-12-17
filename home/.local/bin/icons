@@ -1,10 +1,13 @@
 #!/bin/sh
 # Build the Void icon theme in ~/.local/share/icons/Void: apps keep their own icons
-# (hicolor); folders (grey) and file types come from Papirus-Dark; system symbols from Adwaita. Only links, no copies, and
+# (hicolor); folders (grey), file types and the icons of the launcher entries in
+# ~/.local/share/applications come from Papirus-Dark; system symbols from Adwaita. Only links, no copies, and
 # nothing in the Papirus package is edited, so xbps updates never undo it. Re-run after
 # an update to pick up new folder icons.
 set -eu
 src=/usr/share/icons/Papirus-Dark
+# the launcher entries of ours (learn, wallpapers, timer, keys, read-text)
+entries="accessories-dictionary preferences-desktop-wallpaper alarm-timer preferences-desktop-keyboard-shortcuts gimagereader"
 dst=${XDG_DATA_HOME:-$HOME/.local/share}/icons/Void
 [ -d "$src" ] || { echo "icons: Papirus-Dark is not installed" >&2; exit 1; }
 rm -rf "$dst"
@@ -22,12 +25,19 @@ for size in "$src"/*x*; do
         ln -sf "$f" "$dst/$s/places/$plain"
     done
     dirs="$dirs${dirs:+,}$s/places"
+    if [ -d "$size/apps" ]; then
+        mkdir -p "$dst/$s/apps"
+        for e in $entries; do
+            [ -e "$size/apps/$e.svg" ] && ln -sf "$size/apps/$e.svg" "$dst/$s/apps/$e.svg"
+        done
+        dirs="$dirs${dirs:+,}$s/apps"
+    fi
 done
 {
     printf '[Icon Theme]\nName=Void\nInherits=hicolor,Adwaita\nDirectories=%s\n\n' "$dirs"
     for d in $(printf '%s' "$dirs" | tr ',' ' '); do
         sz=${d%%x*}
-        ctx=$([ "${d##*/}" = mimetypes ] && echo MimeTypes || echo Places)
+        case ${d##*/} in mimetypes) ctx=MimeTypes ;; apps) ctx=Applications ;; *) ctx=Places ;; esac
         printf '[%s]\nContext=%s\nSize=%s\nType=Fixed\n\n' "$d" "$ctx" "$sz"
     done
 } > "$dst/index.theme"

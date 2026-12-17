@@ -3,6 +3,6 @@ Type=Application
 Name=Read text
 Comment=copy the text in a screen region
 Exec=ocr
-Icon=edit-find
+Icon=gimagereader
 Terminal=false
 Categories=Utility;

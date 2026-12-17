@@ -3,6 +3,6 @@ Type=Application
 Name=Timer
 Comment=a timer or the stopwatch
 Exec=timer
-Icon=alarm
+Icon=alarm-timer
 Terminal=false
 Categories=Utility;
