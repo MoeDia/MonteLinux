@@ -20,7 +20,7 @@ Rules: docs/decisions.md (non-negotiables at the top). The design is in docs/des
 | M2 | Base install: ISO (void-mklive), installer (name, password, disk; no default disk), Void base, runit services, dhcpcd, PipeWire, auto-login into Sway | VM install from ISO boots to Sway with no errors in the logs | next |
 | M3 | Desktop: Sway, Waybar, rofi + modes, fnott, gtklock, swayidle, avizo pictures, foot, fonts, GTK/Qt theme, cursor, icons, wallpaper picker | screenshot audit 0 FAIL against docs/design | — |
 | M4 | Apps and tools: Firefox (policies), Neovim, herdr, Claude Code, dune tools, rmpc/mpd, Thunar, Transmission, LibreOffice, zathura, mpv/imv, satty/grim/slurp/wf-recorder, cliphist, bluetui, Steam, Syncplay, ddcutil | scripted start-and-do test per app | — |
-| M5 | Lights and cooler: the cleaned-up kawa-rgb as a runit service, following the monitor | unit tests + the `monte-check` hardware test | — |
+| M5 | Lights and cooler: the cleaned-up kawa-rgb as a runit service, following the monitor | unit tests + the `monte-check` hardware test | code done 17 Dec: 0 warnings, 48 tests pass; hardware proof waits for the PC (`monte-check-lights`) |
 | M6 | Learning site: engine (days, review, progress), typing, chess (Stockfish WASM, Chessnut) | browser tests, audit 0 FAIL | — |
 | M7 | Course content: the system part written fresh for Void; FK's programming, agents, projects and Harmony lessons cleaned; a lesson for every tool | lesson checker 0 errors, every tool covered | — |
 | M8 | Wallpapers: 200 links with credits, the downloader, 1080p cache | download + cache test | — |
