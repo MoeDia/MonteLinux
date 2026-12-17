@@ -1,33 +1,33 @@
 /* GTK 3 (Thunar, Transmission, file dialogs), layered over Adwaita-dark (settings.ini); opaque ground, 1 px frames, no shadows, no rounding,
    the chosen item lit (ink, 500) with no box. */
-@define-color theme_bg_color #111314;
-@define-color theme_base_color #111314;
-@define-color theme_fg_color #aa9977;
-@define-color theme_text_color #ebd3a2;
+@define-color theme_bg_color #252525;
+@define-color theme_base_color #252525;
+@define-color theme_fg_color #8f8f8f;
+@define-color theme_text_color #cccccc;
 @define-color theme_selected_bg_color transparent;
-@define-color theme_selected_fg_color #ebd3a2;
-@define-color borders #36342c;
-@define-color insensitive_fg_color #6d6450;
+@define-color theme_selected_fg_color #cccccc;
+@define-color borders #333333;
+@define-color insensitive_fg_color #727272;
 
-* { box-shadow: none; text-shadow: none; -gtk-outline-radius: 0; outline-color: #f37420; }
+* { box-shadow: none; text-shadow: none; -gtk-outline-radius: 0; outline-color: #62b086; }
 window, .background, headerbar, toolbar, statusbar, .sidebar, treeview, iconview, viewport,
-scrolledwindow, notebook, notebook > header { background-color: #111314; background-image: none; }
+scrolledwindow, notebook, notebook > header { background-color: #252525; background-image: none; }
 * { border-radius: 0; }
-headerbar, toolbar { border-bottom: 1px solid #36342c; min-height: 39px; padding: 0 12px; }
-.sidebar, placessidebar { border-right: 1px solid #36342c; }
-placessidebar row { min-height: 32px; padding: 0 12px; color: #aa9977; }
+headerbar, toolbar { border-bottom: 1px solid #333333; min-height: 39px; padding: 0 12px; }
+.sidebar, placessidebar { border-right: 1px solid #333333; }
+placessidebar row { min-height: 32px; padding: 0 12px; color: #8f8f8f; }
 placessidebar row:selected, treeview:selected, iconview:selected, row:selected,
 flowboxchild:selected, .view:selected {
-    background-color: transparent; color: #ebd3a2; font-weight: 500;
+    background-color: transparent; color: #cccccc; font-weight: 500;
 }
-statusbar { min-height: 32px; border-top: 1px solid #36342c; color: #6d6450; }
-entry { background-color: #111314; border: 1px solid #524d3f; color: #ebd3a2; caret-color: #f37420; min-height: 32px; }
-entry:focus { border-color: #f37420; }
-button { background-image: none; background-color: #111314; border: 1px solid #524d3f; color: #ebd3a2; }
-button:hover { border-color: #aa9977; }
+statusbar { min-height: 32px; border-top: 1px solid #333333; color: #727272; }
+entry { background-color: #252525; border: 1px solid #4a4a4a; color: #cccccc; caret-color: #62b086; min-height: 32px; }
+entry:focus { border-color: #62b086; }
+button { background-image: none; background-color: #252525; border: 1px solid #4a4a4a; color: #cccccc; }
+button:hover { border-color: #8f8f8f; }
 menu, .menu, .context-menu, popover, tooltip {
-    background-color: #111314; border: 1px solid #524d3f; color: #ebd3a2;
+    background-color: #252525; border: 1px solid #4a4a4a; color: #cccccc;
 }
-menuitem:hover, modelbutton:hover { background-color: transparent; color: #ebd3a2; font-weight: 500; }
-scrollbar slider { background-color: #524d3f; min-width: 4px; min-height: 4px; }
+menuitem:hover, modelbutton:hover { background-color: transparent; color: #cccccc; font-weight: 500; }
+scrollbar slider { background-color: #4a4a4a; min-width: 4px; min-height: 4px; }
 scrollbar { background-color: transparent; border: none; }

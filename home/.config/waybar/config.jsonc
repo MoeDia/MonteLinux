@@ -30,7 +30,7 @@
     },
     "clock": {
         "interval": 1,
-        "format": "{:%-I:%M}<span foreground='#aa9977'>:{:%S}</span> {:%p}",
+        "format": "{:%-I:%M}<span foreground='#8f8f8f'>:{:%S}</span> {:%p}",
         "tooltip": false
     },
     "custom/recording": {
@@ -61,7 +61,7 @@
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
             "mode": "month",
-            "format": { "today": "<span color='#f37420'><b>{}</b></span>" }
+            "format": { "today": "<span color='#62b086'><b>{}</b></span>" }
         }
     },
     "custom/brightness": {

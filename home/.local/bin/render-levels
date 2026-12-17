@@ -10,7 +10,7 @@ import pathlib
 import subprocess
 import sys
 
-INK, FAINT, STRONG, GROUND = "#ebd3a2", "#6d6450", "#524d3f", "#111314"
+INK, FAINT, STRONG, GROUND = "#cccccc", "#727272", "#4a4a4a", "#252525"
 HOME = pathlib.Path.home()
 ICONS = pathlib.Path(os.environ.get("XDG_DATA_HOME", HOME / ".local/share")) / "levels"
 OUT = pathlib.Path(os.environ.get("XDG_CACHE_HOME", HOME / ".cache")) / "levels"

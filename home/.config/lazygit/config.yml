@@ -7,10 +7,10 @@ gui:
   showBottomLine: false
   nerdFontsVersion: ""
   theme:
-    activeBorderColor: ["#aa9977"]
-    inactiveBorderColor: ["#36342c"]
-    searchingActiveBorderColor: ["#aa9977"]
-    optionsTextColor: ["#6d6450"]
+    activeBorderColor: ["#8f8f8f"]
+    inactiveBorderColor: ["#333333"]
+    searchingActiveBorderColor: ["#8f8f8f"]
+    optionsTextColor: ["#727272"]
     selectedLineBgColor: ["default"]
     inactiveViewSelectedLineBgColor: ["default"]
     cherryPickedCommitFgColor: ["#78cdd0"]
@@ -18,7 +18,7 @@ gui:
     markedBaseCommitFgColor: ["#e2b540"]
     markedBaseCommitBgColor: ["default"]
     unstagedChangesColor: ["#f58e84"]
-    defaultFgColor: ["#ebd3a2"]
+    defaultFgColor: ["#cccccc"]
 git:
   paging:
     pager: delta --paging=never

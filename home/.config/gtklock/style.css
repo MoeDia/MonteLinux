@@ -1,16 +1,16 @@
 /* Lock screen: the wallpaper dimmed by ground at 50 %; a 200 x 40 capsule, radius 20, centred;
    frame ink at 22 % while waiting, accent at 85 % while typing; the quote 16 above. */
 window {
-    background-color: #111314;
+    background-color: #252525;
     background-size: cover;
     background-position: center;
 }
-#window-box { background-color: rgba(17, 19, 20, 0.5); }
+#window-box { background-color: rgba(37, 37, 37, 0.5); }
 #unlock-button, #warning-label, #error-label, #message-revealer { opacity: 0; min-width: 0; min-height: 0; }
 #quote {
     font-family: "IBM Plex Sans";
     font-size: 15px;
-    color: #aa9977;
+    color: #8f8f8f;
     margin-bottom: 16px;
 }
 #input-field {
@@ -18,12 +18,12 @@ window {
     min-height: 40px;
     padding: 0 20px;
     border-radius: 20px;
-    border: 1px solid rgba(235, 211, 162, 0.22);
-    background-color: rgba(17, 19, 20, 0.35);
-    color: #ebd3a2;
-    caret-color: #f37420;
+    border: 1px solid rgba(204, 204, 204, 0.22);
+    background-color: rgba(37, 37, 37, 0.35);
+    color: #cccccc;
+    caret-color: #62b086;
     font-family: "IBM Plex Mono";
     font-size: 22px;
     box-shadow: none;
 }
-#input-field:focus-within { border-color: rgba(243, 116, 32, 0.85); }
+#input-field:focus-within { border-color: rgba(98, 176, 134, 0.85); }

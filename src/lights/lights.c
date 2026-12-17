@@ -1,5 +1,5 @@
 /*
- * lights: every light in the PC steady Orange #f37420 at 50 %, and the cooler's display
+ * lights: every light in the PC steady Void green #478061 at 50 %, and the cooler's display
  * showing the CPU temperature, while the monitor is on; all of it off while the monitor is off
  * or the PC sleeps. No fades, no animation, no cycling.
  *
@@ -47,8 +47,8 @@
 #define CARD_ZONE_MS 125            /* the card's controller takes about 8 writes a second */
 #define SCAN_MS 2000                /* missing devices looked for this often */
 
-/* Orange #f37420 at 50 % */
-static const uint8_t COLOUR[3] = {0xf3, 0x74, 0x20};
+/* Void green #478061 at 50 % */
+static const uint8_t COLOUR[3] = {0x47, 0x80, 0x61};
 #define LEVEL_PCT 50
 
 /* ── the one device table ─────────────────────────────────────────────────────────── */

@@ -1,12 +1,12 @@
-# Ensō: the ma design system
+# Design reference
 
-This is the single reference the build follows. It describes design round D13, which the owner approved on 17 Dec 2026. Every number below was measured on the renders in `screens/`. The audit that checks them lives in `source/chk/` (988 checks pass, 0 fail; 308 surfaces covered). Decisions and their history are in `../decisions.md`.
+The single reference the build follows. Real screens are measured against the numbers below. Decisions and their reasons are in `../decisions.md`.
 
 Screen size is 1920 × 1080 at scale 1. All values are pixels.
 
 ## 1. Principles
-- **Calm:** dark ground, warm ivory text, one orange.
-- **One orange means "here":** the focused window, the active workspace, the text cursor. Nothing else is orange (one exception, see Thunar).
+- **Calm:** Void's charcoal ground, light grey text, one Void green.
+- **One green means "here":** the focused window, the active workspace, the text cursor. Nothing else is accent green (one exception, see Thunar).
 - **No grey highlight boxes:** the chosen item is lit (ink, weight 500); the rest stay quiet.
 - **Stock apps only:** every surface comes from a stock Void package, configured. No patches.
 - **Everything on the grid:**
@@ -19,24 +19,24 @@ Screen size is 1920 × 1080 at scale 1. All values are pixels.
 ## 2. Colour tokens
 | Token | Hex | Use |
 |---|---|---|
-| ground | `#111314` | every surface background |
-| sunk | `#0b0c0d` | code wells on the learning site |
-| surface | `#1b1c1a` | chess light squares |
-| raised | `#22221f` | spare; not used on screens |
-| band | `#2d2c26` | chess dark squares |
-| line | `#36342c` | window frames (unfocused), pane rules, level-line track |
-| line-strong | `#524d3f` | bar frame, pop-up frames, inactive slider tracks |
-| ink (Ivory Buff) | `#ebd3a2` | primary text, the lit item, level fill |
-| muted | `#aa9977` | secondary text, small caps, the lock quote |
-| faint | `#6d6450` | hints, inactive items, muted level |
-| accent (orange) | `#f37420` | "here" only: focused frame, active workspace, caret, critical notice frame |
-| bwhite (Sulpher Yellow) | `#f5ecc2` | terminal bright white; lesson body text and inline code on the learning site (owner's decision, round 5) |
+| ground | `#252525` | every surface background |
+| sunk | `#1c1c1c` | code wells on the learning site |
+| surface | `#2a2a2a` | chess light squares |
+| raised | `#2f2f2f` | spare; not used on screens |
+| band | `#383838` | chess dark squares |
+| line | `#333333` | window frames (unfocused), pane rules, level-line track |
+| line-strong | `#4a4a4a` | bar frame, pop-up frames, inactive slider tracks |
+| ink | `#cccccc` | primary text, the lit item, level fill |
+| muted | `#8f8f8f` | secondary text, small caps, the lock quote |
+| faint | `#727272` | hints, inactive items, muted level |
+| accent (Void dark-mode green) | `#62b086` | "here" only: focused frame, active workspace, caret, critical notice frame |
+| bwhite | `#eeeeee` | terminal bright white; lesson body text and inline code on the learning site |
 
 **Terminal ANSI colours** (terminal only): red `#f58e84`, green `#96d1aa`, yellow `#e2b540`, blue `#97acc8`, magenta `#ca92a8`, cyan `#78cdd0`.
 
 **Red** is also the recording dot and timer, because it means "live", not "here".
 
-**Contrast** (WCAG 2.2, on ground): ink 12.75, muted 6.68, faint 3.18, accent 6.50. At 98 % opacity over the brightest wallpaper pixel, faint stays at least 3.0 and muted at least 6.39.
+**Contrast** (WCAG 2.2, on ground): ink 9.54, muted 4.74, faint 3.19, accent 5.89. At 98 % opacity over the brightest wallpaper pixel (`#292929`), faint stays at least 3.02, muted 4.50 and accent 5.59.
 
 ## 3. Type
 | Family | Where | Package |
@@ -88,8 +88,8 @@ Screen size is 1920 × 1080 at scale 1. All values are pixels.
   - capsules mean "always there": the bar, the lock capsule, the active workspace;
   - square corners mean "pop-up": menus, notices, windows.
   - The level pop-up deliberately borrows the bar's 16.5 corner: it is the bar's own control speaking for a moment.
-- **Accent:** orange appears only for "here".
-  - Known exception (approved): Thunar's Papirus `folder-orange` icons.
+- **Accent:** green appears only for "here".
+  - Known exception: Thunar's Papirus `folder-green` icons.
 
 ## 6. Surfaces
 Each subsection: what it looks like, its measurements, then the stock app and keys that make it.
@@ -113,10 +113,10 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   - **Nothing playing:** the media group is hidden.
   - **Arabic layout:** ع lit, EN `faint`.
   - All 8 states keep the rhythm. Volume 0 and 100 may sit ±1 from it, because of the digits' side bearings.
-- **Optical corrections:** text sits in whole-pixel boxes (`W(n)` in `gen.py`, Plex Mono advance 7.8). Per-pair 1–3 px corrections are listed in `source/base.css` under "optical corrections".
+- **Optical corrections:** text sits in whole-pixel boxes (Plex Mono advance 7.8); a pair of glyphs may need a 1–3 px nudge to look centred.
 - **Make it:**
   - `waybar` config: `modules-left` media, pulseaudio, clock, custom/recording; `modules-center` sway/workspaces; `modules-right` clock (date), backlight, sway/language.
-  - CSS: `window#waybar { background: transparent; }` and `.modules … { … }`. The bar box gets `background: rgba(17,19,20,0.98); border: 1px solid #524d3f; border-radius: 16.5px; margin: 0 8px 4px;`.
+  - CSS: `window#waybar { background: transparent; }` and `.modules … { … }`. The bar box gets `background: rgba(37, 37, 37,0.98); border: 1px solid #4a4a4a; border-radius: 16.5px; margin: 0 8px 4px;`.
   - Group margins 24, item spacing 8.
   - Recording is a `custom` module fed by a script that watches `wf-recorder`.
 
@@ -128,14 +128,14 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 ### 6.3 Windows (sway)
 - **Layout:** left x 8–1143; right column x 1152–1911, split at rows 518 / 527. Rows 8–1038.
 - **Frames:** 1 px, `line`; the focused window is accent.
-- **Make it:** `gaps inner 8`, `gaps outer 0`, `default_border pixel 1`, `client.focused #f37420 …`, `client.unfocused #36342c …`. Floating pop-ups use `move absolute position center`.
+- **Make it:** `gaps inner 8`, `gaps outer 0`, `default_border pixel 1`, `client.focused #62b086 …`, `client.unfocused #333333 …`. Floating pop-ups use `move absolute position center`.
 
 ### 6.4 Launcher (rofi)
 - **Box:** 280 × 218, centred, 1 px `line-strong`, square.
 - **Field:** 40 tall (39 + a 1 px `line` rule). Placeholder "what now?"; the caret is accent.
 - **List:** padding 8 top and bottom, 12 at the sides. Rows 32; Papirus icon 18 px with a 12 gap. The chosen row is lit, with no background.
 - **Measured:** field 11/12 (odd ±1); list 16/17.
-- **Make it:** `rofi -show drun`, rasi theme: `window { width: 280px; border: 1px; border-color: #524d3f; border-radius: 0; background-color: rgba(17,19,20,98%); location: center; }`, `entry { placeholder: "what now?"; }`, `element { padding: 0 12px; spacing: 12px; }`, `element-icon { size: 18px; }`, `listview { lines: 5; padding: 8px 0; }`.
+- **Make it:** `rofi -show drun`, rasi theme: `window { width: 280px; border: 1px; border-color: #4a4a4a; border-radius: 0; background-color: rgba(37, 37, 37,98%); location: center; }`, `entry { placeholder: "what now?"; }`, `element { padding: 0 12px; spacing: 12px; }`, `element-icon { size: 18px; }`, `listview { lines: 5; padding: 8px 0; }`.
 
 ### 6.5 Calculator
 - **Box:** 240 × 106. Centred field; result 24 px Plex Mono with `AED` in 13.
@@ -157,7 +157,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 ### 6.9 Notices
 - **Box:** 320 wide, 16 from the screen top, centred on x. Padding 12 / 16. Title 14/500, body 13 `muted`.
 - **Frames:** normal is `line-strong`; critical is accent.
-- **Make it:** fnott: `anchor=top`, `edge-margin-vertical=16`, `min-width=320`, `max-width=320`, `border-size=1`, `border-radius=0`, `padding-vertical=12`, `padding-horizontal=16`, `background=111314fa`, `border-color=524d3fff`. Critical uses `border-color=f37420ff`.
+- **Make it:** fnott: `anchor=top`, `edge-margin-vertical=16`, `min-width=320`, `max-width=320`, `border-size=1`, `border-radius=0`, `padding-vertical=12`, `padding-horizontal=16`, `background=252525fa`, `border-color=4a4a4aff`. Critical uses `border-color=62b086ff`.
 
 ### 6.10 Level pop-ups (volume, brightness, muted)
 - **Shape:** 240 × 48, corner 16.5 (pixel-identical to the bar's corner).
@@ -201,7 +201,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   - queue rows on the cell grid;
   - progress line on the last rows.
 - **bluetui:** see §6.8.
-- **fastfetch:** Void's ASCII logo (`source/void.txt`), info in two columns with no divider.
+- **fastfetch:** Void's ASCII logo, info in two columns with no divider.
 
 ### 6.14 Thunar and GTK apps
 - **Window:** opaque ground.
@@ -209,19 +209,19 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Sidebar:** 208 wide, list padding 8, rows 32, caps headers 11, text inset 12.
 - **Folder grid:** padding 16, 112 px tiles, 8 gaps.
 - **Status bar:** 32, 13 `faint`.
-- **Folder icons:** Papirus `folder-orange`, the one approved orange exception.
-- **Make it:** a GTK3 theme CSS (our palette, 1 px borders, no shadows), `gtk-icon-theme-name=Papirus-Dark`, Papirus folder colour `orange` (`papirus-folders -C orange`).
+- **Folder icons:** Papirus `folder-green`, the one accent exception.
+- **Make it:** a GTK3 theme CSS (our palette, 1 px borders, no shadows), `gtk-icon-theme-name=Papirus-Dark`, Papirus folder colour green (links to `folder-green`, built by `icons`).
 
 ### 6.15 GRUB
 - **Menu:** 400 × 114, centred on the screen. Rows 32, list padding 8, the chosen entry lit. Measured 19/19.
-- **Logo:** Void Linux's official logo, recoloured (`assets/logo/voidlogo-enso.png`): 58 × 48, its box centred, 24 above the menu.
+- **Logo:** Void Linux's official logo in Void greens (`rootfs/boot/grub/themes/void/logo.png`): 58 × 48, its box centred, 24 above the menu.
 - **Key hint:** `enter start · ↑↓ choose · 5 s`, 11 mono `faint`, its cap top 24 below the menu.
-- **Make it:** GRUB `theme.txt`: `+ boot_menu { left = 50%-200; top = 50%-57; width = 400; height = 114; item_height = 32; … }`, `+ image { file = "voidlogo-enso.png" … }`, `+ label` for the hint. Fonts converted with `grub-mkfont`.
+- **Make it:** GRUB `theme.txt`: `+ boot_menu { left = 50%-200; top = 50%-57; width = 400; height = 114; item_height = 32; … }`, `+ image { file = "logo.png" … }`, `+ label` for the hint. Fonts converted with `grub-mkfont`.
 
 ### 6.16 Learning site (our own)
 - **Header:** 72 tall with a rule. `LEARN` left, day counter centred, date right; insets 64.
 - **Columns:** nav at 228, reading column 536–1383 (848, centred on 959.5), outline at 1460.
-- **Body:** lesson text 20/36 in `bwhite` (Sulpher Yellow), at most 680 wide; menu rows and buttons 17; code 17/30; title 48.
+- **Body:** lesson text 20/36 in `bwhite`, at most 680 wide; menu rows and buttons 17; code 17/30; title 48.
 - **Code wells:** `sunk`, framed, with a small-caps header.
 - **Answer buttons:** two of 416 × 52 with a 16 gap, square ("Had it" in ink, "Missed it" `muted`).
 - **Make it:** its own HTML and CSS, built from these tokens.
@@ -261,14 +261,13 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Text ink insets** include the font's side bearing (≤ 2 px).
 - **Bar digits:** volume 0 and 100 sit ±1 from the rhythm (digit side bearings change with the value).
 - **Odd-width icons** (speaker 19, muted 15) sit ±0.5 from their slot centre.
-- **The Kafka line** centres at 959.0, because of its glyph shapes.
+- **The lock-screen quote** centres at 959.0, because of its glyph shapes.
 - **The typing prompt's ink** is within ±3 of the axis; its box is centred.
 - **The Void logo** is asymmetric; its box is centred.
 - **Terminal text** sits in cells: the font's cap and baseline offsets inside a 20 px row are fixed by foot. bluetui compensates with pad 15 / 19.
 - **Window-derived widths** (758 inside the right column) are not multiples of 4; margins and gaps inside them are.
 
 ## 9. Files here
-- `screens/`: the final renders (D13, JPEG 85).
-- `source/`: the generator, styles, recolour scripts and the audit. See `source/README.md`.
-- `assets/`: the recoloured Void logo, Chessnut pieces as used, and the level icons.
+- `assets/`: Void's official logo (untouched) and the Chessnut pieces as used.
+- The level icons live in `home/.local/share/levels/`, the GRUB logo in `rootfs/boot/grub/themes/void/`.
 - `CREDITS.md`: sources and licences.

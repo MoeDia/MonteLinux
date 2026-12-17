@@ -9,13 +9,13 @@ static void test_scale(void)
 {
     uint8_t out[3];
     scale(COLOUR, LEVEL_PCT, out);
-    CHECK(out[0] == 122 && out[1] == 58 && out[2] == 16);      /* #f37420 at 50 %: 0x7a 0x3a 0x10 */
+    CHECK(out[0] == 36 && out[1] == 64 && out[2] == 49);       /* #478061 at 50 %, rounded half up */
     scale(COLOUR, 100, out);
-    CHECK(out[0] == 0xf3 && out[1] == 0x74 && out[2] == 0x20);
+    CHECK(out[0] == 0x47 && out[1] == 0x80 && out[2] == 0x61);
     scale(COLOUR, 0, out);
     CHECK(!lit(out));
     scale(COLOUR, 250, out);                                   /* clamped to 100 % */
-    CHECK(out[0] == 0xf3);
+    CHECK(out[0] == 0x47);
 }
 
 static void test_msi(void)

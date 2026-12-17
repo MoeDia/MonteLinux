@@ -2,7 +2,7 @@
 # Waybar: the keyboard layout as "EN ع", the active one lit, the other faint.
 # Reads the layout from Sway's input events, so a switch shows at once.
 set -eu
-lit='#ebd3a2' faint='#6d6450'
+lit='#cccccc' faint='#727272'
 
 show() {   # $1: active layout index (0 English, 1 Arabic)
     if [ "$1" = 1 ]; then en=$faint ar=$lit; else en=$lit ar=$faint; fi

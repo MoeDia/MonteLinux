@@ -8,24 +8,24 @@ set $right l
 set $bin ~/.local/bin
 
 # --- output, input -------------------------------------------------------------
-output * bg #111314 solid_color
+output * bg #252525 solid_color
 input type:keyboard {
     xkb_layout us,ara
     xkb_options grp:alt_shift_toggle
 }
 seat * xcursor_theme Void-cursor 24
 
-# --- look: 1 px frames, 8 px gaps, one orange (the focused window) ----------------
+# --- look: 1 px frames, 8 px gaps, one green (the focused window) ----------------
 default_border pixel 1
 default_floating_border pixel 1
 titlebar_border_thickness 1
 gaps inner 8
 gaps outer 0
 #                       border   background text     indicator child_border
-client.focused          #f37420  #111314    #ebd3a2  #f37420   #f37420
-client.focused_inactive #36342c  #111314    #aa9977  #36342c   #36342c
-client.unfocused        #36342c  #111314    #aa9977  #36342c   #36342c
-client.urgent           #f37420  #111314    #ebd3a2  #f37420   #f37420
+client.focused          #62b086  #252525    #cccccc  #62b086   #62b086
+client.focused_inactive #333333  #252525    #8f8f8f  #333333   #333333
+client.unfocused        #333333  #252525    #8f8f8f  #333333   #333333
+client.urgent           #62b086  #252525    #cccccc  #62b086   #62b086
 font pango:IBM Plex Sans 11
 focus_follows_mouse no
 

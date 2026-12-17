@@ -6,7 +6,7 @@
 # right is for your eyes: the script pauses so you can look.
 set -u
 on=$(lights on) || { echo "FAIL: the lights service did not answer (sudo sv status lights)"; exit 1; }
-echo "Lights should now be steady orange and the cooler showing the CPU temperature."
+echo "Lights should now be steady green and the cooler showing the CPU temperature."
 sleep 3
 off=$(lights off) || { echo "FAIL: the service did not answer the off request"; exit 1; }
 echo "Lights and cooler display should now be off."

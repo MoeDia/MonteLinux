@@ -1,11 +1,11 @@
 /* Waybar. Rhythm: 24 px from each end to the first and last ink, 24 between groups, 8 inside a group. */
-@define-color ground  #111314;
-@define-color line    #36342c;
-@define-color strong  #524d3f;
-@define-color ink     #ebd3a2;
-@define-color muted   #aa9977;
-@define-color faint   #6d6450;
-@define-color accent  #f37420;
+@define-color ground  #252525;
+@define-color line    #333333;
+@define-color strong  #4a4a4a;
+@define-color ink     #cccccc;
+@define-color muted   #8f8f8f;
+@define-color faint   #727272;
+@define-color accent  #62b086;
 
 * {
     font-family: "IBM Plex Mono", monospace;
@@ -19,7 +19,7 @@
 }
 
 window#waybar {
-    background: rgba(17, 19, 20, 0.98);
+    background: rgba(37, 37, 37, 0.98);
     border: 1px solid @strong;
     border-radius: 16.5px;
     color: @ink;
@@ -40,7 +40,7 @@ window#waybar {
 #custom-layout { margin: 0 24px 0 0; }
 #custom-volume.muted { color: @faint; }
 
-/* workspaces: a 20 x 7 orange capsule for here, 7 px dots for the rest, 11 px apart */
+/* workspaces: a 20 x 7 green capsule for here, 7 px dots for the rest, 11 px apart */
 #workspaces { margin: 0; padding: 0; }
 #workspaces button {
     padding: 0;

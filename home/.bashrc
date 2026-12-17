@@ -21,7 +21,7 @@ PROMPT_COMMAND="_prompt; $PROMPT_COMMAND"
 export EDITOR=nvim VISUAL=nvim PAGER=less MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
 export FZF_DEFAULT_OPTS="--height 40% --layout reverse --border none --info inline --prompt '❯ ' --pointer ' ' --marker ' '
-  --color fg:#aa9977,bg:-1,hl:#f37420,fg+:#ebd3a2,bg+:-1,hl+:#f37420,info:#6d6450,prompt:#f37420,pointer:#f37420,marker:#ebd3a2,spinner:#6d6450,header:#aa9977,border:#36342c"
+  --color fg:#8f8f8f,bg:-1,hl:#62b086,fg+:#cccccc,bg+:-1,hl+:#62b086,info:#727272,prompt:#62b086,pointer:#62b086,marker:#cccccc,spinner:#727272,header:#8f8f8f,border:#333333"
 export EZA_COLORS='di=38;2;151;172;200:ex=38;2;150;209;170:ln=38;2;120;205;208:da=38;2;109;100;80:ur=38;2;226;181;64:uw=38;2;245;142;132:ux=38;2;150;209;170'
 export BAT_THEME=ansi
 

@@ -1,7 +1,7 @@
 /* rofi: shared look for every pop-up. Square, 1 px frame, 98 % opaque. */
 * {
-    ground: #111314fa;  line: #36342c;  strong: #524d3f;
-    ink: #ebd3a2;  muted: #aa9977;  faint: #6d6450;  accent: #f37420;
+    ground: #252525fa;  line: #333333;  strong: #4a4a4a;
+    ink: #cccccc;  muted: #8f8f8f;  faint: #727272;  accent: #62b086;
     font: "IBM Plex Sans 10.5";
     background-color: transparent;
     text-color: @muted;
