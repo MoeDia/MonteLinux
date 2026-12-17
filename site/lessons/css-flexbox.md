@@ -2,7 +2,7 @@
 id: css-flexbox
 title: A row with flexbox
 part: programming
-order: 430
+order: 1010
 minutes: 20
 needs: [css-first-rules]
 ---

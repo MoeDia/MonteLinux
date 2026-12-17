@@ -2,7 +2,7 @@
 id: web-publish
 title: Your site as plain files
 part: programming
-order: 540
+order: 1120
 minutes: 25
 needs: [web-speed-a11y]
 ---

@@ -2,7 +2,7 @@
 id: bash-functions-args
 title: A function in a script, with arguments
 part: programming
-order: 300
+order: 610
 minutes: 13
 needs: [bash-pipes-redirects]
 ---

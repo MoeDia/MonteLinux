@@ -2,7 +2,7 @@
 id: c-arrays
 title: Arrays: side by side, and one past the end
 part: programming
-order: 610
+order: 1180
 minutes: 25
 needs: [c-types]
 ---

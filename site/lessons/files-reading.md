@@ -2,7 +2,7 @@
 id: files-reading
 title: Reading a file
 part: programming
-order: 120
+order: 310
 minutes: 12
 needs: [loops, scope]
 ---

@@ -2,7 +2,7 @@
 id: sql-joins
 title: JOIN puts two tables side by side
 part: programming
-order: 430
+order: 880
 minutes: 20
 needs: [sql-keys]
 ---

@@ -2,7 +2,7 @@
 id: lua-tables-maps
 title: Lua tables as maps
 part: programming
-order: 170
+order: 670
 minutes: 20
 needs: [lua-tables-lists]
 ---

@@ -39,11 +39,14 @@ h3, .label { margin: 0 0 8px; font: 500 11px/1.4 var(--sans); letter-spacing: .1
 .list a.done::after, ol.list a.done::after { content: " ·"; color: var(--faint); }
 
 /* the three columns */
-main { display: grid; grid-template-columns: 228px 848px 228px; justify-content: center; gap: 48px; padding: 32px 16px 96px; }
+/* nav from x 228, reading column 536-1383, outline from x 1460 (design §6.16) */
+main { display: grid; grid-template-columns: 308px 848px 308px; justify-content: center; padding: 32px 0 96px; }
+main > nav.list { width: 228px; }
+main > .outline, main > aside { padding-left: 76px; }
 main.home { grid-template-columns: 848px; }
 main.home .course { margin-top: 48px; column-count: 2; column-gap: 48px; }
 main.home section { break-inside: avoid; }
-.list, .outline { position: sticky; top: 81px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; }
+nav.list, .outline { position: sticky; top: 81px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; }
 .outline ol { list-style: none; padding: 0; margin: 0; }
 .outline a { display: block; padding: 4px 0; color: var(--muted); text-decoration: none; font-size: 14px; }
 .outline a.here { color: var(--accent); font-weight: 500; }
@@ -89,7 +92,6 @@ details pre, details p { margin-top: 16px; }
 .notice span { font-size: 13px; color: var(--muted); }
 
 /* typing */
-main.typing, main.chess { grid-template-columns: 228px 848px 228px; }
 .prompt { margin: 64px 0; font: 24px/40px var(--term); text-align: center; white-space: pre-wrap; }
 .prompt .typed { color: var(--ink); } .prompt .typo { color: var(--red); } .prompt .rest { color: var(--faint); }
 .prompt .caret { border-left: 2px solid var(--accent); margin-left: -1px; }

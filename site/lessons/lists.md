@@ -2,7 +2,7 @@
 id: lists
 title: One name for many things
 part: programming
-order: 50
+order: 170
 minutes: 13
 needs: [comparisons]
 ---

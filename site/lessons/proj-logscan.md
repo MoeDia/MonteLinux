@@ -2,7 +2,7 @@
 id: proj-logscan
 title: Project: the log scanner
 part: programming
-order: 220
+order: 420
 minutes: 25
 needs: [debugging-method]
 ---

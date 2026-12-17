@@ -2,7 +2,7 @@
 id: proj-pagesleft
 title: Project: pages left, in Rust
 part: programming
-order: 620
+order: 1360
 minutes: 25
 needs: [rust-errors]
 ---

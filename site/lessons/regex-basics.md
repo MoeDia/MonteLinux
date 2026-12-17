@@ -2,7 +2,7 @@
 id: regex-basics
 title: A pattern finds text
 part: programming
-order: 190
+order: 430
 minutes: 13
 needs: [cli-arguments]
 ---

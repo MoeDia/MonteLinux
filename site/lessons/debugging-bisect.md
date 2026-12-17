@@ -2,7 +2,7 @@
 id: debugging-bisect
 title: Cut the problem in halves
 part: programming
-order: 210
+order: 450
 minutes: 15
 needs: [debugging-prints]
 ---

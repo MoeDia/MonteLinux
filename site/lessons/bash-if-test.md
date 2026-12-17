@@ -2,7 +2,7 @@
 id: bash-if-test
 title: If the test says yes
 part: programming
-order: 270
+order: 570
 minutes: 14
 needs: [bash-exit-codes]
 ---

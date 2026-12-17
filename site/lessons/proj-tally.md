@@ -2,7 +2,7 @@
 id: proj-tally
 title: Project: counting votes
 part: programming
-order: 50
+order: 210
 minutes: 15
 needs: [dictionaries]
 ---

@@ -2,7 +2,7 @@
 id: htmx-first
 title: htmx swaps a part
 part: programming
-order: 490
+order: 1080
 minutes: 25
 needs: [js-fetch]
 ---

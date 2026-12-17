@@ -2,7 +2,7 @@
 id: proj-diary
 title: Project: a diary on a branch
 part: programming
-order: 310
+order: 760
 minutes: 25
 needs: [nvim-moves]
 ---

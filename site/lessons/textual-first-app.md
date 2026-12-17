@@ -2,7 +2,7 @@
 id: textual-first-app
 title: A first Textual app
 part: programming
-order: 550
+order: 1130
 minutes: 15
 needs: [web-publish]
 ---

@@ -2,7 +2,7 @@
 id: proj-authors
 title: Project: the authors, live
 part: programming
-order: 520
+order: 1100
 minutes: 25
 needs: [htmx-fastapi, proj-shelfpage]
 ---

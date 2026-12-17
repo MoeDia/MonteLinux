@@ -2,7 +2,7 @@
 id: c-config-header
 title: Settings in a header: config.h
 part: programming
-order: 710
+order: 1300
 minutes: 25
 needs: [c-make]
 ---

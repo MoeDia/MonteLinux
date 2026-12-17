@@ -2,7 +2,7 @@
 id: http-basics
 title: HTTP, how a browser and a server talk
 part: programming
-order: 380
+order: 960
 minutes: 14
 needs: [json-and-csv]
 ---

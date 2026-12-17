@@ -2,7 +2,7 @@
 id: c-make
 title: make: build only what changed
 part: programming
-order: 690
+order: 1270
 minutes: 25
 needs: [c-compile-link]
 ---

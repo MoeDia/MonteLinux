@@ -2,7 +2,7 @@
 id: try-except
 title: Try one step, and catch its failure
 part: programming
-order: 200
+order: 390
 minutes: 12
 needs: [errors-exceptions]
 ---

@@ -2,7 +2,7 @@
 id: errors-exceptions
 title: A failure has a name
 part: programming
-order: 150
+order: 350
 minutes: 12
 needs: [paths-in-code, function-arguments]
 ---

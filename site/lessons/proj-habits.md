@@ -2,7 +2,7 @@
 id: proj-habits
 title: The habit tracker and its .gitignore
 part: programming
-order: 690
+order: 1410
 minutes: 25
 needs: [proj-site]
 ---

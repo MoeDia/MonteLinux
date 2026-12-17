@@ -2,7 +2,7 @@
 id: nvim-his-config
 title: Your editor's config, line by line
 part: programming
-order: 270
+order: 740
 minutes: 20
 needs: [nvim-never-stuck]
 ---

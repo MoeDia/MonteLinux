@@ -2,7 +2,7 @@
 id: sql-psycopg
 title: "psycopg 3: PostgreSQL from Python, safely"
 part: programming
-order: 480
+order: 930
 minutes: 25
 needs: [sql-backups]
 ---

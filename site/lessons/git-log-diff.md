@@ -2,7 +2,7 @@
 id: git-log-diff
 title: Reading what changed
 part: programming
-order: 340
+order: 50
 minutes: 15
 needs: [git-commit]
 ---

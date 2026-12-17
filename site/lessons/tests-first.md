@@ -2,7 +2,7 @@
 id: tests-first
 title: A test before the code
 part: programming
-order: 260
+order: 480
 minutes: 15
 needs: [git-remote]
 ---

@@ -2,7 +2,7 @@
 id: data-structures
 title: Sets and tuples
 part: programming
-order: 110
+order: 290
 minutes: 13
 needs: [dictionaries, scope]
 ---

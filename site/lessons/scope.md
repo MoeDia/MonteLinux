@@ -2,7 +2,7 @@
 id: scope
 title: A name lives in a place
 part: programming
-order: 90
+order: 270
 minutes: 12
 needs: [return-values]
 ---

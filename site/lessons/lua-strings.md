@@ -2,7 +2,7 @@
 id: lua-strings
 title: Lua strings and string.format
 part: programming
-order: 140
+order: 650
 minutes: 20
 needs: [lua-values-nil]
 ---

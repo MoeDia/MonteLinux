@@ -2,7 +2,7 @@
 id: c-gdb
 title: gdb: stop a program and look inside
 part: programming
-order: 700
+order: 1280
 minutes: 25
 needs: [c-make]
 ---

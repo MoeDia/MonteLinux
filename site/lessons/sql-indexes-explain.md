@@ -2,7 +2,7 @@
 id: sql-indexes-explain
 title: An index, and EXPLAIN showing the plan
 part: programming
-order: 450
+order: 900
 minutes: 25
 needs: [sql-group-by]
 ---

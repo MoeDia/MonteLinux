@@ -2,7 +2,7 @@
 id: proj-growlog
 title: Project: a log that grows
 part: programming
-order: 720
+order: 1290
 minutes: 25
 needs: [c-gdb]
 ---

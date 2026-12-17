@@ -2,7 +2,7 @@
 id: nvim-never-stuck
 title: Never stuck in the editor
 part: programming
-order: 250
+order: 80
 minutes: 15
 needs: [git-remote]
 ---

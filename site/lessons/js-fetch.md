@@ -2,7 +2,7 @@
 id: js-fetch
 title: Fetch reads your books
 part: programming
-order: 480
+order: 1070
 minutes: 25
 needs: [js-first-module, json-and-csv]
 ---

@@ -125,10 +125,12 @@
     }
 
     // ---- start ---------------------------------------------------------------------------------
+    // the database's tags read as words: "mateIn1" -> "mate in 1"
+    const words = t => t.replace(/([a-z])([A-Z0-9])/g, "$1 $2").toLowerCase();
     const ol = document.createElement("ol");
     puzzles.slice(0, 200).forEach((pz, i) => {
         const li = document.createElement("li"), a = document.createElement("a");
-        a.href = "#"; a.textContent = `${i + 1}. ${pz.themes.slice(0, 2).join(", ")} · ${pz.rating}`;
+        a.href = "#"; a.textContent = `${i + 1}. ${pz.themes.slice(0, 2).map(words).join(", ")} · ${pz.rating}`;
         a.addEventListener("click", e => { e.preventDefault(); puzzle(i); });
         li.append(a); ol.append(li);
     });

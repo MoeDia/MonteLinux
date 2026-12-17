@@ -2,7 +2,7 @@
 id: bash-exit-codes
 title: Every command answers with a number
 part: programming
-order: 260
+order: 560
 minutes: 14
 needs: [bash-variables-quotes]
 ---

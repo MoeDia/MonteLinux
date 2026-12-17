@@ -2,7 +2,7 @@
 id: first-print
 title: The first thing the machine says for you
 part: programming
-order: 10
+order: 90
 minutes: 14
 needs: [terminal-first-steps, nvim-never-stuck]
 ---

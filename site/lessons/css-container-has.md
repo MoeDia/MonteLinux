@@ -2,7 +2,7 @@
 id: css-container-has
 title: Parts that fit where they are
 part: programming
-order: 460
+order: 1050
 minutes: 25
 needs: [css-fluid-type]
 ---

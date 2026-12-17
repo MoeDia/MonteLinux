@@ -2,7 +2,7 @@
 id: proj-bughunt
 title: Project: the trip that is too slow
 part: programming
-order: 240
+order: 40
 minutes: 25
 needs: [git-commit]
 ---

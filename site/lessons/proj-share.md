@@ -2,7 +2,7 @@
 id: proj-share
 title: Project: sharing a bill
 part: programming
-order: 40
+order: 150
 minutes: 15
 needs: [if-else, input]
 ---

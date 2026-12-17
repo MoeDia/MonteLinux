@@ -2,7 +2,7 @@
 id: css-first-rules
 title: A first stylesheet
 part: programming
-order: 420
+order: 1000
 minutes: 25
 needs: [html-links-images]
 ---

@@ -2,7 +2,7 @@
 id: rust-errors
 title: Result and Option, errors as values
 part: programming
-order: 610
+order: 1350
 minutes: 20
 needs: [rust-ownership]
 ---

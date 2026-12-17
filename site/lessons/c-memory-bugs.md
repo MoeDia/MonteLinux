@@ -2,7 +2,7 @@
 id: c-memory-bugs
 title: Memory bugs: ASan and valgrind catch them
 part: programming
-order: 670
+order: 1250
 minutes: 25
 needs: [c-malloc-free]
 ---

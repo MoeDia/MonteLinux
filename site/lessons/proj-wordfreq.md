@@ -2,7 +2,7 @@
 id: proj-wordfreq
 title: Project: the word counter
 part: programming
-order: 230
+order: 700
 minutes: 20
 needs: [lua-modules-require]
 ---

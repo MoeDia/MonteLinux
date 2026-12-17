@@ -2,7 +2,7 @@
 id: bash-small-script
 title: A small script that finds things
 part: programming
-order: 310
+order: 620
 minutes: 14
 needs: [bash-functions-args, fzf-fd-ripgrep]
 ---

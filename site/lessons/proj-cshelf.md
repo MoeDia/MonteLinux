@@ -2,7 +2,7 @@
 id: proj-cshelf
 title: Project: the shelf in C
 part: programming
-order: 650
+order: 1220
 minutes: 25
 needs: [c-structs]
 ---

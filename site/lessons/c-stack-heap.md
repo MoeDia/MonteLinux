@@ -2,7 +2,7 @@
 id: c-stack-heap
 title: Stack and heap: where values live, how long
 part: programming
-order: 650
+order: 1230
 minutes: 25
 needs: [c-structs]
 ---

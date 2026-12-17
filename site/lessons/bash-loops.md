@@ -2,7 +2,7 @@
 id: bash-loops
 title: Do it for each one
 part: programming
-order: 280
+order: 580
 minutes: 14
 needs: [bash-if-test]
 ---

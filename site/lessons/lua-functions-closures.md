@@ -2,7 +2,7 @@
 id: lua-functions-closures
 title: Lua functions and closures
 part: programming
-order: 520
+order: 680
 minutes: 20
 needs: [lua-tables-maps]
 ---

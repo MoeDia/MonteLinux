@@ -2,7 +2,7 @@
 id: web-speed-a11y
 title: Light and open to all, measured
 part: programming
-order: 530
+order: 1110
 minutes: 25
 needs: [htmx-fastapi]
 ---

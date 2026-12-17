@@ -2,7 +2,7 @@
 id: rust-ownership
 title: Ownership, Rust's one big idea
 part: programming
-order: 600
+order: 1340
 minutes: 19
 needs: [rust-variables]
 ---

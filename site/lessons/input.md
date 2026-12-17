@@ -2,7 +2,7 @@
 id: input
 title: Read the user's answer
 part: programming
-order: 20
+order: 130
 minutes: 13
 needs: [text]
 ---

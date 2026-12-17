@@ -2,7 +2,7 @@
 id: function-arguments
 title: Arguments give a function something to use
 part: programming
-order: 100
+order: 240
 minutes: 12
 needs: [functions]
 ---

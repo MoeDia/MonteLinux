@@ -2,7 +2,7 @@
 id: proj-dues
 title: Project: a tool that guards its key
 part: programming
-order: 350
+order: 530
 minutes: 25
 needs: [security-basics-2]
 ---

@@ -2,7 +2,7 @@
 id: reading-docs
 title: Reading documentation without fear
 part: programming
-order: 360
+order: 540
 minutes: 15
 needs: [security-basics-2]
 ---

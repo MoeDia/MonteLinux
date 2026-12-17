@@ -2,7 +2,7 @@
 id: c-pointers
 title: Pointers: a value that is an address
 part: programming
-order: 630
+order: 1200
 minutes: 25
 needs: [c-strings]
 ---

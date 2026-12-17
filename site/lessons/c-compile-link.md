@@ -2,7 +2,7 @@
 id: c-compile-link
 title: Preprocess, compile, link: one program
 part: programming
-order: 680
+order: 1260
 minutes: 25
 needs: [c-memory-bugs]
 ---

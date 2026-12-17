@@ -2,7 +2,7 @@
 id: comparisons
 title: True and False
 part: programming
-order: 40
+order: 160
 minutes: 13
 needs: [if-else]
 ---

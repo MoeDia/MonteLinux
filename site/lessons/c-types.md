@@ -2,7 +2,7 @@
 id: c-types
 title: Types: how many bytes, and what they mean
 part: programming
-order: 600
+order: 1170
 minutes: 25
 needs: [c-first-program]
 ---

@@ -2,7 +2,7 @@
 id: proj-lending
 title: Project: who has my book
 part: programming
-order: 420
+order: 870
 minutes: 25
 needs: [sql-keys]
 ---

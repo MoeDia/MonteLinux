@@ -2,7 +2,7 @@
 id: bash-variables-quotes
 title: Names for values, quotes that keep them whole
 part: programming
-order: 250
+order: 550
 minutes: 14
 needs: [bash-first-script]
 ---

@@ -2,7 +2,7 @@
 id: htmx-fastapi
 title: Your server answers htmx
 part: programming
-order: 500
+order: 1090
 minutes: 30
 needs: [htmx-first, sql-bookshelf]
 ---

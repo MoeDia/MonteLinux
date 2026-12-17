@@ -2,7 +2,7 @@
 id: bash-pipes-redirects
 title: Pass the answer along
 part: programming
-order: 290
+order: 590
 minutes: 14
 needs: [bash-loops, copy-move-remove]
 ---

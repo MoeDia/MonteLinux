@@ -2,7 +2,7 @@
 id: lua-nvim-autocmds-commands
 title: Lua in Neovim: autocommands and commands
 part: programming
-order: 570
+order: 800
 minutes: 20
 needs: [lua-nvim-options-keymaps]
 ---

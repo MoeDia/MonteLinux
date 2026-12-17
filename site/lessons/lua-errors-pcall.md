@@ -2,7 +2,7 @@
 id: lua-errors-pcall
 title: Lua errors and pcall
 part: programming
-order: 540
+order: 710
 minutes: 20
 needs: [lua-modules-require]
 ---

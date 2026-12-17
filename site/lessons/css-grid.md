@@ -2,7 +2,7 @@
 id: css-grid
 title: The whole page on a grid
 part: programming
-order: 440
+order: 1020
 minutes: 25
 needs: [css-flexbox]
 ---

@@ -2,7 +2,7 @@
 id: sql-group-by
 title: count, sum and avg; GROUP BY and HAVING
 part: programming
-order: 440
+order: 890
 minutes: 25
 needs: [sql-joins]
 ---

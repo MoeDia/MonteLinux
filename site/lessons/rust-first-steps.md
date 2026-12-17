@@ -2,7 +2,7 @@
 id: rust-first-steps
 title: Rust, from the first print
 part: programming
-order: 560
+order: 1320
 minutes: 18
 needs: [c-first-program]
 ---

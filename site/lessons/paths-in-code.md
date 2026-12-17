@@ -2,7 +2,7 @@
 id: paths-in-code
 title: Paths, now inside a program
 part: programming
-order: 150
+order: 340
 minutes: 12
 needs: [files-writing]
 ---

@@ -2,7 +2,7 @@
 id: security-basics-1
 title: Secrets stay out of the code
 part: programming
-order: 320
+order: 510
 minutes: 15
 needs: [deployment-basics]
 ---

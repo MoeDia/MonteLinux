@@ -2,7 +2,7 @@
 id: sql-order-limit
 title: ORDER BY sorts, LIMIT keeps the first few
 part: programming
-order: 390
+order: 840
 minutes: 20
 needs: [sql-where]
 ---

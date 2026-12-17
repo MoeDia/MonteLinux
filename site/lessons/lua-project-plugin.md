@@ -2,7 +2,7 @@
 id: lua-project-plugin
 title: A small Neovim plugin of your own
 part: programming
-order: 580
+order: 810
 minutes: 25
 needs: [lua-nvim-autocmds-commands, lua-modules-require, lua-errors-pcall]
 ---

@@ -2,7 +2,7 @@
 id: js-first-module
 title: Your first module, one click
 part: programming
-order: 470
+order: 1060
 minutes: 25
 needs: [css-first-rules, http-basics]
 ---

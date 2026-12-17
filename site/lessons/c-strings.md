@@ -2,7 +2,7 @@
 id: c-strings
 title: Strings: bytes that end in a zero
 part: programming
-order: 620
+order: 1190
 minutes: 25
 needs: [c-arrays]
 ---

@@ -2,7 +2,7 @@
 id: reading-tracebacks
 title: An error is read from its last line
 part: programming
-order: 70
+order: 250
 minutes: 12
 needs: [function-arguments]
 ---

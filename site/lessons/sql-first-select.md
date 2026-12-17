@@ -2,7 +2,7 @@
 id: sql-first-select
 title: A table, and the question you ask it
 part: programming
-order: 370
+order: 820
 minutes: 25
 needs: [reading-docs]
 ---

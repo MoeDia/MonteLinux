@@ -2,7 +2,7 @@
 id: c-structs
 title: Structs: your own types, fields side by side
 part: programming
-order: 640
+order: 1210
 minutes: 25
 needs: [c-pointers]
 ---

@@ -2,7 +2,7 @@
 id: nvim-use-cases
 title: Editing real files
 part: programming
-order: 300
+order: 770
 minutes: 20
 needs: [nvim-moves, first-print]
 ---

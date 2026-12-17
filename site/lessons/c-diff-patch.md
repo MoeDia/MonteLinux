@@ -2,7 +2,7 @@
 id: c-diff-patch
 title: A change kept as a file: diff and patch
 part: programming
-order: 720
+order: 1310
 minutes: 25
 needs: [c-config-header, git-log-diff]
 ---

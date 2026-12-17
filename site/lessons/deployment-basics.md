@@ -2,7 +2,7 @@
 id: deployment-basics
 title: A program that runs from anywhere
 part: programming
-order: 180
+order: 500
 minutes: 18
 needs: [tests-pytest, paths-in-code]
 ---

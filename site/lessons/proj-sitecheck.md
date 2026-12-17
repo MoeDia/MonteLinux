@@ -2,7 +2,7 @@
 id: proj-sitecheck
 title: Project: the site check in a window
 part: programming
-order: 580
+order: 1150
 minutes: 25
 needs: [textual-widgets, web-publish]
 ---

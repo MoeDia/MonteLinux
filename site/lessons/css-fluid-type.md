@@ -2,7 +2,7 @@
 id: css-fluid-type
 title: Type that grows, rules that nest
 part: programming
-order: 450
+order: 1040
 minutes: 25
 needs: [css-grid]
 ---

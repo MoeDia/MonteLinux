@@ -2,7 +2,7 @@
 id: sql-backups
 title: pg_dump keeps a copy, psql puts it back
 part: programming
-order: 470
+order: 920
 minutes: 25
 needs: [sql-transactions]
 ---

@@ -2,7 +2,7 @@
 id: proj-dupefind
 title: The duplicate finder and its benchmark
 part: programming
-order: 710
+order: 1430
 minutes: 25
 needs: [proj-snake]
 ---

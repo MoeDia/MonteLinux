@@ -2,7 +2,7 @@
 id: debugging-tools
 title: The debugger is a door into the program
 part: programming
-order: 220
+order: 460
 minutes: 15
 needs: [debugging-bisect]
 ---

@@ -2,7 +2,7 @@
 id: bash-first-script
 title: The terminal's orders in a file
 part: programming
-order: 240
+order: 10
 minutes: 13
 needs: [terminal-first-steps]
 ---

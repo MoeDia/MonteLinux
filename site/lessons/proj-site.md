@@ -2,7 +2,7 @@
 id: proj-site
 title: The site project and its licence
 part: programming
-order: 680
+order: 1400
 minutes: 25
 needs: [proj-bookshelf]
 ---

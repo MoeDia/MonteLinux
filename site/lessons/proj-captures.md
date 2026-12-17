@@ -2,7 +2,7 @@
 id: proj-captures
 title: The captures project, told in commits
 part: programming
-order: 640
+order: 1380
 minutes: 25
 needs: [rust-small-tool]
 ---

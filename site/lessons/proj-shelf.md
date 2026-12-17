@@ -2,7 +2,7 @@
 id: proj-shelf
 title: Project: the bookshelf by decade
 part: programming
-order: 180
+order: 370
 minutes: 25
 needs: [cli-arguments]
 ---

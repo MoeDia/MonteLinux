@@ -2,7 +2,7 @@
 id: html-first-page
 title: A first page, by hand
 part: programming
-order: 390
+order: 970
 minutes: 20
 needs: [nvim-moves]
 ---

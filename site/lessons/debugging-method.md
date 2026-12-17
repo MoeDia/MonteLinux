@@ -2,7 +2,7 @@
 id: debugging-method
 title: A bug is found by method
 part: programming
-order: 190
+order: 410
 minutes: 15
 needs: [small-project]
 ---

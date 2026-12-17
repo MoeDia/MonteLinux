@@ -2,7 +2,7 @@
 id: least-privilege
 title: Only the access the job needs
 part: programming
-order: 510
+order: 630
 minutes: 15
 needs: [security-basics-2]
 ---

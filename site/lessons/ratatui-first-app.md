@@ -2,7 +2,7 @@
 id: ratatui-first-app
 title: A first ratatui app
 part: programming
-order: 660
+order: 1440
 minutes: 15
 needs: [rust-small-tool]
 ---

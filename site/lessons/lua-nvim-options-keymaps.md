@@ -2,7 +2,7 @@
 id: lua-nvim-options-keymaps
 title: Lua in Neovim: options and keymaps
 part: programming
-order: 560
+order: 790
 minutes: 20
 needs: [lua-iterators-metatables, nvim-daily-keys]
 ---

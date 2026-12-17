@@ -2,7 +2,7 @@
 id: sql-where
 title: WHERE keeps the rows that match
 part: programming
-order: 380
+order: 830
 minutes: 20
 needs: [sql-first-select]
 ---

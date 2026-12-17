@@ -2,7 +2,7 @@
 id: c-first-program
 title: A first C program
 part: programming
-order: 590
+order: 1160
 minutes: 25
 needs: [bash-exit-codes]
 ---

@@ -2,7 +2,7 @@
 id: textual-widgets
 title: Textual widgets in the desktop's colours
 part: programming
-order: 570
+order: 1140
 minutes: 15
 needs: [textual-first-app]
 ---

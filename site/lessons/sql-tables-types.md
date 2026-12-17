@@ -2,7 +2,7 @@
 id: sql-tables-types
 title: Tables with types; rows that change
 part: programming
-order: 400
+order: 850
 minutes: 20
 needs: [sql-order-limit]
 ---

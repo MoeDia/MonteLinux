@@ -2,7 +2,7 @@
 id: security-basics-2
 title: Keys need permissions
 part: programming
-order: 340
+order: 520
 minutes: 15
 needs: [security-basics-1]
 ---

@@ -2,7 +2,7 @@
 id: git-branches
 title: A branch as a safe experiment
 part: programming
-order: 350
+order: 60
 minutes: 15
 needs: [git-log-diff]
 ---

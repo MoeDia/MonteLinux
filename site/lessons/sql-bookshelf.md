@@ -2,7 +2,7 @@
 id: sql-bookshelf
 title: "The bookshelf: your books, your schema"
 part: programming
-order: 490
+order: 940
 minutes: 25
 needs: [sql-psycopg]
 ---

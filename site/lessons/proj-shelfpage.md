@@ -2,7 +2,7 @@
 id: proj-shelfpage
 title: Project: a shelf page by hand
 part: programming
-order: 510
+order: 1030
 minutes: 25
 needs: [css-grid]
 ---

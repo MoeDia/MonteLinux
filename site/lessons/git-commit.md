@@ -2,7 +2,7 @@
 id: git-commit
 title: A commit, one idea
 part: programming
-order: 330
+order: 30
 minutes: 15
 needs: [git-why]
 ---

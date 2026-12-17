@@ -2,7 +2,7 @@
 id: rust-variables
 title: Variables and types in Rust
 part: programming
-order: 590
+order: 1330
 minutes: 18
 needs: [rust-first-steps]
 ---

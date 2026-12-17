@@ -2,7 +2,7 @@
 id: big-o
 title: How work grows with the input
 part: programming
-order: 170
+order: 380
 minutes: 15
 needs: [data-structures]
 ---

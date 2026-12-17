@@ -2,7 +2,7 @@
 id: loops-2
 title: Step through what happened
 part: programming
-order: 70
+order: 190
 minutes: 13
 needs: [loops]
 ---

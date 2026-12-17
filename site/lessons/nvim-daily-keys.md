@@ -2,7 +2,7 @@
 id: nvim-daily-keys
 title: The daily keys, Space and a letter
 part: programming
-order: 330
+order: 780
 minutes: 20
 needs: [nvim-use-cases]
 ---

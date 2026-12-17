@@ -2,7 +2,7 @@
 id: text
 title: Text is a value too
 part: programming
-order: 30
+order: 120
 minutes: 13
 needs: [numbers]
 ---

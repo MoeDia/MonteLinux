@@ -2,7 +2,7 @@
 id: sql-transactions
 title: "BEGIN, COMMIT, ROLLBACK: all or nothing"
 part: programming
-order: 460
+order: 910
 minutes: 25
 needs: [sql-indexes-explain]
 ---

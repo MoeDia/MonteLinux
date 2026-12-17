@@ -2,7 +2,7 @@
 id: sql-keys
 title: Keys and the rules a table keeps
 part: programming
-order: 410
+order: 860
 minutes: 25
 needs: [sql-tables-types]
 ---

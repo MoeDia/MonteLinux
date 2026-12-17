@@ -2,7 +2,7 @@
 id: git-why
 title: Why history is kept
 part: programming
-order: 320
+order: 20
 minutes: 15
 needs: [bash-first-script]
 ---

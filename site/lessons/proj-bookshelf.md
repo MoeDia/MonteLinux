@@ -2,7 +2,7 @@
 id: proj-bookshelf
 title: The bookshelf project and its README
 part: programming
-order: 670
+order: 1390
 minutes: 25
 needs: [proj-captures]
 ---

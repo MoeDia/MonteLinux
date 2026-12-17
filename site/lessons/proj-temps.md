@@ -2,7 +2,7 @@
 id: proj-temps
 title: Project: the weather table
 part: programming
-order: 100
+order: 280
 minutes: 20
 needs: [scope]
 ---

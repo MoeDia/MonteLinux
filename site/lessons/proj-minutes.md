@@ -2,7 +2,7 @@
 id: proj-minutes
 title: "Project: minutes by author"
 part: programming
-order: 500
+order: 950
 minutes: 25
 needs: [sql-bookshelf]
 ---

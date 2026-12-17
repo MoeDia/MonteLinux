@@ -2,7 +2,7 @@
 id: loops
 title: Do it again, and again
 part: programming
-order: 60
+order: 180
 minutes: 13
 needs: [lists]
 ---

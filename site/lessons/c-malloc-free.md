@@ -2,7 +2,7 @@
 id: c-malloc-free
 title: malloc and free: ask, use, give back
 part: programming
-order: 660
+order: 1240
 minutes: 25
 needs: [c-stack-heap]
 ---

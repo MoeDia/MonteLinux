@@ -2,7 +2,7 @@
 id: debugging-review
 title: All the bug habits, together
 part: programming
-order: 230
+order: 470
 minutes: 15
 needs: [debugging-tools]
 ---

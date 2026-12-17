@@ -2,7 +2,7 @@
 id: git-remote
 title: Sharing a repository, with a key
 part: programming
-order: 360
+order: 70
 minutes: 15
 needs: [git-branches]
 ---

@@ -2,7 +2,7 @@
 id: proj-packcheck
 title: Project: the packing report
 part: programming
-order: 130
+order: 600
 minutes: 15
 needs: [bash-pipes-redirects]
 ---

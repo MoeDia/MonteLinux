@@ -2,7 +2,7 @@
 id: small-project
 title: A small tool, one piece at a time
 part: programming
-order: 210
+order: 400
 minutes: 15
 needs: [try-except]
 ---

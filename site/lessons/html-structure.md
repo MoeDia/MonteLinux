@@ -2,7 +2,7 @@
 id: html-structure
 title: The parts of a page
 part: programming
-order: 400
+order: 980
 minutes: 20
 needs: [html-first-page]
 ---

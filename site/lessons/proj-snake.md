@@ -2,7 +2,7 @@
 id: proj-snake
 title: The snake game and make test
 part: programming
-order: 700
+order: 1420
 minutes: 25
 needs: [proj-habits]
 ---

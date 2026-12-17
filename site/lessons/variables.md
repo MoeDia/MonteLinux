@@ -2,7 +2,7 @@
 id: variables
 title: A name for a value
 part: programming
-order: 10
+order: 100
 minutes: 14
 needs: [first-print]
 ---

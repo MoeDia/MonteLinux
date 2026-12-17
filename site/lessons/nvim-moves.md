@@ -2,7 +2,7 @@
 id: nvim-moves
 title: The editor's moves
 part: programming
-order: 290
+order: 750
 minutes: 20
 needs: [nvim-his-config]
 ---

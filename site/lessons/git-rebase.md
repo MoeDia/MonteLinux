@@ -2,7 +2,7 @@
 id: git-rebase
 title: Replaying a branch on newer work
 part: programming
-order: 370
+order: 730
 minutes: 15
 needs: [git-branches, git-remote]
 ---

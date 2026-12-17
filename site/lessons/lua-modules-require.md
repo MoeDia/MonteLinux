@@ -2,7 +2,7 @@
 id: lua-modules-require
 title: Lua modules and require
 part: programming
-order: 530
+order: 690
 minutes: 20
 needs: [lua-functions-closures]
 ---

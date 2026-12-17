@@ -2,7 +2,7 @@
 id: debugging-prints
 title: Make the program say what it does
 part: programming
-order: 200
+order: 440
 minutes: 15
 needs: [debugging-method]
 ---

@@ -144,20 +144,23 @@ def read_lesson(path: Path) -> dict:
 
 
 def sequence(lessons: dict) -> list:
-    """Order inside each part by `needs` (prerequisites first), then `order`, then id."""
-    ordered = []
+    """Order inside each part by `order`, each lesson preceded by whatever it needs (recursively)."""
+    ordered, placed = [], set()
+
+    def visit(lesson, path):
+        if lesson["id"] in placed:
+            return
+        if lesson["id"] in path:
+            raise LessonError("circular needs: " + " -> ".join(path + [lesson["id"]]))
+        for n in sorted((lessons[n] for n in lesson["needs"] if n in lessons and lessons[n]["part"] == lesson["part"]),
+                        key=lambda l: (l["order"], l["id"])):
+            visit(n, path + [lesson["id"]])
+        placed.add(lesson["id"])
+        ordered.append(lesson)
+
     for part, _ in PARTS:
-        pending = sorted((l for l in lessons.values() if l["part"] == part), key=lambda l: (l["order"], l["id"]))
-        placed = {l["id"] for l in ordered}
-        while pending:
-            for l in pending:
-                if all(n in placed or n not in lessons or lessons[n]["part"] != part for n in l["needs"]):
-                    ordered.append(l)
-                    placed.add(l["id"])
-                    pending.remove(l)
-                    break
-            else:
-                raise LessonError("circular needs among: " + ", ".join(l["id"] for l in pending))
+        for lesson in sorted((l for l in lessons.values() if l["part"] == part), key=lambda l: (l["order"], l["id"])):
+            visit(lesson, [])
     return ordered
 
 

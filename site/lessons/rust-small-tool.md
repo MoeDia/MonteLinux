@@ -2,7 +2,7 @@
 id: rust-small-tool
 title: A small tool in Rust
 part: programming
-order: 630
+order: 1370
 minutes: 25
 needs: [rust-errors]
 ---

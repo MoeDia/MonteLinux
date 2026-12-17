@@ -2,7 +2,7 @@
 id: tests-pytest
 title: pytest runs your tests for you
 part: programming
-order: 280
+order: 490
 minutes: 15
 needs: [tests-first]
 ---

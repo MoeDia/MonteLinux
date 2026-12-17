@@ -2,7 +2,7 @@
 id: functions
 title: A function names a piece of work
 part: programming
-order: 90
+order: 230
 minutes: 12
 needs: [loops]
 ---
