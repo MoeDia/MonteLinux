@@ -1,0 +1,12 @@
+#!/bin/sh
+# Session start (Sway exec_always): background services, each started once.
+set -eu
+once() { pgrep -x "$1" >/dev/null || "$@" & }
+once pipewire
+once fnott
+once avizo-service
+once mpd
+pgrep -f "wl-paste --watch cliphist" >/dev/null || wl-paste --watch cliphist store &
+pgrep -x udiskie >/dev/null || udiskie --tray=never --notify &
+[ -d "${XDG_CACHE_HOME:-$HOME/.cache}/monte/levels" ] || monte-render-levels &
+monte-wallpaper restore &

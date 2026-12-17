@@ -1,0 +1,10 @@
+#!/bin/sh
+# Power menu: lock, sleep, restart, power off.
+set -eu
+choice=$(printf 'lock\nsleep\nrestart\npower off\n' | rofi -dmenu -theme ~/.config/rofi/power.rasi) || exit 0
+case $choice in
+    lock) exec monte-lock ;;
+    sleep) monte-lights off; exec sudo -n zzz ;;
+    restart) exec sudo -n reboot ;;
+    "power off") exec sudo -n poweroff ;;
+esac

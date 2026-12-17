@@ -140,6 +140,9 @@ lesson text, and nothing FK-specific stays in it.
   - Super+Escape locks.
   - Super+Shift+E opens a rofi power menu.
 - **Sound:** Super+- / Super+= change the volume, Super+0 mutes, and Super+[ ] \ control music.
+- **Brightness (my default, 17 Dec 2026):** Super+Shift+- / Super+Shift+=. They replace Sway's scratchpad key.
+- **Bluetooth pop-up:** Super+Shift+B.
+- **Wallpapers and learning:** opened from the launcher ("wallpapers", "learn"); no key of their own.
 
 ## Look
 - **Dark only.** All colours come from Sanzo Wada's *A Dictionary of Color Combinations* (combinations 46 and 190):
@@ -251,6 +254,10 @@ These are technical defaults I chose; the owner may override any of them.
 - **Sleep:** Void's own `zzz` (part of runit-void), from the power menu. Lights and cooler go off first.
 - **Programming tools:** installed from the start, so every lesson works offline: gcc, make, gdb, valgrind, Rust, Python with uv, PostgreSQL client and server (service off until a lesson starts it), Lua 5.4, tldr.
 - **Superseded wording:** where earlier lines say wob, Inter or IBM Plex Mono, the later decisions win: avizo; IBM Plex Sans for the interface; Fira Mono for the terminal; IBM Plex Mono for the bar.
+
+## Build notes (17 Dec 2026)
+- **Bar level lines:** volume and brightness are drawn as pre-rendered pictures in 5 % steps, using Waybar's `image` module, the same method as the level pop-up. Exact pixels, no visual change from the design.
+- **Brightness:** ddcutil from user space, not the ddcci-dkms kernel module, so kernel updates can never break it.
 
 ## Done for v1 (checklist, all must pass)
 - **Install:** the ISO installs cleanly in the Mac VM and asks only for name, password and disk.

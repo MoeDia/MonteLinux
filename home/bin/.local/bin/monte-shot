@@ -1,0 +1,11 @@
+#!/bin/sh
+# Screenshots: region (then annotate in satty) or the whole screen.
+# Saved to ~/Pictures/Screenshots and copied to the clipboard.
+set -eu
+dir=$(xdg-user-dir PICTURES)/Screenshots; mkdir -p "$dir"
+file=$dir/$(date +%Y-%m-%d_%H-%M-%S).png
+case ${1:?region|screen} in
+    region) geo=$(slurp) || exit 0
+            grim -g "$geo" - | satty --filename - --output-filename "$file" --copy-command wl-copy --early-exit ;;
+    screen) grim "$file" && wl-copy < "$file" ;;
+esac

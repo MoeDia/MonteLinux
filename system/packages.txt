@@ -49,6 +49,7 @@ xdg-desktop-portal-wlr
 xdg-user-dirs
 udiskie
 stow
+jq
 playerctl
 mpc
 tesseract-ocr

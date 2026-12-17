@@ -1,0 +1,11 @@
+#!/bin/sh
+# Lock with gtklock; the monitor (and with it the lights) goes off 5 s after locking,
+# wakes on a key, and goes off again after 5 s left alone. Nothing else is idle-driven.
+set -eu
+pgrep -x gtklock >/dev/null && exit 0
+swayidle -w timeout 5 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' &
+idle=$!
+gtklock -d -s "${XDG_CONFIG_HOME:-$HOME/.config}/gtklock/style.css" || true
+while pgrep -x gtklock >/dev/null; do sleep 1; done
+kill "$idle" 2>/dev/null || true
+swaymsg "output * power on" >/dev/null

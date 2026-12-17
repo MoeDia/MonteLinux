@@ -1,0 +1,13 @@
+#!/bin/sh
+# Waybar: the keyboard layout as "EN ع", the active one in ink, the other faint.
+# Follows Sway's input events, so a switch shows at once.
+set -eu
+show() {
+    case $(swaymsg -t get_inputs -r | jq -r '[.[]|select(.type=="keyboard")][0].xkb_active_layout_index') in
+        1) en='#6d6450'; ar='#ebd3a2' ;;
+        *) en='#ebd3a2'; ar='#6d6450' ;;
+    esac
+    printf '{"text":"<span foreground=\\"%s\\">EN</span> <span font_family=\\"IBM Plex Sans Arabic\\" foreground=\\"%s\\">ع</span>"}\n' "$en" "$ar"
+}
+show
+swaymsg -t subscribe -m '["input"]' | while read -r _; do show; done

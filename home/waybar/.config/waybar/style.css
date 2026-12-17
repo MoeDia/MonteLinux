@@ -1,0 +1,71 @@
+/* MonteLinux · Waybar. docs/design/README.md §6.1–6.2.
+   Rhythm: 24 px from each end to the first and last ink, 24 between groups, 8 inside a group. */
+@define-color ground  #111314;
+@define-color line    #36342c;
+@define-color strong  #524d3f;
+@define-color ink     #ebd3a2;
+@define-color muted   #aa9977;
+@define-color faint   #6d6450;
+@define-color accent  #f37420;
+
+* {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: rgba(17, 19, 20, 0.98);
+    border: 1px solid @strong;
+    border-radius: 16.5px;
+    color: @ink;
+}
+
+/* each group: 24 px apart; the outermost 24 px from the frame */
+#custom-media, #custom-volume, #clock, #custom-recording,
+#clock.date, #custom-brightness, #custom-layout {
+    padding: 0;
+    margin: 0 0 0 24px;
+    color: @ink;
+}
+.modules-left > widget:first-child > * { margin-left: 24px; }
+#clock.date { margin: 0 24px 0 0; }
+#custom-brightness { margin: 0; }
+#image.volume { margin: 0 0 0 8px; }
+#image.brightness { margin: 0 24px 0 8px; }
+#custom-layout { margin: 0 24px 0 0; }
+
+/* workspaces: a 20 x 7 orange capsule for here, 7 px dots for the rest, 11 px apart */
+#workspaces { margin: 0; padding: 0; }
+#workspaces button {
+    padding: 0;
+    margin: 0 5.5px;
+    min-width: 7px;
+    min-height: 7px;
+    border-radius: 3.5px;
+    background: @faint;
+    color: transparent;
+    font-size: 0;
+}
+#workspaces button.persistent { background: @faint; }
+#workspaces button:not(.persistent):not(.empty) { background: @ink; }
+#workspaces button.visible { background: @ink; }
+#workspaces button.focused {
+    min-width: 20px;
+    background: @accent;
+}
+#workspaces button.urgent {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px @accent;
+}
+#workspaces button:hover { box-shadow: none; background: @ink; }
+#workspaces button.focused:hover { background: @accent; }
+
+#custom-recording { color: #f58e84; }
+tooltip { background: @ground; border: 1px solid @strong; border-radius: 0; }
+tooltip label { color: @ink; font-family: "IBM Plex Mono"; }
