@@ -1,7 +1,7 @@
 /* rofi: shared look for every pop-up. Square, 1 px frame, 98 % opaque. */
 * {
     ground: #252525fa;  line: #333333;  strong: #4a4a4a;
-    ink: #cccccc;  muted: #8f8f8f;  faint: #727272;  accent: #62b086;
+    ink: #cccccc;  muted: #8f8f8f;  faint: #727272;  accent: #62b086;  red: #f58e84;
     font: "IBM Plex Sans 10.5";
     background-color: transparent;
     text-color: @muted;
@@ -27,5 +27,5 @@ element { padding: 0 12px; spacing: 12px; children: [ element-icon, element-text
 element-icon { size: 18px; vertical-align: 0.5; }
 element-text { vertical-align: 0.5; text-color: inherit; highlight: none; }
 element normal.normal, element alternate.normal { text-color: @muted; }
-element selected.normal { text-color: @ink; background-color: transparent; }
-element normal.urgent, element selected.urgent { text-color: @accent; }
+element selected.normal { text-color: @accent; background-color: transparent; }
+element normal.urgent, element selected.urgent { text-color: @red; }

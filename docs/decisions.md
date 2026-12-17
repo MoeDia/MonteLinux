@@ -89,8 +89,8 @@ What the system is and why, as it stands. The design's measurements are in `desi
   - ground `#252525`, text `#cccccc` (9.5 : 1), muted `#8f8f8f` (4.7 : 1);
   - accent, meaning "here": Void's dark-mode green `#62b086` (5.9 : 1);
   - Void's logo green `#478061`: the GRUB frame and logo, and the PC's lights.
-- **One accent means "here":** the focused window, the active workspace, the text cursor. The one exception: Thunar's green folders.
-- **Shapes:** capsules for what is always there (bar, lock, workspaces, level pop-up); square corners for pop-ups. Pop-ups centred on the screen. No grey box behind a chosen item; its text lights up instead.
+- **One accent means "here":** the focused window, the active workspace, the text cursor, and the chosen item in any list or menu. The one exception: Thunar's green folders.
+- **Shapes:** capsules for what is always there (bar, lock, workspaces, level pop-up); square corners for pop-ups. Pop-ups centred on the screen. No grey box behind a chosen item; its text turns accent green instead (owner, 17 Dec 2026).
 - **Spacing:** an 8 px grid; the bar 4 px from the screen edges and windows. Opacity 98 % for windows, bar and pop-ups.
 - **Fonts:** IBM Plex Sans for the interface, IBM Plex Mono for the bar, Fira Mono for terminals, IBM Plex Sans Arabic for Arabic. Packaged fonts only.
 - **Icons:** each app's own icon; folders and file types from Papirus, folders green.

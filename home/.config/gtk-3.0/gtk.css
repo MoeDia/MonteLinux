@@ -5,7 +5,7 @@
 @define-color theme_fg_color #8f8f8f;
 @define-color theme_text_color #cccccc;
 @define-color theme_selected_bg_color transparent;
-@define-color theme_selected_fg_color #cccccc;
+@define-color theme_selected_fg_color #62b086;
 @define-color borders #333333;
 @define-color insensitive_fg_color #727272;
 
@@ -18,7 +18,7 @@ headerbar, toolbar { border-bottom: 1px solid #333333; min-height: 39px; padding
 placessidebar row { min-height: 32px; padding: 0 12px; color: #8f8f8f; }
 placessidebar row:selected, treeview:selected, iconview:selected, row:selected,
 flowboxchild:selected, .view:selected {
-    background-color: transparent; color: #cccccc; font-weight: 500;
+    background-color: transparent; color: #62b086; font-weight: 500;
 }
 statusbar { min-height: 32px; border-top: 1px solid #333333; color: #727272; }
 entry { background-color: #252525; border: 1px solid #4a4a4a; color: #cccccc; caret-color: #62b086; min-height: 32px; }
@@ -28,6 +28,6 @@ button:hover { border-color: #8f8f8f; }
 menu, .menu, .context-menu, popover, tooltip {
     background-color: #252525; border: 1px solid #4a4a4a; color: #cccccc;
 }
-menuitem:hover, modelbutton:hover { background-color: transparent; color: #cccccc; font-weight: 500; }
+menuitem:hover, modelbutton:hover { background-color: transparent; color: #62b086; font-weight: 500; }
 scrollbar slider { background-color: #4a4a4a; min-width: 4px; min-height: 4px; }
 scrollbar { background-color: transparent; border: none; }

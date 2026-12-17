@@ -65,7 +65,7 @@ window#waybar {
     background: transparent;
     box-shadow: inset 0 0 0 1px @accent;
 }
-#workspaces button:hover { box-shadow: none; background: @ink; }
+#workspaces button:hover { box-shadow: none; background: @accent; }
 #workspaces button.focused:hover { background: @accent; }
 
 #custom-recording { color: #f58e84; }

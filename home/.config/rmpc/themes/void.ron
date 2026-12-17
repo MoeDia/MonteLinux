@@ -13,7 +13,7 @@
     modal_backdrop: false,
     preview_label_style: (fg: "#cccccc"),
     preview_metadata_group_style: (fg: "#cccccc", modifiers: "Bold"),
-    highlighted_item_style: (fg: "#8f8f8f", modifiers: "Bold"),
+    highlighted_item_style: (fg: "#62b086", modifiers: "Bold"),
     current_item_style: (fg: "#252525", bg: "#252525", modifiers: "Bold"),
     borders_style: (fg: "#8f8f8f"),
     highlight_border_style: (fg: "#8f8f8f"),

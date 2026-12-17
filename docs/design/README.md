@@ -7,7 +7,7 @@ Screen size is 1920 × 1080 at scale 1. All values are pixels.
 ## 1. Principles
 - **Calm:** Void's charcoal ground, light grey text, one Void green.
 - **One green means "here":** the focused window, the active workspace, the text cursor. Nothing else is accent green (one exception, see Thunar).
-- **No grey highlight boxes:** the chosen item is lit (ink, weight 500); the rest stay quiet.
+- **No grey highlight boxes:** the chosen item turns accent green (weight 500); the rest stay quiet.
 - **Stock apps only:** every surface comes from a stock Void package, configured. No patches.
 - **Everything on the grid:**
   - placement on 8;
@@ -26,10 +26,10 @@ Screen size is 1920 × 1080 at scale 1. All values are pixels.
 | band | `#383838` | chess dark squares |
 | line | `#333333` | window frames (unfocused), pane rules, level-line track |
 | line-strong | `#4a4a4a` | bar frame, pop-up frames, inactive slider tracks |
-| ink | `#cccccc` | primary text, the lit item, level fill |
+| ink | `#cccccc` | primary text, level fill |
 | muted | `#8f8f8f` | secondary text, small caps, the lock quote |
 | faint | `#727272` | hints, inactive items, muted level |
-| accent (Void dark-mode green) | `#62b086` | "here" only: focused frame, active workspace, caret, critical notice frame |
+| accent (Void dark-mode green) | `#62b086` | "here" only: the chosen item in any list or menu, focused frame, active workspace, caret, critical notice frame |
 | bwhite | `#eeeeee` | terminal bright white; lesson body text and inline code on the learning site |
 
 **Terminal ANSI colours** (terminal only): red `#f58e84`, green `#62b086`, yellow `#e2b540`, blue `#97acc8`, magenta `#ca92a8`, cyan `#78cdd0`.
@@ -60,7 +60,7 @@ Screen size is 1920 × 1080 at scale 1. All values are pixels.
 | 48 | site title |
 | 56 | typing figures |
 
-**Weights:** 400, and 500 for the lit item.
+**Weights:** 400, and 500 for the chosen item.
 
 **Optical rules:**
 - Plex Sans capitals sit 1 px low in a centred line, so row text is lifted 1 px.
@@ -134,7 +134,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 ### 6.4 Launcher (rofi)
 - **Box:** 280 × 218, centred, 1 px `line-strong`, square.
 - **Field:** 40 tall (39 + a 1 px `line` rule). Placeholder "what now?"; the caret is accent.
-- **List:** padding 8 top and bottom, 12 at the sides. Rows 32; Papirus icon 18 px with a 12 gap. The chosen row is lit, with no background.
+- **List:** padding 8 top and bottom, 12 at the sides. Rows 32; Papirus icon 18 px with a 12 gap. The chosen row is accent green, with no background.
 - **Measured:** field 11/12 (odd ±1); list 16/17.
 - **Make it:** `rofi -show drun`, rasi theme: `window { width: 280px; border: 1px; border-color: #4a4a4a; border-radius: 0; background-color: rgba(37, 37, 37,98%); location: center; }`, `entry { placeholder: "what now?"; }`, `element { padding: 0 12px; spacing: 12px; }`, `element-icon { size: 18px; }`, `listview { lines: 5; padding: 8px 0; }`.
 
@@ -214,7 +214,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Make it:** a GTK3 theme CSS (our palette, 1 px borders, no shadows), `gtk-icon-theme-name=Papirus-Dark`, Papirus folder colour green (links to `folder-green`, built by `icons`).
 
 ### 6.15 GRUB
-- **Menu:** 400 × 114, centred on the screen. Rows 32, list padding 8, the chosen entry lit. Measured 19/19.
+- **Menu:** 400 × 114, centred on the screen. Rows 32, list padding 8, the chosen entry accent green. Measured 19/19.
 - **Logo:** Void Linux's official logo in Void greens (`rootfs/boot/grub/themes/void/logo.png`): 58 × 48, its box centred, 24 above the menu.
 - **Key hint:** `enter start · ↑↓ choose · 5 s`, 11 mono `faint`, its cap top 24 below the menu.
 - **Make it:** GRUB `theme.txt`: `+ boot_menu { left = 50%-200; top = 50%-57; width = 400; height = 114; item_height = 32; … }`, `+ image { file = "logo.png" … }`, `+ label` for the hint. Fonts converted with `grub-mkfont`.

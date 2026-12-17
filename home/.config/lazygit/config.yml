@@ -1,4 +1,4 @@
-# lazygit: thin frames, the active panel muted, the chosen line lit with no background.
+# lazygit: thin frames, the active panel muted, the chosen line in green with no background.
 gui:
   border: single
   showIcons: false
@@ -11,6 +11,7 @@ gui:
     inactiveBorderColor: ["#333333"]
     searchingActiveBorderColor: ["#8f8f8f"]
     optionsTextColor: ["#727272"]
+    selectedLineFgColor: ["#62b086", "bold"]
     selectedLineBgColor: ["default"]
     inactiveViewSelectedLineBgColor: ["default"]
     cherryPickedCommitFgColor: ["#78cdd0"]
