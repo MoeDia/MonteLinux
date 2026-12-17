@@ -70,3 +70,11 @@ hi("DiffChange", { fg = c.yellow, bg = "NONE" })
 hi("GitSignsAdd", { fg = c.green })
 hi("GitSignsChange", { fg = c.yellow })
 hi("GitSignsDelete", { fg = c.red })
+
+-- mini.statusline: plain text, no boxes; the mode is "here", so green
+for _, mode in ipairs({ "Normal", "Insert", "Visual", "Replace", "Command", "Other" }) do
+  hi("MiniStatuslineMode" .. mode, { fg = c.accent, bg = "NONE", bold = true })
+end
+for _, part in ipairs({ "Devinfo", "Filename", "Fileinfo", "Inactive" }) do
+  hi("MiniStatusline" .. part, { fg = c.muted, bg = "NONE" })
+end
