@@ -50,6 +50,7 @@ fetch() {     # Wikimedia serves a 1920 px rendition next to each original: …/
         [ "$id" = id ] && continue
         [ -e "$src/$id.jpg" ] && continue
         missing=$((missing + 1))
+        url=${url%%\?*}   # the API adds a tracking query; the file path is what matters
         name=${url##*/}
         thumb=$(printf '%s' "$url" | sed 's#/wikipedia/commons/#/wikipedia/commons/thumb/#')/1920px-$name
         case $name in *.tif|*.tiff|*.TIF|*.TIFF) thumb=$thumb.jpg ;; esac
