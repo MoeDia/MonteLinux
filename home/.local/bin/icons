@@ -25,7 +25,7 @@ for size in "$src"/*x*; do
     done
     # file managers ask for these names too: the plain folder type and the home/desktop
     # places. Listed before the file types below, these grey ones win over Papirus's blue.
-    for pair in inode-directory:folder-grey user-home:folder-grey-home user-desktop:folder-grey-desktop; do
+    for pair in inode-directory:folder-grey user-home:folder-grey-home user-desktop:folder-grey-desktop folder-publicshare:folder-grey-public; do
         [ -e "$size/places/${pair#*:}.svg" ] && ln -sf "$size/places/${pair#*:}.svg" "$dst/$s/places/${pair%%:*}.svg"
     done
     dirs="$dirs${dirs:+,}$s/places"
