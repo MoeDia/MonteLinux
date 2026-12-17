@@ -11,7 +11,15 @@ swaymsg -t get_outputs -r |
 
 # one copy of each, tied to this display: stop any left from an earlier Sway first.
 # Their own chatter goes nowhere; errors still reach the session log.
-start() { pkill -x "$1" 2>/dev/null || true; "$@" >/dev/null & }
+stop() {    # ask, wait up to 2 s, then insist: a new copy can only claim its name once the old is gone
+    pkill -x "$1" 2>/dev/null || return 0
+    for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+        pgrep -x "$1" >/dev/null || return 0
+        sleep 0.1
+    done
+    pkill -KILL -x "$1" 2>/dev/null || true
+}
+start() { stop "$1"; "$@" >/dev/null & }
 start fnott
 start avizo-service
 pkill -f "^wl-paste --watch cliphist" 2>/dev/null || true
