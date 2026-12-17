@@ -181,7 +181,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   - volume: ink icon and fill;
   - brightness: the sun icon, also ink;
   - muted: the crossed speaker and fill in `faint`.
-- **The picture method:** a script draws every pop-up as a PNG once: frame, icon and line, in **5 % steps**, with `rsvg-convert` from `librsvg-utils`. eww shows the picture as an overlay that never takes focus, opened fresh for each change (`eww open level --arg picture=<png> --duration 1s`), 240 × 48, centred across, its bottom edge 246 above the screen's (rows 786–833).
+- **The picture method:** a script draws every pop-up as a PNG once: frame, icon and line, in **5 % steps**, with `rsvg-convert` from `librsvg-utils`. eww shows the picture as an overlay that never takes focus, opened fresh for each change (`eww open level --arg picture=<png> --duration 1s`), 240 × 48, centred across, its bottom edge 209 above the bar's reserved area, which eww measures from (rows 786–833).
 - **Icons:** `home/.local/share/levels/vol.svg`, `sun.svg`, `mute.svg`.
 
 ### 6.11 Lock (gtklock 5)
