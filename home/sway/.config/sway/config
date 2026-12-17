@@ -8,7 +8,6 @@ set $right l
 set $bin ~/.local/bin
 
 # --- output, input -------------------------------------------------------------
-output * mode 1920x1080@144Hz
 output * bg #111314 solid_color
 input type:keyboard {
     xkb_layout us,ara

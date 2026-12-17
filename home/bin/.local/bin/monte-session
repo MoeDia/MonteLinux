@@ -1,6 +1,10 @@
 #!/bin/sh
 # Session start (Sway exec_always): background services, each started once.
 set -eu
+# each screen: 1920x1080 at the highest refresh it offers up to 144 Hz (the LG runs at 144)
+swaymsg -t get_outputs -r | jq -r '.[] | .name as $n | [.modes[] | select(.width==1920 and .height==1080 and .refresh<=144500)]
+    | max_by(.refresh) // empty | "\($n) \(.refresh/1000)"' |
+while read -r name hz; do swaymsg output "$name" mode "1920x1080@${hz}Hz" >/dev/null; done
 once() { pgrep -x "$1" >/dev/null || "$@" & }
 once pipewire
 once fnott
