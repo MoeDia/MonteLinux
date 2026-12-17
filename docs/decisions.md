@@ -23,7 +23,8 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Installer:** an ISO built with Void's `void-mklive`. It asks for a user name, a computer name (no suggestion), a password and the disk (no default; typed twice). UEFI only; the disk is wiped. Timezone Asia/Dubai.
 - **Login:** auto-login on tty1, no disk encryption.
 - **Boot:** quiet. GRUB stays hidden unless a key is held, and when shown matches the palette.
-- **Session:** seatd for the seat, turnstile for `XDG_RUNTIME_DIR`, dbus system and session buses.
+- **Session:** seatd for the seat; turnstile for `XDG_RUNTIME_DIR` and Void's per-user runit services (`~/.config/service`): the session bus, PipeWire and mpd start at login, restart if they crash, and stop at logout. Sway starts straight from the login shell.
+- **Real-time audio:** the user is in `_pipewire`, whose limits Void's PipeWire ships (rtprio 95); no RTKit.
 - **Drivers:** AMD per Void's AMD page (firmware with CPU microcode, mesa, radeon Vulkan, `mesa-vaapi`); the 32-bit stack and Proton's open-file limit per the steam package's README.voidlinux. Codecs through ffmpeg.
 - **Kernel (owner, 17 Dec 2026: "rock solid"):** held on the 6.18 long-term series (kernel.org LTS, projected end Dec 2028) as `linux6.18`; the `linux` meta package is ignored so an update never jumps series. 6.12 LTS is passed over because it likely predates the RX 9060 XT's driver (inference; unverified).
 - **Performance (owner, 17 Dec 2026: "squeeze out maximum performance"):**

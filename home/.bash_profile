@@ -7,5 +7,6 @@ grep -qi qemu /sys/class/dmi/id/sys_vendor 2>/dev/null && export WLR_RENDERER=pi
 export XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland
 if [ -z "${WAYLAND_DISPLAY:-}" ] && [ "$(tty)" = /dev/tty1 ]; then
     mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}"
-    exec dbus-run-session sway >"${XDG_STATE_HOME:-$HOME/.local/state}/sway.log" 2>&1
+    # the session bus, PipeWire and mpd run as turnstile user services (~/.config/service)
+    exec sway >"${XDG_STATE_HOME:-$HOME/.local/state}/sway.log" 2>&1
 fi

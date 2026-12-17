@@ -1,0 +1,3 @@
+#!/bin/sh
+# PipeWire for this login (WirePlumber and the Pulse bridge load from /etc/pipewire).
+exec chpst -e "$TURNSTILE_ENV_DIR" pipewire

@@ -1,0 +1,4 @@
+#!/bin/sh
+# mpd for this login, kept in the foreground so runit supervises it.
+mkdir -p ~/.local/share/mpd/playlists ~/.local/state/mpd
+exec chpst -e "$TURNSTILE_ENV_DIR" mpd --no-daemon

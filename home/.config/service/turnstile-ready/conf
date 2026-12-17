@@ -1,0 +1,2 @@
+# services that must be up before the login continues
+core_services="dbus"
