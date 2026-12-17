@@ -52,6 +52,7 @@ stow
 jq
 libnotify
 ghostscript
+bsdtar
 playerctl
 mpc
 tesseract-ocr

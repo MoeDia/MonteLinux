@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+<action>
+	<icon>package-x-generic</icon>
+	<name>Unpack here</name>
+	<unique-id>monte-unpack</unique-id>
+	<command>for f in %F; do d="${f%.*}"; mkdir -p "$d" &amp;&amp; bsdtar -xf "$f" -C "$d"; done</command>
+	<description>Unpack each archive into a folder beside it</description>
+	<patterns>*.zip;*.tar;*.tar.gz;*.tgz;*.tar.xz;*.txz;*.tar.zst;*.tar.bz2;*.7z;*.rar;*.iso</patterns>
+	<other-files/>
+</action>
+<action>
+	<icon>package-x-generic</icon>
+	<name>Pack as zip</name>
+	<unique-id>monte-pack</unique-id>
+	<command>bsdtar -a -cf "%n.zip" %N</command>
+	<description>Pack the selection into one zip beside it</description>
+	<patterns>*</patterns>
+	<directories/>
+	<other-files/>
+	<text-files/>
+	<image-files/>
+	<audio-files/>
+	<video-files/>
+</action>
+</actions>

@@ -33,7 +33,7 @@ rm -f /etc/runit/runsvdir/default/agetty-tty1
 
 # the user's configs: linked from the repo copy with stow, owned by the user
 chown -R "$user:$user" "$M/home"
-su - "$user" -c "xdg-user-dirs-update && cd $M/home && stow --target=\$HOME --restow */ && mkdir -p ~/.config/btop && cp -n $M/system/defaults/btop/btop.conf ~/.config/btop/ && git config --global include.path ~/.gitconfig.monte && MONTE=$M ~/.local/bin/monte-icons && MONTE=$M ~/.local/bin/monte-render-levels"
+su - "$user" -c "xdg-user-dirs-update && cd $M/home && stow --target=\$HOME --restow */ && mkdir -p ~/.config/btop && cp -n $M/system/defaults/btop/btop.conf ~/.config/btop/ && mkdir -p ~/.config/Thunar && cp -n $M/system/defaults/Thunar/uca.xml ~/.config/Thunar/ && git config --global include.path ~/.gitconfig.monte && MONTE=$M ~/.local/bin/monte-icons && MONTE=$M ~/.local/bin/monte-render-levels"
 
 # boot: GRUB on the EFI partition, our theme, hidden unless a key is held (Esc or Shift)
 theme=/boot/grub/themes/monte
