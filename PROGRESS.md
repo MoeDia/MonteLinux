@@ -53,11 +53,16 @@ Rules: docs/decisions.md (non-negotiables at the top). The design is in docs/des
     - display mode picked at session start.
   - **ISO:** TEST=1 builds use lzo/lz4 (xz takes hours under emulation) and add a serial root console for tools/vmctl.py.
   - **M5:** the lights work is with a subagent (src/lights).
+- 2026-12-17 (evening):
+  - **Owner rules added (decisions.md 3a):** nothing on the PC or ISO names this work; plain files, no Stow, no repo copy; repo renamed to `ma`. Layout is now rootfs/ (to /), home/ (to ~), src/, install/; the ISO carries only those.
+  - **First VM install found and fixed:** no DHCP on the live image, loop devices offered as disks, silent installer, Void's skel dotfiles blocking the home files, missing 32-bit Steam stack, missing turnstile / PipeWire links / i2c access / portal environment.
+  - **Review fixes done:** level, layout, media, record, lock, session, clipboard rewritten (event-driven, flock, honest errors); build.sh hardened.
+  - **VM dirs:** the scripts now default to ~/vm/void; the files still live in ~/vm/monte until the VMs are stopped and the folder is moved.
   - **Next:**
-    1. ISO done → `tools/vm-test.sh new` → install over VNC (vncdotool in ~/vm/ma/venv);
-    2. log check; update /opt/desktop in the VM to the latest repo; screenshots;
-    3. audit against docs/design (write tools/audit-shots.py);
-    4. fix → M4 per-app tests → M6–M8.
+    1. TEST=1 ISO from d2ad5be (building) → `tools/vm-test.sh new` → install (drive over the serial console with tools/vmctl.py on test.sock);
+    2. copy the latest home/ and rootfs/ into the VM; log check; banned-word scan of the installed disk (Mac side only);
+    3. screenshots; audit against docs/design (tools/audit-shots.py); fix;
+    4. still open from review: nvim lazy-lock.json, udiskie mounting without polkit, cursor theme; then M4, M6–M8.
   - **Open, for the owner's report:**
     - Firefox: extension updates kept on, Firefox's own updater off;
     - GRUB hint without "5 s" (no countdown when the menu is opened by a key);
