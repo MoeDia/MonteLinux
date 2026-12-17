@@ -87,7 +87,8 @@ def desktop(px):
 
 def launcher(px):
     frame = frame_of(px, 600, 200, 1320, 900, lambda c: near(c, STRONG, 6))
-    check("launcher 280 wide, centred", frame and frame[2] - frame[0] + 1 == 280 and (frame[0] + frame[2]) / 2 == 959.5, frame)
+    check("launcher 280 x 218, centred", frame and (frame[2] - frame[0] + 1, frame[3] - frame[1] + 1) == (280, 218)
+          and (frame[0] + frame[2]) / 2 == 959.5 and (frame[1] + frame[3]) / 2 == 539.5, frame)
     if frame:
         holder = ink(px, frame[0] + 20, frame[1] + 2, frame[2] - 1, frame[1] + 39, 60)
         check("placeholder centred on 959.5", holder and abs((holder[0] + holder[2]) / 2 - 959.5) <= 0.5, holder)
