@@ -15,9 +15,9 @@ Rules: docs/decisions.md (non-negotiables at the top). The design is in docs/des
 ## Milestones
 | # | Milestone | Check | State |
 |---|---|---|---|
-| M0 | Tools: QEMU on the Mac, the official Void x86_64 glibc live ISO (checksum and signature checked), a Void build VM for void-mklive, FK1.0 re-cloned read-only | VM boots; `xbps-query` works inside it | next |
-| M1 | Tools and lessons inventory: every program, its reason, its lesson; gaps closed in decisions.md | table complete, no program without a lesson | — |
-| M2 | Base install: ISO (void-mklive), installer (name, password, disk; no default disk), Void base, runit services, dhcpcd, PipeWire, auto-login into Sway | VM install from ISO boots to Sway with no errors in the logs | — |
+| M0 | Tools: QEMU on the Mac, the official Void x86_64 glibc live ISO (checksum and signature checked), a Void build VM for void-mklive, FK1.0 re-cloned read-only | VM boots; `xbps-query` works inside it | done 17 Dec |
+| M1 | Tools and lessons inventory: every program, its reason, its lesson; gaps closed in decisions.md | table complete, no program without a lesson | done 17 Dec (docs/tools-and-lessons.md; 19 new lessons) |
+| M2 | Base install: ISO (void-mklive), installer (name, password, disk; no default disk), Void base, runit services, dhcpcd, PipeWire, auto-login into Sway | VM install from ISO boots to Sway with no errors in the logs | next |
 | M3 | Desktop: Sway, Waybar, rofi + modes, fnott, gtklock, swayidle, avizo pictures, foot, fonts, GTK/Qt theme, cursor, icons, wallpaper picker | screenshot audit 0 FAIL against docs/design | — |
 | M4 | Apps and tools: Firefox (policies), Neovim, herdr, Claude Code, dune tools, rmpc/mpd, Thunar, Transmission, LibreOffice, zathura, mpv/imv, satty/grim/slurp/wf-recorder, cliphist, bluetui, Steam, Syncplay, ddcutil | scripted start-and-do test per app | — |
 | M5 | Lights and cooler: the cleaned-up kawa-rgb as a runit service, following the monitor | unit tests + the `monte-check` hardware test | — |
@@ -28,3 +28,7 @@ Rules: docs/decisions.md (non-negotiables at the top). The design is in docs/des
 
 ## Log
 - 2026-12-17: design approved and committed (`design` branch, 0d6ed98). Build starts at M0.
+- 2026-12-17: M0 done.
+  - The Void live ISO 20250202's checksum and signature were verified with Void's minisign key.
+  - The build host is installed on ~/vm/monte/build.qcow2, started by tools/vm-build-host.sh, root password `build`, and driven by tools/vmctl.py.
+- 2026-12-17: M1 done: docs/tools-and-lessons.md. The gap defaults are recorded in decisions.md.
