@@ -20,12 +20,9 @@ stop() {    # ask, wait up to 2 s, then insist: a new copy can only claim its na
     pkill -KILL -x "$1" 2>/dev/null || true
 }
 start() { stop "$1"; "$@" >/dev/null & }
-# fnott is started by the session bus on the first notice; only clear an old copy
+# fnott and avizo are started by the session bus on first use; only clear old copies
 stop fnott
-# avizo makes its windows for the screens it sees when it starts: start it once the bar
-# (a program on the same layer) is up, so the screen is known
-( for _ in $(seq 50); do pgrep -x waybar >/dev/null && break; sleep 0.2; done
-  start avizo-service ) &
+stop avizo-service   # started by the session bus on the first pop-up
 pkill -f "^wl-paste --watch cliphist" 2>/dev/null || true
 wl-paste --watch cliphist store >/dev/null &
 start udiskie --no-tray --notify

@@ -1,0 +1,4 @@
+[D-BUS Service]
+# start the volume pop-up on its first request, as the bus does for notices
+Name=org.danb.avizo.service
+Exec=/usr/bin/avizo-service
