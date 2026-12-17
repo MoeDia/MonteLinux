@@ -6,4 +6,4 @@
   :stacking "overlay"
   :exclusive false
   :focusable false
-  (image :path picture :image-width 240 :image-height 48))
+  (image :path picture))
