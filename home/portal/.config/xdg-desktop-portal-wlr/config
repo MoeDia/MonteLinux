@@ -1,0 +1,4 @@
+[screencast]
+chooser_type=dmenu
+chooser_cmd=rofi -dmenu -theme $HOME/.config/rofi/power.rasi
+max_fps=60

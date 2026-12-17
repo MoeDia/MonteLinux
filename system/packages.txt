@@ -45,7 +45,9 @@ grim
 slurp
 satty
 wf-recorder
+xdg-desktop-portal
 xdg-desktop-portal-wlr
+xdg-desktop-portal-gtk
 xdg-user-dirs
 udiskie
 stow
