@@ -64,10 +64,6 @@ case $act in
         if [ "$what" = volume ]; then pkill -RTMIN+8 -x waybar || true; else pkill -RTMIN+9 -x waybar || true; fi
         icon=$what; [ "$state" = muted ] && icon=muted
         [ -f "$pics/osd-$icon-$level.png" ] || exit 0   # pictures not drawn yet
-        if ! pgrep -x avizo-service >/dev/null; then
-            avizo-service >/dev/null 2>&1 &
-            sleep 0.3   # let it claim its bus name
-        fi
         avizo-client --image-path="$pics/osd-$icon-$level.png" --progress=0 \
             --background="rgba(0,0,0,0)" --border-width=0 --bar-bg-color="rgba(0,0,0,0)" \
             --bar-fg-color="rgba(0,0,0,0)" --width=240 --height=48 --padding=0 \
