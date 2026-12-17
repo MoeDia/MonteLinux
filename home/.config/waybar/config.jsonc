@@ -9,9 +9,9 @@
     "margin-right": 8,
     "spacing": 0,
     "fixed-center": true,
-    "modules-left":   ["custom/media", "custom/volume", "image#volume", "clock", "custom/recording"],
+    "modules-left":   ["custom/media", "image#volume-icon", "custom/volume", "image#volume", "clock", "custom/recording"],
     "modules-center": ["sway/workspaces"],
-    "modules-right":  ["clock#date", "custom/brightness", "image#brightness", "custom/layout"],
+    "modules-right":  ["clock#date", "image#brightness-icon", "custom/brightness", "image#brightness", "custom/layout"],
 
     "custom/media": {
         "exec": "~/.local/bin/media status",
@@ -38,6 +38,16 @@
         "return-type": "json",
         "interval": 1,
         "hide-empty-text": true
+    },
+    "image#volume-icon": {
+        "exec": "~/.local/bin/level volume icon",
+        "signal": 8,
+        "size": 18
+    },
+    "image#brightness-icon": {
+        "exec": "~/.local/bin/level brightness icon",
+        "signal": 9,
+        "size": 18
     },
     "image#volume": {
         "exec": "~/.local/bin/level volume line",

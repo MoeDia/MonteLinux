@@ -102,14 +102,15 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   | Left | Centre | Right |
   |---|---|---|
   | pause / play | workspaces | date `Wed 16/12` |
-  | volume `40` + line | | brightness `60` + tick |
+  | speaker icon, volume `40`, line | | sun icon, brightness `60`, line |
   | clock `9:41:07 PM` (seconds in `muted`) | | layout `EN ع` (active in ink, other in `faint`) |
   | while recording: ● `0:42` in red | | |
 
 - **Rhythm:** 8 between items inside a group, 24 between groups, 24 from each end to the first and last ink.
+- **Level groups:** the pop-up in miniature, for both volume and brightness: its icon at 18 px (the speaker 9 px tall, like the capitals; strokes about 1.2 px), the number, then the pop-up's line at 24 × 2 (a `line-strong` track filled in ink to the level). Icon, number and line share the text's centre row.
 - **Recording:** a 7 px red dot centred on the timer's cap height (row 1059), 8 from the timer. It is its own group, right of the clock. The workspaces stay at 959.5 because the centre column is independent.
 - **States:**
-  - **Muted:** number `faint`, line empty.
+  - **Muted:** the crossed speaker, the number and the line's fill all `faint`, as in the pop-up.
   - **Nothing playing:** the media group is hidden.
   - **Arabic layout:** ع lit, EN `faint`.
   - All 8 states keep the rhythm. Volume 0 and 100 may sit ±1 from it, because of the digits' side bearings.

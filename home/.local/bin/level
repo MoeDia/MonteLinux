@@ -1,16 +1,16 @@
 #!/bin/sh
 # Volume and monitor brightness: change them, show the level pop-up, refresh the bar.
-#   level volume +5|-5|mute|status|line
-#   level brightness +5|-5|status|line
+#   level volume +5|-5|mute|status|line|icon
+#   level brightness +5|-5|status|line|icon
 # Volume goes through PipeWire (wpctl). Brightness goes to the monitor over DDC/CI
 # (ddcutil) and is cached, so the bar never waits for the monitor.
 # Pictures come from render-levels, in ~/.cache/levels.
 set -eu
 what=${1:-} act=${2:-}
 case $what:$act in
-    volume:+5|volume:-5|volume:mute|volume:status|volume:line) ;;
-    brightness:+5|brightness:-5|brightness:status|brightness:line) ;;
-    *) echo "usage: level volume +5|-5|mute|status|line, or level brightness +5|-5|status|line" >&2; exit 2 ;;
+    volume:+5|volume:-5|volume:mute|volume:status|volume:line|volume:icon) ;;
+    brightness:+5|brightness:-5|brightness:status|brightness:line|brightness:icon) ;;
+    *) echo "usage: level volume +5|-5|mute|status|line|icon, or level brightness +5|-5|status|line|icon" >&2; exit 2 ;;
 esac
 pics=${XDG_CACHE_HOME:-$HOME/.cache}/levels
 run=${XDG_RUNTIME_DIR:?}/level
@@ -53,6 +53,7 @@ level=$(nearest5 "$level")
 case $act in
     status) printf '{"text":"%s","class":"%s"}\n' "$level" "$state" ;;
     line)   echo "$pics/$what-$state-$level.png" ;;
+    icon)   if [ "$state" = muted ]; then echo "$pics/icon-muted.png"; else echo "$pics/icon-$what.png"; fi ;;
     *)
         if [ "$what" = volume ]; then pkill -RTMIN+8 -x waybar || true; else pkill -RTMIN+9 -x waybar || true; fi
         icon=$what; [ "$state" = muted ] && icon=muted
