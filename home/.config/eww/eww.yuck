@@ -2,7 +2,7 @@
 ; shown over everything, never taking focus. level opens it with the picture to show.
 (defwindow level [picture]
   :monitor 0
-  :geometry (geometry :anchor "center" :y "270px" :width "240px" :height "48px")
+  :geometry (geometry :anchor "bottom center" :y "246px" :width "240px" :height "48px")
   :stacking "overlay"
   :exclusive false
   :focusable false
