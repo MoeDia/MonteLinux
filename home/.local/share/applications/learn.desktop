@@ -2,7 +2,7 @@
 Type=Application
 Name=Learn
 Comment=the daily lessons, typing and chess
-Exec=xdg-open /usr/local/share/learn/index.html
+Exec=learn
 Icon=accessories-dictionary
 Terminal=false
 Categories=Utility;

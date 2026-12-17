@@ -96,7 +96,7 @@
     // ---- a game against Stockfish ------------------------------------------------------
     let engine = null;
     function game() {
-        try { engine = engine || new Worker("chess/engine/stockfish.js"); }
+        try { engine = engine || new Worker("chess/engine/stockfish-19-lite-single.js"); }
         catch { say("The engine could not start."); return; }
         pos = fromFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
         history = []; last = []; picked = -1; flip = false;

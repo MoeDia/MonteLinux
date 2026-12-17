@@ -1,13 +1,16 @@
 #!/bin/sh
-# Wallpapers: any picture in ~/Pictures/Wallpapers (yours and the downloaded ones).
+# Wallpapers: any picture in ~/Pictures/Wallpapers, yours and the listed paintings.
 #   wallpaper          pick one (rofi strip of thumbnails); set it and remember it
+#   wallpaper fetch    download the listed paintings that are missing (Wikimedia's 1920 px copies)
 #   wallpaper restore  set the remembered one (session start)
 #   wallpaper cache    make the 1920x1080 copy and the thumbnail for new pictures
-# Copies live in ~/.cache/wallpapers, so the picker opens instantly.
+# Copies live in ~/.cache/wallpapers, so the picker opens instantly. The list, with titles and
+# licences, is ~/.local/share/wallpapers/list.tsv.
 set -eu
 src=$(xdg-user-dir PICTURES)/Wallpapers
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/wallpapers
 state=${XDG_STATE_HOME:-$HOME/.local/state}
+list=${XDG_DATA_HOME:-$HOME/.local/share}/wallpapers/list.tsv
 mkdir -p "$src" "$cache/full" "$cache/thumb" "$state"
 
 set_wall() {   # $1 = a 1920x1080 cached file
@@ -37,17 +40,50 @@ cache_new() {
     done
 }
 
+title() {     # the listed work's name for a file key, or the key itself
+    awk -F'\t' -v k="$1" 'NR > 1 && $1 == k { print $2; found = 1 } END { if (!found) print k }' "$list" 2>/dev/null || echo "$1"
+}
+
+fetch() {     # Wikimedia serves a 1920 px rendition next to each original: …/thumb/<path>/1920px-<name>
+    missing=0
+    while IFS="$(printf '\t')" read -r id _ _ _ _ url _; do
+        [ "$id" = id ] && continue
+        [ -e "$src/$id.jpg" ] && continue
+        missing=$((missing + 1))
+        name=${url##*/}
+        thumb=$(printf '%s' "$url" | sed 's#/wikipedia/commons/#/wikipedia/commons/thumb/#')/1920px-$name
+        case $name in *.tif|*.tiff|*.TIF|*.TIFF) thumb=$thumb.jpg ;; esac
+        if curl -fsSL --retry 3 -A "wallpaper-fetch/1.0" -o "$src/$id.part" "$thumb"; then
+            mv "$src/$id.part" "$src/$id.jpg"
+        else
+            rm -f "$src/$id.part"
+        fi
+    done < "$list"
+    echo "$missing"
+}
+
 case ${1:-pick} in
+fetch)
+    notify-send "Wallpapers" "Downloading the paintings…"
+    n=$(fetch)
+    cache_new
+    notify-send "Wallpapers" "$n downloaded" ;;
 restore)
     w=$(cat "$state/wallpaper" 2>/dev/null || true)
     [ -n "$w" ] && [ -f "$w" ] && set_wall "$w" ;;
 cache) cache_new ;;
 pick)
     cache_new
+    if [ -z "$(pictures | head -1)" ]; then   # first time: get the listed paintings
+        exec "$0" fetch
+    fi
     choice=$(for t in "$cache"/thumb/*.png; do
                  [ -e "$t" ] || continue
-                 n=${t##*/}; printf '%s\0icon\037%s\n' "${n%.png}" "$t"
-             done | rofi -dmenu -show-icons -theme ~/.config/rofi/wallpapers.rasi) || exit 0
-    [ -f "$cache/full/$choice.png" ] && set_wall "$cache/full/$choice.png" ;;
-*) echo "usage: wallpaper [pick|restore|cache]" >&2; exit 2 ;;
+                 k=${t##*/}; k=${k%.png}
+                 printf '%s\0icon\037%s\037info\037%s\n' "$(title "$k")" "$t" "$k"
+             done | rofi -dmenu -show-icons -format i -theme ~/.config/rofi/wallpapers.rasi) || exit 0
+    k=$(find "$cache/thumb" -maxdepth 1 -name '*.png' | sort | sed -n "$((choice + 1))p")
+    k=${k##*/}
+    [ -f "$cache/full/$k" ] && set_wall "$cache/full/$k" ;;
+*) echo "usage: wallpaper [pick|fetch|restore|cache]" >&2; exit 2 ;;
 esac

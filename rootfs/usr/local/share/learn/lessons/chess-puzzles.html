@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>How to use the puzzles</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Chess</h3><ol><li><a href="../lessons/chess-pieces.html" data-id="chess-pieces">How the pieces move</a></li><li><a href="../lessons/chess-check-mate.html" data-id="chess-check-mate">Check, checkmate and stalemate</a></li><li><a href="../lessons/chess-basic-mates.html" data-id="chess-basic-mates">Mate with king and queen, king and rook</a></li><li><a href="../lessons/chess-forks.html" data-id="chess-forks">Forks</a></li><li><a href="../lessons/chess-pins.html" data-id="chess-pins">Pins</a></li><li><a href="../lessons/chess-skewers.html" data-id="chess-skewers">Skewers</a></li><li><a href="../lessons/chess-discovered-attacks.html" data-id="chess-discovered-attacks">Discovered attacks</a></li><li><a href="../lessons/chess-opening-principles.html" data-id="chess-opening-principles">Opening principles</a></li><li><a href="../lessons/chess-pawn-structure.html" data-id="chess-pawn-structure">Pawn structure basics</a></li><li><a href="../lessons/chess-endgame-basics.html" data-id="chess-endgame-basics">Endgame basics: opposition and key squares</a></li><li><a href="../lessons/chess-analyse-games.html" data-id="chess-analyse-games">Analyse your own games</a></li><li><a href="../lessons/chess-puzzles.html" class=here data-id="chess-puzzles">How to use the puzzles</a></li></ol></nav><article><p class="label">Chess · 15 min</p><h1>How to use the puzzles</h1><h2 id="idea">idea</h2>
+<p>A puzzle is a position from a real game where one side has a winning idea: a mate, a fork, a pin, a won piece. Solving many of them trains your eyes to see these patterns in your own games.</p>
+<p>The site holds 600 puzzles from a public collection of positions taken from online games. Each has:</p>
+<ul><li>a <strong>rating</strong>, its difficulty: 100 puzzles in each band from 600 to 2400 (600-899, 900-1199, and so on up to 2100-2399);</li><li><strong>themes</strong>, the ideas inside it, such as <code>fork</code>, <code>pin</code>, <code>mateIn2</code> or <code>endgame</code>.</li></ul>
+<p>How a puzzle runs: the puzzle begins with your opponent&#x27;s move, which is played for you. Then it is your turn, and you play the side that has the winning idea. If the solution is several moves long, the opponent&#x27;s replies are played for you in between. Every move of yours must be the right one, except that in a mate in one, any move that mates counts.</p>
+<p>How to solve:</p>
+<ol><li><strong>Look before you touch.</strong> Find every check, capture and threat for both sides.</li><li><strong>Look at the opponent&#x27;s last move.</strong> What did it attack? What did it leave undefended?</li><li><strong>Calculate the whole line</strong> to the end in your head, then play it.</li><li><strong>When you miss one,</strong> play through the solution slowly and name the theme. That is where the learning happens.</li></ol>
+<p>Start in the lowest band. Move up a band when most puzzles in yours feel clear within a few minutes. Ten puzzles solved carefully teach more than fifty guessed.</p>
+<h2 id="example">example</h2>
+<p>A puzzle rated 643, themes <code>mateIn1</code>, <code>pin</code> and <code>smotheredMate</code>. The position before the opponent&#x27;s move:</p>
+<figure class="code"><figcaption>text</figcaption><pre>rnb1k2r/ppppqppp/8/4n3/1bP5/1P4P1/P2NPP1P/R1BQKBNR w KQkq - 3 7</pre></figure>
+<p>The opponent (White) plays <code>7. Nf3</code>, attacking your knight on e5. You play Black. The solution is <code>7... Nxf3#</code>.</p>
+<p>Why it is mate: the knight on f3 checks the king on e1. Every square around the king is filled by White&#x27;s own pieces. Two White pieces attack f3, but both are pinned to the king: the knight on d2 by your bishop on b4, and the pawn on e2 by your queen on e7. Neither may capture.</p>
+<h2 id="exercise">exercise</h2>
+<p>A puzzle rated 702, from the same band. The opponent (Black) has just played <code>15... a5</code>. You play White. Find the mate in one.</p>
+<figure class="code"><figcaption>text</figcaption><pre>r3k2r/1p1qpp1p/6p1/p2P4/1b1QP3/8/P4PPP/2R2KNR w kq - 0 16</pre></figure>
+<details class="hint"><summary>show hint</summary><pre>Look along the long diagonal from your queen.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>16. Qxh8#. The queen takes the rook on h8 along the diagonal d4-h8 and checks the king on e8 along the 8th rank. The king cannot go to f8 or d8 (both on the queen&#x27;s line), d7, e7 and f7 hold Black&#x27;s own pieces, and nothing can block f8 or g8 or take the queen.
+Black&#x27;s last move, 15... a5, ignored the threat to h8: the rook there was undefended.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Whose move is the first move of a puzzle?</p><details><summary>show answer</summary><p>The opponent&#x27;s. Your solution starts with the second move.</p></details></div>
+<div class="quiz"><p>You keep missing puzzles in your band. What do you do?</p><details><summary>show answer</summary><p>Go back a band, and play through every missed solution slowly, naming its theme.</p></details></div>
+<div class="quiz"><p>What three things do you look for before moving in a puzzle?</p><details><summary>show answer</summary><p>Checks, captures and threats, for both sides.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li><strong>Moving the first piece that looks good.</strong> You often miss a stronger move or the opponent&#x27;s defence. Calculate the whole line before you play.</li><li><strong>Rushing through many puzzles.</strong> Guessing trains guessing. Solve fewer, carefully.</li><li><strong>Skipping missed puzzles.</strong> The miss is the lesson. Replay the solution and name the theme before moving on.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, play a game against the engine and review it with the steps from the lesson on analysing your own games.</p><div class="review" data-id="chess-puzzles"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

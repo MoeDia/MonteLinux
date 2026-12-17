@@ -7,7 +7,7 @@ One Markdown file per lesson in `site/lessons/`, named `<id>.md`. `tools/build-s
 ---
 id: services-runit            # lower case, digits and -; equals the file name
 title: Services start and stop with runit
-part: system                  # system | programming | agents | projects
+part: system                  # system | programming | agents | projects | typing | chess
 order: 120                    # position inside the part (gaps of 10)
 minutes: 12                   # honest reading + doing time
 needs: [what-void-is]         # ids that must come first (may be empty)

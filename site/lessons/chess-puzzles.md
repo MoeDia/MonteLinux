@@ -53,7 +53,7 @@ Look along the long diagonal from your queen.
 
 ```answer
 16. Qxh8#. The queen takes the rook on h8 along the diagonal d4-h8 and checks the king on e8 along the 8th rank. The king cannot go to f8 or d8 (both on the queen's line), d7, e7 and f7 hold Black's own pieces, and nothing can block f8 or g8 or take the queen.
-Black's last move, 15... a5, ignored the threat to h8: the rook there was defended only by the king.
+Black's last move, 15... a5, ignored the threat to h8: the rook there was undefended.
 ```
 
 ## quiz
