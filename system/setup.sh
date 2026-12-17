@@ -26,7 +26,11 @@ visudo -cq
 
 # auto-login on tty1 through a service of our own (agetty-tty1 stays stock)
 sed "s/@USER@/$user/" "$M/system/sv/agetty-autologin-tty1/conf.in" > /etc/sv/agetty-autologin-tty1/conf
-for sv in dbus seatd dhcpcd chronyd bluetoothd agetty-autologin-tty1; do
+# the lights and cooler display (src/monte-lights)
+make -C "$M/src/monte-lights" install PREFIX=/usr/local
+make -C "$M/src/monte-lights" clean
+chmod 755 /etc/zzz.d/suspend/10-monte-lights /etc/zzz.d/resume/10-monte-lights /etc/sv/monte-lights/run
+for sv in dbus seatd dhcpcd chronyd bluetoothd agetty-autologin-tty1 monte-lights; do
     ln -sf "/etc/sv/$sv" /etc/runit/runsvdir/default/
 done
 rm -f /etc/runit/runsvdir/default/agetty-tty1
