@@ -106,7 +106,7 @@ bindsym $mod+Shift+r mode "resize"
 # --- session -----------------------------------------------------------------------
 bar swaybar_command waybar
 # programs started by the session bus (portals) and the user services need this display
-exec dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
-exec turnstile-update-runit-env WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway GTK_THEME
+exec turnstile-update-runit-env WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway GTK_THEME
 exec $bin/session
 include /etc/sway/config.d/*
