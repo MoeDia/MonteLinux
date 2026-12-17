@@ -21,7 +21,8 @@ useradd -m -G wheel,audio,video,input,_seatd,bluetooth -s /bin/bash "$user"
 printf '%s:%s\n' "$user" "$pass" | chpasswd
 unset pass
 printf '%%wheel ALL=(ALL:ALL) ALL\n' > /etc/sudoers.d/10-wheel
-chmod 440 /etc/sudoers.d/10-wheel
+chmod 440 /etc/sudoers.d/10-wheel /etc/sudoers.d/20-monte-power
+visudo -cq
 
 # auto-login on tty1 through a service of our own (agetty-tty1 stays stock)
 sed "s/@USER@/$user/" "$M/system/sv/agetty-autologin-tty1/conf.in" > /etc/sv/agetty-autologin-tty1/conf
@@ -34,6 +35,23 @@ rm -f /etc/runit/runsvdir/default/agetty-tty1
 chown -R "$user:$user" "$M/home"
 su - "$user" -c "xdg-user-dirs-update && cd $M/home && stow --target=\$HOME --restow */ && MONTE=$M ~/.local/bin/monte-icons && MONTE=$M ~/.local/bin/monte-render-levels"
 
-# boot: GRUB on the EFI partition, our theme, hidden unless Shift is held
+# boot: GRUB on the EFI partition, our theme, hidden unless a key is held (Esc or Shift)
+theme=/boot/grub/themes/monte
+mkdir -p "$theme"
+cp "$M"/system/grub/monte/* "$theme/"
+for f in IBMPlexSans-Regular:14 IBMPlexSans-Medium:14 IBMPlexMono-Regular:11; do
+    name=${f%:*} size=${f#*:}
+    grub-mkfont -s "$size" -o "$theme/$name-$size.pf2" "/usr/share/fonts/TTF/$name.ttf"
+done
+# /etc/default/grub is xbps-managed config: local edits are kept on update (xbps writes .new-*)
+sed -i -e '/^GRUB_TIMEOUT=/d' -e '/^GRUB_TIMEOUT_STYLE=/d' -e '/^GRUB_THEME=/d' \
+       -e '/^GRUB_GFXMODE=/d' -e '/^GRUB_CMDLINE_LINUX_DEFAULT=/d' /etc/default/grub
+cat >> /etc/default/grub <<EOF
+GRUB_TIMEOUT=1
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_GFXMODE=1920x1080
+GRUB_THEME=$theme/theme.txt
+GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3"
+EOF
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=MonteLinux --recheck
 xbps-reconfigure -fa
