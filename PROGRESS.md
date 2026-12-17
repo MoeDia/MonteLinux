@@ -44,3 +44,21 @@ Rules: docs/decisions.md (non-negotiables at the top). The design is in docs/des
     - OCR, timer, shrink/convert, Thunar archive actions, drives (udiskie), key-help sheet;
     - then: build the ISO → install in the UEFI test VM → screenshots → layout audit.
   - **Note:** in this tool shell, `ls` (aliased to eza) can hang; use /bin/ls.
+- 2026-12-17 (later):
+  - **Written and linted (0 shellcheck findings):**
+    - GRUB theme; power sudo rule; wallpaper picker + cache (tested on the Mac);
+    - dune bash + tools; Firefox policy; Neovim + colour scheme;
+    - fastfetch; delta; lazygit; btop; mpd + rmpc;
+    - OCR, timer, shrink, keys, launcher entries; Thunar actions; screen-share portal; herdr (pinned sha256) + Claude Code;
+    - display mode picked at session start.
+  - **ISO:** FAST=1 builds use lzo/lz4 (xz takes hours under emulation); a build is running in the build host.
+  - **M5:** the lights work is with a subagent (src/monte-lights).
+  - **Next:**
+    1. ISO done → `tools/vm-test.sh new` → install over VNC (vncdotool in ~/vm/monte/venv);
+    2. log check; update /opt/montelinux in the VM to the latest repo; screenshots;
+    3. audit against docs/design (write tools/audit-shots.py);
+    4. fix → M4 per-app tests → M6–M8.
+  - **Open, for the owner's report:**
+    - Firefox: extension updates kept on (dune had them off), Firefox's own updater off;
+    - GRUB hint without "5 s" (no countdown when the menu is opened by a key);
+    - clangd package name (clang-tools-extra) to check.
