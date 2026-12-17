@@ -20,9 +20,10 @@ stop() {    # ask, wait up to 2 s, then insist: a new copy can only claim its na
     pkill -KILL -x "$1" 2>/dev/null || true
 }
 start() { stop "$1"; "$@" >/dev/null & }
-# fnott is started by the session bus on the first notice; only clear an old copy
+# fnott (the session bus) and avizo (level) start on first use, when the screen is
+# fully known; here only old copies from an earlier Sway are cleared
 stop fnott
-start avizo-service
+stop avizo-service
 pkill -f "^wl-paste --watch cliphist" 2>/dev/null || true
 wl-paste --watch cliphist store >/dev/null &
 start udiskie --no-tray --notify

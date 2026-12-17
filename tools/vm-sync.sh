@@ -11,6 +11,8 @@ t=\$(mktemp -d)
 for i in 1 2 3 4 5; do curl -fsSL https://codeload.github.com/MoeDia/ma/tar.gz/refs/heads/$branch -o \$t/a.tgz && break; sleep 2; done
 tar -xzf \$t/a.tgz -C \$t --strip-components=1
 cp -a \$t/home/. ~/
+~/.local/bin/render-levels
+~/.local/bin/icons
 echo test | sudo -S -p '' cp -dR --preserve=mode,timestamps \$t/rootfs/. /
 rm -rf \$t
 pkill -x sway
