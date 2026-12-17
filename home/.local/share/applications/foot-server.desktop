@@ -1,0 +1,5 @@
+[Desktop Entry]
+# helper, not an app to launch: hidden from the launcher
+Type=Application
+Name=foot-server
+Hidden=true

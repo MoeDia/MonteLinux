@@ -16,14 +16,16 @@ mainbox { children: [ inputbar, listview ]; }
 inputbar {
     children: [ entry ];
     border: 0 0 1px 0;  border-color: @line;
-    padding: 0 12px;
+    /* 10 + a 19 px line + 10 = 39, plus the 1 px rule: the 40 px field */
+    padding: 10px 12px;
 }
 entry {
     expand: true;  vertical-align: 0.5;  text-color: @ink;
     placeholder-color: @faint;  cursor-color: @accent;  cursor-width: 2px;
 }
 listview { padding: 8px 0; scrollbar: false; fixed-height: true; dynamic: false; }
-element { padding: 0 12px; spacing: 12px; children: [ element-icon, element-text ]; }
+/* 7 + a 19 px line + 7 = the 32 px row; the 18 px icon sits centred in it */
+element { padding: 7px 12px; spacing: 12px; children: [ element-icon, element-text ]; }
 element-icon { size: 18px; vertical-align: 0.5; }
 element-text { vertical-align: 0.5; text-color: inherit; highlight: none; }
 element normal.normal, element alternate.normal { text-color: @muted; }
