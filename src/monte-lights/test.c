@@ -97,6 +97,8 @@ static void test_req(void)
 
 int main(void)
 {
+    (void)client;           /* the entry points: built, not run, here */
+    (void)daemon_run;
     test_scale();
     test_msi();
     test_k617();
