@@ -27,6 +27,7 @@ exec qemu-system-x86_64 -accel tcg,thread=multi -cpu max -smp 4 -m 3584 \
     -drive if=pflash,format=raw,file="$VM/test-vars.fd" \
     -drive file="$VM/test.qcow2",if=virtio \
     -device virtio-vga,xres=1920,yres=1080 -display vnc=127.0.0.1:1 \
+    -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 \
     -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:8088-:8088 \
     -serial unix:"$VM/test.sock",server,nowait \
     -daemonize -pidfile "$VM/test.pid" "$@"

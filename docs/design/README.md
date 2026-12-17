@@ -170,9 +170,9 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Make it:** sway `for_window [app_id="bluetui"] floating enable, resize set 560 296, move absolute position center`. foot `pad` gives 15 top and 19 bottom, so the cell text is optically centred (see §8).
 
 ### 6.9 Notices
-- **Box:** 320 wide, 16 from the screen top, centred on x. Padding 12 / 16. Title 14/500, body 13 `muted`.
+- **Box:** 320 wide, 16 from the screen's top and right edges (fnott places notices only in corners or the middle; owner chose top-right). Padding 12 / 16. Title 14/500, body 13 `muted`.
 - **Frames:** normal is `line-strong`; critical is `red`.
-- **Make it:** fnott: `anchor=top`, `edge-margin-vertical=16`, `min-width=320`, `max-width=320`, `border-size=1`, `border-radius=0`, `padding-vertical=12`, `padding-horizontal=16`, `background=000000fa`, `border-color=4a4a4aff`. Critical uses `border-color=f58e84ff`.
+- **Make it:** fnott: `anchor=top-right`, `edge-margin-vertical=16`, `edge-margin-horizontal=16`, `min-width=320`, `max-width=320`, `border-size=1`, `border-radius=0`, `padding-vertical=12`, `padding-horizontal=16`, `background=000000fa`, `border-color=4a4a4aff`. Critical uses `border-color=f58e84ff`.
 
 ### 6.10 Level pop-ups (volume, brightness, muted)
 - **Shape:** 240 × 48, corner 16.5 (pixel-identical to the bar's corner).

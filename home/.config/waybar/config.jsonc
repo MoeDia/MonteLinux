@@ -9,7 +9,7 @@
     "margin-right": 8,
     "spacing": 0,
     "fixed-center": true,
-    "modules-left":   ["custom/media", "image#volume-icon", "custom/volume", "image#volume", "clock", "custom/recording"],
+    "modules-left":   ["custom/media", "image#volume-icon", "custom/volume", "image#volume", "custom/clock", "custom/recording"],
     "modules-center": ["sway/workspaces"],
     "modules-right":  ["clock#date", "image#brightness-icon", "custom/brightness", "image#brightness", "custom/layout"],
 
@@ -28,9 +28,9 @@
         "on-scroll-up": "~/.local/bin/level volume +5",
         "on-scroll-down": "~/.local/bin/level volume -5"
     },
-    "clock": {
-        "interval": 1,
-        "format": "{:%-I:%M}<span foreground='#8f8f8f'>:{:%S}</span> {:%p}",
+    "custom/clock": {
+        "exec": "~/.local/bin/clock",
+        "return-type": "json",
         "tooltip": false
     },
     "custom/recording": {

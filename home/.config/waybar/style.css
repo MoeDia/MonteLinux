@@ -26,7 +26,7 @@ window#waybar {
 }
 
 /* each group: 24 px apart; the outermost 24 px from the frame */
-#custom-media, #image.volume-icon, #clock, #custom-recording,
+#custom-media, #image.volume-icon, #custom-clock, #custom-recording,
 #clock.date, #custom-layout {
     padding: 0;
     margin: 0 0 0 24px;
@@ -46,7 +46,8 @@ window#waybar {
 #workspaces { margin: 0; padding: 0; }
 #workspaces button {
     padding: 0;
-    margin: 0 5.5px;
+    /* the bar is 31 px inside its frame: 12 above and below leaves the 7 px mark */
+    margin: 12px 5.5px;
     min-width: 7px;
     min-height: 7px;
     border-radius: 3.5px;
@@ -54,6 +55,7 @@ window#waybar {
     color: transparent;
     font-size: 0;
 }
+#workspaces button label { padding: 0; margin: 0; min-width: 0; }
 #workspaces button.persistent { background: @faint; }
 #workspaces button:not(.persistent):not(.empty) { background: @ink; }
 #workspaces button.visible { background: @ink; }
