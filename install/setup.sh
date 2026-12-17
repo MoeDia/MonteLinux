@@ -18,7 +18,8 @@ sed -i 's/^#\(en_US.UTF-8 UTF-8\)/\1/' /etc/default/libc-locales
 xbps-reconfigure -f glibc-locales
 
 # --- system files -------------------------------------------------------------
-cp -a "$src/rootfs/." /
+# copied as root, never keeping the source files' owner: everything lands owned by root
+cp -dR --preserve=mode,timestamps "$src/rootfs/." /
 sed "s/@USER@/$user/" "$src/install/autologin.conf.in" > /etc/sv/agetty-autologin-tty1/conf
 chmod 440 /etc/sudoers.d/20-power
 printf '%%wheel ALL=(ALL:ALL) ALL\n' > /etc/sudoers.d/10-wheel
