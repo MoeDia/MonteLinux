@@ -13,7 +13,11 @@ lesson text, and nothing FK-specific stays in it.
    - Parts that need the real PC (GPU, 144 Hz, RGB, cooler, Steam) ship with a one-command test the owner runs on the PC at the end.
    - Each milestone is merged to main once all its checks pass.
    - The Void logo stays in the repo; the owner will ask the Void project before sharing widely.
-5. **Original target:** Target: all done in about 12 hours of uninterrupted work.
+5. **Survives updates (17 Dec 2026):**
+   - Firefox is hardened the way dune does it.
+   - Every setting lives where xbps updates never overwrite it (/etc policy files, our own config folders, xbps.d `noextract` and `preserve` where needed). No package-owned files are edited.
+   - A full `xbps-install -Su` in the VM is part of the checks: the system must come back clean after it.
+6. **Original target:** Target: all done in about 12 hours of uninterrupted work.
 
 ## What it is
 - A system for one machine, the owner's own PC. Only two hard rules: **pure speed** and **rock-solid**.
@@ -233,6 +237,20 @@ lesson text, and nothing FK-specific stays in it.
 - **Level pop-up:** avizo 1.3 (Void) replaces wob. It shows our own volume and brightness icons above a level bar in our style, in one place.
 - **Typing figures:** speed, accuracy and time are all shown (the owner widened the exception to 'no scores').
 - **Fonts (decided):** IBM Plex Sans for the interface (menus, GRUB, launcher, notices; replaces Inter). Fira Mono for the terminal, which also covers herdr, Neovim and rmpc (Void: font-fira-otf).
+
+## Gap fixes from the tools inventory (17 Dec 2026)
+These are technical defaults I chose; the owner may override any of them.
+- **Seat manager:** seatd 0.9.3, so Sway runs without a full login manager. It's lighter than elogind. If Steam or Flatpak-free apps need logind features, elogind is the fallback.
+- **dbus** (system and session): needed by PipeWire, portals, notices and Bluetooth.
+- **Screen sharing:** xdg-desktop-portal-wlr 0.8.5. The screen-share picker stays, as decided.
+- **Wallpaper setter:** swaybg 1.2.2.
+- **Level pop-up images:** drawn with librsvg's `rsvg-convert`.
+- **Calculator:** libqalculate 5.13.2, which rofi-calc uses.
+- **Music keys:** mpc 0.35 drives mpd (Super+[ ] \). playerctl 2.4.1 drives other players (Firefox, mpv). Waybar's pause/resume follows whichever is playing.
+- **Idle:** swayidle's only job is turning the monitor off 5 s after locking. The screen never locks or blanks on its own.
+- **Sleep:** Void's own `zzz` (part of runit-void), from the power menu. Lights and cooler go off first.
+- **Programming tools:** installed from the start, so every lesson works offline: gcc, make, gdb, valgrind, Rust, Python with uv, PostgreSQL client and server (service off until a lesson starts it), Lua 5.4, tldr.
+- **Superseded wording:** where earlier lines say wob, Inter or IBM Plex Mono, the later decisions win: avizo; IBM Plex Sans for the interface; Fira Mono for the terminal; IBM Plex Mono for the bar.
 
 ## Done for v1 (checklist, all must pass)
 - **Install:** the ISO installs cleanly in the Mac VM and asks only for name, password and disk.
