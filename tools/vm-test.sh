@@ -18,7 +18,8 @@ if [ "$mode" = new ]; then
     : > "$VM/test-vars.fd"; truncate -s 540672 "$VM/test-vars.fd"
     set -- -cdrom "$iso" -boot d
 elif [ "$mode" = rescue ]; then
-    set -- -cdrom "${2:?ISO path}" -boot d
+    # bootindex puts the ISO ahead of the disk's saved UEFI entry
+    set -- -drive file="${2:?ISO path}",media=cdrom,if=none,id=cd -device ide-cd,drive=cd,bootindex=0
 else
     set -- -boot c
 fi
