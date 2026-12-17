@@ -1,18 +1,18 @@
 #!/bin/sh
-# Lock with gtklock; the monitor (and with it the lights) goes off 5 s after locking,
-# wakes on a key, and goes off again after 5 s left alone; the lights follow the monitor
-# (lights). Nothing else is idle-driven.
+# Lock the screen with gtklock. While locked, the monitor and the lights go off after 5 s
+# untouched and come back on a key or the mouse.
 set -eu
-pgrep -x gtklock >/dev/null && exit 0
+# a second press while locked does nothing
+exec 9>"${XDG_RUNTIME_DIR:?}/lock"
+flock -n 9 || exit 0
+
 swayidle -w timeout 5 'swaymsg "output * power off"; lights off' \
             resume  'swaymsg "output * power on"; lights on' &
 idle=$!
+trap 'kill "$idle" 2>/dev/null || true; swaymsg "output * power on" >/dev/null; lights on || true' EXIT
+
 cfg=${XDG_CONFIG_HOME:-$HOME/.config}/gtklock
-wall=$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper" 2>/dev/null || true)
 set -- -s "$cfg/style.css" -x "$cfg/layout.ui"
+wall=$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper" 2>/dev/null || true)
 [ -f "$wall" ] && set -- "$@" -b "$wall"
-gtklock "$@" || true
-while pgrep -x gtklock >/dev/null; do sleep 1; done
-kill "$idle" 2>/dev/null || true
-swaymsg "output * power on" >/dev/null
-lights on 2>/dev/null || true
+gtklock "$@"

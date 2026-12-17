@@ -107,5 +107,5 @@ bindsym $mod+Shift+r mode "resize"
 bar swaybar_command waybar
 # the session bus's programs (portals for screen sharing) need to find this display
 exec dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
-exec_always $bin/session
+exec $bin/session
 include /etc/sway/config.d/*
