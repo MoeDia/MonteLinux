@@ -102,6 +102,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Shapes:** capsules for what is always there (bar, lock, workspaces, level pop-up); square corners for pop-ups. Pop-ups centred on the screen. No grey box behind a chosen item; its text turns accent green instead (owner, 17 Dec 2026).
 - **Spacing:** an 8 px grid; the bar 4 px from the screen edges and windows. Everything opaque pitch black except the terminal, which stays 98 % (owner, 17 Dec 2026).
 - **Fonts:** IBM Plex Sans for the interface, IBM Plex Mono for the bar, Fira Mono for terminals, IBM Plex Sans Arabic for Arabic. Packaged fonts only.
+- **Cursor (18 Dec 2026):** Adwaita's black cursor, the only cursor theme Void packages; it suits the pitch-black ground, and a recoloured one would need a build pipeline and files no package provides.
 - **Icons:** each app's own icon; folders and file types from Papirus, folders grey.
 - **Lock screen:** the wallpaper dimmed, a password capsule, the quote "A cage went in search of a bird." above it in muted; a wrong password just clears the box.
 - **Launcher:** the empty field reads "what now?".
