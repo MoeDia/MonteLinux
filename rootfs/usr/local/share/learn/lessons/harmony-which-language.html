@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Harmony, which language for which job</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Projects</h3><ol><li><a href="../lessons/harmony-stack-map.html" data-id="harmony-stack-map">Harmony, one map of the whole stack</a></li><li><a href="../lessons/harmony-same-program.html" data-id="harmony-same-program">Harmony, one program in five languages</a></li><li><a href="../lessons/harmony-data-between.html" data-id="harmony-data-between">Harmony, data between programs</a></li><li><a href="../lessons/harmony-c-abi.html" data-id="harmony-c-abi">Harmony, the C ABI</a></li><li><a href="../lessons/harmony-memory.html" data-id="harmony-memory">Harmony, memory side by side</a></li><li><a href="../lessons/harmony-services.html" data-id="harmony-services">Harmony, programs as services</a></li><li><a href="../lessons/harmony-which-language.html" class=here data-id="harmony-which-language">Harmony, which language for which job</a></li></ol></nav><article><p class="label">Projects · 15 min</p><h1>Harmony, which language for which job</h1><h2 id="idea">idea</h2>
+<p>Nobody picks a language for its looks. You pick it for the job.</p>
+<p class="term"><dfn>glue</dfn> a small script that starts other programs and passes data between them</p>
+<p class="term"><dfn>hot path</dfn> the code that runs so often, or must be so fast, that its speed is what you feel</p>
+<p>Look at this PC, one job at a time:</p>
+<ul><li><strong>Sway and foot are C.</strong> They draw every frame and answer every key: a hot path, so they must be fast.</li><li><strong>Neovim is C, and its settings are Lua.</strong> Lua is small and made to be embedded.</li><li><strong>Bash is the glue.</strong> A script that runs programs in order and passes their text on is Bash&#x27;s job.</li><li><strong>Python is for tools that hold data,</strong> and for anything that outgrows a short script.</li><li><strong>Rust is for tools that must be fast and safe.</strong> ripgrep, fd, eza, bat and delta are Rust.</li><li><strong>SQL is for data that many programs share.</strong> PostgreSQL keeps it.</li><li><strong>HTML, CSS and JavaScript are for pages:</strong> they are what a browser reads.</li></ul>
+<p>A rule: start with the simplest language that does the job. Move to a stronger one only when you can say why: too slow, too fragile, too big to hold in your head.</p>
+<p>Three questions choose. Does it run once, or all day? Does it hold data of its own? Must it be fast? If the whole job is &quot;run these programs in this order&quot;, it is glue.</p>
+<p>When you run a file, the kernel reads its first bytes to know what it is. <code>177 E L F</code> means machine code, run as it is. <code>#!</code> means a script: start the program named on that line, and give it this file.</p>
+<h2 id="example">example</h2>
+<p>Your own PC shows which commands are machine code and which are scripts.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>for p in wc ldd; do printf &#x27;%s &#x27; $p; head -c 2 /usr/bin/$p | od -An -c; done</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>wc  177   E
+ldd    #   !</pre></figure>
+<p><code>wc</code> starts with the mark of machine code; <code>ldd</code> with <code>#!</code>, the mark of a script.</p>
+<h2 id="exercise">exercise</h2>
+<p>Choose a language for a real job of yours, and write down why.</p>
+<p>First type <code>head -n 1 /usr/bin/ldd</code>: which program reads that script?</p>
+<p>Then think of a job you have, such as giving 200 photos better names. In <code>~/code/harmony</code>, type <code>nvim choice.txt</code> and write four lines, each finished in your own words:</p>
+<figure class="code"><figcaption>text</figcaption><pre>job:
+language:
+reason:
+switch if:</pre></figure>
+<p>The last line names the sign that would make you take another language. Save and quit.</p>
+<details class="hint"><summary>show hint</summary><pre>Ask the three questions: once or all day, data or none, fast or not.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>head prints a #! line naming bash: ldd is a Bash script.
+
+One good choice.txt:
+job: give 200 photos better names
+language: Python
+reason: loops, names and dates are easy to write and read
+switch if: it takes minutes instead of seconds
+
+Yours can differ. What matters is that the reason names the job, and the last line names a sign you could see.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Which language is the glue on a Linux desktop?</p><details><summary>show answer</summary><p>Bash.</p></details></div>
+<div class="quiz"><p>Why are Sway and foot written in C?</p><details><summary>show answer</summary><p>They draw every frame and answer every key, so they must be fast.</p></details></div>
+<div class="quiz"><p>A Bash script starts to hold data of its own. Where do you move it?</p><details><summary>show answer</summary><p>To Python.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Choosing a language because it is new or loved, not because of the job: the tool fits you, not the problem. Ask the three questions first.</li><li>Writing a long program in Bash: once it holds data, it breaks in quiet ways. Move it to Python.</li><li>Rewriting something that works in a faster language before measuring that it is slow: the work buys nothing. Time it first.</li></ul>
+<h2 id="next">next</h2>
+<p>This ends the harmony series; the daily review keeps what you learnt, and every project from here can use any layer of the map.</p><div class="review" data-id="harmony-which-language"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

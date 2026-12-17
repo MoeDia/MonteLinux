@@ -13,12 +13,16 @@ case ${1:-} in
         mkdir -p "$run"
         if recording; then
             kill -INT "$(cat "$pid")"
-            rm -f "$pid" "$start"
+            # the finished file goes to the clipboard, like a screenshot
+            wl-copy --type text/uri-list "file://$(cat "$run/file")"
+            rm -f "$pid" "$start" "$run/file"
         else
             dir=$(xdg-user-dir VIDEOS)/Recordings
             mkdir -p "$dir"
             date +%s > "$start"
-            wf-recorder -f "$dir/$(date +%Y-%m-%d_%H-%M-%S).mp4" >/dev/null 2>&1 &
+            file="$dir/$(date +%Y-%m-%d_%H-%M-%S).mp4"
+            echo "$file" > "$run/file"
+            wf-recorder -f "$file" >/dev/null 2>&1 &
             echo $! > "$pid"
         fi
         pkill -RTMIN+10 -x waybar || true ;;

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Harmony, the C ABI</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Projects</h3><ol><li><a href="../lessons/harmony-stack-map.html" data-id="harmony-stack-map">Harmony, one map of the whole stack</a></li><li><a href="../lessons/harmony-same-program.html" data-id="harmony-same-program">Harmony, one program in five languages</a></li><li><a href="../lessons/harmony-data-between.html" data-id="harmony-data-between">Harmony, data between programs</a></li><li><a href="../lessons/harmony-c-abi.html" class=here data-id="harmony-c-abi">Harmony, the C ABI</a></li><li><a href="../lessons/harmony-memory.html" data-id="harmony-memory">Harmony, memory side by side</a></li><li><a href="../lessons/harmony-services.html" data-id="harmony-services">Harmony, programs as services</a></li><li><a href="../lessons/harmony-which-language.html" data-id="harmony-which-language">Harmony, which language for which job</a></li></ol></nav><article><p class="label">Projects · 20 min</p><h1>Harmony, the C ABI</h1><h2 id="idea">idea</h2>
+<p>A pipe joins two programs. A call joins two pieces of one program: numbers go into the processor&#x27;s registers, the function runs, a number comes back. For two pieces of machine code to call each other, they must agree on where the numbers go. That agreement is the ABI, and the one nearly every language speaks is C&#x27;s.</p>
+<p class="term"><dfn>ABI</dfn> the agreement between compiled pieces: where arguments go, where the answer comes back, what a name is</p>
+<p class="term"><dfn>library</dfn> a shared library: a file of compiled functions, ending in .so, that programs load when they start</p>
+<p class="term"><dfn>FFI</dfn> foreign function interface: the way a language calls a function written in another language</p>
+<p>C is the common tongue. Rust declares a function as <code>extern &quot;C&quot;</code> and calls it. Python&#x27;s <code>ctypes</code> opens the <code>.so</code> file and calls a name in it. Lua goes the other way: it is a C library made to be embedded, so a C program starts the Lua engine inside itself, hands it text and takes values back.</p>
+<p>Neovim is that last case: a C program with a Lua engine inside. It runs your <code>init.lua</code> that way.</p>
+<p>The price: the C ABI carries only what C has, numbers, pointers and structs of them. A string crosses as a pointer to bytes ending in 0. Who made it, and who frees it, the call does not say. The ABI checks nothing either: call with the wrong types and you get garbage or a crash.</p>
+<p>When a program starts, the loader finds its libraries again, in the system&#x27;s folders only. <code>LD_LIBRARY_PATH=.</code> adds the current folder for one run.</p>
+<h2 id="example">example</h2>
+<p>Build one C function into a library and list what it offers to other programs.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>cd ~/code/harmony
+printf &#x27;int add(int a, int b) { return a + b; }\n&#x27; &gt; add.c
+gcc -shared -fPIC -o libadd.so add.c
+nm -D --defined-only --just-symbols libadd.so</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>add</pre></figure>
+<p><code>-shared</code> makes a library, not a program; <code>-fPIC</code> makes code that works wherever it is loaded.</p>
+<h2 id="exercise">exercise</h2>
+<p>Call the same C function from Python, then from Rust.</p>
+<p>In <code>~/code/harmony</code>, type <code>nvim abi.py</code> and write:</p>
+<figure class="code"><figcaption>python</figcaption><pre>import ctypes
+
+lib = ctypes.CDLL(&quot;./libadd.so&quot;)
+print(lib.add(2, 3))</pre></figure>
+<p>Save, quit, and run <code>python3 abi.py</code>. Then type <code>nvim m.rs</code> and write:</p>
+<figure class="code"><figcaption>rust</figcaption><pre>unsafe extern &quot;C&quot; {
+    fn add(a: i32, b: i32) -&gt; i32;
+}
+
+fn main() {
+    println!(&quot;{}&quot;, unsafe { add(2, 3) });
+}</pre></figure>
+<p>Build it with <code>rustc -L . -l add m.rs</code> and run <code>LD_LIBRARY_PATH=. ./m</code>. Then run <code>./m</code> alone. Why does it fail without <code>LD_LIBRARY_PATH</code>, and why does Rust make you write <code>unsafe</code>?</p>
+<details class="hint"><summary>show hint</summary><pre>Building and running are two moments. Who looks for libadd.so at each, and where?</pre></details>
+<details class="answer"><summary>show answer</summary><pre>python3 abi.py prints 5: Python never saw the C text, it opened a file of machine code and called a name in it.
+LD_LIBRARY_PATH=. ./m prints 5. ./m alone fails with an error that libadd.so cannot be found: rustc found it while building (-L .), but at start the loader looks only in the system&#x27;s folders. ldd m shows libadd.so =&gt; not found.
+unsafe is there because rustc cannot check code it never saw: you vouch for the types.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>What do Rust, Python and Lua agree on when they call a C library?</p><details><summary>show answer</summary><p>The C ABI.</p></details></div>
+<div class="quiz"><p>What does ctypes.CDLL open?</p><details><summary>show answer</summary><p>A shared library, a .so file.</p></details></div>
+<div class="quiz"><p>How does a string cross the C ABI?</p><details><summary>show answer</summary><p>As a pointer to bytes ending in 0.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Forgetting <code>-shared</code>: gcc tries to build a program and stops because there is no <code>main</code>. Add <code>-shared -fPIC</code>.</li><li>Calling with the wrong types: the ABI checks nothing, so you get garbage or a crash. Declare the exact types on both sides.</li><li>Expecting a string to cross by itself: only a pointer crosses. Agree on who frees the bytes; the next lesson is about that.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, memory side by side: who owns a thing, and who frees it.</p><div class="review" data-id="harmony-c-abi"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="harmony-memory.html">Harmony, memory side by side</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

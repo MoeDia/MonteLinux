@@ -38,7 +38,7 @@ assign [class="^steam_app_.*$"] workspace number 3
 # --- programs ----------------------------------------------------------------
 bindsym $mod+Return exec $term
 bindsym $mod+d exec rofi -show drun -theme ~/.config/rofi/launcher.rasi
-bindsym $mod+c exec rofi -show calc -modi calc -no-show-match -no-sort -theme ~/.config/rofi/calc.rasi
+bindsym $mod+c exec rofi -show calc -modi calc -no-show-match -no-sort -calc-command "echo -n '{result}' | wl-copy" -theme ~/.config/rofi/calc.rasi
 bindsym $mod+v exec $bin/clipboard
 bindsym $mod+s exec $bin/shot region
 bindsym $mod+Shift+s exec $bin/shot screen

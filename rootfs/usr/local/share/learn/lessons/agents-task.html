@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>One real task, done well and done badly</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Agents</h3><ol><li><a href="../lessons/agents-session.html" data-id="agents-session">Claude Code, one session from start to finish</a></li><li><a href="../lessons/agents-claude-md.html" data-id="agents-claude-md">CLAUDE.md, the page Claude reads first</a></li><li><a href="../lessons/agents-modes.html" data-id="agents-modes">Permission modes and plan mode</a></li><li><a href="../lessons/agents-herdr.html" data-id="agents-herdr">herdr, a room for several agents</a></li><li><a href="../lessons/agents-subagents.html" data-id="agents-subagents">Subagents, a helper with its own room</a></li><li><a href="../lessons/agents-extend.html" data-id="agents-extend">Skills, hooks and MCP</a></li><li><a href="../lessons/agents-headless.html" data-id="agents-headless">Headless, Claude as a command</a></li><li><a href="../lessons/agents-worktrees.html" data-id="agents-worktrees">Worktrees, a second copy for a second job</a></li><li><a href="../lessons/agents-rewind.html" data-id="agents-rewind">Undo, and what it cannot take back</a></li><li><a href="../lessons/agents-models.html" data-id="agents-models">Model, effort and the usage limit</a></li><li><a href="../lessons/agents-parallel.html" data-id="agents-parallel">Several agents, no collisions</a></li><li><a href="../lessons/agents-task.html" class=here data-id="agents-task">One real task, done well and done badly</a></li></ol></nav><article><p class="label">Agents · 20 min</p><h1>One real task, done well and done badly</h1><h2 id="idea">idea</h2>
+<p class="term"><dfn>brief</dfn> the first lines you give an agent: the goal, the files, what done looks like, what not to touch</p>
+<p>Done badly: &quot;make it better&quot;, in the main folder, with changes uncommitted, in a mode that never asks. The agent guesses the goal, edits what it likes, and you read its summary and trust it. If it is wrong, you cannot see where.</p>
+<p>Done well, in six steps:</p>
+<ul><li><strong>Commit</strong> what you have. A clean folder is the floor.</li><li><strong>Plan</strong> first: <code>Shift+Tab</code> until plan mode, so it reads and proposes and edits nothing.</li><li><strong>Brief</strong> it: goal, files, done, not to touch.</li><li><strong>Work</strong>: approve the plan, and let it work in a worktree.</li><li><strong>Read</strong> <code>git diff</code>, not the summary. Run the tests.</li><li><strong>Keep or drop</strong>: commit it, or throw it away. If the summary and the diff differ, the diff is right.</li></ul>
+<p>The good way takes ten minutes more. The bad way can cost the afternoon.</p>
+<p>None of it is clever. It is how you would hand a job to a person you have just met. The brief narrows what the agent reaches, plan mode checks the idea before any file changes, the worktree contains the damage, and the diff tells you what really happened. Keep the habit every time: an agent is quick enough to make a large mistake in a minute.</p>
+<h2 id="example">example</h2>
+<p>The same task asked two ways. The job is the same; the first ask is the bad one.</p>
+<figure class="code"><figcaption>text</figcaption><pre>make it better
+
+in hello.txt, add a line &quot;three&quot;; do not touch other files; done is when git diff shows only that line</pre></figure>
+<p>The second names the file, the change, the limit and what done looks like.</p>
+<h2 id="exercise">exercise</h2>
+<p>Do one small task the good way, all six steps.</p>
+<p>In a terminal, type <code>cd /tmp/agents-demo</code> and <code>git status</code>; commit anything left over. Type <code>claude</code>. Press <code>Shift+Tab</code> until plan mode shows. Type the second brief from the example and press <code>Enter</code>. Read the plan and approve it. When it is done, type <code>/exit</code>. Type <code>git diff</code> and check it. Commit with <code>git commit -am three</code>.</p>
+<p>Then write a four-line brief for a job of your own: goal, files, done, not to touch. Which line would the agent get wrong first if you left it out?</p>
+<details class="hint"><summary>show hint</summary><pre>Without a line for done, who decides when to stop?</pre></details>
+<details class="answer"><summary>show answer</summary><pre>git diff shows one added line, + three, in hello.txt, and no other file. If it shows more, the agent went beyond the brief: throw it away with git restore . and try again with a tighter brief.
+
+For your own brief: if &quot;done&quot; is missing, the agent decides when the job is finished, and so decides when to stop. If &quot;not to touch&quot; is missing, it may change files you never mentioned.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Which of the six steps catches &quot;the agent edited a file I never mentioned&quot;?</p><details><summary>show answer</summary><p>Reading the diff.</p></details></div>
+<div class="quiz"><p>Which mode proposes and edits nothing?</p><details><summary>show answer</summary><p>Plan mode.</p></details></div>
+<div class="quiz"><p>The summary says one thing and the diff another. Which do you believe?</p><details><summary>show answer</summary><p>The diff.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>&quot;Make it better&quot; as the whole brief: the agent guesses the goal and the scope. Write goal, files, done and not to touch.</li><li>Starting with uncommitted work in the folder: your changes and the agent&#x27;s mix. Commit first.</li><li>Trusting the summary and skipping the diff: mistakes pass unseen. Always read <code>git diff</code>.</li></ul>
+<h2 id="next">next</h2>
+<p>This ends the agents track; use the same six steps for every job you hand to an agent from now on.</p><div class="review" data-id="agents-task"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

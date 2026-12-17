@@ -1,0 +1,16 @@
+[Default Applications]
+video/mp4=play.desktop
+video/x-matroska=play.desktop
+video/webm=play.desktop
+video/quicktime=play.desktop
+video/x-msvideo=play.desktop
+video/mpeg=play.desktop
+video/ogg=play.desktop
+video/x-flv=play.desktop
+video/x-ms-wmv=play.desktop
+video/3gpp=play.desktop
+audio/mpeg=play.desktop
+audio/flac=play.desktop
+audio/ogg=play.desktop
+audio/x-wav=play.desktop
+audio/mp4=play.desktop

@@ -85,11 +85,13 @@ adwaita-icon-theme
 firefox
 neovim
 Thunar
+gvfs
 transmission-gtk
 libreoffice
 zathura
 zathura-pdf-mupdf
 mpv
+mpv-mpris
 imv
 mpd
 rmpc
@@ -112,11 +114,14 @@ fastfetch
 
 # programming (the course works offline)
 git
+curl
 gcc
 make
 kernel-libc-headers
 gdb
+libsanitizer-devel
 strace
+patch
 valgrind
 rust
 cargo

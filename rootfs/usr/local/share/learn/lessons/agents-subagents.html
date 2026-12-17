@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Subagents, a helper with its own room</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Agents</h3><ol><li><a href="../lessons/agents-session.html" data-id="agents-session">Claude Code, one session from start to finish</a></li><li><a href="../lessons/agents-claude-md.html" data-id="agents-claude-md">CLAUDE.md, the page Claude reads first</a></li><li><a href="../lessons/agents-modes.html" data-id="agents-modes">Permission modes and plan mode</a></li><li><a href="../lessons/agents-herdr.html" data-id="agents-herdr">herdr, a room for several agents</a></li><li><a href="../lessons/agents-subagents.html" class=here data-id="agents-subagents">Subagents, a helper with its own room</a></li><li><a href="../lessons/agents-extend.html" data-id="agents-extend">Skills, hooks and MCP</a></li><li><a href="../lessons/agents-headless.html" data-id="agents-headless">Headless, Claude as a command</a></li><li><a href="../lessons/agents-worktrees.html" data-id="agents-worktrees">Worktrees, a second copy for a second job</a></li><li><a href="../lessons/agents-rewind.html" data-id="agents-rewind">Undo, and what it cannot take back</a></li><li><a href="../lessons/agents-models.html" data-id="agents-models">Model, effort and the usage limit</a></li><li><a href="../lessons/agents-parallel.html" data-id="agents-parallel">Several agents, no collisions</a></li><li><a href="../lessons/agents-task.html" data-id="agents-task">One real task, done well and done badly</a></li></ol></nav><article><p class="label">Agents · 15 min</p><h1>Subagents, a helper with its own room</h1><h2 id="idea">idea</h2>
+<p class="term"><dfn>subagent</dfn> a helper Claude starts for one job, with its own context, tools and rules</p>
+<p>A subagent does not see your conversation. Claude hands it a job in words, it works in its own context, and only its short answer comes back. All the reading it did stays out of your main context.</p>
+<p>That is the use: a search through forty files, a review of a long diff, a test run with pages of output. Your main conversation stays small and sharp.</p>
+<p>Three come built in at the time of writing: <strong>Explore</strong> reads and searches, <strong>Plan</strong> plans, <strong>general-purpose</strong> does the rest. You can ask for one by name, for example &quot;use the Explore subagent to find every use of load_config&quot;.</p>
+<p>Your own subagents are Markdown files: in <code>.claude/agents/</code> of a project, or in <code>~/.claude/agents/</code> for every project. The top of the file needs two fields, <code>name</code> and <code>description</code>. The description tells Claude when to use it, so write it as &quot;use this when ...&quot;.</p>
+<p class="term"><dfn>frontmatter</dfn> the lines between two --- lines at the top of such a file, holding fields like name and description</p>
+<p>A subagent spends the same usage as your main conversation. It saves room in your context, not money. And because it knows nothing of your talk, a one-word job makes it guess: give it the goal, the files, and what a good answer looks like.</p>
+<h2 id="example">example</h2>
+<p>A subagent of your own is one small file.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>mkdir -p /tmp/agents-demo/.claude/agents
+printf -- &#x27;---\nname: reviewer\ndescription: Use this to review a diff for mistakes.\n---\nRead the diff you are given and list real mistakes, shortest first.\n&#x27; &gt; /tmp/agents-demo/.claude/agents/reviewer.md
+head -4 /tmp/agents-demo/.claude/agents/reviewer.md</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>---
+name: reviewer
+description: Use this to review a diff for mistakes.
+---</pre></figure>
+<h2 id="exercise">exercise</h2>
+<p>Send a small search to a subagent and see how little it adds to your context.</p>
+<p>In a terminal, type <code>cd /tmp/agents-demo</code>, then <code>claude</code>. Type <code>use the Explore subagent to count the files in this folder, including hidden ones</code> and press <code>Enter</code>. Watch for the line that names the subagent. Read the answer. Then type <code>/context</code>. Then decide: of these three jobs, which would you hand to a subagent? Find every use of one function in a big project; fix one typo you can see on screen; review a long diff.</p>
+<details class="hint"><summary>show hint</summary><pre>A subagent pays off when the job reads a lot and answers in a few lines.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>The session shows a line naming the Explore subagent, then a short answer. /context shows your main context grew only by that answer, not by everything Explore read.
+
+The search and the diff review go to a subagent: they read much and answer short. The typo is faster done in the main session or by hand; starting a helper costs more than the job.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Does a subagent see your conversation?</p><details><summary>show answer</summary><p>No. It only gets the job it is handed in words.</p></details></div>
+<div class="quiz"><p>Where do your own subagents live for one project?</p><details><summary>show answer</summary><p>In .claude/agents/ of that project.</p></details></div>
+<div class="quiz"><p>What comes back to your main conversation from a subagent?</p><details><summary>show answer</summary><p>Its short answer, not the files it read.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>A one-word job such as &quot;review it&quot;: the subagent does not know what you decided or what the file is for, so it guesses. Say the goal and the files.</li><li>Sending a tiny job to a subagent: the start-up costs more than the job. Do it in the main session.</li><li>Thinking it is free: it counts toward the same usage limit. It saves context, not usage.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, skills, hooks and MCP: three ways to give Claude more to work with.</p><div class="review" data-id="agents-subagents"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="agents-extend.html">Skills, hooks and MCP</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

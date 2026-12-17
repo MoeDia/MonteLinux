@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Skills, hooks and MCP</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Agents</h3><ol><li><a href="../lessons/agents-session.html" data-id="agents-session">Claude Code, one session from start to finish</a></li><li><a href="../lessons/agents-claude-md.html" data-id="agents-claude-md">CLAUDE.md, the page Claude reads first</a></li><li><a href="../lessons/agents-modes.html" data-id="agents-modes">Permission modes and plan mode</a></li><li><a href="../lessons/agents-herdr.html" data-id="agents-herdr">herdr, a room for several agents</a></li><li><a href="../lessons/agents-subagents.html" data-id="agents-subagents">Subagents, a helper with its own room</a></li><li><a href="../lessons/agents-extend.html" class=here data-id="agents-extend">Skills, hooks and MCP</a></li><li><a href="../lessons/agents-headless.html" data-id="agents-headless">Headless, Claude as a command</a></li><li><a href="../lessons/agents-worktrees.html" data-id="agents-worktrees">Worktrees, a second copy for a second job</a></li><li><a href="../lessons/agents-rewind.html" data-id="agents-rewind">Undo, and what it cannot take back</a></li><li><a href="../lessons/agents-models.html" data-id="agents-models">Model, effort and the usage limit</a></li><li><a href="../lessons/agents-parallel.html" data-id="agents-parallel">Several agents, no collisions</a></li><li><a href="../lessons/agents-task.html" data-id="agents-task">One real task, done well and done badly</a></li></ol></nav><article><p class="label">Agents · 15 min</p><h1>Skills, hooks and MCP</h1><h2 id="idea">idea</h2>
+<p>Three ways to give Claude Code more, and they differ in who decides.</p>
+<p class="term"><dfn>skill</dfn> a folder with a file SKILL.md: a recipe Claude reads when the job fits it</p>
+<p class="term"><dfn>hook</dfn> a shell command that runs by itself when an event happens, such as before a tool runs</p>
+<p class="term"><dfn>MCP</dfn> a standard plug: a separate program, an MCP server, that gives Claude new tools, such as a database</p>
+<p>A <strong>skill</strong> is read when Claude judges it fits, or when you call it by name. Skills live in <code>~/.claude/skills/NAME/</code> for every project, or <code>.claude/skills/NAME/</code> for one.</p>
+<p>A <strong>hook</strong> runs every time its event happens, and Claude cannot skip it. Hooks are set in the settings file, each under an event such as <code>PreToolUse</code>, <code>PostToolUse</code>, <code>Notification</code>, <code>SessionStart</code> or <code>Stop</code>. A hook that exits with code 2 blocks the action. Inside a session, <code>/hooks</code> shows them.</p>
+<p>An <strong>MCP server</strong> adds tools that Claude may call. You add one with <code>claude mcp add</code>, list them with <code>claude mcp list</code>, and inside a session <code>/mcp</code> shows which are connected. Every server&#x27;s tool list takes room in the context, so add only the ones you use.</p>
+<p>When something must happen every time, use a hook, not a sentence in <code>CLAUDE.md</code>. <code>CLAUDE.md</code> is advice; a hook is a rule.</p>
+<p>The event names and commands above are from Claude Code 2.1. <code>claude mcp --help</code> and <code>/hooks</code> show what your version has.</p>
+<h2 id="example">example</h2>
+<p>The program manages MCP servers with commands of its own.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>claude mcp --help | grep -c &#x27;^  add &#x27;
+claude mcp --help | grep -o &#x27;^  list&#x27;</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>1
+  list</pre></figure>
+<p>So <code>claude mcp add</code> and <code>claude mcp list</code> both exist. <code>claude mcp --help</code> shows the rest.</p>
+<h2 id="exercise">exercise</h2>
+<p>Look at what is set up, then sort three wishes into skill, hook or MCP.</p>
+<p>In a terminal, type <code>claude mcp list</code> and read it. Type <code>claude</code>, then <code>/mcp</code>, read it, and press <code>Esc</code>. Type <code>/hooks</code>, read the events, press <code>Esc</code>, then <code>/exit</code>.</p>
+<p>The wishes: always mention the date in answers; never let Claude touch the file <code>.env</code>; let Claude read the issues in your task tracker.</p>
+<details class="hint"><summary>show hint</summary><pre>&quot;Never&quot; is a rule, not advice. A tool that reaches another program is a plug.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>The date: advice, so a line in CLAUDE.md or a skill.
+The .env file: a rule, so a hook that blocks it (exit code 2) or a permission deny rule.
+The task tracker: an MCP server that gives Claude tools to read it.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>You want a formatter to run after every file Claude edits. Skill, hook or MCP?</p><details><summary>show answer</summary><p>A hook, on the PostToolUse event.</p></details></div>
+<div class="quiz"><p>Which exit code of a hook blocks the action?</p><details><summary>show answer</summary><p>2</p></details></div>
+<div class="quiz"><p>Which file marks a folder as a skill?</p><details><summary>show answer</summary><p>SKILL.md</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>A rule in <code>CLAUDE.md</code> that must never break: Claude may still break it. Use a hook or a deny rule.</li><li>Adding many MCP servers: their tool lists fill the context before you type a word. Keep the ones you use.</li><li>A hook that prints a lot: its output clogs the session. Make hooks quiet unless something is wrong.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, headless: Claude as a plain command in a script.</p><div class="review" data-id="agents-extend"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="agents-headless.html">Headless, Claude as a command</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Claude Code, one session from start to finish</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Agents</h3><ol><li><a href="../lessons/agents-session.html" class=here data-id="agents-session">Claude Code, one session from start to finish</a></li><li><a href="../lessons/agents-claude-md.html" data-id="agents-claude-md">CLAUDE.md, the page Claude reads first</a></li><li><a href="../lessons/agents-modes.html" data-id="agents-modes">Permission modes and plan mode</a></li><li><a href="../lessons/agents-herdr.html" data-id="agents-herdr">herdr, a room for several agents</a></li><li><a href="../lessons/agents-subagents.html" data-id="agents-subagents">Subagents, a helper with its own room</a></li><li><a href="../lessons/agents-extend.html" data-id="agents-extend">Skills, hooks and MCP</a></li><li><a href="../lessons/agents-headless.html" data-id="agents-headless">Headless, Claude as a command</a></li><li><a href="../lessons/agents-worktrees.html" data-id="agents-worktrees">Worktrees, a second copy for a second job</a></li><li><a href="../lessons/agents-rewind.html" data-id="agents-rewind">Undo, and what it cannot take back</a></li><li><a href="../lessons/agents-models.html" data-id="agents-models">Model, effort and the usage limit</a></li><li><a href="../lessons/agents-parallel.html" data-id="agents-parallel">Several agents, no collisions</a></li><li><a href="../lessons/agents-task.html" data-id="agents-task">One real task, done well and done badly</a></li></ol></nav><article><p class="label">Agents · 15 min</p><h1>Claude Code, one session from start to finish</h1><h2 id="idea">idea</h2>
+<p>Claude Code is an assistant that works in the terminal. You start it with <code>claude</code> in a folder, type what you want in plain words, and press <code>Enter</code>. It may then read files, run commands and edit files, and it asks you before it does so.</p>
+<p class="term"><dfn>session</dfn> one conversation with Claude Code, kept with the folder it was started in</p>
+<p class="term"><dfn>context</dfn> everything Claude holds in mind during a session: your words, its answers, the files it read</p>
+<p>The model itself does not run on this PC; there is no local model here. Each turn sends the whole context to Anthropic&#x27;s servers, and the answer comes back. A longer context means more to send, more of your usage spent, and more chance that an early detail gets lost.</p>
+<p>The context is not endless. When it fills up, the oldest parts are summarised. That is called compacting.</p>
+<p>A few commands steer a session:</p>
+<table class="keys"><tr><td><kbd>/clear</kbd></td><td>start a new conversation with an empty context</td></tr><tr><td><kbd>/compact</kbd></td><td>summarise the conversation so far to make room</td></tr><tr><td><kbd>/context</kbd></td><td>show how full the context is</td></tr><tr><td><kbd>Ctrl+C</kbd></td><td>stop what Claude is doing</td></tr><tr><td><kbd>/exit</kbd></td><td>end the session</td></tr></table>
+<p>From the shell, <code>claude -c</code> continues the newest conversation of the folder you are in, and <code>claude -r</code> lists older ones so you can pick.</p>
+<p>The rule for a good day: one job, one session. When the job changes, <code>/clear</code>. Start Claude in the project&#x27;s folder, never in your home folder, so it only reaches what the job needs.</p>
+<p>Commands and flags change between versions. <code>claude --help</code> lists the flags of the version on this PC, and <code>/help</code> inside a session lists the commands.</p>
+<h2 id="example">example</h2>
+<p>Make a small practice folder with git, then ask the program about its own flags. Nothing is sent to the servers yet.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>mkdir -p /tmp/agents-demo &amp;&amp; cd /tmp/agents-demo
+git init -q
+printf &#x27;one\n&#x27; &gt; hello.txt
+git add hello.txt &amp;&amp; git commit -qm one
+claude --help | head -1
+claude --help | grep -c -- &#x27;-c, --continue&#x27;</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>Usage: claude [options] [command] [prompt]
+1</pre></figure>
+<p>The first line says how to call it. The <code>1</code> says the help has one line about <code>-c, --continue</code>. If you see <code>0</code>, read <code>claude --help</code> yourself: flags can change between versions.</p>
+<h2 id="exercise">exercise</h2>
+<p>Open a session, look at its context, leave it, and come back to the same conversation.</p>
+<p>Press <code>Super+Enter</code> to open a terminal. Type <code>cd /tmp/agents-demo</code> (if the folder is gone after a restart, make it again as in the example). Type <code>claude</code>. Ask: <code>what is in hello.txt?</code> Then type <code>/context</code> and read which part is biggest. Type <code>/exit</code>. Now type <code>claude -c</code>. What do you see, and why is that different from typing <code>claude</code> alone?</p>
+<details class="hint"><summary>show hint</summary><pre>-c means continue. Plain claude starts fresh.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>claude -c brings back the conversation you just left: your question about hello.txt and its answer are still on screen, and the context still holds them. Plain claude would open a new conversation with an empty context. Type /exit to leave again. To pick an older conversation instead, use claude -r and press Esc to leave its list.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>You worked an hour on one job and now want help with something unrelated. /clear or /compact?</p><details><summary>show answer</summary><p>/clear. A new job needs an empty context; /compact is for making room in the same job.</p></details></div>
+<div class="quiz"><p>Which flag continues the newest conversation of the folder you are in?</p><details><summary>show answer</summary><p>-c (--continue)</p></details></div>
+<div class="quiz"><p>Which command shows how full the context is?</p><details><summary>show answer</summary><p>/context</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Running every job in one long session: the context fills with old matter and early choices get lost. Use <code>/clear</code> when the job changes.</li><li>Typing <code>/clear</code> in the middle of a job: the files stay, but what Claude knew about the job is gone. Use <code>/compact</code> instead, or write a short note of where you are first.</li><li>Starting <code>claude</code> in your home folder: it can read far more than the job needs. <code>cd</code> into the project first.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, CLAUDE.md: the page Claude reads first in every session.</p><div class="review" data-id="agents-session"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="agents-claude-md.html">CLAUDE.md, the page Claude reads first</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

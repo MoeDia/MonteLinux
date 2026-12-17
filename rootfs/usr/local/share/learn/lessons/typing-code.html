@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Typing code</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Typing</h3><ol><li><a href="../lessons/typing-posture.html" data-id="typing-posture">Sit well and find the home row</a></li><li><a href="../lessons/typing-speed-accuracy.html" data-id="typing-speed-accuracy">Speed, accuracy and time</a></li><li><a href="../lessons/typing-daily.html" data-id="typing-daily">Practise a little every day</a></li><li><a href="../lessons/typing-code.html" class=here data-id="typing-code">Typing code</a></li></ol></nav><article><p class="label">Typing · 15 min</p><h1>Typing code</h1><h2 id="idea">idea</h2>
+<p>Code is typed differently from prose. It is full of symbols, every character matters, and one wrong quote or bracket can break the whole line. Speed matters less than in prose; being exact matters more.</p>
+<p>Three habits help.</p>
+<p><strong>Shift with the other hand.</strong> For a capital or a symbol on the right half of the keyboard, hold the left Shift with your left little finger; for the left half, use the right Shift. <code>(</code> and <code>)</code> sit on <code>9</code> and <code>0</code>, so they need the left Shift. <code>!</code> and <code>@</code> sit on <code>1</code> and <code>2</code>, so they need the right Shift.</p>
+<p><strong>Type pairs whole.</strong> When you open a bracket or a quote, you will need to close it. Many programmers type the pair first, <code>()</code> or <code>&quot;&quot;</code>, then step back inside. Either way, check that every opening has its closing before you press Enter.</p>
+<p><strong>Let the shell type for you.</strong> In the terminal, bash completes names when you press Tab, and recalls earlier commands so you do not retype them. Fewer keys typed means fewer mistakes.</p>
+<p>These are bash&#x27;s standard editing keys:</p>
+<table class="keys"><tr><td><kbd>Tab</kbd></td><td>complete a command, file or folder name</td></tr><tr><td><kbd>Up</kbd></td><td>show the previous command</td></tr><tr><td><kbd>Ctrl+R</kbd></td><td>search earlier commands as you type</td></tr><tr><td><kbd>Ctrl+A</kbd></td><td>jump to the start of the line</td></tr><tr><td><kbd>Ctrl+E</kbd></td><td>jump to the end of the line</td></tr><tr><td><kbd>Ctrl+W</kbd></td><td>delete the word before the cursor</td></tr><tr><td><kbd>Ctrl+U</kbd></td><td>delete from the cursor to the start of the line</td></tr></table>
+<p>In Python, indentation is part of the code. Indent with four spaces per level, and never mix tabs and spaces in one file.</p>
+<p>The last three typing stages, &quot;Bash commands&quot;, &quot;Python&quot; and &quot;Code, mixed&quot;, train exactly this.</p>
+<h2 id="example">example</h2>
+<p>Open a terminal and type the start of a path, then press Tab:</p>
+<figure class="code"><figcaption>bash</figcaption><pre>cd /usr/sha</pre></figure>
+<p>Bash completes it, because only one folder in <code>/usr</code> starts with <code>sha</code>:</p>
+<figure class="code"><figcaption>output</figcaption><pre>cd /usr/share/</pre></figure>
+<p>Press Enter, then press Up: the same command comes back, ready to edit.</p>
+<h2 id="exercise">exercise</h2>
+<p>Before typing this Python line, count its brackets and quotes. How many pairs of each are there? Then type it into a file in your editor without looking down.</p>
+<figure class="code"><figcaption>python</figcaption><pre>print(f&quot;{name!r} has {len(items)} items&quot;)</pre></figure>
+<details class="answer"><summary>show answer</summary><pre>Brackets: two pairs of round brackets, print( ... ) and len( ... ); and two pairs of curly brackets, {name!r} and {len(items)}.
+Quotes: one pair of double quotes, around the f-string.
+A useful check before pressing Enter: count openings and closings of each kind; they must match.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Which hand holds Shift when you type &quot;(&quot; ?</p><details><summary>show answer</summary><p>The left hand, because ( is on the 9 key, on the right half of the keyboard.</p></details></div>
+<div class="quiz"><p>Which key completes a file name in bash?</p><details><summary>show answer</summary><p>Tab.</p></details></div>
+<div class="quiz"><p>How many spaces make one indent level in Python?</p><details><summary>show answer</summary><p>Four, by the standard style. Never mix tabs and spaces in one file.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li><strong>Retyping long commands.</strong> Every retype is a chance for a typo. Press Up or Ctrl+R to bring the command back and edit it.</li><li><strong>Looking down for symbols.</strong> The eyes leave the screen and the line breaks. Practise the &quot;Symbols&quot; stage until you can find them by feel.</li><li><strong>Holding Shift with the same hand that presses the key.</strong> The hand twists and slows down. Use the Shift on the other side.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, practise the &quot;Bash commands&quot; stage until it is as easy as the sentences were.</p><div class="review" data-id="typing-code"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

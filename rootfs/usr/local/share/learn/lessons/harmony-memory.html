@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Harmony, memory side by side</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Projects</h3><ol><li><a href="../lessons/harmony-stack-map.html" data-id="harmony-stack-map">Harmony, one map of the whole stack</a></li><li><a href="../lessons/harmony-same-program.html" data-id="harmony-same-program">Harmony, one program in five languages</a></li><li><a href="../lessons/harmony-data-between.html" data-id="harmony-data-between">Harmony, data between programs</a></li><li><a href="../lessons/harmony-c-abi.html" data-id="harmony-c-abi">Harmony, the C ABI</a></li><li><a href="../lessons/harmony-memory.html" class=here data-id="harmony-memory">Harmony, memory side by side</a></li><li><a href="../lessons/harmony-services.html" data-id="harmony-services">Harmony, programs as services</a></li><li><a href="../lessons/harmony-which-language.html" data-id="harmony-which-language">Harmony, which language for which job</a></li></ol></nav><article><p class="label">Projects · 20 min</p><h1>Harmony, memory side by side</h1><h2 id="idea">idea</h2>
+<p>Every program asks the system for memory. The question in every language is the same: who gives it back, and when?</p>
+<p class="term"><dfn>free</dfn> to hand memory back so it can be used again; freeing the same memory twice is a bug</p>
+<p class="term"><dfn>leak</dfn> memory nobody can reach and nobody freed: it stays taken until the program ends</p>
+<p class="term"><dfn>owner</dfn> the one name that holds a value in Rust; when the owner goes away, the value is freed</p>
+<p class="term"><dfn>collector</dfn> a garbage collector: a part of a language&#x27;s runtime that finds memory nobody can reach and frees it</p>
+<p>Four answers:</p>
+<ul><li><strong>C: you.</strong> <code>malloc</code> takes, <code>free</code> gives back, and nothing keeps count. Forget <code>free</code> and you leak. Free twice, or use the memory after, and anything may happen.</li><li><strong>Rust: the compiler.</strong> Each value has one owner. When the owner goes away, the value is freed, at a place decided while compiling. Hand the value on, and the old name is dead: a move.</li><li><strong>Python: the runtime, by counting.</strong> Every object knows how many names hold it. At zero it is freed at once. A collector also runs now and then, for circles of objects that hold each other.</li><li><strong>Lua: the runtime, by tracing.</strong> Its collector starts from the names still in use and frees what it cannot reach.</li></ul>
+<p>The price: C is fast and trusts you. Rust is as fast, and its compiler argues with you first. Python and Lua never argue, but spend time and memory on the bookkeeping.</p>
+<p>When memory crosses the C ABI, say the rule out loud: whoever made it frees it, with that same library&#x27;s free.</p>
+<h2 id="example">example</h2>
+<p>Python frees an object the moment the last name lets go. Save this as <code>~/code/harmony/pet.py</code>:</p>
+<figure class="code"><figcaption>python</figcaption><pre>class Pet:
+    def __del__(self):
+        print(&quot;freed&quot;)
+
+a = Pet()
+b = a
+del a
+print(&quot;one name left&quot;)
+del b
+print(&quot;end&quot;)</pre></figure>
+<figure class="code"><figcaption>bash</figcaption><pre>python3 ~/code/harmony/pet.py</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>one name left
+freed
+end</pre></figure>
+<p><code>__del__</code> runs when Python frees the object: after the second <code>del</code>, not the first.</p>
+<h2 id="exercise">exercise</h2>
+<p>Write C that gives back what it took, then a copy that leaks, and let valgrind find the leak.</p>
+<p>In <code>~/code/harmony</code>, type <code>nvim own.c</code> and write:</p>
+<figure class="code"><figcaption>c</figcaption><pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    char *s = strdup(&quot;hi&quot;);
+    puts(s);
+    free(s);
+    return 0;
+}</pre></figure>
+<p><code>strdup</code> allocates a copy of a string with <code>malloc</code>. Build and check it: <code>gcc -g -o own own.c</code> and <code>valgrind --leak-check=full ./own</code>. Then type <code>cp own.c leak.c</code>, delete the <code>free(s);</code> line in <code>leak.c</code>, and build and check it the same way as <code>leak</code>. Which function took the bytes nobody freed, and on which line was it called? Who would have caught the same slip in Rust, or in Python?</p>
+<details class="hint"><summary>show hint</summary><pre>Read valgrind&#x27;s lines under &quot;definitely lost&quot;. -g is what lets it name the line.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>For own, valgrind prints hi and says all heap blocks were freed: no leaks are possible.
+For leak, it reports 3 bytes in 1 blocks definitely lost, taken by malloc inside strdup, called from main at leak.c:7.
+Rust has no free to forget: the compiler frees the string when its owner goes away. Python frees it when its count reaches zero, while the program runs.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Who frees memory in Rust?</p><details><summary>show answer</summary><p>The compiler arranges it: the value is freed when its owner goes away.</p></details></div>
+<div class="quiz"><p>How does Python know an object can be freed?</p><details><summary>show answer</summary><p>Its count of names reaches zero.</p></details></div>
+<div class="quiz"><p>What finds unreachable memory in Lua?</p><details><summary>show answer</summary><p>The garbage collector.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Forgetting <code>free</code> in C: the program grows as long as it runs. Pair every <code>malloc</code> with one <code>free</code>, and check with valgrind.</li><li>Freeing twice, or using a pointer after <code>free</code>: the program may crash, or worse, seem to work. Set the pointer to <code>NULL</code> after freeing.</li><li>Giving C&#x27;s <code>free</code> memory that another library made: it frees the wrong way. Use that library&#x27;s own free function.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, programs as services: a program that stays up and answers others.</p><div class="review" data-id="harmony-memory"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="harmony-services.html">Harmony, programs as services</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

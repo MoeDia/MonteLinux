@@ -75,7 +75,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **mpv:** any format, GPU decoding with automatic CPU fallback, the high-quality profile, display-resample for 144 Hz, a 1 GiB / 512 MiB in-memory cache so seeks inside it skip the disk, resume where stopped.
 - **Screen:** OCR of a region to the clipboard (tesseract, English and Arabic); a rofi picker for screen sharing.
 - **Everyday:** a timer and stopwatch; a calendar in the clock's tooltip.
-- **Files:** shrink or convert a copied picture or PDF; a drives notice with open and safe eject (udiskie).
+- **Files:** shrink or convert a picture or PDF (`shrink FILE`); a drives notice with open and safe eject (udiskie).
 - **System:** a key-help sheet generated from the Sway config; a Bluetooth pop-up.
 - **Lights and cooler display:** the MSI Mystic Light board, the Redragon K617, the card's logo and the cooler display (USB 1a2c:4184).
   - Monitor on: every light steady Void green `#478061` at 50 %; the cooler display shows the CPU temperature.

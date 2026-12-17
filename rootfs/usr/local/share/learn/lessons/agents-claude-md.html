@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>CLAUDE.md, the page Claude reads first</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Agents</h3><ol><li><a href="../lessons/agents-session.html" data-id="agents-session">Claude Code, one session from start to finish</a></li><li><a href="../lessons/agents-claude-md.html" class=here data-id="agents-claude-md">CLAUDE.md, the page Claude reads first</a></li><li><a href="../lessons/agents-modes.html" data-id="agents-modes">Permission modes and plan mode</a></li><li><a href="../lessons/agents-herdr.html" data-id="agents-herdr">herdr, a room for several agents</a></li><li><a href="../lessons/agents-subagents.html" data-id="agents-subagents">Subagents, a helper with its own room</a></li><li><a href="../lessons/agents-extend.html" data-id="agents-extend">Skills, hooks and MCP</a></li><li><a href="../lessons/agents-headless.html" data-id="agents-headless">Headless, Claude as a command</a></li><li><a href="../lessons/agents-worktrees.html" data-id="agents-worktrees">Worktrees, a second copy for a second job</a></li><li><a href="../lessons/agents-rewind.html" data-id="agents-rewind">Undo, and what it cannot take back</a></li><li><a href="../lessons/agents-models.html" data-id="agents-models">Model, effort and the usage limit</a></li><li><a href="../lessons/agents-parallel.html" data-id="agents-parallel">Several agents, no collisions</a></li><li><a href="../lessons/agents-task.html" data-id="agents-task">One real task, done well and done badly</a></li></ol></nav><article><p class="label">Agents · 15 min</p><h1>CLAUDE.md, the page Claude reads first</h1><h2 id="idea">idea</h2>
+<p>Claude starts each session knowing nothing of yesterday. <code>CLAUDE.md</code> is what it is told first, every time.</p>
+<p class="term"><dfn>CLAUDE.md</dfn> a plain text file that Claude Code reads at the start of every session in its folder</p>
+<p>Three places count:</p>
+<ul><li><code>~/.claude/CLAUDE.md</code> is yours, for every project on this PC.</li><li><code>CLAUDE.md</code> in a project folder is for that project, and can be shared through git.</li><li><code>CLAUDE.local.md</code> beside it is yours alone for that project, and stays out of git.</li></ul>
+<p>Put in it what is true in every session: how to build, how to test, where things live, what never to touch. Keep it under 200 lines; past that, each rule gets lost among the rest.</p>
+<p>A line such as <code>@docs/style.md</code> in <code>CLAUDE.md</code> pulls that file in too. That is an import.</p>
+<p class="term"><dfn>import</dfn> a line starting with @ and a path, which adds that file to what Claude reads first</p>
+<p><code>CLAUDE.md</code> is advice, not a lock. Claude treats it as context and usually follows it, but nothing forces it. To forbid an action for certain, use a permission deny rule or a hook; both come in later lessons.</p>
+<p>Inside a session, <code>/memory</code> lists the memory files that were loaded, so you can see what Claude was told.</p>
+<p>Never put a password, key or token in <code>CLAUDE.md</code>. Everything in it is sent to the model with every session.</p>
+<h2 id="example">example</h2>
+<p>Write a project page for Claude in the practice folder and read it back.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>cd /tmp/agents-demo
+printf &#x27;# Notes\n\nTests: bash tests/run.sh\nNever edit out/.\n&#x27; &gt; CLAUDE.md
+cat CLAUDE.md</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre># Notes
+
+Tests: bash tests/run.sh
+Never edit out/.</pre></figure>
+<h2 id="exercise">exercise</h2>
+<p>Four lines are on offer for <code>CLAUDE.md</code>: the test command; today&#x27;s bug; the database password; the rule that a test comes before every fix. Decide which belong there and why. Then check what a session loads.</p>
+<p>In a terminal, type <code>cd /tmp/agents-demo</code>, then <code>claude</code>. Type <code>/memory</code> and read the list of files. Press <code>Esc</code>, then <code>/exit</code>.</p>
+<details class="hint"><summary>show hint</summary><pre>Ask of each line: is it still true tomorrow, and is it safe to send to a model every time?</pre></details>
+<details class="answer"><summary>show answer</summary><pre>The test command and the test-first rule belong in CLAUDE.md: they are true in every session.
+Today&#x27;s bug does not: it is stale tomorrow, so say it in the session&#x27;s first message.
+The password never goes in: CLAUDE.md is sent to the model in every session.
+
+/memory should list the CLAUDE.md you wrote in /tmp/agents-demo, and ~/.claude/CLAUDE.md if that file exists.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Which file holds your own rules for every project?</p><details><summary>show answer</summary><p>~/.claude/CLAUDE.md</p></details></div>
+<div class="quiz"><p>Which command lists the memory files loaded in a session?</p><details><summary>show answer</summary><p>/memory</p></details></div>
+<div class="quiz"><p>Is CLAUDE.md a lock or advice?</p><details><summary>show answer</summary><p>Advice. A deny rule or a hook is the lock.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Putting today&#x27;s task in <code>CLAUDE.md</code>: it is wrong tomorrow and misleads every later session. Say the task in the session instead.</li><li>A <code>CLAUDE.md</code> of 600 lines: rules drown each other. Keep it under 200 lines and move detail into imported files.</li><li>Treating <code>CLAUDE.md</code> as a lock: Claude can still do what it says not to. Use a deny rule or a hook for &quot;never&quot;.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, permission modes and plan mode: how much Claude may do before it asks you.</p><div class="review" data-id="agents-claude-md"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="agents-modes.html">Permission modes and plan mode</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

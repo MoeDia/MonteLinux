@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Permission modes and plan mode</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Agents</h3><ol><li><a href="../lessons/agents-session.html" data-id="agents-session">Claude Code, one session from start to finish</a></li><li><a href="../lessons/agents-claude-md.html" data-id="agents-claude-md">CLAUDE.md, the page Claude reads first</a></li><li><a href="../lessons/agents-modes.html" class=here data-id="agents-modes">Permission modes and plan mode</a></li><li><a href="../lessons/agents-herdr.html" data-id="agents-herdr">herdr, a room for several agents</a></li><li><a href="../lessons/agents-subagents.html" data-id="agents-subagents">Subagents, a helper with its own room</a></li><li><a href="../lessons/agents-extend.html" data-id="agents-extend">Skills, hooks and MCP</a></li><li><a href="../lessons/agents-headless.html" data-id="agents-headless">Headless, Claude as a command</a></li><li><a href="../lessons/agents-worktrees.html" data-id="agents-worktrees">Worktrees, a second copy for a second job</a></li><li><a href="../lessons/agents-rewind.html" data-id="agents-rewind">Undo, and what it cannot take back</a></li><li><a href="../lessons/agents-models.html" data-id="agents-models">Model, effort and the usage limit</a></li><li><a href="../lessons/agents-parallel.html" data-id="agents-parallel">Several agents, no collisions</a></li><li><a href="../lessons/agents-task.html" data-id="agents-task">One real task, done well and done badly</a></li></ol></nav><article><p class="label">Agents · 15 min</p><h1>Permission modes and plan mode</h1><h2 id="idea">idea</h2>
+<p class="term"><dfn>mode</dfn> a permission mode: a setting that decides which actions Claude may do without asking you first</p>
+<p>Six modes exist at the time of writing:</p>
+<ul><li><code>default</code> asks before edits and commands.</li><li><code>acceptEdits</code> lets file edits pass without asking.</li><li><code>plan</code> lets Claude read and explore, but not edit.</li><li><code>auto</code> lets actions pass while a checker watches.</li><li><code>dontAsk</code> refuses whatever would need to ask.</li><li><code>bypassPermissions</code> lets everything pass with no checks.</li></ul>
+<p><code>Shift+Tab</code> cycles through the common ones in a session. The bottom line of the screen names the mode you are in. <code>claude --permission-mode NAME</code> starts a session in a chosen mode; <code>claude --help</code> lists the names your version knows.</p>
+<p class="term"><dfn>plan</dfn> plan mode: Claude reads and explores, then writes a plan; nothing is edited until you approve it</p>
+<p>Use plan mode when the job is big or unclear. You read the plan, correct it in words, and only then let work start.</p>
+<p><code>bypassPermissions</code> is for a throwaway container or virtual machine, never for your own PC.</p>
+<p>Each time Claude wants to run a tool, rules are looked up in order: first deny rules, then ask rules, then allow rules. The first that matches decides; if none matches, the mode decides. That is why a deny rule beats everything, in every mode.</p>
+<h2 id="example">example</h2>
+<p>The program names the flag for modes in its own help.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>claude --help | grep -c -- &#x27;--permission-mode&#x27;
+claude --help | grep -o &#x27;acceptEdits&#x27; | head -1</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>1
+acceptEdits</pre></figure>
+<h2 id="exercise">exercise</h2>
+<p>Start a session, find plan mode, and get a plan without any file changing.</p>
+<p>In a terminal, type <code>cd /tmp/agents-demo</code>, then <code>claude</code>. Press <code>Shift+Tab</code> and read the bottom line. Press it again until you reach plan mode. Type <code>write a plan to add a line saying hello to a new file hello2.txt</code> and press <code>Enter</code>. Read the plan. When it asks whether to go ahead, choose to keep planning. Type <code>/exit</code>. Then type <code>ls</code> and <code>git status</code>. Has anything changed?</p>
+<details class="hint"><summary>show hint</summary><pre>In plan mode Claude may read and propose, nothing more.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>Nothing changed: ls shows no hello2.txt, and git status says the working tree is clean (apart from CLAUDE.md if you did not commit it in the last lesson). Plan mode only reads and writes a plan into the conversation. Files change only after you approve the plan.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>You ask Claude to rename a function used in forty files. Which mode do you start in?</p><details><summary>show answer</summary><p>Plan mode: the change is wide, so read the plan before one file moves.</p></details></div>
+<div class="quiz"><p>Which rules are checked first?</p><details><summary>show answer</summary><p>Deny rules. No mode and no allow rule overrides them.</p></details></div>
+<div class="quiz"><p>Which keys cycle the permission modes in a session?</p><details><summary>show answer</summary><p>Shift+Tab</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Using <code>bypassPermissions</code> on your own PC to save a few clicks: one slip then has no brake. Keep it for a throwaway machine.</li><li>Approving a plan without reading it: that is the same as having no plan. Read it, and correct it in words.</li><li>Allowing a whole command such as <code>rm</code> for good: every later <code>rm</code> then passes. Allow it once, and add a deny rule for what must never be touched.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, herdr: one window that holds several agent sessions side by side.</p><div class="review" data-id="agents-modes"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="agents-herdr.html">herdr, a room for several agents</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

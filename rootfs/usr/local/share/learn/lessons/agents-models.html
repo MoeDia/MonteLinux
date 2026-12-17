@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Model, effort and the usage limit</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Agents</h3><ol><li><a href="../lessons/agents-session.html" data-id="agents-session">Claude Code, one session from start to finish</a></li><li><a href="../lessons/agents-claude-md.html" data-id="agents-claude-md">CLAUDE.md, the page Claude reads first</a></li><li><a href="../lessons/agents-modes.html" data-id="agents-modes">Permission modes and plan mode</a></li><li><a href="../lessons/agents-herdr.html" data-id="agents-herdr">herdr, a room for several agents</a></li><li><a href="../lessons/agents-subagents.html" data-id="agents-subagents">Subagents, a helper with its own room</a></li><li><a href="../lessons/agents-extend.html" data-id="agents-extend">Skills, hooks and MCP</a></li><li><a href="../lessons/agents-headless.html" data-id="agents-headless">Headless, Claude as a command</a></li><li><a href="../lessons/agents-worktrees.html" data-id="agents-worktrees">Worktrees, a second copy for a second job</a></li><li><a href="../lessons/agents-rewind.html" data-id="agents-rewind">Undo, and what it cannot take back</a></li><li><a href="../lessons/agents-models.html" class=here data-id="agents-models">Model, effort and the usage limit</a></li><li><a href="../lessons/agents-parallel.html" data-id="agents-parallel">Several agents, no collisions</a></li><li><a href="../lessons/agents-task.html" data-id="agents-task">One real task, done well and done badly</a></li></ol></nav><article><p class="label">Agents · 15 min</p><h1>Model, effort and the usage limit</h1><h2 id="idea">idea</h2>
+<p>Claude Code can use more than one model, and each can think more or less before it answers.</p>
+<p class="term"><dfn>model</dfn> the AI that writes Claude&#x27;s answers; it runs on Anthropic&#x27;s servers, not on this PC</p>
+<p class="term"><dfn>effort</dfn> how long the model thinks before it answers: low is quick and spends little, max is slow and thorough</p>
+<p class="term"><dfn>limit</dfn> the usage limit: the work your plan allows in a session and in a week</p>
+<p><code>/model</code> switches the model in a session and saves it as your default; <code>claude --model NAME</code> starts one session on a chosen one. The names include short aliases such as <code>sonnet</code>, <code>opus</code> and <code>haiku</code>, and <code>opusplan</code>, which plans with one model and does the work with another. The list changes over time, so read it in <code>/model</code> rather than from memory. <code>/effort</code> sets how hard it thinks, from low to max.</p>
+<p>Match the job to the pair. A rename across a folder is mechanical: a quick model at low effort. A design that must be right needs a strong model at high effort. It is how hard the job is that counts, not how big.</p>
+<p><code>/usage</code> shows what you have used and where your plan stands. When you reach a limit, Claude Code says so, for the session or for the week. The plans&#x27; exact numbers are not something to quote from memory: read <code>/usage</code>.</p>
+<p>Work stopped by the limit is not lost. The conversation is still there, and <code>claude -c</code> continues it later.</p>
+<h2 id="example">example</h2>
+<p>The model and the effort are flags, and both are in the help.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>claude --help | grep -o -- &#x27;--model&#x27; | head -1
+claude --help | grep -o -- &#x27;--effort&#x27; | head -1</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>--model
+--effort</pre></figure>
+<h2 id="exercise">exercise</h2>
+<p>Look at the choices you have, then pick a pair for two jobs.</p>
+<p>In a terminal, type <code>claude</code>. Type <code>/model</code>, read the choices, press <code>Esc</code>. Type <code>/effort</code>, read the levels, press <code>Esc</code>. Type <code>/usage</code> and read where you stand. Type <code>/exit</code>.</p>
+<p>Now choose: job one renames one word in 40 files; job two plans a big change and then carries it out. Which model and effort for each?</p>
+<details class="hint"><summary>show hint</summary><pre>Ask which part of each job needs judgment.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>Job one: a quick model at low effort; the work is mechanical.
+Job two: opusplan, if your /model list offers it: the planning needs judgment, and the doing is plain work. Otherwise plan with a strong model at high effort, then switch to a quicker one for the doing.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Which command switches the model?</p><details><summary>show answer</summary><p>/model</p></details></div>
+<div class="quiz"><p>Which command shows how much of your plan you have used?</p><details><summary>show answer</summary><p>/usage</p></details></div>
+<div class="quiz"><p>Which flag sets how hard the model thinks for one session?</p><details><summary>show answer</summary><p>--effort</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Max effort for a mechanical job: it spends usage and time for nothing. Use low.</li><li>Reaching the limit in the middle of a job you never committed: the files are left half-changed. Commit before long jobs.</li><li>Quoting a plan&#x27;s limit from memory: plans change. Read <code>/usage</code>.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, several agents at once in herdr, without collisions.</p><div class="review" data-id="agents-models"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="agents-parallel.html">Several agents, no collisions</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

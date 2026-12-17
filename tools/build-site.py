@@ -70,14 +70,14 @@ def block(kind: str, arg: str, body: str) -> str:
 
 def markdown(md: str) -> str:
     """The Markdown subset lessons use: ## headings, paragraphs, - lists, fenced blocks."""
-    out, para, items = [], [], []
+    out, para, items, kind = [], [], [], ["ul"]
 
     def flush():
         if para:
             out.append(f"<p>{inline(' '.join(para))}</p>")
             para.clear()
         if items:
-            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
+            out.append(f"<{kind[0]}>" + "".join(f"<li>{inline(i)}</li>" for i in items) + f"</{kind[0]}>")
             items.clear()
 
     lines = md.splitlines()
@@ -99,10 +99,12 @@ def markdown(md: str) -> str:
             flush()
             name = line[3:].strip()
             out.append(f'<h2 id="{html.escape(name)}">{html.escape(name)}</h2>')
-        elif re.match(r"^\s*[-*] ", line):
-            if para:
+        elif re.match(r"^\s*([-*]|\d+\.) ", line):
+            ordered = "ol" if re.match(r"^\s*\d+\.", line) else "ul"
+            if para or (items and kind[0] != ordered):
                 flush()
-            items.append(re.sub(r"^\s*[-*] ", "", line))
+            kind[0] = ordered
+            items.append(re.sub(r"^\s*([-*]|\d+\.) ", "", line))
         elif not line.strip():
             flush()
         elif items and line.startswith("  "):
@@ -134,7 +136,8 @@ def read_lesson(path: Path) -> dict:
         raise LessonError(f"id '{lesson['id']}' differs from the file name")
     if lesson["part"] not in dict(PARTS):
         raise LessonError(f"unknown part '{lesson['part']}'")
-    found = re.findall(r"^## (\w+)", lesson["body"], re.M)
+    prose = re.sub(r"^```.*?^```", "", lesson["body"], flags=re.M | re.S)   # headings inside code are code
+    found = re.findall(r"^## (\w+)", prose, re.M)
     if found != SECTIONS:
         raise LessonError(f"sections {found} must be {SECTIONS}")
     return lesson

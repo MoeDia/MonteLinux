@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Skewers</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Chess</h3><ol><li><a href="../lessons/chess-pieces.html" data-id="chess-pieces">How the pieces move</a></li><li><a href="../lessons/chess-check-mate.html" data-id="chess-check-mate">Check, checkmate and stalemate</a></li><li><a href="../lessons/chess-basic-mates.html" data-id="chess-basic-mates">Mate with king and queen, king and rook</a></li><li><a href="../lessons/chess-forks.html" data-id="chess-forks">Forks</a></li><li><a href="../lessons/chess-pins.html" data-id="chess-pins">Pins</a></li><li><a href="../lessons/chess-skewers.html" class=here data-id="chess-skewers">Skewers</a></li></ol></nav><article><p class="label">Chess · 15 min</p><h1>Skewers</h1><h2 id="idea">idea</h2>
+<p>A <strong>skewer</strong> is a pin turned round. A bishop, rook or queen attacks a valuable piece, and behind it, on the same line, stands a less valuable piece. The valuable piece has to move out of the way, and the piece behind is lost.</p>
+<p>The most forceful skewer attacks the king. A check must be answered, and a king cannot hide behind another piece the way a queen or rook can, so it steps off the line and leaves the piece behind to be taken.</p>
+<p>Skewers often happen in the endgame, where kings come out into the open and long lines are empty. Look for them whenever the enemy king and another enemy piece stand on the same rank, file or diagonal with nothing between, or with only one piece you can remove.</p>
+<p>The difference from a pin, in one line:</p>
+<ul><li><strong>Pin:</strong> the less valuable piece is in front; it cannot move.</li><li><strong>Skewer:</strong> the more valuable piece is in front; it moves, and the one behind falls.</li></ul>
+<p>As with pins, only bishops, rooks and queens can skewer.</p>
+<p class="term"><dfn>skewer</dfn> An attack on a valuable piece that must move away, exposing a less valuable piece behind it on the same line.</p>
+<h2 id="example">example</h2>
+<p>White to move:</p>
+<figure class="code"><figcaption>text</figcaption><pre>6q1/8/8/3k4/8/8/8/3BK3 w - - 0 1</pre></figure>
+<p>The black king on d5 and queen on g8 share the diagonal d5-e6-f7-g8. White plays <code>1. Bb3+</code>. The bishop checks along b3-c4-d5. The king must leave the diagonal (the queen cannot block, because the king stands between), for example <code>1... Kd4</code>, and White plays <code>2. Bxg8</code>.</p>
+<h2 id="exercise">exercise</h2>
+<p>White to move. Win the black rook.</p>
+<figure class="code"><figcaption>text</figcaption><pre>3r4/8/8/8/3k4/8/6K1/7R w - - 0 1</pre></figure>
+<details class="hint"><summary>show hint</summary><pre>The black king and rook share a file.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>1. Rd1+. The rook checks the king on d4 along the d-file. The king must step off the file (c3, c4, c5, e3, e4 or e5), and then 2. Rxd8 wins the rook.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>In a skewer, which piece is in front: the more valuable or the less valuable?</p><details><summary>show answer</summary><p>The more valuable. It moves away and exposes the less valuable piece behind.</p></details></div>
+<div class="quiz"><p>Why is a skewer through the king the strongest kind?</p><details><summary>show answer</summary><p>The king must get out of check, so the opponent has no choice and no time to protect the piece behind.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li><strong>Leaving the king and a loose piece on one line in the endgame.</strong> A single check wins the piece. Keep your king and rooks off shared lines when enemy long-range pieces are around.</li><li><strong>Skewering a defended piece with a more valuable piece.</strong> If your queen skewers a king and a defended rook, you trade queen for rook. Count after the recapture.</li><li><strong>Mixing up pins and skewers.</strong> The answer to each is different: against a pin you break the line, against a skewer you move the front piece. Check which piece is in front.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, learn discovered attacks: one piece moves and uncovers an attack from another.</p><div class="review" data-id="chess-skewers"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

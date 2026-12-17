@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Several agents, no collisions</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Agents</h3><ol><li><a href="../lessons/agents-session.html" data-id="agents-session">Claude Code, one session from start to finish</a></li><li><a href="../lessons/agents-claude-md.html" data-id="agents-claude-md">CLAUDE.md, the page Claude reads first</a></li><li><a href="../lessons/agents-modes.html" data-id="agents-modes">Permission modes and plan mode</a></li><li><a href="../lessons/agents-herdr.html" data-id="agents-herdr">herdr, a room for several agents</a></li><li><a href="../lessons/agents-subagents.html" data-id="agents-subagents">Subagents, a helper with its own room</a></li><li><a href="../lessons/agents-extend.html" data-id="agents-extend">Skills, hooks and MCP</a></li><li><a href="../lessons/agents-headless.html" data-id="agents-headless">Headless, Claude as a command</a></li><li><a href="../lessons/agents-worktrees.html" data-id="agents-worktrees">Worktrees, a second copy for a second job</a></li><li><a href="../lessons/agents-rewind.html" data-id="agents-rewind">Undo, and what it cannot take back</a></li><li><a href="../lessons/agents-models.html" data-id="agents-models">Model, effort and the usage limit</a></li><li><a href="../lessons/agents-parallel.html" class=here data-id="agents-parallel">Several agents, no collisions</a></li><li><a href="../lessons/agents-task.html" data-id="agents-task">One real task, done well and done badly</a></li></ol></nav><article><p class="label">Agents · 15 min</p><h1>Several agents, no collisions</h1><h2 id="idea">idea</h2>
+<p>Three agents are not three times faster if they share a folder. They are three times the mess. The rule is one pane, one worktree, one job.</p>
+<p class="term"><dfn>job</dfn> one clear task for one agent: its own folder, a sentence for when it is done, and a branch to read</p>
+<p>herdr can make the worktree for you: <code>herdr worktree create</code> makes a worktree and opens it as a workspace in one step. Start the agent there. Write the job as a sentence you could hand to a colleague: the goal, the files, what done means.</p>
+<p>While they work, watch the states in the sidebar: working, blocked, idle, done. A blocked agent waits for you, and nobody else will answer it, so go there first.</p>
+<p>For scripts, <code>herdr agent wait</code> waits for an agent to reach a state, for example <code>herdr agent wait w1:p1 --until done</code>, where <code>w1:p1</code> names the workspace and pane.</p>
+<p>When a job is done, read its branch with <code>git diff</code>, merge it, then remove the worktree with <code>herdr worktree remove</code>.</p>
+<p>Split jobs along files that do not depend on each other. A job that touches the same file as another will meet it at the merge, and a job with no sentence for done never ends.</p>
+<p>These subcommands are herdr 0.9&#x27;s. <code>herdr worktree --help</code> and <code>herdr agent wait --help</code> show the exact arguments your version takes.</p>
+<h2 id="example">example</h2>
+<p>herdr has commands for worktrees and for waiting on an agent.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>herdr worktree --help | grep -c create
+herdr agent wait --help | grep -o -- &#x27;--until&#x27; | head -1</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>1
+--until</pre></figure>
+<h2 id="exercise">exercise</h2>
+<p>Lay out a workspace for parallel jobs, detach, and come back. Then plan three jobs.</p>
+<p>In a terminal, type <code>herdr</code>. Press <code>Ctrl+B</code> then <code>c</code>: a new tab. Press <code>Ctrl+B</code> then <code>v</code>: a split. Press <code>Ctrl+B</code> then <code>q</code> to detach, and type <code>herdr</code>: it is back as you left it.</p>
+<p>Now plan: three jobs are waiting. Write a new lesson file; change one colour in a config file; rename a function used everywhere in the project. Which two can run at the same time, and which must run alone?</p>
+<details class="hint"><summary>show hint</summary><pre>Ask which job touches files the others touch.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>Writing the lesson and changing the colour touch different files, so they can run at the same time, each in its own worktree and pane. The rename touches every file, so it runs alone, before or after the other two.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>How many agents should one worktree hold?</p><details><summary>show answer</summary><p>One.</p></details></div>
+<div class="quiz"><p>Which state needs you first?</p><details><summary>show answer</summary><p>blocked</p></details></div>
+<div class="quiz"><p>Three agents in three worktrees; two edit the same function. Where does it hurt?</p><details><summary>show answer</summary><p>At the merge, where git shows the conflict.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Two agents in one worktree: they overwrite each other. Give each its own.</li><li>Splitting a job along files that depend on each other: each half breaks the other. Split along independent files.</li><li>Merging a branch you did not read: you take in mistakes unseen. Read <code>git diff</code> first.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, one real task from start to finish, done well and done badly.</p><div class="review" data-id="agents-parallel"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="agents-task.html">One real task, done well and done badly</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

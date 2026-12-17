@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Play files in the mpv window that is already open; start one if none is.
+
+  play FILE...      what opening a video from Thunar or Firefox runs
+"""
+import json
+import os
+import socket
+import sys
+
+SOCK = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "mpv.sock")
+
+
+def send(files) -> bool:
+    """Hand the files to the running mpv: the first replaces what plays, the rest queue."""
+    try:
+        with socket.socket(socket.AF_UNIX) as s:
+            s.settimeout(1)
+            s.connect(SOCK)
+            for i, f in enumerate(files):
+                cmd = ["loadfile", f, "replace" if i == 0 else "append-play"]
+                s.sendall((json.dumps({"command": cmd}) + "\n").encode())
+            return True
+    except OSError:
+        return False
+
+
+def main() -> int:
+    files = [os.path.abspath(f) if os.path.exists(f) else f for f in sys.argv[1:]]
+    if files and send(files):
+        return 0
+    os.execvp("mpv", ["mpv", f"--input-ipc-server={SOCK}", "--player-operation-mode=pseudo-gui", "--", *files])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

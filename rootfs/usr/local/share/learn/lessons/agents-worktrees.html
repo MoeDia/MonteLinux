@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Worktrees, a second copy for a second job</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Agents</h3><ol><li><a href="../lessons/agents-session.html" data-id="agents-session">Claude Code, one session from start to finish</a></li><li><a href="../lessons/agents-claude-md.html" data-id="agents-claude-md">CLAUDE.md, the page Claude reads first</a></li><li><a href="../lessons/agents-modes.html" data-id="agents-modes">Permission modes and plan mode</a></li><li><a href="../lessons/agents-herdr.html" data-id="agents-herdr">herdr, a room for several agents</a></li><li><a href="../lessons/agents-subagents.html" data-id="agents-subagents">Subagents, a helper with its own room</a></li><li><a href="../lessons/agents-extend.html" data-id="agents-extend">Skills, hooks and MCP</a></li><li><a href="../lessons/agents-headless.html" data-id="agents-headless">Headless, Claude as a command</a></li><li><a href="../lessons/agents-worktrees.html" class=here data-id="agents-worktrees">Worktrees, a second copy for a second job</a></li><li><a href="../lessons/agents-rewind.html" data-id="agents-rewind">Undo, and what it cannot take back</a></li><li><a href="../lessons/agents-models.html" data-id="agents-models">Model, effort and the usage limit</a></li><li><a href="../lessons/agents-parallel.html" data-id="agents-parallel">Several agents, no collisions</a></li><li><a href="../lessons/agents-task.html" data-id="agents-task">One real task, done well and done badly</a></li></ol></nav><article><p class="label">Agents · 15 min</p><h1>Worktrees, a second copy for a second job</h1><h2 id="idea">idea</h2>
+<p class="term"><dfn>worktree</dfn> a second working folder of the same git repository, on its own branch, sharing the same history</p>
+<p>Two agents in one folder collide. Two folders do not. A worktree gives the second agent its own folder and its own branch, while both still belong to one repository.</p>
+<p>Claude Code makes one for you:</p>
+<figure class="code"><figcaption>bash</figcaption><pre>claude --worktree NAME</pre></figure>
+<p>The short form is <code>-w NAME</code>. It makes the folder <code>.claude/worktrees/NAME/</code> on a branch called <code>worktree-NAME</code>, and starts the session there. Add <code>.claude/worktrees/</code> to the project&#x27;s <code>.gitignore</code>, or git shows the new folder as untracked files.</p>
+<p>When you leave a worktree session with no changes, Claude removes the worktree. If it holds work, it asks what to do.</p>
+<p>Git sees all of it: <code>git worktree list</code> shows every folder, and <code>git branch</code> shows the new branch.</p>
+<p>The two jobs never meet while the agents work. They meet when you merge the branches. If both changed the same lines, that is where the conflict shows, and you settle it then.</p>
+<p>In herdr this becomes one rule: one pane, one worktree, one job. When the job is done, read its branch with <code>git diff</code>, then merge it or throw it away.</p>
+<p>A subagent can be given its own worktree too, with <code>isolation: worktree</code> in its file.</p>
+<h2 id="example">example</h2>
+<p>Both the Claude flag and git&#x27;s own command are on this PC.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>claude --help | grep -o -- &#x27;--worktree&#x27; | head -1
+git worktree -h 2&gt;&amp;1 | grep -c &#x27;git worktree add&#x27;</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>--worktree
+1</pre></figure>
+<h2 id="exercise">exercise</h2>
+<p>Let an agent work in a worktree, then find its folder and branch with git.</p>
+<p>In a terminal, type <code>cd /tmp/agents-demo</code> and <code>git status</code>; commit anything left over first. Type <code>printf &#x27;.claude/worktrees/\n&#x27; &gt;&gt; .gitignore</code>, then <code>git add .gitignore &amp;&amp; git commit -m ignore</code>. Type <code>claude -w try-one</code>. Ask <code>add a line hello to hello.txt</code>, and when it is done, type <code>/exit</code> and keep the worktree when asked. Now type <code>git worktree list</code> and <code>git branch</code>. What do they show, and is <code>hello.txt</code> in <code>/tmp/agents-demo</code> changed?</p>
+<details class="hint"><summary>show hint</summary><pre>The edit happened in the worktree&#x27;s folder, not the main one.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>git worktree list shows two folders: /tmp/agents-demo on your main branch, and /tmp/agents-demo/.claude/worktrees/try-one on worktree-try-one. git branch lists worktree-try-one.
+hello.txt in /tmp/agents-demo is unchanged; the new line is only in the worktree&#x27;s copy. To see it, type cd .claude/worktrees/try-one and git diff (or git log -p if the agent committed it).</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>On which branch does claude -w NAME work?</p><details><summary>show answer</summary><p>worktree-NAME</p></details></div>
+<div class="quiz"><p>Two agents in two worktrees edit the same line. When do the two changes meet?</p><details><summary>show answer</summary><p>At the merge.</p></details></div>
+<div class="quiz"><p>Which git command lists the worktrees?</p><details><summary>show answer</summary><p>git worktree list</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Two agents in one folder because a worktree felt like effort: they overwrite each other. One <code>-w</code> is all it takes.</li><li>Forgetting <code>.claude/worktrees/</code> in <code>.gitignore</code>: git shows the worktree&#x27;s files as new in the main folder. Add the line once per project.</li><li>Merging a branch without reading it: you take in whatever the agent did. Read <code>git diff</code> first.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, undo: what you can take back, and what you cannot.</p><div class="review" data-id="agents-worktrees"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="agents-rewind.html">Undo, and what it cannot take back</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>herdr, a room for several agents</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Agents</h3><ol><li><a href="../lessons/agents-session.html" data-id="agents-session">Claude Code, one session from start to finish</a></li><li><a href="../lessons/agents-claude-md.html" data-id="agents-claude-md">CLAUDE.md, the page Claude reads first</a></li><li><a href="../lessons/agents-modes.html" data-id="agents-modes">Permission modes and plan mode</a></li><li><a href="../lessons/agents-herdr.html" class=here data-id="agents-herdr">herdr, a room for several agents</a></li><li><a href="../lessons/agents-subagents.html" data-id="agents-subagents">Subagents, a helper with its own room</a></li><li><a href="../lessons/agents-extend.html" data-id="agents-extend">Skills, hooks and MCP</a></li><li><a href="../lessons/agents-headless.html" data-id="agents-headless">Headless, Claude as a command</a></li><li><a href="../lessons/agents-worktrees.html" data-id="agents-worktrees">Worktrees, a second copy for a second job</a></li><li><a href="../lessons/agents-rewind.html" data-id="agents-rewind">Undo, and what it cannot take back</a></li><li><a href="../lessons/agents-models.html" data-id="agents-models">Model, effort and the usage limit</a></li><li><a href="../lessons/agents-parallel.html" data-id="agents-parallel">Several agents, no collisions</a></li><li><a href="../lessons/agents-task.html" data-id="agents-task">One real task, done well and done badly</a></li></ol></nav><article><p class="label">Agents · 15 min</p><h1>herdr, a room for several agents</h1><h2 id="idea">idea</h2>
+<p class="term"><dfn>herdr</dfn> a terminal program that holds several panes, one agent session in each, and shows which needs you</p>
+<p class="term"><dfn>pane</dfn> one rectangle of the terminal with its own program running in it</p>
+<p>You start it by typing <code>herdr</code> in foot. Each Claude Code session runs in a pane of its own, and a sidebar shows the state of each one:</p>
+<ul><li><strong>working</strong>: it is busy.</li><li><strong>blocked</strong>: it asks you something and waits.</li><li><strong>idle</strong>: it has finished and waits for words.</li><li><strong>done</strong>: idle, and you have not looked at it yet.</li></ul>
+<p>A blocked agent marks its pane, its tab and its workspace as blocked too, so you can see from afar where you are needed.</p>
+<p>The prefix key is <code>Ctrl+B</code>: press it, let go, then press one more key.</p>
+<table class="keys"><tr><td><kbd>Ctrl+B then ?</kbd></td><td>list every herdr key</td></tr><tr><td><kbd>Ctrl+B then v</kbd></td><td>split: a new pane to the right</td></tr><tr><td><kbd>Ctrl+B then c</kbd></td><td>a new tab</td></tr><tr><td><kbd>Ctrl+B then q</kbd></td><td>detach: herdr leaves, the agents keep working</td></tr></table>
+<p>After a detach, typing <code>herdr</code> again brings everything back as you left it. A background part of herdr, its server, holds the panes while no window shows them.</p>
+<p>One job for each pane. Two agents that edit the same files in one folder will overwrite each other&#x27;s work.</p>
+<p>The keys above are herdr 0.9&#x27;s. If one does nothing, <code>Ctrl+B</code> then <code>?</code> and <code>herdr --help</code> show the ones your version uses.</p>
+<h2 id="example">example</h2>
+<p>The program names itself without opening its window.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>herdr --version
+herdr --help | head -1</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>herdr 0.9.5
+herdr — terminal workspace manager for AI coding agents</pre></figure>
+<p>Your version number and wording may differ.</p>
+<h2 id="exercise">exercise</h2>
+<p>Run two agents side by side, detach, and bring them back.</p>
+<p>In a terminal, type <code>cd /tmp/agents-demo</code>, then <code>herdr</code>. Press <code>Ctrl+B</code>, then <code>?</code>, read the keys, and press <code>Esc</code>. Press <code>Ctrl+B</code>, then <code>v</code>: a second pane opens. In each pane type <code>claude</code>. In one of them ask <code>list the files here</code>, and watch its state in the sidebar change. Now press <code>Ctrl+B</code>, then <code>q</code>. Type <code>herdr</code> again. What do you find, and what was holding it while you were away?</p>
+<details class="hint"><summary>show hint</summary><pre>Detaching closes the view, not the programs.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>Both panes come back, each with its Claude session as you left it; the one you asked has finished its answer. While no window showed them, herdr&#x27;s server kept the panes and their programs running. To end a session for real, type /exit in its pane.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Which state means an agent waits for your answer?</p><details><summary>show answer</summary><p>blocked</p></details></div>
+<div class="quiz"><p>Which keys list all herdr keys?</p><details><summary>show answer</summary><p>Ctrl+B, then ?</p></details></div>
+<div class="quiz"><p>Two agents work in one folder. One renames a function; the other edits a file that calls it. What goes wrong?</p><details><summary>show answer</summary><p>The second edits against a name that no longer exists, so its work breaks. Give each job its own files, or its own copy of the folder.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Two agents on one folder at once: they overwrite each other. Give each its own job and files; worktrees, a later lesson, make this safe.</li><li>Trusting &quot;idle&quot; blindly: an odd question can look idle. Glance at the pane before you move on.</li><li>Closing the terminal and thinking all is lost: detach with <code>Ctrl+B</code> then <code>q</code>, and type <code>herdr</code> to come back.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, subagents: a helper Claude starts for one job, with a room of its own.</p><div class="review" data-id="agents-herdr"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="agents-subagents.html">Subagents, a helper with its own room</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

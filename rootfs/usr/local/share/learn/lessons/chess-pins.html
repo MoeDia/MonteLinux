@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Pins</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Chess</h3><ol><li><a href="../lessons/chess-pieces.html" data-id="chess-pieces">How the pieces move</a></li><li><a href="../lessons/chess-check-mate.html" data-id="chess-check-mate">Check, checkmate and stalemate</a></li><li><a href="../lessons/chess-basic-mates.html" data-id="chess-basic-mates">Mate with king and queen, king and rook</a></li><li><a href="../lessons/chess-forks.html" data-id="chess-forks">Forks</a></li><li><a href="../lessons/chess-pins.html" class=here data-id="chess-pins">Pins</a></li><li><a href="../lessons/chess-skewers.html" data-id="chess-skewers">Skewers</a></li></ol></nav><article><p class="label">Chess · 15 min</p><h1>Pins</h1><h2 id="idea">idea</h2>
+<p>A <strong>pin</strong> happens when a bishop, rook or queen attacks an enemy piece, and behind that piece, on the same line, stands something more valuable. The front piece is stuck: if it moves, the piece behind is exposed.</p>
+<p>There are two kinds:</p>
+<ul><li><strong>Absolute pin:</strong> the piece behind is the king. Moving the pinned piece would put your own king in check, so the move is illegal. The pinned piece cannot move at all off the line.</li><li><strong>Relative pin:</strong> the piece behind is something valuable, such as the queen or a rook. Moving the pinned piece is legal, but it loses what stands behind.</li></ul>
+<p>A pinned piece is also a poor defender. It still attacks squares in the normal way, but if it captures out of the pin, it exposes what is behind.</p>
+<p>To use a pin, <strong>attack the pinned piece again</strong>, ideally with a pawn. The pinned piece cannot run, so it falls. To escape a pin, move the piece behind out of the line, block the line, or attack the pinning piece.</p>
+<p>Only pieces that move along lines can pin: bishops, rooks and queens. A knight, pawn or king cannot.</p>
+<p class="term"><dfn>pin</dfn> An attack on a piece that cannot move away without exposing a more valuable piece behind it on the same line.</p>
+<h2 id="example">example</h2>
+<p>White to move:</p>
+<figure class="code"><figcaption>text</figcaption><pre>4k3/8/2n5/1B6/3P4/8/8/4K3 w - - 0 1</pre></figure>
+<p>The bishop on b5 pins the knight on c6 to the king on e8, along b5-c6-d7-e8. The knight cannot move. White plays <code>1. d5</code>, attacking the knight with a pawn. If Black unpins with a king move such as <code>1... Ke7</code>, White takes the knight with <code>2. dxc6</code>. Black loses the knight either way.</p>
+<h2 id="exercise">exercise</h2>
+<p>A popular opening: <code>1. d4 Nf6 2. c4 e6 3. Nc3 Bb4</code>. Can White&#x27;s knight on c3 move now? Why or why not?</p>
+<figure class="code"><figcaption>text</figcaption><pre>rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4</pre></figure>
+<details class="answer"><summary>show answer</summary><pre>No. The bishop on b4 pins the knight on c3 to the king on e1, along b4-c3-d2-e1 (the d-pawn has left d2). It is an absolute pin, so any knight move is illegal. White usually answers with a move like Qc2, e3 or a3 and lives with the pin, or breaks it later by putting a piece on d2.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>What is the difference between an absolute and a relative pin?</p><details><summary>show answer</summary><p>In an absolute pin the piece behind is the king, so moving the pinned piece is illegal. In a relative pin moving it is legal but loses the valuable piece behind.</p></details></div>
+<div class="quiz"><p>Which pieces can pin?</p><details><summary>show answer</summary><p>Bishops, rooks and queens, because they attack along lines.</p></details></div>
+<div class="quiz"><p>Your knight is pinned to your king by a bishop. Name two ways out.</p><details><summary>show answer</summary><p>Any two of: move the king off the line, put another piece between the bishop and the knight, attack or capture the bishop.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li><strong>Counting a pinned piece as a defender.</strong> It may not be able to recapture without losing more. Check which of your defenders are pinned.</li><li><strong>Taking with the pinned piece in a relative pin.</strong> You win a pawn and lose your queen behind it. Look along the line before you capture.</li><li><strong>Hurrying to break the pin.</strong> Some pins do no harm. Break a pin only when it costs material or the opponent can pile up on the pinned piece.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, learn the skewer, the pin turned the other way round.</p><div class="review" data-id="chess-pins"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="chess-skewers.html">Skewers</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

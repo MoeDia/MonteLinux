@@ -1,0 +1,8 @@
+[Desktop Entry]
+# opens videos in the mpv window already playing (see ~/.local/bin/play)
+Type=Application
+Name=mpv
+Icon=mpv
+Exec=play %U
+NoDisplay=true
+MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/mpeg;video/ogg;video/x-flv;video/x-ms-wmv;video/3gpp;audio/mpeg;audio/flac;audio/ogg;audio/x-wav;audio/mp4;

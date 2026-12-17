@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Harmony, one program in five languages</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Projects</h3><ol><li><a href="../lessons/harmony-stack-map.html" data-id="harmony-stack-map">Harmony, one map of the whole stack</a></li><li><a href="../lessons/harmony-same-program.html" class=here data-id="harmony-same-program">Harmony, one program in five languages</a></li><li><a href="../lessons/harmony-data-between.html" data-id="harmony-data-between">Harmony, data between programs</a></li><li><a href="../lessons/harmony-c-abi.html" data-id="harmony-c-abi">Harmony, the C ABI</a></li><li><a href="../lessons/harmony-memory.html" data-id="harmony-memory">Harmony, memory side by side</a></li><li><a href="../lessons/harmony-services.html" data-id="harmony-services">Harmony, programs as services</a></li><li><a href="../lessons/harmony-which-language.html" data-id="harmony-which-language">Harmony, which language for which job</a></li></ol></nav><article><p class="label">Projects · 20 min</p><h1>Harmony, one program in five languages</h1><h2 id="idea">idea</h2>
+<p>A program cannot touch the screen or a file by itself. It asks the kernel, and such a request is a system call.</p>
+<p class="term"><dfn>syscall</dfn> a system call: a request a program makes to the kernel, such as write or openat</p>
+<p class="term"><dfn>strace</dfn> a tool that prints every system call another program makes</p>
+<p class="term"><dfn>descriptor</dfn> a file descriptor: the small number the kernel gives an open file; 0 is input, 1 output, 2 errors</p>
+<p>strace shows each call as its name, the arguments in brackets, and the kernel&#x27;s answer after the equals sign. <code>write(1, &quot;hi\n&quot;, 3) = 3</code> says: write to file descriptor 1, the standard output, these 3 bytes (h, i and a newline). The kernel answers 3: all three written.</p>
+<p>The same one line, hi, in five languages:</p>
+<ul><li>C: <code>puts(&quot;hi&quot;)</code> in <code>hi.c</code>, built with gcc.</li><li>Rust: <code>println!(&quot;hi&quot;)</code> in <code>hi.rs</code>, built with rustc.</li><li>Python: <code>print(&quot;hi&quot;)</code> in <code>hi.py</code>, run by python3.</li><li>Lua: <code>print(&quot;hi&quot;)</code> in <code>hi.lua</code>, run by lua5.4.</li><li>Bash: <code>echo hi</code> in <code>hi.sh</code>, run by bash.</li></ul>
+<p>Five spellings. Run strace on each, and the same line shows in every one: <code>write(1, &quot;hi\n&quot;, 3)</code>. The languages differ in the work around it. C and Rust are compiled, so the work is in your own program, and they make few calls. Python, Lua and Bash text is run by a program, which loads its own libraries and reads your file first, so they make many more.</p>
+<p>strace is not installed on this PC. <code>sudo xbps-install -S strace</code> adds it for this lesson, and <code>sudo xbps-remove strace</code> takes it away again.</p>
+<h2 id="example">example</h2>
+<p>A C program prints hi, and strace shows it asking the kernel to write.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>cd ~/code/harmony
+printf &#x27;#include &lt;stdio.h&gt;\nint main(void){puts(&quot;hi&quot;);return 0;}\n&#x27; &gt; hi.c
+gcc -o hi_c hi.c
+strace -e trace=write ./hi_c &gt; /dev/null</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>write(1, &quot;hi\n&quot;, 3)                     = 3
++++ exited with 0 +++</pre></figure>
+<p>The program&#x27;s own hi went to <code>/dev/null</code>, where bytes vanish. strace writes to the error stream, so its lines still reach the screen.</p>
+<h2 id="exercise">exercise</h2>
+<p>Make the other four programs and trace each one. Then count all their calls.</p>
+<p>In <code>~/code/harmony</code>, type each line and press <code>Enter</code>:</p>
+<figure class="code"><figcaption>bash</figcaption><pre>printf &#x27;fn main(){println!(&quot;hi&quot;);}\n&#x27; &gt; hi.rs
+printf &#x27;print(&quot;hi&quot;)\n&#x27; &gt; hi.py
+printf &#x27;print(&quot;hi&quot;)\n&#x27; &gt; hi.lua
+printf &#x27;echo hi\n&#x27; &gt; hi.sh
+rustc -o hi_rs hi.rs</pre></figure>
+<p>Predict which part of strace&#x27;s lines will be the same. Then run <code>strace -e trace=write ./hi_rs &gt; /dev/null</code>, and the same with <code>python3 hi.py</code>, <code>lua5.4 hi.lua</code> and <code>bash hi.sh</code> in place of <code>./hi_rs</code>.</p>
+<p>Last, <code>strace -c ./hi_c &gt; /dev/null</code> prints a table whose last row is the total number of calls. Predict which of the five makes the most, then count them all.</p>
+<details class="hint"><summary>show hint</summary><pre>gcc and rustc say nothing when all is well. &quot;No such file&quot; means a build line was skipped.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>All five show the same line, letter for letter: write(1, &quot;hi\n&quot;, 3) = 3.
+In the counts, C makes the fewest calls and Python the most, many times as many as C. python3 loads its own libraries and reads hi.py before it prints. The exact numbers depend on the versions on this PC.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>What does write(1, &quot;hi\n&quot;, 3) = 3 mean?</p><details><summary>show answer</summary><p>Write 3 bytes to the standard output; the kernel wrote all 3.</p></details></div>
+<div class="quiz"><p>Which of the five languages end in the same write call?</p><details><summary>show answer</summary><p>All of them.</p></details></div>
+<div class="quiz"><p>Why does Python make far more calls than C before it prints?</p><details><summary>show answer</summary><p>python3 loads its libraries and reads the script first.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Thinking the language decides what the kernel sees: the kernel sees system calls, whoever made them.</li><li>Reading strace&#x27;s lines as the program&#x27;s output: strace prints on the error stream, the program on the output stream. Send the program&#x27;s output to <code>/dev/null</code> to tell them apart.</li><li>Forgetting <code>-f</code> for a script that starts other programs: strace then shows only the script&#x27;s own calls. Add <code>-f</code> to follow the children.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, data between programs: the bytes under text, UTF-8 and JSON.</p><div class="review" data-id="harmony-same-program"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="harmony-data-between.html">Harmony, data between programs</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

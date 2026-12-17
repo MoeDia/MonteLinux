@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Harmony, programs as services</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Projects</h3><ol><li><a href="../lessons/harmony-stack-map.html" data-id="harmony-stack-map">Harmony, one map of the whole stack</a></li><li><a href="../lessons/harmony-same-program.html" data-id="harmony-same-program">Harmony, one program in five languages</a></li><li><a href="../lessons/harmony-data-between.html" data-id="harmony-data-between">Harmony, data between programs</a></li><li><a href="../lessons/harmony-c-abi.html" data-id="harmony-c-abi">Harmony, the C ABI</a></li><li><a href="../lessons/harmony-memory.html" data-id="harmony-memory">Harmony, memory side by side</a></li><li><a href="../lessons/harmony-services.html" class=here data-id="harmony-services">Harmony, programs as services</a></li><li><a href="../lessons/harmony-which-language.html" data-id="harmony-which-language">Harmony, which language for which job</a></li></ol></nav><article><p class="label">Projects · 20 min</p><h1>Harmony, programs as services</h1><h2 id="idea">idea</h2>
+<p>So far your programs ran, printed and ended. A service stays up and answers others.</p>
+<p class="term"><dfn>service</dfn> a program that keeps running in the background and waits for requests</p>
+<p class="term"><dfn>socket</dfn> an address, or a special file, where a program listens and others connect</p>
+<p class="term"><dfn>client</dfn> a program that connects to a service and asks it something</p>
+<p>On this PC, runit keeps services running. A runit service is a folder with one executable file in it, <code>run</code>, which starts the program with <code>exec</code>. If the program dies, runit starts it again, until you say <code>sv down</code>.</p>
+<p>System services live in <code>/var/service</code>. Your own live in <code>~/.config/service</code>, where a runit of your own, started at login, watches for new folders; PipeWire and mpd already run there. <code>sv status</code>, <code>sv up</code> and <code>sv down</code> take the service&#x27;s path.</p>
+<p>A web server listens on a socket: here the address 127.0.0.1, which only this PC can reach, and port 8765. HTTP is only text over that socket. curl, Firefox and a Python script are all clients of it.</p>
+<p>PostgreSQL is a service too. A table belongs to the database, and each client borrows rows by asking.</p>
+<p>Your desktop works the same way. Sway is a service for windows: foot and Firefox are its clients, and each talks to it over a socket, a file in <code>$XDG_RUNTIME_DIR</code>. Sway runs one loop: take what happens next, deal with it quickly, wait again. A program in such a loop must never wait long for one thing, or everything else waits too.</p>
+<h2 id="example">example</h2>
+<p>A service folder holds one small script.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>mkdir -p ~/code/harmony/hi/www
+printf &#x27;hi\n&#x27; &gt; ~/code/harmony/hi/www/index.html
+printf &#x27;#!/bin/sh\nexec /usr/bin/python3 -m http.server 8765 --bind 127.0.0.1 --directory www\n&#x27; &gt; ~/code/harmony/hi/run
+chmod +x ~/code/harmony/hi/run
+cat ~/code/harmony/hi/run</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>#!/bin/sh
+exec /usr/bin/python3 -m http.server 8765 --bind 127.0.0.1 --directory www</pre></figure>
+<p>runit starts <code>run</code> inside the service&#x27;s folder, so <code>www</code> means <code>~/code/harmony/hi/www</code>.</p>
+<h2 id="exercise">exercise</h2>
+<p>Run the folder as one of your services, ask it something, stop it, and take it away.</p>
+<p>Type <code>ln -s ~/code/harmony/hi ~/.config/service/hi</code> and wait five seconds. Type <code>sv status ~/.config/service/hi</code>. Type <code>curl -s http://127.0.0.1:8765/</code>. Then type <code>sv down ~/.config/service/hi</code>, run the same <code>curl</code> line again, and type <code>echo $?</code>. Predict what is left before you run it. Last, type <code>rm ~/.config/service/hi</code>.</p>
+<details class="hint"><summary>show hint</summary><pre>After sv down, nobody listens at the port.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>sv status prints a line starting with run:, the service&#x27;s path, its process number and how many seconds it has run.
+curl prints hi: the service handed out www/index.html.
+After sv down, curl prints nothing and echo $? prints 7: curl could not connect, because nothing listens there now.
+rm takes the link away, so runit stops watching it. Your folder in ~/code/harmony/hi stays.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>What does runit run to start a service?</p><details><summary>show answer</summary><p>The executable file run in the service&#x27;s folder.</p></details></div>
+<div class="quiz"><p>What do you call a program that asks a service something?</p><details><summary>show answer</summary><p>A client.</p></details></div>
+<div class="quiz"><p>Which program puts every window on your screen, with foot and Firefox as its clients?</p><details><summary>show answer</summary><p>Sway.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Binding to <code>0.0.0.0</code> when <code>127.0.0.1</code> is enough: the service then answers the whole network. Bind to <code>127.0.0.1</code> for anything only you use.</li><li>A web server without <code>--directory</code>: it hands out the folder it started in. Always name the folder to share.</li><li>Forgetting to stop a test service: next time the port is taken and you read &quot;Address already in use&quot;. <code>sv down</code> it, and remove the link.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, which language for which job, read from your own PC.</p><div class="review" data-id="harmony-services"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="harmony-which-language.html">Harmony, which language for which job</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

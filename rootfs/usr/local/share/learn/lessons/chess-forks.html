@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Forks</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Chess</h3><ol><li><a href="../lessons/chess-pieces.html" data-id="chess-pieces">How the pieces move</a></li><li><a href="../lessons/chess-check-mate.html" data-id="chess-check-mate">Check, checkmate and stalemate</a></li><li><a href="../lessons/chess-basic-mates.html" data-id="chess-basic-mates">Mate with king and queen, king and rook</a></li><li><a href="../lessons/chess-forks.html" class=here data-id="chess-forks">Forks</a></li><li><a href="../lessons/chess-pins.html" data-id="chess-pins">Pins</a></li><li><a href="../lessons/chess-skewers.html" data-id="chess-skewers">Skewers</a></li></ol></nav><article><p class="label">Chess · 15 min</p><h1>Forks</h1><h2 id="idea">idea</h2>
+<p>A <strong>fork</strong> is one piece attacking two or more enemy pieces at the same time. The opponent can usually save only one, so you win the other.</p>
+<p>Every piece can fork, but the knight is the most famous forker: it attacks in a pattern the other pieces cannot copy, so it can attack a queen or rook without being attacked back. Pawns fork too, and a pawn fork of two pieces is cheap, because the pawn is worth so little.</p>
+<p>A fork is strongest when one of the targets is the king. A check must be answered, so the opponent has no time to save the other piece.</p>
+<p>To find forks, look for two enemy pieces that are:</p>
+<ul><li><strong>undefended</strong>, or worth more than your forking piece;</li><li>a knight&#x27;s jump, or one line, away from a common square you can reach safely.</li></ul>
+<p>Also look for forks against you. Before each move, ask which of your pieces are undefended and whether an enemy knight could reach a square that hits two of them.</p>
+<p class="term"><dfn>fork</dfn> A move in which one piece attacks two or more enemy pieces at once.</p>
+<h2 id="example">example</h2>
+<p>White to move:</p>
+<figure class="code"><figcaption>text</figcaption><pre>r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1</pre></figure>
+<p><code>1. Nc7+</code> attacks the king on e8 and the rook on a8 at once. Black must answer the check, for example <code>1... Kd7</code>, and White takes the rook with <code>2. Nxa8</code>.</p>
+<h2 id="exercise">exercise</h2>
+<p>White to move. Two black knights stand side by side. Win one of them.</p>
+<figure class="code"><figcaption>text</figcaption><pre>4k3/8/8/2n1n3/8/3P4/8/7K w - - 0 1</pre></figure>
+<details class="hint"><summary>show hint</summary><pre>A pawn captures diagonally forward.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>1. d4. The pawn attacks c5 and e5 at once, and no black piece attacks d4. Black can move only one knight away; White captures the other next move. At worst Black takes the pawn back with the saved knight (for example 1... Ned3 2. dxc5 Nxc5), and White has still won a knight for the pawn.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Why is a fork that includes a check so strong?</p><details><summary>show answer</summary><p>The check must be answered first, so the opponent has no time to save the second piece.</p></details></div>
+<div class="quiz"><p>White: queen d1, king e1. Black: king g8, rook a8, nothing else. White to move. Which queen move forks king and rook? FEN r5k1/8/8/8/8/8/8/3QK3 w - - 0 1</p><details><summary>show answer</summary><p>1. Qd5+. The queen checks g8 along the diagonal d5-g8 and attacks a8 along the diagonal d5-a8. After the king moves, 2. Qxa8.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li><strong>Forking pieces that are defended and worth less than the forker.</strong> A queen forking two defended knights wins nothing. Count what you win after the recapture.</li><li><strong>Landing the forking piece on an attacked square.</strong> The opponent just takes it. Check that the forking square is safe.</li><li><strong>Leaving pieces undefended.</strong> Loose pieces are what forks feed on. Keep your pieces protected, or out of a knight&#x27;s reach.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, learn the pin: a piece that cannot move without exposing something more valuable behind it.</p><div class="review" data-id="chess-forks"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="chess-pins.html">Pins</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

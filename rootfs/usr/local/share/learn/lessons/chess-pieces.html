@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>How the pieces move</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Chess</h3><ol><li><a href="../lessons/chess-pieces.html" class=here data-id="chess-pieces">How the pieces move</a></li><li><a href="../lessons/chess-check-mate.html" data-id="chess-check-mate">Check, checkmate and stalemate</a></li><li><a href="../lessons/chess-basic-mates.html" data-id="chess-basic-mates">Mate with king and queen, king and rook</a></li><li><a href="../lessons/chess-forks.html" data-id="chess-forks">Forks</a></li><li><a href="../lessons/chess-pins.html" data-id="chess-pins">Pins</a></li><li><a href="../lessons/chess-skewers.html" data-id="chess-skewers">Skewers</a></li></ol></nav><article><p class="label">Chess · 20 min</p><h1>How the pieces move</h1><h2 id="idea">idea</h2>
+<p>Chess is played on 8 × 8 squares. The columns are <strong>files</strong> a to h, the rows are <strong>ranks</strong> 1 to 8, so every square has a name such as e4. White starts on ranks 1 and 2 and moves first.</p>
+<ul><li><strong>King (K)</strong> moves one square in any direction. It may never move onto a square the opponent attacks.</li><li><strong>Queen (Q)</strong> moves any distance along a rank, file or diagonal.</li><li><strong>Rook (R)</strong> moves any distance along a rank or file.</li><li><strong>Bishop (B)</strong> moves any distance along a diagonal, so it stays on one colour of square for the whole game.</li><li><strong>Knight (N)</strong> jumps in an L: two squares one way, then one square at a right angle. It is the only piece that jumps over others.</li><li><strong>Pawn</strong> moves one square straight forward, or two from its starting square. It captures one square diagonally forward. A pawn that reaches the last rank <strong>promotes</strong>: it becomes a queen, rook, bishop or knight of your choice.</li></ul>
+<p>Pieces capture by moving onto an enemy piece&#x27;s square. Only pawns capture differently from how they move.</p>
+<p>Three special moves:</p>
+<ul><li><strong>Castling:</strong> the king moves two squares towards a rook, and that rook jumps to the square the king passed over. Allowed only if neither piece has moved, the squares between them are empty, and the king is not in check, does not pass through an attacked square and does not land on one.</li><li><strong>En passant:</strong> if a pawn moves two squares and lands right beside an enemy pawn, that enemy pawn may capture it as if it had moved one square. Only on the very next move.</li><li><strong>Promotion:</strong> described above; most players choose a queen.</li></ul>
+<p class="term"><dfn>algebraic notation</dfn> The standard way to write moves: the piece letter (none for pawns), then the target square. x means a capture, + check, # checkmate, O-O castling short, O-O-O castling long, e8=Q a promotion. Example: Nxe5 is &quot;knight takes on e5&quot;.</p>
+<h2 id="example">example</h2>
+<p>The starting position in FEN, a one-line text form of a position used by chess programs:</p>
+<figure class="code"><figcaption>text</figcaption><pre>rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</pre></figure>
+<p>Capital letters are White&#x27;s pieces, small letters Black&#x27;s, digits count empty squares, and <code>/</code> separates ranks from 8 down to 1. A common start:</p>
+<figure class="code"><figcaption>text</figcaption><pre>1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5</pre></figure>
+<p>White pushes the e-pawn two squares, Black does the same, then both sides bring out a knight and a bishop.</p>
+<h2 id="exercise">exercise</h2>
+<p>A white knight stands alone on d4 (kings on e1 and e8). List every square it can move to.</p>
+<figure class="code"><figcaption>text</figcaption><pre>4k3/8/8/8/3N4/8/8/4K3 w - - 0 1</pre></figure>
+<details class="answer"><summary>show answer</summary><pre>Eight squares: b3, b5, c2, c6, e2, e6, f3, f5. A knight in the centre reaches eight squares; in a corner, such as a1, only two (b3 and c2).</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Your king has moved once and returned to its square. May you castle later?</p><details><summary>show answer</summary><p>No. Castling needs a king and a rook that have never moved in the game.</p></details></div>
+<div class="quiz"><p>Black&#x27;s pawn moves from d7 to d5 and lands beside your pawn on e5. What may you do, and when?</p><details><summary>show answer</summary><p>Capture it en passant: exd6, moving your pawn to d6 and removing the pawn on d5. Only on your very next move.</p></details></div>
+<div class="quiz"><p>What does Bxf7+ mean?</p><details><summary>show answer</summary><p>A bishop captures on f7 and gives check.</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li><strong>Moving the king next to the enemy king.</strong> Kings may never stand side by side, because each would attack the other. Keep at least one square between them.</li><li><strong>Forgetting that pawns capture diagonally.</strong> A pawn cannot take the piece straight in front of it; it is simply blocked. It takes only one square diagonally forward.</li><li><strong>Castling out of or through check.</strong> It is illegal. Deal with the check first, and castle later if the conditions still hold.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, learn what check and checkmate are, and the three ways to answer a check.</p><div class="review" data-id="chess-pieces"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="chess-check-mate.html">Check, checkmate and stalemate</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>

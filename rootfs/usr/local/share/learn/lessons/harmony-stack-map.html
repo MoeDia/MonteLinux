@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Harmony, one map of the whole stack</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="bar"><a class="name" href="../index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<main class="lesson"><nav class="list"><h3>Projects</h3><ol><li><a href="../lessons/harmony-stack-map.html" class=here data-id="harmony-stack-map">Harmony, one map of the whole stack</a></li><li><a href="../lessons/harmony-same-program.html" data-id="harmony-same-program">Harmony, one program in five languages</a></li><li><a href="../lessons/harmony-data-between.html" data-id="harmony-data-between">Harmony, data between programs</a></li><li><a href="../lessons/harmony-c-abi.html" data-id="harmony-c-abi">Harmony, the C ABI</a></li><li><a href="../lessons/harmony-memory.html" data-id="harmony-memory">Harmony, memory side by side</a></li><li><a href="../lessons/harmony-services.html" data-id="harmony-services">Harmony, programs as services</a></li><li><a href="../lessons/harmony-which-language.html" data-id="harmony-which-language">Harmony, which language for which job</a></li></ol></nav><article><p class="label">Projects · 15 min</p><h1>Harmony, one map of the whole stack</h1><h2 id="idea">idea</h2>
+<p>Every program you wrote sits on a stack of layers. Read it from the bottom.</p>
+<p class="term"><dfn>hardware</dfn> the machine itself: the processor, the memory, the disk, the screen</p>
+<p class="term"><dfn>kernel</dfn> the core of the system: it runs programs and keeps the files; programs ask it for things</p>
+<p class="term"><dfn>libc</dfn> the C library nearly every program calls to ask the kernel for something; on this PC it is glibc</p>
+<p class="term"><dfn>stack</dfn> the software stack: the layers on top of each other, from hardware up to your data</p>
+<p>Above libc come the programs: Sway, Neovim, bash, wc. Then the languages, ways to write one more program. C and Rust become programs of their own; Python, Lua and Bash text is run by a program. Data sits on top: files and tables that programs hand to one another.</p>
+<p>Each layer has its folder. <code>/dev</code> shows the hardware, <code>/boot</code> holds the kernel, <code>/usr/lib</code> holds libc, <code>/usr/bin</code> the programs. <code>/etc</code> holds their settings, <code>/var</code> what they keep, <code>/home</code> your data.</p>
+<p>When this PC starts, it climbs the stack. The firmware wakes the hardware and starts GRUB. GRUB loads the kernel and a small set of first files, the initramfs. The kernel finds your disk and starts the first program, runit. runit starts the services, logs you in on the first console, and your login shell starts Sway.</p>
+<p>In <code>echo hello | wc -c</code>, bash runs <code>echo</code> itself and starts one more program, <code>wc</code>. A pipe carries the bytes between them, and the pipe belongs to the kernel. Both bash and wc ask for it through libc.</p>
+<h2 id="example">example</h2>
+<p>One line of Bash, and four layers at work.</p>
+<figure class="code"><figcaption>bash</figcaption><pre>echo hello | wc -c</pre></figure>
+<figure class="code"><figcaption>output</figcaption><pre>6</pre></figure>
+<p>Five letters and a newline: 6 bytes.</p>
+<h2 id="exercise">exercise</h2>
+<p>Find the layers on this PC, then keep the map in a file.</p>
+<p>Press <code>Super+Enter</code>. Type each line and press <code>Enter</code>, reading what it prints:</p>
+<figure class="code"><figcaption>bash</figcaption><pre>uname -sr
+ls /boot
+ldd /usr/bin/wc
+head -c 4 /usr/bin/wc | od -c
+xbps-query -o /usr/bin/wc
+ps -p 1 -o comm=</pre></figure>
+<p>Then type <code>mkdir -p ~/code/harmony &amp;&amp; cd ~/code/harmony</code> and <code>nvim stack.txt</code>. Write the six layers, bottom first, one to a line. Save and quit, then type <code>paste -sd &#x27; &#x27; stack.txt</code>.</p>
+<p>Last, predict: which of <code>/usr/bin/nvim</code>, <code>/usr/bin/python3</code> and a file <code>hello.py</code> will <code>ldd</code> say uses libc? Try each.</p>
+<details class="hint"><summary>show hint</summary><pre>ldd only understands programs in machine code. Ask which program reads hello.py.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>uname -sr: Linux and the kernel&#x27;s version (6.18.something). ls /boot: vmlinuz and initramfs files with that version. ldd: a line with libc.so.6 =&gt; /usr/lib/libc.so.6. od -c: 177 E L F, the mark of a program in machine code. xbps-query -o: the package that owns wc, coreutils. ps: runit, the first program.
+
+paste prints: hardware kernel libc programs languages data
+
+nvim and python3 both name libc.so.6. hello.py is text, so ldd says it is not a dynamic executable; python3 runs it, and python3 calls libc.</pre></details>
+<h2 id="quiz">quiz</h2>
+<div class="quiz"><p>Which layer owns the pipe between echo and wc?</p><details><summary>show answer</summary><p>The kernel.</p></details></div>
+<div class="quiz"><p>Which layer do C, Rust and Python programs all call to reach the kernel?</p><details><summary>show answer</summary><p>libc</p></details></div>
+<div class="quiz"><p>Which program does the kernel start first on this PC?</p><details><summary>show answer</summary><p>runit</p></details></div>
+<h2 id="mistakes">mistakes</h2>
+<ul><li>Thinking a pipe is something bash does: bash only asks; the kernel makes and keeps it.</li><li>Counting libc as part of your program: it is shared by nearly every program. <code>ldd</code> shows where it lies.</li><li>Thinking <code>hello.py</code> is a program of its own: <code>python3</code> is the program, <code>hello.py</code> is its text.</li></ul>
+<h2 id="next">next</h2>
+<p>Next, one small program in five languages, and the one system call they all end in.</p><div class="review" data-id="harmony-stack-map"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="harmony-same-program.html">Harmony, one program in five languages</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<script src="../assets/app.js"></script>
+</body></html>
