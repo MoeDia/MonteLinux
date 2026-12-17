@@ -116,6 +116,7 @@ gcc
 make
 kernel-libc-headers
 gdb
+strace
 valgrind
 rust
 cargo

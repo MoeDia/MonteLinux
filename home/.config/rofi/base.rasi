@@ -24,8 +24,8 @@ entry {
     placeholder-color: @faint;  cursor-color: @accent;  cursor-width: 2px;
 }
 listview { padding: 8px 0; scrollbar: false; fixed-height: true; dynamic: false; }
-/* 7 + a 19 px line + 7 = the 32 px row; the 18 px icon sits centred in it */
-element { padding: 7px 12px; spacing: 12px; children: [ element-icon, element-text ]; }
+/* 6 + a 19 px line + 7 = the 32 px row: Plex capitals sit 1 px low, so the text is lifted 1 px */
+element { padding: 6px 12px 7px 12px; spacing: 12px; children: [ element-icon, element-text ]; }
 element-icon { size: 18px; vertical-align: 0.5; }
 element-text { vertical-align: 0.5; text-color: inherit; highlight: none; }
 element normal.normal, element alternate.normal { text-color: @muted; }
