@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Thunar: no menu bar (F10 shows it); folders shown as icons -->
+<channel name="thunar" version="1.0">
+  <property name="last-menubar-visible" type="bool" value="false"/>
+  <property name="last-view" type="string" value="ThunarIconView"/>
+</channel>

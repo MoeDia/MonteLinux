@@ -9,9 +9,6 @@ swaymsg -t get_outputs -r |
         | max_by(.refresh) // empty | "\($n) \(.refresh / 1000)"' |
     while read -r name hz; do swaymsg output "$name" mode "1920x1080@${hz}Hz" >/dev/null; done
 
-# the bar asks for the volume once at start; tell it again once PipeWire (a user service) answers
-( for _ in $(seq 40); do wpctl get-volume @DEFAULT_AUDIO_SINK@ >/dev/null 2>&1 && break; sleep 0.5; done
-  pkill -RTMIN+8 -x waybar ) &
 # one copy of each, tied to this display: stop any left from an earlier Sway first.
 # Their own chatter goes nowhere; errors still reach the session log.
 start() { pkill -x "$1" 2>/dev/null || true; "$@" >/dev/null & }

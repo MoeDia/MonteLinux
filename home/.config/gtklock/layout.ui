@@ -65,8 +65,8 @@
 						<child>
 							<object class="GtkEntry" id="input-field">
 								<property name="name">input-field</property>
-								<property name="width-request">200</property>
-								<property name="invisible-char">42</property>
+								<property name="width-request">166</property>
+								<property name="invisible-char">*</property>
 								<property name="xalign">0.5</property>
 								<property name="visibility">0</property>
 								<property name="caps-lock-warning">0</property>

@@ -17,12 +17,16 @@ for size in "$src"/*x*; do
     [ -d "$size/places" ] || continue
     s=${size##*/}
     mkdir -p "$dst/$s/places"
-    [ -d "$size/mimetypes" ] && ln -sfn "$size/mimetypes" "$dst/$s/mimetypes" && dirs="$dirs${dirs:+,}$s/mimetypes"
     for f in "$size"/places/folder-grey*.svg; do
         [ -e "$f" ] || continue
         name=${f##*/}
         plain=$(printf '%s' "$name" | sed 's/^folder-grey/folder/')
         ln -sf "$f" "$dst/$s/places/$plain"
+    done
+    # file managers ask for these names too: the plain folder type and the home/desktop
+    # places. Listed before the file types below, these grey ones win over Papirus's blue.
+    for pair in inode-directory:folder-grey user-home:folder-grey-home user-desktop:folder-grey-desktop; do
+        [ -e "$size/places/${pair#*:}.svg" ] && ln -sf "$size/places/${pair#*:}.svg" "$dst/$s/places/${pair%%:*}.svg"
     done
     dirs="$dirs${dirs:+,}$s/places"
     if [ -d "$size/apps" ]; then
@@ -32,6 +36,7 @@ for size in "$src"/*x*; do
         done
         dirs="$dirs${dirs:+,}$s/apps"
     fi
+    [ -d "$size/mimetypes" ] && ln -sfn "$size/mimetypes" "$dst/$s/mimetypes" && dirs="$dirs${dirs:+,}$s/mimetypes"
 done
 {
     printf '[Icon Theme]\nName=Void\nInherits=hicolor,Adwaita\nDirectories=%s\n\n' "$dirs"

@@ -14,10 +14,11 @@ window {
     margin-bottom: 16px;
 }
 #input-field {
-    min-width: 200px;
-    min-height: 40px;
-    padding: 0 20px;
-    border-radius: 20px;
+    /* 166 + 2 x 16 padding + 2 x 1 frame = the 200 x 40 capsule; the radius is set in
+       gtk.css, whose user-level rules outrank this file */
+    min-width: 166px;
+    min-height: 38px;
+    padding: 0 16px;
     border: 1px solid #4a4a4a;
     background-color: #000000;
     color: #cccccc;
