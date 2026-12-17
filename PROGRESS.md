@@ -28,12 +28,12 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
 ## Now (18 Dec 2026)
 - The test VM runs the installed system, synced to the branch with `tools/vm-sync.sh` (VM files still in `~/vm/monte`: pass `VM=~/vm/monte`).
 - Screenshots of the real system: desktop, terminals, launcher, power, notices, Thunar, lock — published for the owner.
-- Fixed from the screenshots: bar death at login, workspace marks, clock, foot palette, notices, Thunar theme (GTK_THEME + dconf + xfconf), icons, lock field, launcher rows, user services (turnstile), real-time audio.
+- Fixed from the screenshots: the level pop-up (eww replaces avizo), ع matched to EN (75 %, raised 3 px), brightness waiting state, launcher centring, lock field centred and 40 px, grey Public folder, bar death at login, workspace marks, clock, foot palette, notices, Thunar theme (GTK_THEME + dconf + xfconf), icons, lock field, launcher rows, user services (turnstile), real-time audio.
 
 ## Next
-1. Volume pop-up: avizo does not draw when started by the session, the bus or a key (it does when started by hand later); owner asked whether to keep it.
-2. Lock capsule 34 px tall and ~6 px left of centre; Thunar "Public" folder blue; sidebar headings as labels; ع height and centring against EN (measure on screen).
-3. Neovim lazy-lock.json and pinned lazy.nvim; udiskie without polkit; the cursor theme; fastfetch logo colours.
+1. Neovim lazy-lock.json and a pinned lazy.nvim; udiskie mounting without polkit; the cursor theme; fastfetch logo colours.
+2. Known limit: Thunar's sidebar headings come from its own list widget, which GTK CSS cannot style.
+3. A fresh ISO from the current branch and a clean install, to prove the whole path again.
 4. M4 app tests, then M6–M8.
 
 ## Notes
