@@ -1,5 +1,5 @@
 # bash (interactive): a one-line prompt
-# (folder · branch · ❯, the ❯ coral after a failed command), fzf, zoxide, eza, bat, delta.
+# (folder · branch · ❯, the ❯ red after a failed command), fzf, zoxide, eza, bat, delta.
 case $- in *i*) ;; *) return ;; esac
 
 HISTSIZE=50000
@@ -12,9 +12,9 @@ _prompt() {
     local s=$? dir=${PWD/#$HOME/\~} branch
     dir=${dir##*/}; [ -z "$dir" ] && dir=/
     branch=$(git symbolic-ref --short HEAD 2>/dev/null)
-    local mark='\[\e[38;2;235;211;162m\]❯'
-    [ "$s" -ne 0 ] && mark='\[\e[38;2;245;142;132m\]❯'
-    PS1="\[\e[38;2;243;116;32m\]${dir}\[\e[0m\]${branch:+ \[\e[38;2;170;153;119m\]$branch} ${mark}\[\e[0m\] "
+    local mark='\[\e[37m\]❯'
+    [ "$s" -ne 0 ] && mark='\[\e[31m\]❯'
+    PS1="\[\e[32m\]${dir}\[\e[0m\]${branch:+ \[\e[38;2;143;143;143m\]$branch} ${mark}\[\e[0m\] "
 }
 PROMPT_COMMAND="_prompt; $PROMPT_COMMAND"
 
@@ -22,7 +22,7 @@ export EDITOR=nvim VISUAL=nvim PAGER=less MANPAGER="sh -c 'col -bx | bat -l man 
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
 export FZF_DEFAULT_OPTS="--height 40% --layout reverse --border none --info inline --prompt '❯ ' --pointer ' ' --marker ' '
   --color fg:#8f8f8f,bg:-1,hl:#62b086,fg+:#cccccc,bg+:-1,hl+:#62b086,info:#727272,prompt:#62b086,pointer:#62b086,marker:#cccccc,spinner:#727272,header:#8f8f8f,border:#333333"
-export EZA_COLORS='di=38;2;151;172;200:ex=38;2;150;209;170:ln=38;2;120;205;208:da=38;2;109;100;80:ur=38;2;226;181;64:uw=38;2;245;142;132:ux=38;2;150;209;170'
+export EZA_COLORS='di=34:ex=32:ln=36:da=90:ur=33:uw=31:ux=32'
 export BAT_THEME=ansi
 
 command -v zoxide >/dev/null && eval "$(zoxide init bash --cmd cd)"
