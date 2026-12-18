@@ -38,8 +38,8 @@ else
     # one change at a time: the cache and the monitor stay in step on fast key repeats
     exec 9>"$run/brightness.lock"
     flock 9
-    # read once per session; a monitor without DDC/CI leaves the file empty, so it is not asked again
-    if [ ! -e "$run/brightness" ]; then
+    # read once; an empty answer (no DDC/CI, or a monitor still waking) is asked again after a minute
+    if [ ! -e "$run/brightness" ] || [ -n "$(find "$run/brightness" -empty -mmin +1)" ]; then
         ddcutil --brief getvcp 10 2>/dev/null | awk '{ print $4 }' > "$run/brightness.new"
         mv "$run/brightness.new" "$run/brightness"
     fi

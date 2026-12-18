@@ -78,8 +78,9 @@
     panel.innerHTML = '<h1></h1><p class="say"></p><p class="moves"></p><button class="finish" hidden><kbd>enter</kbd>finish</button>';
     const finish = panel.querySelector(".finish");
     let current = 0;
-    oneButton(finish, () => {   // the next day brings the next puzzle
-        const s = progress(); s.chess = (current + 1) % puzzles.length; store.write(s);
+    oneButton(finish, () => {   // the next day brings the next puzzle (once: not from a second tab)
+        const s = progress();
+        if (s.part === "chess") { s.chess = (current + 1) % puzzles.length; store.write(s); }
         finishDay();
     });
     function puzzle(i) {

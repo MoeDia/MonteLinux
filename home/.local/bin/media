@@ -7,7 +7,7 @@ set -eu
 
 mpd_state() { mpc status '%state%' 2>/dev/null || true; }
 
-active() {   # the player the keys act on: one that plays (mpd first), else a paused one
+active() {   # the player the keys act on: one that plays (mpd first), else a paused one, else any
     m=$(mpd_state)
     [ "$m" = playing ] && { echo mpd; return; }
     paused=
@@ -17,7 +17,11 @@ active() {   # the player the keys act on: one that plays (mpd first), else a pa
             Paused) paused=${paused:-$p} ;;
         esac
     done
-    if [ "$m" = paused ]; then echo mpd; elif [ -n "$paused" ]; then echo "$paused"; fi
+    if [ "$m" = paused ]; then echo mpd
+    elif [ -n "$paused" ]; then echo "$paused"
+    elif [ -n "$m" ]; then echo mpd   # stopped: play starts it
+    else playerctl -l 2>/dev/null | head -n 1
+    fi
 }
 
 state() {   # playing, paused or nothing
