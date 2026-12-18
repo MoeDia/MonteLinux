@@ -1,8 +1,17 @@
-// Chess: puzzles (Lichess, CC0) and games against Stockfish, on a board of 8 × 96 px.
+// Chess: puzzles (Lichess, CC0) and games against Stockfish, on a board drawn in ASCII like a terminal's:
+// each piece four lines of five characters, your side in green, a dot on every empty square.
 "use strict";
 (function () {
     const { fromFen, legal, play, san, uci, parse, inCheck, colour, sq, fileOf, rankOf } = window.ChessRules;
     const N = 8;
+    const ART = {
+        k: [" _+_ ", " )_( ", " | | ", "/___\\"],
+        q: [" \\|/ ", " )_( ", " | | ", "/___\\"],
+        r: ["|_|_|", " | | ", " | | ", "/___\\"],
+        b: ["  o  ", " (/) ", " | | ", "/___\\"],
+        n: [" __  ", "/ o\\ ", "\\_  )", "/___\\"],
+        p: ["     ", "  o  ", " ( ) ", " /_\\ "],
+    };
 
     // ---- view ---------------------------------------------------------------------------
     const boardBox = document.getElementById("board"), panel = document.getElementById("panel");
@@ -10,26 +19,32 @@
 
     function draw() {
         const targets = picked >= 0 ? legal(pos).filter(m => m.from === picked) : [];
-        const grid = document.createElement("div");
+        const grid = document.createElement("div"), label = text => { const d = document.createElement("i"); d.textContent = text; grid.append(d); };
         grid.className = "board";
-        for (let row = 0; row < N; row++) for (let col = 0; col < N; col++) {
-            const s = flip ? sq(7 - col, row) : sq(col, 7 - row), cell = document.createElement("div"), c = pos.b[s];
-            if ((fileOf(s) + rankOf(s)) % 2) cell.classList.add("light");
-            if (last.includes(s)) cell.classList.add("last");
-            if (s === picked) cell.classList.add("here");
-            if (targets.some(m => m.to === s)) {
-                cell.classList.add("target");
-                if (c !== "." || (pos.b[picked].toLowerCase() === "p" && s === pos.ep)) cell.classList.add("capture");
+        for (let row = 0; row < N; row++) {
+            label(flip ? row + 1 : 8 - row);
+            for (let col = 0; col < N; col++) {
+                const s = flip ? sq(7 - col, row) : sq(col, 7 - row), cell = document.createElement("div"), c = pos.b[s];
+                if ((fileOf(s) + rankOf(s)) % 2) cell.classList.add("light");
+                if (last.includes(s)) cell.classList.add("last");
+                if (s === picked) cell.classList.add("here");
+                if (targets.some(m => m.to === s)) {
+                    cell.classList.add("target");
+                    if (c !== "." || (pos.b[picked].toLowerCase() === "p" && s === pos.ep)) cell.classList.add("capture");
+                }
+                if (c === ".") cell.textContent = "·";
+                else {
+                    const art = document.createElement("pre");
+                    art.textContent = ART[c.toLowerCase()].join("\n");
+                    cell.append(art);
+                    cell.classList.add(colour(c) === (flip ? "b" : "w") ? "mine" : "theirs");   // you play the side at the bottom
+                }
+                cell.addEventListener("click", () => tap(s));
+                grid.append(cell);
             }
-            if (c !== ".") {
-                const img = document.createElement("img");
-                img.src = "chess/pieces/" + colour(c) + c.toUpperCase() + ".svg";
-                img.alt = c;
-                cell.append(img);
-            }
-            cell.addEventListener("click", () => tap(s));
-            grid.append(cell);
         }
+        label("");
+        for (let col = 0; col < N; col++) label("abcdefgh"[flip ? 7 - col : col]);
         boardBox.replaceChildren(grid);
         const moves = document.createElement("p");
         moves.className = "moves";

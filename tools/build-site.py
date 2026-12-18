@@ -17,7 +17,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "site"
 OUT = ROOT / "rootfs/usr/local/share/learn"
-PIECES = ROOT / "docs/design/assets/chess"
 PARTS = [("system", "Linux and this system"), ("programming", "Programming"), ("agents", "Agents"),
          ("projects", "Projects"), ("typing", "Typing"), ("chess", "Chess")]
 SECTIONS = ["idea", "example", "exercise", "quiz", "mistakes", "next"]
@@ -233,8 +232,6 @@ def build(out: Path) -> int:
             (out / data).with_suffix(".js").write_text(f"window.{name}={payload};\n", encoding="utf-8")
     if (SRC / "chess/engine").exists():
         shutil.copytree(SRC / "chess/engine", out / "chess/engine")
-    if PIECES.exists():
-        shutil.copytree(PIECES, out / "chess" / "pieces")
     print(f"{len(ordered)} lessons")
     return 0
 

@@ -231,8 +231,8 @@ The site is a terminal app in Firefox (owner, 18 Dec 2026: "minimal, the least c
 - **Code (a pane):** a 1 px `line` frame, padding 15/16, its language in the top border on a ground patch, `faint`. Inline code on `surface`.
 - **Hidden answers:** a line `▸ show answer` in `muted`; open, `▾`. Hover turns it green.
 - **Buttons:** text only, a key then a word, like the key line: `1 had it   2 missed it`. Hover or chosen: green.
-- **Typing:** the stage you reached, its goal and the line to type at 24/40, then `wpm · % · time`. After a stage's last line the next stage starts.
-- **Chess:** the board, 8 × 96 px squares, and beside it the puzzle you reached, with its keys: `n next puzzle`, `e play the engine`; in a game `-` easier, `+` harder, `n` new game, `p` puzzles.
+- **Typing:** the stage you reached and its goal, then the line to type in a pane named `type`: letters typed right turn green, a wrong one red, the rest `ink`, the caret a 1 px green line. Below: `[####----] 3/18  42 wpm  97 %  1:20`, the filled part green. After a stage's last line the next stage starts.
+- **Chess:** an ASCII board: 72 px squares (`surface` and ground), each piece four lines of five characters at 12/14, your side green and the other `ink`, a `line` dot on each empty square, ranks and files `faint` around it. The chosen square has a 1 px green frame; legal targets show green dots or frames. Beside it the puzzle you reached, with its keys: `n next puzzle`, `e play the engine`; in a game `-` easier, `+` harder, `n` new game, `p` puzzles.
 - **Notices (like fnott):** a 320-wide box, 16 below the status line and from the right, 1 px `line-strong`, 13/24.
 - **Make it:** static HTML from `tools/build-site.py`, one CSS file, three small scripts; progress in the browser's local storage on this PC.
 
@@ -265,6 +265,6 @@ The site is a terminal app in Firefox (owner, 18 Dec 2026: "minimal, the least c
 - **Window-derived widths** (758 inside the right column) are not multiples of 4; margins and gaps inside them are.
 
 ## 9. Files here
-- `assets/`: Void's official logo (untouched) and the Chessnut pieces as used.
+- `assets/`: Void's official logo (untouched).
 - The level icons live in `home/.local/share/levels/`, the GRUB logo in `rootfs/boot/grub/themes/void/`.
 - `CREDITS.md`: sources and licences.

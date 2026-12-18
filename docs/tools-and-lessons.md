@@ -66,7 +66,7 @@ Sections cited are from `decisions.md`: **Base**, **Desktop**, **Features**, **K
 | Rust (cargo), ratatui | Rust track (Learn) | `rust-*.md` (5), `ratatui-first-app.md` adapt | programming |
 | Learning site (offline, in Firefox) | "learn" from rofi (Learn) | NEW: How to use this course | system |
 | Typing trainer | lessons by stage, speed shown (Learn) | NEW: typing lessons by stage (not in the old course) | typing |
-| Stockfish (WASM) + Chessnut pieces | chess offline (Learn) | NEW: chess lessons, puzzles, games (not in the old course) | chess |
+| Stockfish (WASM), ASCII pieces | chess offline (Learn) | NEW: chess lessons, puzzles, games (not in the old course) | chess |
 
 ## 1. Old-course lessons that teach what is gone
 

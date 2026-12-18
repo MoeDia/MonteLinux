@@ -116,7 +116,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Review:** "Had it" / "Missed it"; misses return after 1, 3, 7 and 14 days. Progress stays on this PC.
 - **Scores:** none, except typing (speed, accuracy, time).
 - **Typing:** lessons by stage.
-- **Chess:** lessons, puzzles, games and review against Stockfish (WebAssembly), offline. Chessnut pieces (Apache-2.0, credited).
+- **Chess:** lessons, puzzles, games and review against Stockfish (WebAssembly), offline. The board and pieces are drawn in ASCII, your side in Void green (owner, 18 Dec 2026).
 - **Programming tools** are installed from the start so every lesson works offline: gcc, make, gdb, valgrind, Rust, Python with uv, PostgreSQL (service off until a lesson starts it), Lua 5.4, tldr.
 
 ## Done for v1

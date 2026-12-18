@@ -5,8 +5,9 @@
     if (!stages.length) { box.textContent = "No typing stages are installed."; return; }
     let stage, line, typed, keys, errors, started;
 
-    box.innerHTML = '<h1></h1><p class="label"></p><p class="goal"></p><div class="prompt"></div>' +
-        '<p class="stats"><b id="wpm">0</b> wpm · <b id="acc">100</b> % · <b id="time">0:00</b></p>';
+    box.innerHTML = '<h1></h1><p class="label"></p><p class="goal"></p>' +
+        '<figure class="code"><figcaption>type</figcaption><pre class="prompt"></pre></figure>' +
+        '<p class="stats"><span id="bar"></span> <b id="lines"></b>   <b id="wpm">0</b> wpm   <b id="acc">100</b> %   <b id="time">0:00</b></p>';
     const prompt = box.querySelector(".prompt");
 
     function open(i) {
@@ -24,8 +25,12 @@
         let good = 0;
         while (good < typed.length && typed[good] === text[good]) good++;
         const span = (cls, t) => { const s = document.createElement("span"); s.className = cls; s.textContent = t; return s; };
+        // the caret: a thin green line, like the terminal's
         prompt.replaceChildren(span("typed", text.slice(0, good)), span("typo", text.slice(good, typed.length)),
             span("caret", ""), span("rest", text.slice(typed.length)));
+        const n = stages[stage].lines.length, w = 20, fill = Math.round(w * line / n);
+        document.getElementById("bar").replaceChildren("[", span("fill", "#".repeat(fill)), "-".repeat(w - fill), "]");
+        document.getElementById("lines").textContent = `${line}/${n}`;
         const minutes = started ? (Date.now() - started) / 60000 : 0;
         document.getElementById("wpm").textContent = minutes ? Math.round((keys - errors) / 5 / minutes) : 0;
         document.getElementById("acc").textContent = keys ? Math.round(100 * (keys - errors) / keys) : 100;
