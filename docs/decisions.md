@@ -149,3 +149,9 @@ Each rule comes from something the owner had to point out.
 - **A failed ISO build can leave /proc, /sys and /dev mounted in its folder.** Unmount (`findmnt -R`) before removing it; never `rm -rf` a build folder blind.
 - **Shipped files never name another project or distribution, not even in a comment** (two sysctl comments credited other distributions' values). Sources belong in `docs/`, never in `rootfs/`, `home/`, `install/` or `iso/`; the whole-word name scan runs before every commit that touches them.
 - **Before reporting, every request is checked against its proof**: a list of what was asked, each with the command, screenshot or check that shows it.
+
+## Found on the final clean install (19 Dec 2026)
+- **A tool that repoints missing folders runs after they exist.** `xdg-user-dirs-update` set Documents, Downloads, Music and Videos to the home folder because they did not exist yet; `install/user.sh` now makes the five first.
+- **Firefox's first start on screen opens only what was asked for.** The password extension's welcome tab covered the learning site; setup's hidden first start now waits until both extensions are installed.
+- **Hidden means hidden.** `#panel button { display: block }` outranked `button[hidden]`, so the puzzle's finish showed before the puzzle was solved. The site uses one `[hidden] { display: none !important; }`.
+- **Unattended chains wait for success, not for any end.** A chain that waits for a build's `EXIT` line must require `EXIT 0`: stopping a build also writes an `EXIT` line.
