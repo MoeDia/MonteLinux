@@ -71,7 +71,7 @@ fetch)
     notify-send "Wallpapers" "$n downloaded" ;;
 restore)
     w=$(cat "$state/wallpaper" 2>/dev/null || true)
-    [ -n "$w" ] && [ -f "$w" ] && set_wall "$w" ;;
+    if [ -n "$w" ] && [ -f "$w" ]; then set_wall "$w"; fi ;;   # none chosen yet: black
 cache) cache_new ;;
 pick)
     cache_new
