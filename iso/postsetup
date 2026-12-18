@@ -1,8 +1,9 @@
 #!/bin/sh
 # mklive's postsetup step (iso/build.sh -x), run on the live system's root before its initramfs
-# is made. The live system only runs the installer over a wired network, so it gets the
-# firmware of wired Realtek cards (Intel's need none) from Void's own package, and loses the
-# translations and manuals it never shows.
+# is made. The live system only runs the installer over a wired network; everything else is
+# downloaded fresh during the install. So it gets the firmware of wired Realtek cards (Intel's
+# need none) from Void's own package, and loses the drivers, translations and manuals it never
+# uses.
 set -eu
 root=${1:?usage: postsetup ROOTFS}
 cache=$(mktemp -d)
@@ -11,3 +12,14 @@ XBPS_ARCH=x86_64 xbps-install -S -y -D -c "$cache" -R https://repo-default.voidl
     linux-firmware-network >/dev/null
 tar --zstd -xf "$cache"/linux-firmware-network-[0-9]*.xbps -C "$root" ./usr/lib/firmware/rtl_nic
 rm -rf "$root"/usr/share/locale/* "$root"/usr/share/man "$root"/usr/share/info "$root"/usr/share/doc
+
+# drivers an installer never loads: sound, cameras and TV, Wi-Fi and Bluetooth, sensors,
+# InfiniBand, staging, and GPU drivers that cannot start without their firmware
+for kdir in "$root"/usr/lib/modules/*/; do
+    k=$kdir/kernel
+    rm -rf "$k"/sound "$k"/drivers/media "$k"/drivers/net/wireless "$k"/net/wireless "$k"/net/mac80211 \
+        "$k"/net/bluetooth "$k"/drivers/bluetooth "$k"/drivers/iio "$k"/drivers/infiniband "$k"/drivers/staging \
+        "$k"/drivers/gpu/drm/amd "$k"/drivers/gpu/drm/radeon "$k"/drivers/gpu/drm/nouveau \
+        "$k"/drivers/gpu/drm/i915 "$k"/drivers/gpu/drm/xe
+    depmod -b "$root" "$(basename "$kdir")"
+done
