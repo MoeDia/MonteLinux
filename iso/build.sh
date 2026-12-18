@@ -37,6 +37,11 @@ fi
 
 cd "$work/void-mklive"
 # shellcheck disable=SC2086  # $comp is two options on purpose
+# A light live system: it only runs the installer, which downloads the PC's system (with all
+# its firmware) from the repository. So: Void's minimal base, the held kernel, the tools the
+# installer calls, network and AMD firmware; not the GPU, sound and Intel firmware the
+# kernel's linux-base would bring.
 ./mklive.sh -a x86_64 -T "Void Linux" -k us -l en_US.UTF-8 $comp -C "$cmdline" \
-    -p "dosfstools e2fsprogs grub-x86_64-efi efibootmgr curl" \
+    -b base-minimal -v linux6.18 -g "linux-firmware-nvidia linux-firmware-intel sof-firmware alsa-firmware" \
+    -p "bash kmod eudev kbd ncurses iproute2 dhcpcd curl e2fsprogs dosfstools grub-x86_64-efi efibootmgr" \
     -I "$inc" -o "$out"
