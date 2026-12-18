@@ -34,6 +34,9 @@ What the system is and why, as it stands. The design's measurements are in `desi
   - the kernel's watchdog timers off (`nowatchdog nmi_watchdog=0`), for fewer interrupts (owner, 18 Dec 2026);
   - games: `split_lock_detect=off`, so the kernel does not slow games that do split locks, and `vm.max_map_count = 1048576` (`/etc/sysctl.d/10-games.conf`), as Fedora, Arch and SteamOS set (owner, 18 Dec 2026);
   - the SSD trimmed at every start, in the background (`/etc/runit/core-services/95-trim.sh`; owner, 18 Dec 2026);
+  - full kernel preemption (`preempt=full`) for quicker response to input, audio and games, at about 1-2 % of heavy throughput (owner, 18 Dec 2026);
+  - `/tmp` in memory (tmpfs), emptied at every restart (owner, 18 Dec 2026);
+  - glibc, not musl: Steam and its 32-bit libraries exist only for glibc (checked against Void's repositories, 18 Dec 2026).
   - only the services that are needed run (runit); nothing else starts.
 - **Logs:** Void's socklog (`socklog-unix`, `nanoklogd`), so problems can be read back in `/var/log/socklog/`.
 - **Not used:** zram, gamemode.

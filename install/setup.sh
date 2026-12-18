@@ -72,7 +72,7 @@ GRUB_TIMEOUT=1
 GRUB_TIMEOUT_STYLE=hidden
 GRUB_GFXMODE=1920x1080
 GRUB_THEME=$theme/theme.txt
-GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3 mitigations=off split_lock_detect=off nowatchdog nmi_watchdog=0"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3 mitigations=off split_lock_detect=off nowatchdog nmi_watchdog=0 preempt=full"
 EOF
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=void --recheck
 # also at the fallback path every UEFI firmware tries, for boards that lose their boot list

@@ -96,7 +96,9 @@ step "3/4 setting up the system"
 cp -a "$SRC" /mnt/tmp/setup
 uuid_root=$(blkid -s UUID -o value "${part}2")
 uuid_efi=$(blkid -s UUID -o value "${part}1")
-printf 'UUID=%s / ext4 defaults,noatime 0 1\nUUID=%s /boot/efi vfat defaults,umask=0077 0 2\n' "$uuid_root" "$uuid_efi" > /mnt/etc/fstab
+# /tmp lives in memory: faster, and no SSD writes for throwaway files
+printf 'UUID=%s / ext4 defaults,noatime 0 1\nUUID=%s /boot/efi vfat defaults,umask=0077 0 2\ntmpfs /tmp tmpfs defaults,nosuid,nodev,mode=1777 0 0\n' \
+    "$uuid_root" "$uuid_efi" > /mnt/etc/fstab
 
 printf '%s\n%s\n%s\n' "$user" "$host" "$p1" | chroot /mnt /tmp/setup/install/setup.sh
 unset p1 p2
