@@ -8,22 +8,21 @@ needs: [workspaces]
 ---
 
 ## idea
-The bar is the black line along the top of the screen, with a thin grey rule under it. It is drawn by a program called Waybar. It is not a window: it never takes the focus, and it is always there. Read it from left to right.
+The bar is three small dark boxes along the top of the screen, framed like windows, with the wallpaper between them. It is drawn by a program called Waybar. It is not a window: it never takes the focus, and it is always there. Read it from left to right.
 
 ```term Waybar
 the program that draws the bar and keeps each part of it up to date
 ```
 
-On the left: your desks, as numbers.
+The left box: your desks, as numbers; the green one is the desk you are on.
 
-In the middle: the time, 12-hour, with seconds.
+The middle box: the time, 12-hour, the seconds in green.
 
-On the right:
+The right box:
 
 - A play or pause sign, only while music or a video is playing or paused. `⏸` means it is playing; click it to pause. `▶` means it is paused.
 - A red square and a running time, only while the screen is being recorded.
-- The volume: a speaker and the level, like `40%`. A faint number means the sound is muted. Click the number to mute or unmute; turn the mouse wheel over it to change the volume by 5.
-- The monitor's brightness: a sun and the level, like `60%`.
+- Your user name, in green.
 - The date, as a short weekday and day/month, like `Wed 16/12`. Rest the mouse on it and a month calendar appears, today in green.
 - The keyboard layout you are typing in: `EN` or `ع`. A click switches, like `Alt+Shift`.
 
@@ -31,7 +30,7 @@ On the right:
 a small box that appears while the mouse rests on something, and goes when it leaves
 ```
 
-There is no tray of icons. Each thing you need has a part of the bar or a key.
+There is no tray of icons. Volume and brightness are not on the bar either: their keys show a small pop-up with the level when you change them. Each thing you need has a part of the bar or a key.
 
 ## example
 Ask the bar two things with the mouse:
@@ -39,22 +38,22 @@ Ask the bar two things with the mouse:
 ```keys
 rest on the date      a calendar of this month appears; today is green
 move away             the calendar goes
-click the volume      the number turns faint: muted
-click it again        the number is bright: sound is back
+click EN              the layout switches: ع shows instead
+click ع               back to EN
 ```
 ```output
 the bar answers the mouse without opening a window
 ```
 
 ## exercise
-Turn the mouse wheel over the volume number, up three clicks and down three clicks. Watch the number. By how much does one click change it? Then find, without the mouse, which keyboard layout is active.
+Without the mouse: find which desk you are on, which keyboard layout is active, and switch the layout and back.
 
 ```hint
-Read the number before and after one click.
+Green on the left box marks the desk. The layout key is `Alt+Shift`.
 ```
 
 ```answer
-Each click changes the volume by 5: up three clicks adds 15, down three takes it back. The active layout is the one shown at the right end of the bar: EN or ع.
+The desk is the green number in the left box. The layout is the last thing in the right box: EN or ع. Alt+Shift switches it, and Alt+Shift again brings it back.
 ```
 
 ## quiz
@@ -63,8 +62,8 @@ q: Where do you look to see today's date in a calendar?
 a: Rest the mouse on the date at the right of the bar.
 ```
 ```quiz
-q: The volume number is faint. What does that mean?
-a: The sound is muted.
+q: Where do you see the volume?
+a: Not on the bar: change it with its keys and a small pop-up shows the level, like 40%.
 ```
 ```quiz
 q: A red square with a time appears on the right. What is happening?

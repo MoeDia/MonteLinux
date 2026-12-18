@@ -24,7 +24,7 @@ The left end of the bar shows your desks by number. Desks 1, 2 and 3 are always 
 
 - A dim grey number is an empty desk.
 - A brighter grey number is a desk with windows on it.
-- The number between green brackets, like `[1]`, is the desk you are on now.
+- The green number is the desk you are on now.
 - A red number means a window there wants your attention.
 
 You can click a number to go to that desk.
@@ -35,7 +35,7 @@ Give each kind of work the same desk every day, for example 1 the browser, 2 ter
 A terminal on desk 2, the file manager on desk 1:
 
 ```keys
-Super+2        desk 2: empty; the green brackets move to the 2
+Super+2        desk 2: empty; the 2 turns green
 Super+Return   a terminal fills desk 2
 Super+1        desk 1; the 2 is now brighter grey: it holds a window
 Super+D        the launcher; type thu and press Enter for Thunar
@@ -62,7 +62,7 @@ q: Which chord sends the focused window to desk 4?
 a: Super+Shift+4
 ```
 ```quiz
-q: In the bar, what do the green brackets around a number mean?
+q: In the bar, what does a green number mean?
 a: The desk you are on now.
 ```
 ```quiz

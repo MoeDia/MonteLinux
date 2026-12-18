@@ -18,7 +18,7 @@ Super+Shift+=    brightness up 5 %
 Super+Shift+-    brightness down 5 %
 ```
 
-Each press shows a small pop-up for one second, low in the middle of the screen: an icon and a line that fills with the level. The bar shows the same levels all the time, side by side on its right, each as an icon and the level with a percent sign, like `40%`. On the bar's volume number, a click mutes and the mouse wheel turns it up or down.
+Each press shows a small pop-up for one second, low in the middle of the screen: an icon, a line that fills with the level, and the level itself, like `40%`. The bar does not show them: the pop-up appears when they change.
 
 ```term level pop-up
 the box that shows the new level for a second after a volume or brightness key
@@ -32,7 +32,7 @@ a way for the PC to set a monitor's own settings, like brightness, over the vide
 
 The pop-up is drawn by eww. It shows pictures drawn in advance, one per level in steps of 5, kept in `~/.cache/levels`. That is why the numbers always land on a multiple of 5.
 
-ddcutil needs to reach the monitor's control line. A rule in `/etc/udev/rules.d/60-i2c-display.rules` lets the `video` group use it, and your user is in that group. A monitor is slow to answer, so the script remembers the last brightness and the bar never waits for it.
+ddcutil needs to reach the monitor's control line. A rule in `/etc/udev/rules.d/60-i2c-display.rules` lets the `video` group use it, and your user is in that group. A monitor is slow to answer, so the script remembers the last brightness and a key press never waits for it.
 
 ## example
 Read the volume and the brightness from a terminal, the way the script does.
@@ -56,7 +56,7 @@ the monitor dims after a moment
 ```
 
 ## exercise
-Mute the sound with the key and read the volume line again in the terminal: what is added? Then set brightness back to 50 with `ddcutil`. Notice that the bar may still show the old number, and make it read the monitor again.
+Mute the sound with the key and read the volume line again in the terminal: what is added? Then set brightness back to 50 with `ddcutil`. Notice that the next key press starts from the old number, and make the script read the monitor again.
 
 ```hint
 The script keeps the last brightness in a small file under `$XDG_RUNTIME_DIR/level`. Removing it makes the script ask the monitor again on the next key.
@@ -68,9 +68,9 @@ wpctl get-volume @DEFAULT_AUDIO_SINK@
 Volume: 0.40 [MUTED]
 Super+0 again unmutes.
 ddcutil setvcp 10 50
-The bar still shows the number from before, because the script remembered it.
+The script still has the number from before: it remembered it.
 rm "$XDG_RUNTIME_DIR/level/brightness"
-Press Super+Shift+= once: the script reads 50 from the monitor, adds 5, and the bar shows 55.
+Press Super+Shift+= once: the script reads 50 from the monitor, adds 5, and the pop-up shows 55%.
 ```
 
 ## quiz
@@ -96,7 +96,7 @@ a: The levels move in steps of 5, and the pop-up pictures are drawn for each ste
 
 ## mistakes
 - Pressing the brightness keys and seeing nothing at once: the monitor takes a moment to answer. Wait before pressing again.
-- Changing brightness with the monitor's own buttons, then trusting the bar: the bar shows the remembered value. Remove `$XDG_RUNTIME_DIR/level/brightness`, as in the exercise, or log in again.
+- Changing brightness with the monitor's own buttons, then trusting the pop-up: the next key starts from the remembered value. Remove `$XDG_RUNTIME_DIR/level/brightness`, as in the exercise, or log in again.
 - Turning a song up past 100 % and hearing nothing louder: 100 % is the top on purpose. Turn up the speakers instead.
 - Running `ddcutil` and getting a "no monitor" answer: try `ddcutil detect`. If it lists none, check DDC/CI is on in the monitor's own menu.
 

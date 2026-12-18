@@ -1,4 +1,6 @@
-/* Waybar. Rhythm: the first and last ink 8 px from the screen edges, in line with the windows' frames; 24 between groups, 8 inside a group. */
+/* Waybar: three chunks (workspaces, clock, the rest) that look like windows: a 1 px grey frame on
+   the windows' frame lines, 90 % black like the terminal, the wallpaper between. Text 16 px in
+   from each frame; 24 between groups, 8 inside a group. */
 @define-color ground  #000000;
 @define-color line    #333333;
 @define-color strong  #4a4a4a;
@@ -19,32 +21,30 @@
     text-shadow: none;
 }
 
-window#waybar {
-    background: #000000;
-    border-bottom: 1px solid @line;
-    color: @ink;
+window#waybar { background: transparent; color: @ink; }
+.modules-left, .modules-center, .modules-right {
+    background: rgba(0, 0, 0, 0.90);
+    border: 1px solid @line;
+    padding: 0 16px;
 }
+.modules-left { padding: 0 8px; }   /* the workspace buttons bring their own 8 px */
 
-/* each group on the right: 24 px apart; the last ink 8 px from the screen's edge, on the windows' frame line */
-#custom-media, #custom-recording, #image.volume-icon, #image.brightness-icon, #clock.date, #custom-layout {
+/* each group on the right ends with 24 px before the next; the layout is always last */
+#custom-media, #custom-recording, #custom-user, #clock.date, #custom-layout {
     padding: 0;
-    margin: 0 0 0 24px;
+    margin: 0 24px 0 0;
     color: @ink;
 }
 #custom-clock { padding: 0; margin: 0; color: @ink; }
-#custom-layout { margin-right: 8px; }
-/* inside a level group (icon, then the number with %): 8 apart */
-#custom-volume, #custom-brightness { padding: 0; margin: 0 0 0 8px; color: @ink; }
-#custom-volume.muted, #custom-brightness.none { color: @faint; }
+#custom-user { color: @accent; }   /* who is here */
+#custom-layout { margin-right: 0; }
 
-/* workspaces: numerals 24 apart (an 18 px slot and 6 between slots). Here is ink between 1 px green brackets, 13 tall with 3 px
-   ticks, centred on the text row; with windows muted, empty faint. Every button keeps the
-   brackets' room (18 wide), so nothing moves when the focus does. */
-/* the first slot 8 px from the screen's left edge, on the windows' frame line (its button's 3 px margin included) */
-#workspaces { margin: 0 0 0 5px; padding: 0; }
+/* workspaces: numerals 24 apart, each in an 8 px slot with 8 px either side, the first 16 px
+   inside the frame. Here in Void green; with windows muted; empty faint. */
+#workspaces { margin: 0; padding: 0; }
 #workspaces button {
-    padding: 0 5px;
-    margin: 0 3px;
+    padding: 0;
+    margin: 0 8px;
     min-width: 0;
     background: transparent;
     color: @faint;
@@ -52,21 +52,13 @@ window#waybar {
 #workspaces button label { padding: 0; margin: 0; }
 /* one class each, so the order decides: empty, then has windows, then here */
 #workspaces button:not(.empty) { color: @muted; }
-#workspaces button.focused {
-    color: @ink;
-    background-image: linear-gradient(@accent, @accent), linear-gradient(@accent, @accent),
-                      linear-gradient(@accent, @accent), linear-gradient(@accent, @accent),
-                      linear-gradient(@accent, @accent), linear-gradient(@accent, @accent);
-    background-size: 1px 13px, 3px 1px, 3px 1px, 1px 13px, 3px 1px, 3px 1px;
-    background-position: left 6px, left 6px, left 18px, right 6px, right 6px, right 18px;
-    background-repeat: no-repeat;
-}
+#workspaces button.focused { color: @accent; }
 #workspaces button.urgent { color: @red; }
 #workspaces button:hover { color: @accent; }
 
 /* green where it is live or under the pointer: the playing sign, and labels that answer a click */
 #custom-media.playing { color: @accent; }
-#custom-media:hover, #custom-volume:hover, #custom-brightness:hover, #custom-layout:hover { color: @accent; }
+#custom-media:hover, #custom-layout:hover { color: @accent; }
 #custom-recording { color: @red; }
 tooltip { background: @ground; border: 1px solid @strong; border-radius: 0; }
 tooltip label { color: @ink; font-family: "IBM Plex Mono"; }

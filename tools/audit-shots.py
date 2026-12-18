@@ -71,24 +71,29 @@ def frame_of(px, x0, y0, x1, y1, test, run_min=30):
 
 
 def desktop(px):
-    rule = [y for y in range(0, 60) if px[960, y] == (51, 51, 51)]
-    check("bar: 24 black rows, the grey rule on row 24 across the screen", rule == [24]
-          and px[0, 24] == px[1919, 24] == (51, 51, 51), rule)
-    lit = [(x, y) for y in range(0, 24) for x in range(0, 200) if px[x, y][1] > 60 and px[x, y][1] > px[x, y][0] + 30]
-    here = (min(p[0] for p in lit), min(p[1] for p in lit), max(p[0] for p in lit), max(p[1] for p in lit)) if lit else None
-    check("current workspace brackets 18 x 13, the first on x 8, the windows' frame line", here
-          and (here[2] - here[0] + 1, here[3] - here[1] + 1) == (18, 13) and here[0] == 8, here)
-    # numerals 24 apart: each centred in its 18 px slot (±1 for the digits' own shapes)
-    slots = [ink(px, here[0] + 24 * k, 4, here[0] + 24 * k + 18, 21) for k in range(1, 3)] if here else []
-    check("workspace numerals 24 apart, centred in their slots", here and all(
-        s and abs((s[0] + s[2]) / 2 - (here[0] + 24 * k + 8.5)) <= 1 for k, s in enumerate(slots, 1)), slots)
-    time = ink(px, 700, 0, 1220, 24)
-    check("time centred on 959.5", time and (time[0] + time[2]) / 2 == 959.5, time)
-    check("brackets and text centred on the same row", here and time and here[1] + here[3] == time[1] + time[3], (here, time))
-    right = ink(px, 1700, 0, 1920, 24)
-    check("last ink on x 1911, the windows' frame line", right and right[2] == 1911, right)
-    layout = ink(px, 1880, 0, 1912, 24)
-    check("the layout (EN) on the same rows as the time", layout and time and (layout[1], layout[3]) == (time[1], time[3]), layout)
+    grey = lambda c: c == (51, 51, 51)
+    green = lambda c: c[1] > 60 and c[1] > c[0] + 30
+    # three chunks framed like windows: rows 8-33, the outer frames on the windows' columns x 8 and 1911
+    rows = [y for y in range(0, 60) if grey(px[50, y])]
+    check("bar chunks: frame rows 8 and 33", rows[:1] + rows[-1:] == [8, 33], rows[:1] + rows[-1:])
+    left = min((x for x in range(0, 60) if grey(px[x, 20])), default=None)
+    right = max((x for x in range(1860, 1920) if grey(px[x, 20])), default=None)
+    check("bar chunks: outer frames on x 8 and 1911", (left, right) == (8, 1911), (left, right))
+    clock = [x for x in range(800, 1120) if grey(px[x, 20])]
+    check("clock chunk centred on 959.5", clock and (clock[0] + clock[-1]) / 2 == 959.5, clock[:1] + clock[-1:])
+    # workspace 1 is current and green; the numerals 24 apart, the first slot 16 inside the frame
+    here = ink(px, 9, 9, 40, 33)
+    lit = [(x, y) for y in range(9, 33) for x in range(9, 40) if green(px[x, y])]
+    check("current workspace green, centred on x 28.5", lit and here and abs((here[0] + here[2]) / 2 - 28.5) <= 1, here)
+    slots = [ink(px, 25 + 24 * k, 9, 33 + 24 * k, 33) for k in range(1, 3)]
+    check("workspace numerals 24 apart", all(s and abs((s[0] + s[2]) / 2 - (28.5 + 24 * k)) <= 1
+                                             for k, s in enumerate(slots, 1)), slots)
+    time = ink(px, 904, 9, 1016, 33)
+    check("time centred on 959.5 (±1: the digits' shapes change every second)", time and abs((time[0] + time[2]) / 2 - 959.5) <= 1, time)
+    check("workspace numerals and the time on the same rows", here and time and (here[1], here[3]) == (time[1], time[3]), (here, time))
+    layout = ink(px, 1860, 9, 1910, 33)
+    check("the layout's last ink 18 inside the right frame", layout and layout[2] == 1893, layout)
+    check("the layout on the same rows as the time", layout and time and (layout[1], layout[3]) == (time[1], time[3]), layout)
 
 
 def launcher(px, blink=None):

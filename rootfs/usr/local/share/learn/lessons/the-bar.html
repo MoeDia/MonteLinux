@@ -4,25 +4,25 @@
 <body data-root="../">
 <header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">linux and this system · 10 min</p><h1>The bar and what it tells you</h1><h2 id="idea">idea</h2>
-<p>The bar is the black line along the top of the screen, with a thin grey rule under it. It is drawn by a program called Waybar. It is not a window: it never takes the focus, and it is always there. Read it from left to right.</p>
+<p>The bar is three small dark boxes along the top of the screen, framed like windows, with the wallpaper between them. It is drawn by a program called Waybar. It is not a window: it never takes the focus, and it is always there. Read it from left to right.</p>
 <p class="term"><dfn>Waybar</dfn> the program that draws the bar and keeps each part of it up to date</p>
-<p>On the left: your desks, as numbers.</p>
-<p>In the middle: the time, 12-hour, with seconds.</p>
-<p>On the right:</p>
-<ul><li>A play or pause sign, only while music or a video is playing or paused. <code>⏸</code> means it is playing; click it to pause. <code>▶</code> means it is paused.</li><li>A red square and a running time, only while the screen is being recorded.</li><li>The volume: a speaker and the level, like <code>40%</code>. A faint number means the sound is muted. Click the number to mute or unmute; turn the mouse wheel over it to change the volume by 5.</li><li>The monitor&#x27;s brightness: a sun and the level, like <code>60%</code>.</li><li>The date, as a short weekday and day/month, like <code>Wed 16/12</code>. Rest the mouse on it and a month calendar appears, today in green.</li><li>The keyboard layout you are typing in: <code>EN</code> or <code>ع</code>. A click switches, like <code>Alt+Shift</code>.</li></ul>
+<p>The left box: your desks, as numbers; the green one is the desk you are on.</p>
+<p>The middle box: the time, 12-hour, the seconds in green.</p>
+<p>The right box:</p>
+<ul><li>A play or pause sign, only while music or a video is playing or paused. <code>⏸</code> means it is playing; click it to pause. <code>▶</code> means it is paused.</li><li>A red square and a running time, only while the screen is being recorded.</li><li>Your user name, in green.</li><li>The date, as a short weekday and day/month, like <code>Wed 16/12</code>. Rest the mouse on it and a month calendar appears, today in green.</li><li>The keyboard layout you are typing in: <code>EN</code> or <code>ع</code>. A click switches, like <code>Alt+Shift</code>.</li></ul>
 <p class="term"><dfn>tooltip</dfn> a small box that appears while the mouse rests on something, and goes when it leaves</p>
-<p>There is no tray of icons. Each thing you need has a part of the bar or a key.</p>
+<p>There is no tray of icons. Volume and brightness are not on the bar either: their keys show a small pop-up with the level when you change them. Each thing you need has a part of the bar or a key.</p>
 <h2 id="example">example</h2>
 <p>Ask the bar two things with the mouse:</p>
-<table class="keys"><tr><td><kbd>rest on the date</kbd></td><td>a calendar of this month appears; today is green</td></tr><tr><td><kbd>move away</kbd></td><td>the calendar goes</td></tr><tr><td><kbd>click the volume</kbd></td><td>the number turns faint: muted</td></tr><tr><td><kbd>click it again</kbd></td><td>the number is bright: sound is back</td></tr></table>
+<table class="keys"><tr><td><kbd>rest on the date</kbd></td><td>a calendar of this month appears; today is green</td></tr><tr><td><kbd>move away</kbd></td><td>the calendar goes</td></tr><tr><td><kbd>click EN</kbd></td><td>the layout switches: ع shows instead</td></tr><tr><td><kbd>click ع</kbd></td><td>back to EN</td></tr></table>
 <figure class="code"><figcaption>output</figcaption><pre>the bar answers the mouse without opening a window</pre></figure>
 <h2 id="exercise">exercise</h2>
-<p>Turn the mouse wheel over the volume number, up three clicks and down three clicks. Watch the number. By how much does one click change it? Then find, without the mouse, which keyboard layout is active.</p>
-<details class="hint"><summary>show hint</summary><pre>Read the number before and after one click.</pre></details>
-<details class="answer"><summary>show answer</summary><pre>Each click changes the volume by 5: up three clicks adds 15, down three takes it back. The active layout is the one shown at the right end of the bar: EN or ع.</pre></details>
+<p>Without the mouse: find which desk you are on, which keyboard layout is active, and switch the layout and back.</p>
+<details class="hint"><summary>show hint</summary><pre>Green on the left box marks the desk. The layout key is `Alt+Shift`.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>The desk is the green number in the left box. The layout is the last thing in the right box: EN or ع. Alt+Shift switches it, and Alt+Shift again brings it back.</pre></details>
 <h2 id="quiz">quiz</h2>
 <div class="quiz"><p>Where do you look to see today&#x27;s date in a calendar?</p><details><summary>show answer</summary><p>Rest the mouse on the date at the right of the bar.</p></details></div>
-<div class="quiz"><p>The volume number is faint. What does that mean?</p><details><summary>show answer</summary><p>The sound is muted.</p></details></div>
+<div class="quiz"><p>Where do you see the volume?</p><details><summary>show answer</summary><p>Not on the bar: change it with its keys and a small pop-up shows the level, like 40%.</p></details></div>
 <div class="quiz"><p>A red square with a time appears on the right. What is happening?</p><details><summary>show answer</summary><p>The screen is being recorded.</p></details></div>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Looking for a tray of small icons: there is none. Each program has a part of the bar or a key.</li><li>Clicking the date and waiting for a menu: nothing opens. The calendar shows when the mouse rests on it.</li><li>Thinking the play sign is missing because music is broken: it shows only while something is playing or paused.</li></ul>

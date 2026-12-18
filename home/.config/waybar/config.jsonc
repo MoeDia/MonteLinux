@@ -1,14 +1,16 @@
-// Waybar: a line along the top edge, 24 px of black above a 1 px grey rule.
+// Waybar: three floating chunks like small windows, 8 px from the screen's top and sides.
 {
     "layer": "top",
     "position": "top",
-    "height": 25,
+    "height": 26,
+    "margin-top": 8,
+    "margin-left": 8,
+    "margin-right": 8,
     "spacing": 0,
     "fixed-center": true,
     "modules-left":   ["sway/workspaces"],
     "modules-center": ["custom/clock"],
-    "modules-right":  ["custom/media", "custom/recording", "image#volume-icon", "custom/volume",
-                       "image#brightness-icon", "custom/brightness", "clock#date", "custom/layout"],
+    "modules-right":  ["custom/media", "custom/recording", "custom/user", "clock#date", "custom/layout"],
 
     "custom/media": {
         "exec": "~/.local/bin/media status",
@@ -16,14 +18,10 @@
         "on-click": "~/.local/bin/media toggle",
         "hide-empty-text": true
     },
-    "custom/volume": {
-        "exec": "~/.local/bin/level volume status",
-        "return-type": "json",
-        "signal": 8,
+    "custom/user": {
+        "exec": "id -un",
         "interval": "once",
-        "on-click": "~/.local/bin/level volume mute",
-        "on-scroll-up": "~/.local/bin/level volume +5",
-        "on-scroll-down": "~/.local/bin/level volume -5"
+        "tooltip": false
     },
     "custom/clock": {
         "exec": "~/.local/bin/clock",
@@ -35,16 +33,6 @@
         "return-type": "json",
         "interval": 1,
         "hide-empty-text": true
-    },
-    "image#volume-icon": {
-        "exec": "~/.local/bin/level volume icon",
-        "signal": 8,
-        "size": 18
-    },
-    "image#brightness-icon": {
-        "exec": "~/.local/bin/level brightness icon",
-        "signal": 9,
-        "size": 18
     },
     "sway/workspaces": {
         "persistent-workspaces": { "1": [], "2": [], "3": [] },
@@ -60,12 +48,6 @@
             "mode": "month",
             "format": { "today": "<span color='#62b086' font_weight='500'>{}</span>" }
         }
-    },
-    "custom/brightness": {
-        "exec": "~/.local/bin/level brightness status",
-        "return-type": "json",
-        "signal": 9,
-        "interval": "once"
     },
     "custom/layout": {
         "exec": "~/.local/bin/layout",

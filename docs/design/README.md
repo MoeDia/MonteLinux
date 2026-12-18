@@ -10,13 +10,13 @@ Every surface is built from these few parts, used the same way everywhere. A new
 | Part | Looks like | Used for |
 |---|---|---|
 | **Strip** | square, 1 px `line-strong`, opaque ground | what is always there or speaks for it: the level pop-up, the lock field, the site header |
-| **Line** | opaque ground over a 1 px `line` rule, no frame | the bar along the top edge |
+| **Chunk** | a 1 px `line` frame, 90 % black, square, floating 8 px from the edges | the bar's three parts |
 | **Pop-up** | square, 1 px `line-strong`, opaque ground, centred on the screen | anything summoned: rofi menus, the calculator, clipboard, power, the boot menu |
 | **Window** | square, 1 px `line`; `accent` while focused | apps: terminals, editors, Thunar, the site's code examples |
 | **Notice** | square, 320 wide, 1 px `line-strong`; `red` when critical | messages that arrive on their own |
 | **List** | rows 32, text `muted`, no boxes; the chosen row `accent`, weight 500 | every list: menus, Thunar's sidebar, the boot menu, the site's nav, rmpc, btop, lazygit |
 | **Level** | the icon, the number, a 2 px line filled to the level | volume and brightness, in the bar and the pop-up alike |
-| **Marks** | numerals in Plex Mono 13/500, 24 apart; the current one `ink` between 1 px `accent` brackets (18 × 13, 3 px ticks); with content `muted`; empty `faint` | workspaces |
+| **Marks** | numerals in Plex Mono 13/500, 24 apart; the current one `accent`; with content `muted`; empty `faint` | workspaces |
 | **Label** | small caps 11/500, tracking 0.16em, `muted` | group headings everywhere |
 | **Focus** | 1 px `accent` frame, offset 3 | keyboard focus wherever there is no list or caret |
 
@@ -88,7 +88,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
   - padding "in increments of 8dp or 4dp".
 - **Scale:** 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64.
 - **Window gap and outer margin:** 8.
-- **Bar to windows:** 8, like every other gap.
+- **Bar to windows:** 8, like every other gap; the bar's chunks float 8 from the screen's top and sides.
 - **Strokes:** every frame and rule is 1 px.
 - **Radii:** none. Every corner is square (0): frames, marks, fields, buttons, pop-ups, windows.
 - **Opacity:** every surface is opaque pitch black. The one exception is the terminal (foot, 90 %), so the wallpaper shows through, dimmed (owner, 18 Dec 2026).
@@ -102,33 +102,31 @@ Every surface is built from these few parts, used the same way everywhere. A new
 Each subsection: what it looks like, its measurements, then the stock app and keys that make it.
 
 ### 6.1 Bar (Waybar)
-- **Shape (owner, 18 Dec 2026: "top line, everything"):** along the top edge, the full width: rows 0–23 opaque ground, a 1 px `line` rule on row 24, no frame. Windows start 8 below the rule.
-- **Text:** IBM Plex Mono 13/500. Capitals and digits span rows 8–16, centred on row 12; the brackets share that centre.
+- **Shape (owner, 18 Dec 2026: floating chunks):** three chunks like small windows, rows 8–33 (26 tall): workspaces on the left from x 8, the clock centred on 959.5, the rest on the right to x 1911, so their frames line up with the windows'. Each has a 1 px `line` frame, square corners and a 90 % black ground like the terminal; the wallpaper shows between and around them. Windows start at row 42, 8 below.
+- **Text:** IBM Plex Mono 13/500, centred on each chunk's middle row; text starts 16 inside a frame.
 - **Groups:**
 
   | Left | Centre | Right |
   |---|---|---|
-  | workspaces | clock `9:41:07 PM`, all in ink | while playing: pause / play |
+  | workspaces | clock `9:41:07 PM`, the seconds in accent | while playing: pause / play |
   | | | while recording: ■ `0:42` in red |
-  | | | speaker icon, volume `40%` |
-  | | | sun icon, brightness `60%` |
+  | | | the user name in accent |
   | | | date `Wed 16/12` |
   | | | the active layout only: `EN` or `ع` |
 
 - **Rhythm:** 8 between items inside a group, 24 between groups; the first and last ink 8 from the screen edges, on the same columns as the windows' frames (x 8 and 1911; owner, 18 Dec 2026). The clock is centred on 959.5 whatever the sides hold.
-- **Level groups (owner, 18 Dec 2026: no lines on the bar):** the icon at 18 px (the speaker 9 px tall, like the capitals; strokes about 1.2 px) and the level with a percent sign, `40%`, 8 apart, on the text's centre row. The line lives only in the pop-up.
+- **Volume and brightness (owner, 18 Dec 2026):** not on the bar; their pop-up shows the level as `40%`.
 - **States:**
-  - **Muted:** the crossed speaker and the number `faint`, as in the pop-up.
   - **Nothing playing, not recording:** those groups are hidden.
   - **Arabic layout:** `ع` alone in place of `EN`.
 - **Make it:**
-  - `waybar` config: `"position": "top"`, `"height": 25`; `modules-left` sway/workspaces; `modules-center` the clock; `modules-right` media, recording, volume, brightness, date, layout.
-  - CSS: `window#waybar { background: #000000; border-bottom: 1px solid #333333; }`; group margins 24, item spacing 8.
+  - `waybar` config: `"position": "top"`, `"height": 26`, margins 8 at the top and sides; `modules-left` sway/workspaces; `modules-center` the clock; `modules-right` media, recording, volume, brightness, date, layout.
+  - CSS: `window#waybar { background: transparent; }`; `.modules-left, .modules-center, .modules-right { background: rgba(0, 0, 0, 0.90); border: 1px solid #333333; padding: 0 16px; }`; group margins 24, item spacing 8.
 
 ### 6.2 Workspaces
-- **Marks (owner, 18 Dec 2026: "bracketed"):** the workspace numbers, 24 apart, each centred in an 18 px slot. Here is `ink` between 1 px `accent` brackets, 13 tall with 3 px ticks, centred on the bar's row 12; with windows `muted`; empty `faint`; urgent `red`. Every slot keeps the brackets' room, so nothing moves when the focus does.
-- **Pitch:** 24 (18 + 6), on the 8 grid: a bracket stands 2–3 px from its numeral and 12 from the next one. The first slot starts on x 8, the windows' frame line.
-- **Make it:** Waybar `sway/workspaces`, `"persistent-workspaces": {"1": [], "2": [], "3": []}`. Workspaces 4 and up appear only while they exist. `format: "{name}"`; the brackets are six 1 px `linear-gradient` layers on `.focused` (GTK CSS has no `::before`, and the `focused` icon would replace the number).
+- **Marks (owner, 18 Dec 2026: no brackets):** the workspace numbers, each in an 8 px slot, 24 apart. Here is `accent`; with windows `muted`; empty `faint`; urgent `red`.
+- **Pitch:** 24 (8 + 16), on the 8 grid. The first slot starts on x 8, the windows' frame line.
+- **Make it:** Waybar `sway/workspaces`, `"persistent-workspaces": {"1": [], "2": [], "3": []}`. Workspaces 4 and up appear only while they exist. `format: "{name}"`; `.focused` is coloured accent.
 
 ### 6.3 Windows (sway)
 - **Layout:** left x 8–1143; right column x 1152–1911, split at rows 518 / 527. Rows 8–1038.

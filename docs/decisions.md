@@ -55,7 +55,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 | Terminal | foot (no ligatures, no Arabic shaping) |
 | Browser | Firefox, hardened by enterprise policy (`rootfs/etc/firefox/policies/policies.json`); extension updates on, Firefox's own updater off |
 | Editor | Neovim, own small config |
-| Bar | Waybar, a line along the top edge (owner, 18 Dec 2026) |
+| Bar | Waybar: three floating chunks along the top, framed like windows, 90 % black (owner, 18 Dec 2026) |
 | Launcher | rofi + rofi-calc (Qalculate, currency included) |
 | Notifications | fnott |
 | Lock | gtklock, styled; swayidle only turns the monitor off while locked |
