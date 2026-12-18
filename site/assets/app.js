@@ -77,12 +77,15 @@ if (todayBox && window.LESSONS) {
 // keys: one or two per page, shown on the bottom line
 document.addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea")) return;
-    const go = page => { location.href = root + page; };
+    // each key the page uses is claimed, so Firefox's own action (Esc stops loading) cannot cancel it
+    const act = fn => { e.preventDefault(); fn(); };
+    const go = page => act(() => { location.href = root + page; });
     const typing = document.getElementById("trainer");
     if (e.key === "Escape" || (e.key === "q" && !typing)) { if (!todayBox) go("index.html"); return; }
-    if (review && (e.key === "1" || e.key === "2")) answer(e.key === "1");
+    if (review && (e.key === "1" || e.key === "2")) act(() => answer(e.key === "1"));
     if (!todayBox) return;
-    if (e.key === "Enter") { const first = todayBox.querySelector("a"); if (first) first.click(); }
+    const first = todayBox.querySelector("a");
+    if (e.key === "Enter" && first) act(() => first.click());
     if (e.key === "t") go("typing.html");
     if (e.key === "c") go("chess.html");
     if (e.key === "l") go("lessons.html");
