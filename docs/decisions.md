@@ -90,7 +90,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
   - Monitor on: every light steady Void green `#478061` at 50 %; the cooler display shows the CPU temperature.
   - Monitor off or asleep: all of it off at the same moment. No transitions, no cycling.
   - Locked: the monitor turns off 5 s after locking; a key wakes it and the lights with it; left alone, it goes off again after 5 s.
-- **Wallpapers (owner, 18 Dec 2026):** 100 dark, apocalyptic old-master works (public domain or CC0), downloaded once when the ISO is built (`iso/wallpapers`), cut to 1920 × 1080 and installed into `~/Pictures/Wallpapers`; the PC never downloads them. The picker keeps only thumbnails, and a deleted picture leaves nothing behind. No image files in the repo.
+- **Wallpapers (owner, 18 Dec 2026):** 94 dark, apocalyptic old-master works (public domain or CC0), downloaded once when the ISO is built (`iso/wallpapers`), cut to 1920 × 1080 and installed into `~/Pictures/Wallpapers`; the PC never downloads them. The picker keeps only thumbnails, and a deleted picture leaves nothing behind. No image files in the repo.
 
 ## Keys (Super, plus Sway's defaults)
 - **Apps:** Super+D apps, Super+C calculator, Super+V clipboard, Super+/ key help.

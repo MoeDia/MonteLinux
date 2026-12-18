@@ -32,7 +32,7 @@ The wallpaper is the picture behind your windows. `Super+Shift+W`, "Wallpapers" 
 the picture behind your windows
 ```
 
-The picker shows every `.jpg`, `.png` or `.webp` in `~/Pictures/Wallpapers`. 100 dark old paintings come with this PC, already sized to the screen; their titles and painters are in `~/.local/share/wallpapers/list.tsv`. Add your own picture to the folder and it is in the strip the next time you open it. Delete one and the next time the picker opens, or at your next login, its thumbnail in `~/.cache/wallpapers` goes too; if it was the one set, it is forgotten.
+The picker shows every `.jpg`, `.png` or `.webp` in `~/Pictures/Wallpapers`. 94 dark old paintings come with this PC, already sized to the screen; their titles and painters are in `~/.local/share/wallpapers/list.tsv`. Add your own picture to the folder and it is in the strip the next time you open it. Delete one and the next time the picker opens, or at your next login, its thumbnail in `~/.cache/wallpapers` goes too; if it was the one set, it is forgotten.
 
 ## example
 Add a picture of your own and set it.

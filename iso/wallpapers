@@ -1,25 +1,27 @@
 #!/bin/sh
-# Put the listed paintings into the ISO, ready: each downloaded once from Wikimedia Commons
-# (its 2560 px rendition, or the original when that is smaller), cut to fill 1920 x 1080
-# exactly, saved as JPEG.
+# Put the listed paintings into the ISO, ready: each downloaded once from Wikimedia Commons as
+# its standard 1920 px copy (3840 px for pictures wider than 16:9, so filling never enlarges;
+# the original when it is smaller than that), cut to fill 1920 x 1080 exactly, saved as JPEG.
 #   iso/wallpapers LIST.tsv CACHE_DIR OUT_DIR
 # CACHE_DIR keeps finished files between builds; a failed download stops the build.
 set -eu
 list=${1:?usage: iso/wallpapers LIST CACHE OUT} cache=${2:?} out=${3:?}
 mkdir -p "$cache" "$out"
 tab=$(printf '\t')
-while IFS="$tab" read -r id _ _ _ _ url _ width _; do
+while IFS="$tab" read -r id _ _ _ _ url _ width height; do
     [ "$id" = id ] && continue
     if [ ! -s "$cache/$id.jpg" ]; then
-        name=${url##*/} get=$url
-        if [ "$width" -gt 2560 ]; then
-            get=$(printf '%s' "$url" | sed 's#/wikipedia/commons/#/wikipedia/commons/thumb/#')/2560px-$name
+        size=1920; [ $((width * 9)) -gt $((height * 16)) ] && size=3840
+        get=$url
+        if [ "$width" -gt "$size" ]; then
+            name=${url##*/}
+            get=$(printf '%s' "$url" | sed 's#/wikipedia/commons/#/wikipedia/commons/thumb/#')/${size}px-$name
             case $name in *.tif|*.tiff|*.TIF|*.TIFF) get=$get.jpg ;; esac
         fi
-        curl -fsSL --retry 3 -A "wallpaper-list/1.0" -o "$cache/$id.part" "$get"
+        curl -fsSL --retry 3 --retry-delay 5 -A "wallpaper-list/1.0" -o "$cache/$id.part" "$get"
         magick "$cache/$id.part" -resize 1920x1080^ -gravity center -extent 1920x1080 -strip -quality 90 "$cache/$id.jpg"
         rm -f "$cache/$id.part"
-        sleep 1
+        sleep 2
     fi
     cp "$cache/$id.jpg" "$out/"
 done < "$list"

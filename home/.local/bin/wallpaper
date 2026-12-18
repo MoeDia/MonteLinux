@@ -1,5 +1,5 @@
 #!/bin/sh
-# Wallpapers: any picture in ~/Pictures/Wallpapers, the 100 that come with the PC and yours.
+# Wallpapers: any picture in ~/Pictures/Wallpapers, the paintings that come with the PC and yours.
 #   wallpaper          pick one (rofi strip of thumbnails); set it and remember it
 #   wallpaper restore  set the remembered one (session start)
 #   wallpaper cache    make thumbnails for new pictures, drop what deleted ones left behind
