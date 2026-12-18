@@ -52,6 +52,6 @@ With a tie, the first one that reached the number stays the winner: n &gt; top i
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing <code>counts[vote] += 1</code> for a vote not seen yet: Python stops with a KeyError. Use <code>counts.get(vote, 0) + 1</code>, which starts from 0.</li><li>Putting <code>top = 0</code> inside the loop: it forgets the best on each turn. Make it once, before the loop.</li><li>Printing the winner inside the loop: it prints on every turn. Put that print after the loop.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a review of everything so far, with nothing new.</p><button class="finish" data-id="proj-tally"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: a review of everything so far, with nothing new.</p><button class="finish" data-id="proj-tally" data-after="dictionaries"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -53,6 +53,6 @@ To keep a key of your own in the real editor, add the same vim.keymap.set line a
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Setting <code>vim.g.mapleader</code> after the keymaps. Those keys keep the old leader. Put it at the top, as this PC&#x27;s <code>init.lua</code> does.</li><li>Making a key with no <code>desc</code>. A key finder shows it blank, and in a month you will not know what it does.</li><li>Running <code>nvim -l</code> without <code>2&gt;&amp;1</code> and seeing nothing. Headless Neovim writes its messages to the error stream.</li><li>Using <code>//</code> or <code>utf8</code> in Neovim&#x27;s Lua. LuaJIT does not have them; use <code>math.floor(a / b)</code> instead of <code>a // b</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, autocommands and commands of your own.</p><button class="finish" data-id="lua-nvim-options-keymaps"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, autocommands and commands of your own.</p><button class="finish" data-id="lua-nvim-options-keymaps" data-after="coding-session"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

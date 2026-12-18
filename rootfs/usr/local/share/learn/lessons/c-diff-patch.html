@@ -87,6 +87,6 @@ Then make &amp;&amp; ./greet prints the greeting with a &quot;!&quot;. To undo t
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Adding a new setting to config.def.h only. Your config.h, copied earlier, lacks it, and gcc says it is undeclared. Add the line to config.h too.</li><li>Applying the same patch twice. The second time the change is already there, and the tool stops or asks to reverse it. Check first with <code>git apply --check</code>.</li><li>Running <code>git diff &gt; x.patch</code> with other changes in the folder. They all land in the patch. Name the files, <code>git diff greet.c config.def.h</code>, or commit the rest first.</li><li>Patching a program Void installed. An update replaces it. Keep patches for your own code.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, the C track is done: go on to Rust, which keeps C&#x27;s speed and lets the compiler catch these memory bugs for you.</p><button class="finish" data-id="c-diff-patch"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, the C track is done: go on to Rust, which keeps C&#x27;s speed and lets the compiler catch these memory bugs for you.</p><button class="finish" data-id="c-diff-patch" data-after="c-config-header"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

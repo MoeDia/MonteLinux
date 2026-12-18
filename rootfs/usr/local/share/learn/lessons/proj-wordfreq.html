@@ -68,6 +68,6 @@ With &quot;The&quot; added at the end, the first line becomes &quot;the 4&quot;,
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Sorting the map itself: <code>table.sort</code> works only on a list numbered 1, 2, 3, so nothing useful happens to a table keyed by words. Collect the keys into a list and sort that.</li><li>Forgetting <code>lower()</code>: <code>The</code> and <code>the</code> are counted as two different words. Lower the text before you split it.</li><li>Writing <code>counts[w] + 1</code> with no <code>or 0</code>: the first time, <code>counts[w]</code> is <code>nil</code>, and Lua stops with &quot;attempt to perform arithmetic on a nil value&quot;. Write <code>(counts[w] or 0) + 1</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: errors, and how <code>pcall</code> catches them.</p><button class="finish" data-id="proj-wordfreq"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: errors, and how <code>pcall</code> catches them.</p><button class="finish" data-id="proj-wordfreq" data-after="lua-modules-require"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

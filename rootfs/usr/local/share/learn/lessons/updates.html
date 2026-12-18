@@ -35,6 +35,6 @@ If they differ, restart. If the dry run lists linux6.18, run update, then restar
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Answering <code>Y</code> without reading the list: you miss a kernel update or a large download. Read the lines, then answer.</li><li>Stopping after the first run when it only updated xbps: the rest stays old. Run <code>update</code> a second time.</li><li>Removing <code>/etc/xbps.d/10-kernel.conf</code> to &quot;get everything&quot;: the next update can pull a new kernel series. Leave the file, or read the kernel page at https://docs.voidlinux.org/config/kernel.html first.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, see the services that runit starts and keeps running.</p><button class="finish" data-id="updates"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, see the services that runit starts and keeps running.</p><button class="finish" data-id="updates" data-after="pfetch"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

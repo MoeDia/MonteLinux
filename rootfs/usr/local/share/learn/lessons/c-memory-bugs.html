@@ -137,6 +137,6 @@ valgrind on broken shows &quot;Invalid write of size 4&quot;, &quot;Invalid read
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Reading only the last lines of an ASan report. The <code>ERROR</code> line says what; the first <code>#</code> line with your file says where.</li><li>Freeing inside a helper that should only read. The caller still uses the block; free it where it was made, after its last use.</li><li>Running valgrind on an ASan build. The two get in each other&#x27;s way; build without <code>-fsanitize</code> first.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, preprocess, compile, link: headers and two files that make one program.</p><button class="finish" data-id="c-memory-bugs"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, preprocess, compile, link: headers and two files that make one program.</p><button class="finish" data-id="c-memory-bugs" data-after="c-malloc-free"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -98,6 +98,6 @@ Changing config.def.h does nothing: greet.c includes config.h, and the config.h 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Editing config.def.h and expecting a change. The program is built from config.h.</li><li>Leaving out the comma at the end of a table line. gcc points at the line after it; look one line up.</li><li>Adding a setting to config.def.h only. Your older config.h lacks it, and gcc says it is undeclared. Copy the new line into config.h too.</li><li>Leaving config.h off the rule&#x27;s prerequisites. Then a change there leaves the old program in place until <code>make clean</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, a change kept as a file: diff and patch.</p><button class="finish" data-id="c-config-header"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, a change kept as a file: diff and patch.</p><button class="finish" data-id="c-config-header" data-after="proj-growlog"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

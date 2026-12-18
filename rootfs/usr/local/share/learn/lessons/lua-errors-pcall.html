@@ -70,6 +70,6 @@ Without the 0, the message reads safe.lua:3: too small, because Lua adds where t
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing <code>pcall(half(7))</code> instead of <code>pcall(half, 7)</code>. The call happens before <code>pcall</code> starts, outside its protection, and the script still stops.</li><li>Ignoring the first value. When it is <code>false</code>, the second value is a message, not a result. Always check <code>ok</code> before using the result.</li><li>Using <code>error</code> where <code>nil</code> would do. A missing key is not an error: return <code>nil</code> and let the caller decide.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, iterators, and a first look at metatables.</p><button class="finish" data-id="lua-errors-pcall"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, iterators, and a first look at metatables.</p><button class="finish" data-id="lua-errors-pcall" data-after="proj-wordfreq"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

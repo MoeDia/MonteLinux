@@ -88,6 +88,6 @@ The missing file: the console says &quot;Uncaught Error: books.json: 404&quot;, 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>await in a plain script, without <code>type=&quot;module&quot;</code>: a SyntaxError, and nothing in the file runs.</li><li><code>response.json</code> without the brackets: that names the method and never calls it. Write <code>response.json()</code>.</li><li>Single quotes in JSON, or a comma after the last item: <code>response.json()</code> fails with a SyntaxError. JSON wants double quotes and no trailing comma.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, htmx: a link that swaps one part of the page.</p><button class="finish" data-id="js-fetch"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, htmx: a link that swaps one part of the page.</p><button class="finish" data-id="js-fetch" data-after="js-first-module"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

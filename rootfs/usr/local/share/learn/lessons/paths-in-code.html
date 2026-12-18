@@ -56,6 +56,6 @@ From /, it prints the first three lines, then tries to make /data and stops with
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Joining with <code>+</code>: <code>&quot;data&quot; + &quot;list.txt&quot;</code> gives <code>datalist.txt</code>, with no slash, and plain text has no <code>.name</code>. Use <code>Path(...) / ...</code>.</li><li>Thinking <code>Path(&quot;x&quot;)</code> makes <code>x</code>: nothing is on the disk until <code>write_text</code> or <code>mkdir</code>. Call one of them.</li><li><code>mkdir</code> without <code>exist_ok=True</code>: the second run stops with FileExistsError. Add <code>exist_ok=True</code>.</li><li>A relative path in a program run from elsewhere: it starts where you are, not where the program is. Build it from <code>Path.home()</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: errors and exceptions, and how a failure has a name.</p><button class="finish" data-id="paths-in-code"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: errors and exceptions, and how a failure has a name.</p><button class="finish" data-id="paths-in-code" data-after="json-and-csv"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

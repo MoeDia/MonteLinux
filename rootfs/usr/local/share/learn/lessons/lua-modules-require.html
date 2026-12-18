@@ -58,6 +58,6 @@ After adding local function secret() to mathx.lua, print(mathx.secret) prints ni
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting <code>return M</code> at the end. <code>require</code> then gives back <code>true</code>, not your table, and the first call fails with &quot;attempt to index a boolean value&quot;.</li><li>Writing <code>require(&quot;mathx.lua&quot;)</code>. The name has no extension; Lua adds it.</li><li>Running <code>lua</code> from another folder. <code>require</code> looks in the folder you are in first, and does not find the file. <code>cd</code> into the project folder first.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a small project that counts the words in a text.</p><button class="finish" data-id="lua-modules-require"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: a small project that counts the words in a text.</p><button class="finish" data-id="lua-modules-require" data-after="lua-functions-closures"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -1,7 +1,8 @@
-// Chess, the last part of each day: one puzzle (Lichess, CC0), on a board drawn in ASCII like a terminal's:
+// Chess, the last part of each day: one puzzle, on a board drawn in ASCII like a terminal's:
 // each piece four lines of five characters, your side in green, a dot on every empty square.
 "use strict";
 (function () {
+    if (!inTurn("chess")) return;
     const { fromFen, legal, play, san, uci, parse, colour, sq, fileOf, rankOf } = window.ChessRules;
     const N = 8;
     const ART = {
@@ -76,9 +77,14 @@
     const puzzles = window.PUZZLES || [];
     panel.innerHTML = '<h1></h1><p class="say"></p><p class="moves"></p><button class="finish" hidden><kbd>enter</kbd>finish</button>';
     const finish = panel.querySelector(".finish");
-    oneButton(finish, finishDay);
+    let current = 0;
+    oneButton(finish, () => {   // the next day brings the next puzzle
+        const s = progress(); s.chess = (current + 1) % puzzles.length; store.write(s);
+        finishDay();
+    });
     function puzzle(i) {
         const pz = puzzles[i];
+        current = i;
         pos = fromFen(pz.fen); history = []; last = []; picked = -1;
         const solution = pz.moves.map(t => ({ from: parse(t.slice(0, 2)), to: parse(t.slice(2, 4)), promo: t[4] }));
         let step = 0, before, misses = 0;
@@ -97,7 +103,6 @@
                 if (step >= solution.length) {
                     say("Solved.");
                     mode.waiting = true;
-                    const s = progress(); s.chess = (i + 1) % puzzles.length; store.write(s);
                     finish.hidden = false;
                     return;
                 }
@@ -107,7 +112,7 @@
             },
         };
         flip = fromFen(pz.fen).turn === "w";   // the solver plays the side that moves after the first move
-        panel.querySelector("h1").textContent = `puzzle ${i + 1} · ${pz.rating}`;
+        panel.querySelector("h1").textContent = `puzzle ${i + 1}`;
         reply();
         before = pos;
         say((pos.turn === "w" ? "White" : "Black") + " to move: find the best line.");

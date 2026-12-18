@@ -72,6 +72,6 @@ In words: the loop calls the function each round and stops when it gives nil; th
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Ending the loop with <code>0</code> or <code>false</code> instead of <code>nil</code>. The loop does not stop; only <code>nil</code> ends it.</li><li>Expecting <code>#</code> or <code>pairs</code> to see the defaults. They look at the table itself, not at its <code>__index</code>.</li><li>Putting <code>__index</code> in the table itself instead of in its metatable. The lookup never happens; pass it as the second argument of <code>setmetatable</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: git rebase, replaying a branch on top of newer work.</p><button class="finish" data-id="lua-iterators-metatables"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: git rebase, replaying a branch on top of newer work.</p><button class="finish" data-id="lua-iterators-metatables" data-after="lua-errors-pcall"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -41,6 +41,6 @@ In the counts, C makes the fewest calls and Python the most, many times as many 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Thinking the language decides what the kernel sees: the kernel sees system calls, whoever made them.</li><li>Reading strace&#x27;s lines as the program&#x27;s output: strace prints on the error stream, the program on the output stream. Send the program&#x27;s output to <code>/dev/null</code> to tell them apart.</li><li>Forgetting <code>-f</code> for a script that starts other programs: strace then shows only the script&#x27;s own calls. Add <code>-f</code> to follow the children.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, data between programs: the bytes under text, UTF-8 and JSON.</p><button class="finish" data-id="harmony-same-program"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, data between programs: the bytes under text, UTF-8 and JSON.</p><button class="finish" data-id="harmony-same-program" data-after="harmony-stack-map"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

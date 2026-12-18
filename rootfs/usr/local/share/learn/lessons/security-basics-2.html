@@ -40,6 +40,6 @@ The folder: others cannot read the key, the file says 600. But writing in the fo
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing a real key first and running <code>chmod 600</code> after: for that moment the file was readable. Type <code>umask 077</code> in that terminal first; new files are then 600 from the start.</li><li>Committing secrets.sh into a repository: 600 means nothing once it is pushed. Keep it outside the project, or name it in <code>.gitignore</code>.</li><li>Running <code>bash secrets.sh</code>: a child bash runs the exports and they vanish with it. Use <code>. ./secrets.sh</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a small tool that puts tests, permissions and a key from the environment together.</p><button class="finish" data-id="security-basics-2"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: a small tool that puts tests, permissions and a key from the environment together.</p><button class="finish" data-id="security-basics-2" data-after="security-basics-1"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

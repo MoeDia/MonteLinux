@@ -48,6 +48,6 @@ Swapped, Mishima is gone: books is now the left table, and no book points at him
 <h2 id="mistakes">mistakes</h2>
 <ul><li>A plain JOIN where some rows have no partner: those rows quietly vanish. Use LEFT JOIN, with the table that must stay written first.</li><li><code>id</code> with no table name when both tables have an id: psql says column reference &quot;id&quot; is ambiguous. Write <code>a.id</code> or <code>b.id</code>.</li><li>ON joining the wrong columns, <code>a.id = b.id</code>: it pairs author 1 with book 1, which means nothing, and no error warns you. Join the foreign key to the key it points at.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: count, sum and avg, and GROUP BY: one answer for each author.</p><button class="finish" data-id="sql-joins"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: count, sum and avg, and GROUP BY: one answer for each author.</p><button class="finish" data-id="sql-joins" data-after="proj-lending"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -38,6 +38,6 @@ The same works with SVDIR=~/.config/service sv restart mpd.</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Running <code>sv status dhcpcd</code> without <code>sudo</code>: it fails with a permission error. System services need <code>sudo</code>.</li><li>Running <code>sudo sv restart mpd</code>: root looks in <code>/var/service</code>, where mpd is not. Your services take your path and no <code>sudo</code>.</li><li>Editing a file in <code>/etc/sv</code> to change a package&#x27;s service: an update may replace it. Make a copy under a new name in <code>/etc/sv</code> and link that instead.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, follow one service, dhcpcd, from the cable to a working network.</p><button class="finish" data-id="services-runit"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, follow one service, dhcpcd, from the cable to a working network.</p><button class="finish" data-id="services-runit" data-after="updates"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

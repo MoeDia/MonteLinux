@@ -46,6 +46,6 @@ unsafe is there because rustc cannot check code it never saw: you vouch for the 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting <code>-shared</code>: gcc tries to build a program and stops because there is no <code>main</code>. Add <code>-shared -fPIC</code>.</li><li>Calling with the wrong types: the ABI checks nothing, so you get garbage or a crash. Declare the exact types on both sides.</li><li>Expecting a string to cross by itself: only a pointer crosses. Agree on who frees the bytes; the next lesson is about that.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, memory side by side: who owns a thing, and who frees it.</p><button class="finish" data-id="harmony-c-abi"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, memory side by side: who owns a thing, and who frees it.</p><button class="finish" data-id="harmony-c-abi" data-after="harmony-data-between"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

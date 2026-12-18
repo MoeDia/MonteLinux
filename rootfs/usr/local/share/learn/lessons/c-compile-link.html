@@ -86,6 +86,6 @@ nm main.o shows U average, U best, T main and U printf. Linked alone, ld says &q
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Putting a function&#x27;s body in a header. Two .c files include it, and the linker finds it twice: <code>multiple definition</code>. Keep bodies in one .c file.</li><li>Leaving a .c file off the gcc line. The linker says <code>undefined reference</code>.</li><li>Writing a header with no include guard. Pasted twice into one file, its types are declared twice and the build stops.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, make: a Makefile that builds only what changed.</p><button class="finish" data-id="c-compile-link"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, make: a Makefile that builds only what changed.</p><button class="finish" data-id="c-compile-link" data-after="c-memory-bugs"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

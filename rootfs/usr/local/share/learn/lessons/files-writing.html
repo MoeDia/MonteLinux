@@ -60,6 +60,6 @@ Without \n the file is one line: 1 12 43 94 165 25</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Opening a file with <code>&quot;w&quot;</code> to add to it. It is emptied first and the old lines are gone; use <code>&quot;a&quot;</code>.</li><li>Leaving out <code>\n</code>. The lines run together into one; end each write with <code>\n</code>.</li><li>Reading the file inside the writing block. Part of the text may still be in the buffer; close the writing block first.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, JSON and CSV: two ways to write data down that other programs can read.</p><button class="finish" data-id="files-writing"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, JSON and CSV: two ways to write data down that other programs can read.</p><button class="finish" data-id="files-writing" data-after="files-reading"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

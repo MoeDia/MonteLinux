@@ -65,6 +65,6 @@ With &quot;failed 7 times&quot;, it prints total 507 MB and bad 0. The 7 looks l
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Putting the <code>try</code> around the whole <code>for</code>: the first bad line ends the loop, and the later lines are never read. Put the <code>try</code> inside the loop, around the one step.</li><li>Catching every error with a bare <code>except:</code>: a typo in your own code is hidden and counted as a bad line. Name <code>ValueError</code>.</li><li>Printing a line straight from the file: each line ends in a newline, so <code>print</code> shows an empty line after it. Use <code>line.strip()</code> when you print it.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: regular expressions, patterns that find text when plain words are not enough.</p><button class="finish" data-id="proj-logscan"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: regular expressions, patterns that find text when plain words are not enough.</p><button class="finish" data-id="proj-logscan" data-after="debugging-method"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

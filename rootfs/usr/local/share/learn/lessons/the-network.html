@@ -33,6 +33,6 @@ sudo sv status dhcpcd        # run: dhcpcd: (pid ...) ...s</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Restarting the PC first when the network drops: it hides the cause. Check the cable, then <code>sudo sv restart dhcpcd</code>, then the three commands.</li><li>Running <code>ping voidlinux.org</code> without <code>-c 3</code>: it never stops by itself. Press <code>Ctrl+C</code> to stop it.</li><li>Reading <code>lo</code> as the network: it is only the PC itself. Look at the other line.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, see how Steam runs here, as a plain Void package.</p><button class="finish" data-id="the-network"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, see how Steam runs here, as a plain Void package.</p><button class="finish" data-id="the-network" data-after="services-runit"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -100,6 +100,6 @@ The Tale of Genji, Murasaki Shikibu: 10 %</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Putting an id into the <code>INSERT</code>: PostgreSQL says cannot insert a non-DEFAULT value into column &quot;id&quot;. Leave <code>id</code> out of the column list; the identity numbers itself.</li><li>Writing <code>books</code> instead of <code>shelf.books</code>: you get the earlier lessons&#x27; table from the schema <code>public</code>. Always write the schema name.</li><li>Joining <code>shelf.reads</code> with a plain <code>JOIN</code>: a book with no reads drops out of the list. Use <code>LEFT JOIN</code> to keep it.</li><li>Adding a second read for the same book and day: duplicate key value violates unique constraint &quot;reads_pkey&quot;. Change that day&#x27;s row with <code>UPDATE</code> instead.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a small project that adds up minutes by author.</p><button class="finish" data-id="sql-bookshelf"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: a small project that adds up minutes by author.</p><button class="finish" data-id="sql-bookshelf" data-after="sql-psycopg"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

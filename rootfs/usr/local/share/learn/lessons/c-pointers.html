@@ -69,6 +69,6 @@ The nullptr lines build. The run stops: UBSan says &quot;load of null pointer of
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing <code>int *p; *p = 25;</code>. p was never given an address. <code>-Wall</code> says p is used uninitialized, and <code>-Werror</code> stops the build. Point it somewhere first: <code>int *p = &amp;total;</code>.</li><li>Leaving out the <code>&amp;</code>: <code>swap(white, black)</code> hands over two ints, not addresses, and gcc refuses.</li><li>Taking <code>sizeof</code> of an array a function was given. It measures the pointer; pass the count too.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, structs: your own types, a few fields side by side under one name.</p><button class="finish" data-id="c-pointers"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, structs: your own types, a few fields side by side under one name.</p><button class="finish" data-id="c-pointers" data-after="c-strings"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

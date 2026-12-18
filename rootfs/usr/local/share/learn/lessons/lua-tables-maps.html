@@ -54,6 +54,6 @@ It prints 3, 2, nil, then 2.</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Using <code>#</code> on a map: it counts list slots only, so a map of names gives 0. Count with a <code>pairs</code> loop.</li><li>Chaining through a missing key: <code>player.pet.name</code> stops with an error. Check the middle first: <code>if player.pet then ... end</code>.</li><li>Trusting the order of <code>pairs</code>: it can differ from run to run. When order matters, put the keys in a list and sort it with <code>table.sort</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: functions, which are values too, and closures.</p><button class="finish" data-id="lua-tables-maps"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: functions, which are values too, and closures.</p><button class="finish" data-id="lua-tables-maps" data-after="lua-tables-lists"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

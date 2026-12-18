@@ -67,6 +67,6 @@ The fix for letters: fn letters(s: &amp;String) -&gt; usize, and letters(&amp;wo
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Using a name after it moved: rustc stops with E0382. Lend it with <code>&amp;word</code> instead, or clone on purpose.</li><li>Writing <code>&amp;</code> in the call but not in the function&#x27;s line, or the other way round: the types do not match. Both need it.</li><li>Keeping a borrow after its owner&#x27;s closing <code>}</code>: rustc says the owner &quot;does not live long enough&quot;. Keep the owner alive as long as the borrow is used.</li><li>Cloning everything to quiet the compiler: it builds, but each clone copies all the letters. Borrow when you only need to look.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: errors in Rust, and how <code>Result</code> makes you handle a step that can fail.</p><button class="finish" data-id="rust-ownership"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: errors in Rust, and how <code>Result</code> makes you handle a step that can fail.</p><button class="finish" data-id="rust-ownership" data-after="rust-variables"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

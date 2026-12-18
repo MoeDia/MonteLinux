@@ -68,6 +68,6 @@ big.c builds: gcc does not work out what big holds at each line. The run does no
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Printing <code>sizeof</code> with <code>%d</code>. It is a size, so use <code>%zu</code>. <code>-Wall</code> warns and <code>-Werror</code> stops the build.</li><li>Thinking a <code>char</code> holds a letter. It holds a number, and <code>&#x27;A&#x27;</code> is 65.</li><li>Counting on <code>int</code> being 4 bytes everywhere. When the size matters, use <code>int32_t</code>.</li><li>Letting a signed <code>int</code> pass its top. That is undefined; UBSan stops it while you learn.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, arrays: many values of one type side by side, and what lies one past the end.</p><button class="finish" data-id="c-types"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, arrays: many values of one type side by side, and what lies one past the end.</p><button class="finish" data-id="c-types" data-after="c-first-program"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

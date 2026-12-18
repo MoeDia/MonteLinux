@@ -60,6 +60,6 @@ For odd numbers to give None, let the Ok arm choose:
 <h2 id="mistakes">mistakes</h2>
 <ul><li><code>.unwrap()</code> where a failure is expected: the program panics on bad input. Use a <code>match</code> and handle the <code>Err</code>.</li><li><code>n / 2</code> where the function promised an <code>Option</code>: rustc says the types do not match. Write <code>Some(n / 2)</code>.</li><li>A match that covers only <code>Ok</code>: it does not build. Add the <code>Err</code> arm, as rustc&#x27;s <code>help:</code> line shows.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a project that counts pages left, in Rust.</p><button class="finish" data-id="rust-errors"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: a project that counts pages left, in Rust.</p><button class="finish" data-id="rust-errors" data-after="rust-ownership"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

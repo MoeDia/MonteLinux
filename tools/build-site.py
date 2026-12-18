@@ -196,10 +196,12 @@ def build(out: Path) -> int:
         print("\n".join(errors), file=sys.stderr)
         return 1
     ordered = sequence(lessons)
-    for l in ordered:
+    for i, l in enumerate(ordered):
+        # data-after: the lesson before it, which must be finished for this one to count
+        after = f' data-after="{ordered[i - 1]["id"]}"' if i else ""
         body = (f'<main><article><p class="label">{html.escape(dict(PARTS)[l["part"]]).lower()} · {l["minutes"]} min</p>'
                 f'<h1>{html.escape(l["title"])}</h1>{l["html"]}'
-                f'<button class="finish" data-id="{l["id"]}"><kbd>enter</kbd>finish</button></article></main>')
+                f'<button class="finish" data-id="{l["id"]}"{after}><kbd>enter</kbd>finish</button></article></main>')
         (out / "lessons" / f'{l["id"]}.html').write_text(page(l["title"], body, 1), encoding="utf-8")
     ids = html.escape(json.dumps([l["id"] for l in ordered], separators=(",", ":")))
     home = (f'<main class="day" id="day" data-lessons="{ids}"><p class="count"></p>'

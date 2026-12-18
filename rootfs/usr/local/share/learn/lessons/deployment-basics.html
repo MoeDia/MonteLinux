@@ -52,6 +52,6 @@ Path.home() / &quot;code&quot; / &quot;deploy&quot; / &quot;notes.txt&quot;</pre
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting <code>chmod +x</code>. bash answers Permission denied.</li><li>Putting anything before <code>#!</code>, even an empty line. Those two characters must come first, or the shebang is ignored.</li><li>Opening a file by a relative path. The program finds it only in the folder you tried it in; build the path from <code>Path.home()</code>.</li><li>Installing packages for a command with <code>pip</code> into the system Python. Use <code>uv tool install</code>, which keeps each command&#x27;s packages apart.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, security basics: where a secret belongs, and where it never goes.</p><button class="finish" data-id="deployment-basics"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, security basics: where a secret belongs, and where it never goes.</p><button class="finish" data-id="deployment-basics" data-after="tests-pytest"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

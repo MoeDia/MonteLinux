@@ -85,6 +85,6 @@ Spring Snow: read past the end
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Using <code>.unwrap()</code> on <code>number(read)</code>: the <code>9x7</code> line stops the whole program with a panic. Match it and return an <code>Err</code>.</li><li>Forgetting the <code>Err</code> arm in <code>main</code>: rustc refuses a match that leaves a case out. Add the arm that prints why.</li><li>Leaving out the <code>r &gt; p</code> check: Spring Snow then prints -25 pages left. Check it before giving back <code>Ok</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: the word counter, rebuilt as a small tool in Rust that reads a file.</p><button class="finish" data-id="proj-pagesleft"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: the word counter, rebuilt as a small tool in Rust that reads a file.</p><button class="finish" data-id="proj-pagesleft" data-after="rust-errors"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

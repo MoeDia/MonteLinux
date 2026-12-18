@@ -65,6 +65,6 @@ Without &quot;, day&quot; it does not build. gcc warns that %d expects a value t
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Leaving out a <code>;</code>. gcc says <code>expected &#x27;;&#x27;</code>, and may name the next line, as only there does it see the gap. Look at the line above the one it names.</li><li>Running <code>./hello</code> after a change without building again. You run the old program. Build, then run, every time.</li><li>Writing <code>printf(&quot;%d\n&quot;)</code> with no value. Pass one value for each <code>%d</code>.</li><li>Building with <code>-fsanitize</code> before <code>libsanitizer-devel</code> is installed. The link fails with an error about <code>libasan</code> or <code>libubsan</code>. Install the package, then build again.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, types: how many bytes a value takes, and what those bytes mean.</p><button class="finish" data-id="c-first-program"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, types: how many bytes a value takes, and what those bytes mean.</p><button class="finish" data-id="c-first-program" data-after="proj-sitecheck"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

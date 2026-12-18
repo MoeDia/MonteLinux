@@ -37,6 +37,6 @@ rm takes the link away, so runit stops watching it. Your folder in ~/code/harmon
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Binding to <code>0.0.0.0</code> when <code>127.0.0.1</code> is enough: the service then answers the whole network. Bind to <code>127.0.0.1</code> for anything only you use.</li><li>A web server without <code>--directory</code>: it hands out the folder it started in. Always name the folder to share.</li><li>Forgetting to stop a test service: next time the port is taken and you read &quot;Address already in use&quot;. <code>sv down</code> it, and remove the link.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, which language for which job, read from your own PC.</p><button class="finish" data-id="harmony-services"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, which language for which job, read from your own PC.</p><button class="finish" data-id="harmony-services" data-after="harmony-memory"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

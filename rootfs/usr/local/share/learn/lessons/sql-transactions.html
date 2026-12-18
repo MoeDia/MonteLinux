@@ -59,6 +59,6 @@ Without BEGIN and COMMIT, Ken&#x27;s UPDATE is kept on its own and only Aiko&#x2
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Typing on after an error inside a transaction: every statement says &quot;current transaction is aborted, commands ignored until end of transaction block&quot;. Type <code>ROLLBACK;</code> and start again.</li><li>Leaving a <code>BEGIN</code> without a <code>COMMIT</code>: when psql ends, the open transaction is rolled back and the changes are gone. Finish with <code>COMMIT;</code>.</li><li>Running <code>psql -c &quot;UPDATE a; UPDATE b&quot;</code> and expecting the first to stay if the second fails: one <code>-c</code> string runs as one transaction, so one error keeps none of it. Use separate <code>-c</code> options or a file if that is not what you want.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: <code>pg_dump</code>, which writes a whole table to a file, and psql, which puts it back.</p><button class="finish" data-id="sql-transactions"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: <code>pg_dump</code>, which writes a whole table to a file, and psql, which puts it back.</p><button class="finish" data-id="sql-transactions" data-after="sql-indexes-explain"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

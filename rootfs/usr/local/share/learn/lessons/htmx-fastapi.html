@@ -94,6 +94,6 @@ Snow Country says &quot;not started&quot;. The page came from FastAPI, the list 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>The mount line above <code>@app.get</code>: StaticFiles answers <code>/books</code> first, with a 404. Mount last.</li><li>&quot;address already in use&quot;: another server still runs on port 8000, often <code>python3 -m http.server</code>. Stop it with <code>Ctrl+C</code> in its terminal.</li><li>A title put into the li without <code>escape</code>: a book named <code>&lt;b&gt;</code> turns the rest of the list bold, and a worse title could run a script.</li><li>Running <code>uvicorn</code> without <code>uv run</code>: the shell may not find it, or finds one without your packages. Run it inside the project with <code>uv run</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a project where the authors on the page are counted live by the database.</p><button class="finish" data-id="htmx-fastapi"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: a project where the authors on the page are counted live by the database.</p><button class="finish" data-id="htmx-fastapi" data-after="htmx-first"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

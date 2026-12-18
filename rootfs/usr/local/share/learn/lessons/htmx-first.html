@@ -63,6 +63,6 @@ The request header says HX-Request: true.</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li><code>hx-target=&quot;main&quot;</code> without <code>hx-select</code>: the whole of <code>log.html</code> goes inside main, a second header and footer with it.</li><li>Opening <code>index.html</code> as a file, without the server: the request for <code>log.html</code> is refused, and nothing swaps. Open <code>http://localhost:8000</code>.</li><li>A space or a line break inside the hash: it never matches, and htmx never runs.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, your own server answers htmx, from the bookshelf database.</p><button class="finish" data-id="htmx-first"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, your own server answers htmx, from the bookshelf database.</p><button class="finish" data-id="htmx-first" data-after="js-fetch"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

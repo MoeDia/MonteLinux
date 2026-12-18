@@ -53,6 +53,6 @@ With 300, rustc refuses: error: literal out of range for `u8`, and a note that t
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Changing a name made without <code>mut</code>: rustc stops with E0384. Add <code>mut</code> where its help line shows.</li><li>Adding an <code>i32</code> to an <code>f64</code>, such as <code>2 + 1.5</code>: rustc refuses. Write both with a point, <code>2.0 + 1.5</code>.</li><li>A <code>u8</code> that goes below 0 or above 255: built without <code>-O</code>, the running program stops with overflow. Pick a type wide enough, or check before you subtract.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, ownership: the one idea Rust adds to all you know.</p><button class="finish" data-id="rust-variables"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, ownership: the one idea Rust adds to all you know.</p><button class="finish" data-id="rust-variables" data-after="rust-first-steps"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

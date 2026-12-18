@@ -68,6 +68,6 @@ With char word[5], five letters fill all five bytes and the zero has no room. C 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing <code>char word[5] = &quot;Linux&quot;;</code>. There is no room for the zero. Leave the size out and let C count.</li><li>Taking <code>sizeof</code> for the number of letters. It counts the zero too; <code>strlen</code> does not.</li><li>Comparing strings with <code>==</code>. It compares where they are in memory, not their letters. <code>strcmp</code> from <code>&lt;string.h&gt;</code> compares the letters and gives 0 when they match.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, pointers: the address of a value, kept in a variable of its own.</p><button class="finish" data-id="c-strings"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, pointers: the address of a value, kept in a variable of its own.</p><button class="finish" data-id="c-strings" data-after="c-arrays"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

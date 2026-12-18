@@ -98,6 +98,6 @@ longest title: Spring Snow, 11 letters</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Passing <code>shelf[1]</code> in place of <code>&amp;shelf[1]</code>: gcc refuses, because a book is not the address of a book. Pass the address.</li><li>A title array exactly as long as its letters: there is no room for the zero byte, and <code>letters</code> walks past the end. Give every string one byte more.</li><li>One <code>%</code> before the newline in <code>printf</code>&#x27;s text: with <code>-Wall -Werror</code> gcc refuses it as an unknown conversion. Write <code>%%</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: the stack and the heap: where your variables live, and for how long.</p><button class="finish" data-id="proj-cshelf"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: the stack and the heap: where your variables live, and for how long.</p><button class="finish" data-id="proj-cshelf" data-after="c-structs"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

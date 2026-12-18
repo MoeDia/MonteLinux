@@ -48,6 +48,6 @@ The bug: pth is a name that was never given a value, so NameError rises. The bar
 <h2 id="mistakes">mistakes</h2>
 <ul><li>A bare <code>except:</code>: it hides every mistake, typos included, and the program quietly does the wrong thing. Name the exception: <code>except FileNotFoundError:</code>.</li><li>Wrapping a whole program in one <code>try</code>: any failure anywhere lands in the same <code>except</code>, and you cannot tell what broke. Put only the one step that can fail inside.</li><li>Expecting the lines after the failing one in the <code>try</code> block to run: they are skipped. Put what must happen either way after the whole <code>try</code>/<code>except</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a small project of your own, built one piece at a time.</p><button class="finish" data-id="try-except"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: a small project of your own, built one piece at a time.</p><button class="finish" data-id="try-except" data-after="big-o"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

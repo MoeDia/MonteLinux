@@ -67,6 +67,6 @@ Then it prints red 2.</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li><code>read_to_string(path).unwrap()</code>: a missing file panics instead of giving an empty <code>Vec</code>. Match it.</li><li>Pushing <code>word</code> without <code>.to_string()</code>: rustc says mismatched types, expected <code>String</code>, found <code>&amp;str</code>. Make an owned copy.</li><li>A <code>;</code> after the last line <code>counts</code>: the function then gives back nothing, and rustc says mismatched types. Leave the <code>;</code> off.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: the captures project, told in commits.</p><button class="finish" data-id="rust-small-tool"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: the captures project, told in commits.</p><button class="finish" data-id="rust-small-tool" data-after="proj-pagesleft"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

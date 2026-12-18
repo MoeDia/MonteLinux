@@ -70,6 +70,6 @@ HAVING dropped Akutagawa. With HAVING sum(s.minutes) &gt;= 10 he comes back with
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Putting the 0 in a transaction of its own: then Botchan&#x27;s 30 minutes stay, and day two is half kept. Keep each whole day between one <code>BEGIN</code> and one <code>COMMIT</code>.</li><li>Writing <code>HAVING</code> before <code>GROUP BY</code>: a syntax error. The order is <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>.</li><li>Writing <code>WHERE sum(s.minutes) &gt;= 30</code>: <code>WHERE</code> sees single rows, never a group&#x27;s sum, so PostgreSQL refuses it. Use <code>HAVING</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: HTTP, how a browser and a server talk.</p><button class="finish" data-id="proj-minutes"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: HTTP, how a browser and a server talk.</p><button class="finish" data-id="proj-minutes" data-after="sql-bookshelf"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

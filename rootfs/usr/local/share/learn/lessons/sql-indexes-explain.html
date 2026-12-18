@@ -53,6 +53,6 @@ To see the difference in time, open psql and run EXPLAIN ANALYZE on the query be
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing <code>WHERE id + 0 = 500</code>: the index is on <code>id</code>, not on <code>id + 0</code>, so the plan is a Seq Scan again. Keep the column bare in the condition.</li><li>Treating a Seq Scan on a table of five rows as a bug: the whole table fits in one disk page, so reading it all is the fastest way. Indexes pay off on big tables.</li><li>Running <code>EXPLAIN ANALYZE</code> on an <code>UPDATE</code> or <code>DELETE</code> to look at it: it really runs the query and changes the rows. Use plain <code>EXPLAIN</code>, or wrap it in <code>BEGIN</code> and <code>ROLLBACK</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: <code>BEGIN</code>, <code>COMMIT</code> and <code>ROLLBACK</code>, so a change of several steps happens all at once or not at all.</p><button class="finish" data-id="sql-indexes-explain"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: <code>BEGIN</code>, <code>COMMIT</code> and <code>ROLLBACK</code>, so a change of several steps happens all at once or not at all.</p><button class="finish" data-id="sql-indexes-explain" data-after="sql-group-by"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -53,6 +53,6 @@ Restoring into your own database, where books still exists, gives errors: relati
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Restoring into a database that still has the table: three errors appear, &quot;already exists&quot;, &quot;duplicate key value&quot; and &quot;multiple primary keys&quot;. Restore into a new database, or dump with <code>--clean --if-exists</code> so the file drops the table first.</li><li>Taking a row reading <code>set_config</code> during a restore for an error: it is one of the dump&#x27;s own <code>SET</code> lines. <code>psql -q</code> does not hide it; <code>&gt;/dev/null</code> does.</li><li>Seeing &quot;pg_dump: error: no matching tables were found&quot; and trying again: the name after <code>-t</code> is not a table in this database. Look with <code>psql -c &#x27;\dt&#x27;</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: psycopg, which talks to PostgreSQL from Python, with the values kept apart from the SQL.</p><button class="finish" data-id="sql-backups"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: psycopg, which talks to PostgreSQL from Python, with the values kept apart from the SQL.</p><button class="finish" data-id="sql-backups" data-after="sql-transactions"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

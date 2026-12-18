@@ -67,6 +67,6 @@ past.c builds. The run stops: UBSan says &quot;index 5 out of bounds for type &#
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Using <code>scores[5]</code> in a 5-long array. The last one is <code>scores[4]</code>.</li><li>Writing <code>i &lt;= 5</code> in the loop. That is one turn too many; write <code>i &lt; 5</code>.</li><li>Taking <code>sizeof</code> of an array that was handed to a function. There it gives the size of an address, 8, not the array&#x27;s. Pass the count along with the array.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, strings: text in C is an array of bytes that ends in a zero byte.</p><button class="finish" data-id="c-arrays"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, strings: text in C is an array of bytes that ends in a zero byte.</p><button class="finish" data-id="c-arrays" data-after="c-types"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

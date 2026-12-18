@@ -55,6 +55,6 @@ With WHERE year &gt; 1910, Soseki keeps only Kokoro, so no group has more than o
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing <code>WHERE count(*) &gt; 1</code>: PostgreSQL says aggregate functions are not allowed in WHERE. Put the condition in <code>HAVING</code>.</li><li>Selecting <code>title</code> while grouping by <code>author</code>: the error says title must appear in the GROUP BY clause or be used in an aggregate function. Group by it too, or leave it out.</li><li>Writing <code>count(column)</code> when you meant <code>count(*)</code>: rows with NULL in that column are not counted. Use <code>count(*)</code> to count rows.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: an index, and <code>EXPLAIN</code>, which shows how the database finds your rows.</p><button class="finish" data-id="sql-group-by"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: an index, and <code>EXPLAIN</code>, which shows how the database finds your rows.</p><button class="finish" data-id="sql-group-by" data-after="sql-joins"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

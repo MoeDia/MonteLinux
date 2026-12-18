@@ -58,6 +58,6 @@ With the f-string, the quote in Hokusai&#x27;s ends the SQL string early, and Po
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing one value as <code>(200)</code>: it is only a number, and psycopg stops with a TypeError. Write <code>(200,)</code>.</li><li>Using <code>%s</code> for a table or column name: PostgreSQL answers syntax error at or near &quot;$1&quot;. A placeholder stands for a value only; write names in the SQL itself.</li><li>Opening <code>conn = psycopg.connect(&quot;host=/tmp&quot;)</code> without a <code>with</code> block: nothing is kept until <code>conn.commit()</code>, so the rows are gone when the script ends. Use the <code>with</code> block, or call <code>conn.commit()</code>.</li><li>Leaving out <code>host=/tmp</code> and getting &quot;No such file or directory&quot; about a socket: the library looked in another folder. Add <code>host=/tmp</code>, or the folder <code>SHOW unix_socket_directories</code> names.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: the bookshelf, your own books in a schema of your own, the database a web app reads later.</p><button class="finish" data-id="sql-psycopg"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: the bookshelf, your own books in a schema of your own, the database a web app reads later.</p><button class="finish" data-id="sql-psycopg" data-after="sql-backups"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -64,6 +64,6 @@ Run with psql -q -f shelf.sql: three rows, each title next to its author. Change
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting the semicolon: psql waits for more, and its prompt changes from <code>=#</code> to <code>-#</code>. Type <code>;</code> and press Enter.</li><li>Double quotes around text: <code>&quot;Kokoro&quot;</code> means a column called Kokoro. Text takes single quotes.</li><li>Running psql before the server is up: it says it cannot connect to the server. Check <code>sudo sv status postgresql18</code>; if it says <code>down</code>, run <code>sudo sv up postgresql18</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: WHERE, which keeps only the rows that match a question.</p><button class="finish" data-id="sql-first-select"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: WHERE, which keeps only the rows that match a question.</p><button class="finish" data-id="sql-first-select" data-after="lua-project-plugin"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

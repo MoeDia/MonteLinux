@@ -52,6 +52,6 @@ With sandwich added, the pipe shows two lines: umbrella: missing and sandwich: m
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting <code>fi</code> before <code>done</code>: bash waits for more and prints a syntax error about an unexpected <code>done</code>. Close every <code>if</code> with <code>fi</code> inside the loop.</li><li>Writing <code>[grep -q ...]</code> or <code>[ grep -q ... ]</code>: the brackets are their own command, and the test goes wrong. <code>grep</code> is a command, so the <code>if</code> takes it with no brackets.</li><li>Leaving the quotes off <code>$item</code>: a name with a space splits into two words. Write <code>&quot;$item&quot;</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: functions and arguments, which make a script do one job with any input.</p><button class="finish" data-id="proj-packcheck"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: functions and arguments, which make a script do one job with any input.</p><button class="finish" data-id="proj-packcheck" data-after="bash-pipes-redirects"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -46,6 +46,6 @@ With ORDER BY author, year and no LIMIT, the titles come in this order: The Book
 <h2 id="mistakes">mistakes</h2>
 <ul><li>LIMIT with no ORDER BY: some rows come back, but which ones is up to the database. Always sort before you cut.</li><li>LIMIT written before ORDER BY: psql answers with a syntax error. ORDER BY comes first.</li><li>DESC on the wrong column: <code>ORDER BY author, year DESC</code> sorts only the year from largest. Put DESC after each column it should turn around.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: making tables with types of your own, and changing rows with INSERT, UPDATE and DELETE.</p><button class="finish" data-id="sql-order-limit"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: making tables with types of your own, and changing rows with INSERT, UPDATE and DELETE.</p><button class="finish" data-id="sql-order-limit" data-after="sql-where"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -50,6 +50,6 @@ The last one: the script needs read only, since it counts and never changes the 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Making a file read-only, then wondering why your own edit is refused. Give yourself the write bit back first: <code>chmod u+w FILE</code>.</li><li>Using a root shell for one job. Every later mistake then runs as the administrator. Put <code>sudo</code> in front of the one command instead.</li><li>Giving a key or a program more access than the job needs. A leak or a bug then costs more. Start from nothing and add only what fails.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: Lua values, <code>local</code> and <code>nil</code>.</p><button class="finish" data-id="least-privilege"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: Lua values, <code>local</code> and <code>nil</code>.</p><button class="finish" data-id="least-privilege" data-after="bash-small-script"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

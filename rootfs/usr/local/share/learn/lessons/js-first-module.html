@@ -65,6 +65,6 @@ A button takes keys by itself: Tab stops on it, Space and Enter click it. A span
 <h2 id="mistakes">mistakes</h2>
 <ul><li>No <code>type=&quot;module&quot;</code>: a script in head runs before the body is read, finds nothing, and querySelector gives null.</li><li><code>const stamps = 0;</code> then <code>stamps = stamps + 1</code>: a TypeError, as you cannot assign to a const. Use let for a counter.</li><li><code>querySelector(&quot;stamp&quot;)</code> without the <code>#</code>: that looks for a <code>&lt;stamp&gt;</code> element, finds none, and gives null.</li><li>Opening <code>index.html</code> as a file, not through the server: the module never runs. Open <code>http://localhost:8000</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, fetch reads a JSON file, and the page shows your books.</p><button class="finish" data-id="js-first-module"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, fetch reads a JSON file, and the page shows your books.</p><button class="finish" data-id="js-first-module" data-after="css-container-has"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -148,6 +148,6 @@ Without log_free, valgrind reports 64 bytes in 1 blocks definitely lost: 16 ints
 <h2 id="mistakes">mistakes</h2>
 <ul><li><code>l-&gt;days = realloc(l-&gt;days, ...)</code>: on a failure the old address is lost, and its block leaks. Keep the answer in <code>bigger</code> first.</li><li>Spaces in front of a recipe line: make stops with <code>missing separator</code>. Use a Tab.</li><li><code>minutes.h</code> missing from <code>days.o</code>&#x27;s line: change the struct, and <code>days.o</code> is not built again. List every header an object uses.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: settings in a header, a small program whose settings live in <code>config.h</code>.</p><button class="finish" data-id="proj-growlog"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: settings in a header, a small program whose settings live in <code>config.h</code>.</p><button class="finish" data-id="proj-growlog" data-after="c-gdb"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

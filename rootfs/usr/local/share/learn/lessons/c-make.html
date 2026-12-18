@@ -71,6 +71,6 @@ Without the two recipes, make uses its own rule for .o files: it prints gcc, you
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Spaces where the Tab goes. make stops with <code>missing separator</code>. This PC&#x27;s Neovim types spaces for Tab in most files but keeps a real Tab in a file named <code>Makefile</code>. Elsewhere, Ctrl+V then Tab puts in a real Tab.</li><li>Leaving a prerequisite out, such as score.h. Change it, and make calls a stale program up to date.</li><li>No <code>.PHONY</code>. Make a file named clean, and <code>make clean</code> says <code>&#x27;clean&#x27; is up to date</code>.</li><li>Old objects built with other flags. make compares times, not flags; run <code>make clean</code> after changing <code>CFLAGS</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, gdb: stop a running program at a line and look at its variables.</p><button class="finish" data-id="c-make"><kbd>enter</kbd>finish</button></article></main>
+<p>Next, gdb: stop a running program at a line and look at its variables.</p><button class="finish" data-id="c-make" data-after="c-compile-link"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

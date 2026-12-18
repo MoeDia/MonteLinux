@@ -61,6 +61,6 @@ With no WHERE, psql says UPDATE 3: every row changed. Take that line out again.<
 <h2 id="mistakes">mistakes</h2>
 <ul><li>UPDATE or DELETE with no WHERE: every row changes, or every row is gone, and psql does not ask first. Run the WHERE as a SELECT first.</li><li>Values in the wrong order: INSERT fills the columns in the order you name them, or the table&#x27;s own order when you name none. Name the columns.</li><li>A date written 01/11/2026: PostgreSQL here reads it as 11 January. Write &#x27;2026-11-01&#x27;, year first.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: keys, and the rules a table enforces: NOT NULL, UNIQUE and CHECK.</p><button class="finish" data-id="sql-tables-types"><kbd>enter</kbd>finish</button></article></main>
+<p>Next: keys, and the rules a table enforces: NOT NULL, UNIQUE and CHECK.</p><button class="finish" data-id="sql-tables-types" data-after="sql-order-limit"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>
