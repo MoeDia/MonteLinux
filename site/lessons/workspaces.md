@@ -20,14 +20,14 @@ a desk: a full screen of its own for one kind of work; Sway calls it a workspace
 move the focused window to another desk without going there yourself
 ```
 
-The middle of the bar shows your desks as small marks. Desks 1, 2 and 3 are always shown. A higher desk shows only while it holds a window.
+The middle of the bar shows your desks by number. Desks 1, 2 and 3 are always shown. A higher desk shows only while it holds a window.
 
-- A faint grey square is an empty desk.
-- A light grey square is a desk with windows on it.
-- The wide green bar is the desk you are on now.
-- A red ring means a window there wants your attention.
+- A dim grey number is an empty desk.
+- A brighter grey number is a desk with windows on it.
+- The number between green brackets, like `[1]`, is the desk you are on now.
+- A red number means a window there wants your attention.
 
-You can click a mark to go to that desk.
+You can click a number to go to that desk.
 
 Give each kind of work the same desk every day, for example 1 the browser, 2 terminals, 3 games. Steam games always open on desk 3 by themselves. Your hands soon know the way.
 
@@ -35,9 +35,9 @@ Give each kind of work the same desk every day, for example 1 the browser, 2 ter
 A terminal on desk 2, the file manager on desk 1:
 
 ```keys
-Super+2        desk 2: empty; the green bar moves to the second mark
+Super+2        desk 2: empty; the green brackets move to the 2
 Super+Return   a terminal fills desk 2
-Super+1        desk 1; the second mark is now a light grey square
+Super+1        desk 1; the 2 is now brighter grey: it holds a window
 Super+D        the launcher; type thu and press Enter for Thunar
 Super+2        back to the terminal, untouched
 ```
@@ -53,7 +53,7 @@ Sending moves the window, not you.
 ```
 
 ```answer
-You stay on desk 2, now empty. The terminal waits on desk 3, whose mark turns light grey. To bring it back: Super+3, then Super+Shift+2, then Super+2, then Super+Shift+Q.
+You stay on desk 2, now empty. The terminal waits on desk 3, whose number turns brighter grey. To bring it back: Super+3, then Super+Shift+2, then Super+2, then Super+Shift+Q.
 ```
 
 ## quiz
@@ -62,7 +62,7 @@ q: Which chord sends the focused window to desk 4?
 a: Super+Shift+4
 ```
 ```quiz
-q: In the bar, what does the wide green mark mean?
+q: In the bar, what do the green brackets around a number mean?
 a: The desk you are on now.
 ```
 ```quiz
@@ -72,7 +72,7 @@ a: Desk 3.
 
 ## mistakes
 - Pressing `Super+Shift+2` and expecting to follow the window: you stay. Press `Super+2` to go after it.
-- A window seems gone: look at the bar for a light grey square, and visit that desk.
+- A window seems gone: look at the bar for a brighter grey number, and visit that desk.
 - Looking for desk 5 in the bar while it is empty: higher desks show only while they hold a window. `Super+5` still takes you there.
 
 ## next

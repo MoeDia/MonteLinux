@@ -15,7 +15,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
 | **Notice** | square, 320 wide, 1 px `line-strong`; `red` when critical | messages that arrive on their own |
 | **List** | rows 32, text `muted`, no boxes; the chosen row `accent`, weight 500 | every list: menus, Thunar's sidebar, the boot menu, the site's nav, rmpc, btop, lazygit |
 | **Level** | the icon, the number, a 2 px line filled to the level | volume and brightness, in the bar and the pop-up alike |
-| **Marks** | 7 px squares; the current one a 20 × 7 `accent` bar | workspaces, and the site's week |
+| **Marks** | numerals (letters for days) in Plex Mono 13/500, 18 apart; the current one `ink` between 1 px `accent` brackets (16 × 13, 3 px ticks); with content `muted`; empty `faint` | workspaces, and the site's week |
 | **Label** | small caps 11/500, tracking 0.16em, `muted` | group headings everywhere |
 | **Focus** | 1 px `accent` frame, offset 3 | keyboard focus wherever there is no list or caret |
 
@@ -129,9 +129,9 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   - Recording is a `custom` module fed by a script that watches `wf-recorder`.
 
 ### 6.2 Workspaces
-- **Marks:** active is a 20 × 7 bar in accent; occupied a 7 px `ink` square; empty a 7 px `faint` square; urgent a 7 px `red` frame.
-- **Gap:** 11, so 7 + 11 = 18, an even step. The group stays centred on 959.5 with any count (measured with 3, 4 and 6 workspaces).
-- **Make it:** Waybar `sway/workspaces`, `"persistent-workspaces": {"1": [], "2": [], "3": []}`. Workspaces 4 and up appear only while they exist. Text replaced by CSS marks (`format: ""` plus per-state CSS).
+- **Marks (owner, 18 Dec 2026: "bracketed"):** the workspace numbers, 18 apart, each in a 16 px slot. Here is `ink` between 1 px `accent` brackets, 13 tall with 3 px ticks, centred on row 1059; with windows `muted`; empty `faint`; urgent `red`. Every slot keeps the brackets' room, so nothing moves when the focus does.
+- **Pitch:** 18 (16 + 2), an even step. The group stays centred on 959.5 with any count (measured with 3, 4 and 6 workspaces).
+- **Make it:** Waybar `sway/workspaces`, `"persistent-workspaces": {"1": [], "2": [], "3": []}`. Workspaces 4 and up appear only while they exist. `format: "{name}"`; the brackets are six 1 px `linear-gradient` layers on `.focused` (GTK CSS has no `::before`, and the `focused` icon would replace the number).
 
 ### 6.3 Windows (sway)
 - **Layout:** left x 8–1143; right column x 1152–1911, split at rows 518 / 527. Rows 8–1038.
@@ -229,7 +229,7 @@ The site is a page in Firefox, built only from patterns the desktop already uses
 
 - **Header (like the bar):** a 33 px strip, square corners, 1 px `line-strong`, 16 from the window's top and sides, IBM Plex Mono 13/500.
   - Left, 24 in: `learn`. Right, 24 in: the date `Wed 16/12`.
-  - Centre: the week as workspace marks. Today is the 20 × 7 green bar; finished days 7 px `ink` squares; days ahead 7 px `faint` squares; 11 apart.
+  - Centre: the week as workspace marks. The days as letters M T W T F S S in 16 px slots, 18 apart: today `ink` between the green brackets; days with work `muted`; the rest `faint`.
 - **Columns:** nav at 228, reading column 536–1383 (848, centred on 959.5), outline at 1460. Content starts 32 below the header.
 - **Nav and outline (like rofi lists):** rows 32, text 17 `muted`, no boxes. The current lesson (nav) and the current section (outline) are green, weight 500. Group headings are small caps 11 `muted`, 24 above their first row.
 - **Reading:** title 48 `ink`; lead 20/32 `muted`; body 20/36 `bwhite`, at most 680 wide; headings 24 `ink`, 48 above and 16 below.

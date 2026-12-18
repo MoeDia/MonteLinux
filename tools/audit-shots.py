@@ -77,10 +77,12 @@ def desktop(px):
     check("bar left edge at x 8", left and left[0] == 8, left)
     lit = [(x, y) for y in range(1044, 1075) for x in range(900, 1020) if px[x, y][1] > 60 and px[x, y][1] > px[x, y][0] + 30]
     here = (min(p[0] for p in lit), min(p[1] for p in lit), max(p[0] for p in lit), max(p[1] for p in lit)) if lit else None
-    check("current workspace 20 x 7", here and (here[2] - here[0] + 1, here[3] - here[1] + 1) == (20, 7), here)
-    check("workspace marks on row 1059", here and (here[1] + here[3]) / 2 == 1059, here)
-    marks = ink(px, 880, 1050, 1040, 1068, 40)
-    check("workspaces centred on 959.5", marks and abs((marks[0] + marks[2]) / 2 - 959.5) <= 0.5, marks)
+    check("current workspace brackets 16 x 13", here and (here[2] - here[0] + 1, here[3] - here[1] + 1) == (16, 13), here)
+    check("brackets centred on row 1059", here and (here[1] + here[3]) / 2 == 1059, here)
+    # every workspace has a 16 px slot, 18 apart; a slot is used when a numeral sits inside it
+    used = [x for x in (here[0] + 18 * k for k in range(-9, 10))
+            if any(px[c, y][0] > 60 for c in range(x + 3, x + 13) for y in range(1054, 1065))] if here else []
+    check("workspaces centred on 959.5", used and abs((used[0] + used[-1] + 15) / 2 - 959.5) <= 0.5, used)
     en, ain = ink(px, 1840, 1048, 1873, 1072), ink(px, 1874, 1048, 1905, 1072)
     check("EN on rows 1055-1063", en and (en[1], en[3]) == (1055, 1063), en)
     check("ain on the same rows as EN", en and ain and (ain[1], ain[3]) == (en[1], en[3]), ain)

@@ -24,10 +24,18 @@ html { scrollbar-width: thin; scrollbar-color: var(--strong) transparent; }
 }
 .bar .name { text-decoration: none; justify-self: start; }
 .bar .date { justify-self: end; }
-.week { display: flex; gap: 11px; align-items: center; }
-.week i { display: block; width: 7px; height: 7px; background: var(--faint); }
-.week i.done { background: var(--ink); }
-.week i.today { width: 20px; background: var(--accent); }
+.week { display: flex; gap: 2px; align-items: center; }
+.week i { display: block; width: 16px; line-height: 13px; text-align: center; font-style: normal; color: var(--faint); }
+.week i.done { color: var(--muted); }
+.week i.today {
+    color: var(--ink);
+    background: linear-gradient(var(--accent), var(--accent)) left top / 1px 13px no-repeat,
+                linear-gradient(var(--accent), var(--accent)) left top / 3px 1px no-repeat,
+                linear-gradient(var(--accent), var(--accent)) left bottom / 3px 1px no-repeat,
+                linear-gradient(var(--accent), var(--accent)) right top / 1px 13px no-repeat,
+                linear-gradient(var(--accent), var(--accent)) right top / 3px 1px no-repeat,
+                linear-gradient(var(--accent), var(--accent)) right bottom / 3px 1px no-repeat;
+}
 
 /* labels: small caps */
 h3, .label { margin: 0 0 8px; font: 500 11px/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }

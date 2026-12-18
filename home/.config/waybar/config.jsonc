@@ -62,7 +62,7 @@
     "sway/workspaces": {
         "persistent-workspaces": { "1": [], "2": [], "3": [] },
         "disable-scroll": true,
-        "format": "",
+        "format": "{name}",
         "all-outputs": true
     },
     "clock#date": {

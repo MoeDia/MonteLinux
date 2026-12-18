@@ -43,26 +43,31 @@ window#waybar {
 #custom-layout { margin: 0 24px 0 0; }
 #custom-volume.muted, #custom-brightness.none { color: @faint; }
 
-/* workspaces: a 20 x 7 green bar for here, 7 px squares for the rest, 11 px apart */
+/* workspaces: numerals 18 apart. Here is ink between 1 px green brackets, 13 tall with 3 px
+   ticks, centred on the text row; with windows muted, empty faint. Every button keeps the
+   brackets' room (16 wide), so nothing moves when the focus does. */
 #workspaces { margin: 0; padding: 0; }
 #workspaces button {
-    padding: 0;
-    /* the button is stretched to the bar's full 33 px: 13 above and below leaves the 7 px mark */
-    margin: 13px 5.5px;
-    min-width: 7px;
-    min-height: 7px;
-    border-radius: 0;
-    background: @faint;
-    color: transparent;
-    font-size: 0;
+    padding: 0 4px;
+    margin: 0 1px;
+    min-width: 0;
+    background: transparent;
+    color: @faint;
 }
-/* the global 13 px would give the hidden label a line height and stretch the mark */
-#workspaces button label { font-size: 0; padding: 0; margin: 0; min-width: 0; min-height: 0; }
+#workspaces button label { padding: 0; margin: 0; }
 /* one class each, so the order decides: empty, then has windows, then here */
-#workspaces button:not(.empty) { background: @ink; }
-#workspaces button.focused { min-width: 20px; background: @accent; }
-#workspaces button.urgent { background: transparent; box-shadow: inset 0 0 0 1px @red; }
-#workspaces button:hover { background: @accent; }
+#workspaces button:not(.empty) { color: @muted; }
+#workspaces button.focused {
+    color: @ink;
+    background-image: linear-gradient(@accent, @accent), linear-gradient(@accent, @accent),
+                      linear-gradient(@accent, @accent), linear-gradient(@accent, @accent),
+                      linear-gradient(@accent, @accent), linear-gradient(@accent, @accent);
+    background-size: 1px 13px, 3px 1px, 3px 1px, 1px 13px, 3px 1px, 3px 1px;
+    background-position: left 10px, left 10px, left 22px, right 10px, right 10px, right 22px;
+    background-repeat: no-repeat;
+}
+#workspaces button.urgent { color: @red; }
+#workspaces button:hover { color: @accent; }
 
 /* green where it is live or under the pointer: the playing sign, and labels that answer a click */
 #custom-media.playing { color: @accent; }

@@ -10,7 +10,7 @@ const store = {
 };
 function progress() { const s = store.read(); s.done ||= {}; s.due ||= {}; s.days ||= []; return s; }
 
-// header: the date, and this week as workspace marks (today green, days with work lit)
+// header: the date, and this week like the bar's workspaces (today bracketed, days with work muted)
 (function header() {
     const now = new Date(), s = progress();
     document.querySelector(".bar .date").textContent =
@@ -19,6 +19,7 @@ function progress() { const s = store.read(); s.done ||= {}; s.due ||= {}; s.day
     const monday = today() - ((now.getDay() + 6) % 7) * DAY, week = document.querySelector(".week");
     for (let d = 0; d < 7; d++) {
         const t = monday + d * DAY, i = document.createElement("i");
+        i.textContent = "MTWTFSS"[d];
         if (t === today()) i.className = "today";
         else if (s.days.includes(t)) i.className = "done";
         week.append(i);
