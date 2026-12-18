@@ -26,7 +26,7 @@ First, xbps updates itself in a transaction of its own. If a new xbps is out, th
 
 Second, the kernel is held on the 6.18 long-term series. The file `/etc/xbps.d/10-kernel.conf` tells xbps to ignore the `linux` and `linux-headers` packages, which would otherwise jump to the next series. The installed kernel package, `linux6.18`, still gets its fixes: 6.18.1, 6.18.2 and so on. After a kernel update, restart, because the old kernel keeps running until you do.
 
-Third, settings files you edited in `/etc` are kept. When a package brings a new version of such a file, xbps leaves yours alone and can put the new one beside it, named like `file.new-<version>`. `man xbps.d` explains this under `keepconf`.
+Third, settings files you edited in `/etc` are kept. When a package brings a new version of such a file, xbps leaves yours alone and puts the new one beside it, named like `file.new-<version>`; files you never touched are simply replaced. `man xbps.d`, under `keepconf`, shows how to keep even those.
 
 ## example
 Ask what an update would do, without doing it. `-n` is a dry run.
