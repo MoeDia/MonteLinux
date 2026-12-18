@@ -1,11 +1,11 @@
-// Chess: puzzles (Lichess, CC0) and games against Stockfish, on a board of 8 × 104 px.
+// Chess: puzzles (Lichess, CC0) and games against Stockfish, on a board of 8 × 96 px.
 "use strict";
 (function () {
     const { fromFen, legal, play, san, uci, parse, inCheck, colour, sq, fileOf, rankOf } = window.ChessRules;
     const N = 8;
 
     // ---- view ---------------------------------------------------------------------------
-    const boardBox = document.getElementById("board"), panel = document.getElementById("panel"), list = document.getElementById("puzzles");
+    const boardBox = document.getElementById("board"), panel = document.getElementById("panel");
     let pos, flip = false, picked = -1, last = [], history = [], mode = null;
 
     function draw() {
@@ -57,17 +57,31 @@
     }
     const say = t => { panel.querySelector(".say").textContent = t; };
 
-    function setupPanel(title, actions) {
-        panel.innerHTML = '<h3></h3><p class="say"></p><p class="moves"></p>';
-        panel.querySelector("h3").textContent = title;
-        actions.forEach(([label, fn]) => { const b = document.createElement("button"); b.textContent = label; b.addEventListener("click", fn); panel.append(b); });
+    // the panel's actions: a key each, shown as [key] label and pressed from the keyboard
+    let actions = [];
+    function setupPanel(title, acts) {
+        actions = acts;
+        panel.innerHTML = '<h1></h1><p class="say"></p><p class="moves"></p>';
+        panel.querySelector("h1").textContent = title;
+        acts.forEach(([key, label, fn]) => {
+            const b = document.createElement("button"), k = document.createElement("kbd");
+            k.textContent = key;
+            b.append(k, label);
+            b.addEventListener("click", fn);
+            panel.append(b);
+        });
     }
+    document.addEventListener("keydown", e => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const a = actions.find(([key]) => key === e.key);
+        if (a) a[2]();
+    });
 
     // ---- puzzles --------------------------------------------------------------------------
     const puzzles = window.PUZZLES || [];
     function puzzle(i) {
         const pz = puzzles[i];
-        list.querySelectorAll("a").forEach((a, k) => a.classList.toggle("here", k === i));
+        const s = progress(); s.chess = i; store.write(s);
         pos = fromFen(pz.fen); history = []; last = []; picked = -1;
         const solution = pz.moves.map(t => ({ from: parse(t.slice(0, 2)), to: parse(t.slice(2, 4)), promo: t[4] }));
         let step = 0, before;
@@ -80,14 +94,19 @@
                     history.pop(); pos = before; last = []; draw(); return;
                 }
                 step++;
-                if (step >= solution.length) { say("Solved."); mode.waiting = true; return; }
+                if (step >= solution.length) {
+                    say("Solved.");
+                    mode.waiting = true;
+                    const s = progress(); s.chess = (i + 1) % puzzles.length; store.write(s);
+                    return;
+                }
                 say("Good.");
                 mode.waiting = true;
                 setTimeout(() => { reply(); before = pos; mode.waiting = false; }, 400);
             },
         };
         flip = fromFen(pz.fen).turn === "w";   // the solver plays the side that moves after the first move
-        setupPanel(`Puzzle · ${pz.rating}`, [["Next puzzle", () => puzzle((i + 1) % puzzles.length)], ["Play the engine", game]]);
+        setupPanel(`puzzle ${i + 1} · ${pz.rating}`, [["n", "next puzzle", () => puzzle((i + 1) % puzzles.length)], ["e", "play the engine", game]]);
         reply();
         before = pos;
         say((pos.turn === "w" ? "White" : "Black") + " to move: find the best line.");
@@ -118,23 +137,14 @@
             engine.postMessage("go movetime 800");
         };
         mode = { after(m) { moves.push(uci(m)); if (legal(pos).length) think(); else say(inCheck(pos, pos.turn) ? "Checkmate. Well played." : "Stalemate."); } };
-        setupPanel("Game · you play White", [["Easier", () => { level = Math.max(0, level - 3); say(`Engine level ${level}`); }],
-            ["Harder", () => { level = Math.min(20, level + 3); say(`Engine level ${level}`); }], ["New game", game], ["Puzzles", () => puzzle(0)]]);
+        setupPanel("game · you play white", [["-", "easier", () => { level = Math.max(0, level - 3); say(`Engine level ${level}`); }],
+            ["+", "harder", () => { level = Math.min(20, level + 3); say(`Engine level ${level}`); }], ["n", "new game", game],
+            ["p", "puzzles", () => puzzle(progress().chess || 0)]]);
         say(`Engine level ${level}. Your move.`);
         draw();
     }
 
-    // ---- start ---------------------------------------------------------------------------------
-    // the database's tags read as words: "mateIn1" -> "mate in 1"
-    const words = t => t.replace(/([a-z])([A-Z0-9])/g, "$1 $2").toLowerCase();
-    const ol = document.createElement("ol");
-    puzzles.slice(0, 200).forEach((pz, i) => {
-        const li = document.createElement("li"), a = document.createElement("a");
-        a.href = "#"; a.textContent = `${i + 1}. ${pz.themes.slice(0, 2).map(words).join(", ")} · ${pz.rating}`;
-        a.addEventListener("click", e => { e.preventDefault(); puzzle(i); });
-        li.append(a); ol.append(li);
-    });
-    list.innerHTML = "<h3>Puzzles</h3>";
-    list.append(ol);
-    if (puzzles.length) puzzle(0); else { panel.innerHTML = '<p class="say"></p><p class="moves"></p>'; game(); }
+    // ---- start: the next puzzle not yet solved -------------------------------------------
+    if (puzzles.length) puzzle(Math.min(progress().chess || 0, puzzles.length - 1));
+    else { panel.innerHTML = '<p class="say"></p><p class="moves"></p>'; game(); }
 })();

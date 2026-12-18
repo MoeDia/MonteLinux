@@ -3,7 +3,7 @@
 <title>Harmony, one map of the whole stack</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
 <header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
-<main class="lesson"><nav class="list"><h3>Projects</h3><ol><li><a href="../lessons/harmony-stack-map.html" class=here data-id="harmony-stack-map">Harmony, one map of the whole stack</a></li><li><a href="../lessons/harmony-same-program.html" data-id="harmony-same-program">Harmony, one program in five languages</a></li><li><a href="../lessons/harmony-data-between.html" data-id="harmony-data-between">Harmony, data between programs</a></li><li><a href="../lessons/harmony-c-abi.html" data-id="harmony-c-abi">Harmony, the C ABI</a></li><li><a href="../lessons/harmony-memory.html" data-id="harmony-memory">Harmony, memory side by side</a></li><li><a href="../lessons/harmony-services.html" data-id="harmony-services">Harmony, programs as services</a></li><li><a href="../lessons/harmony-which-language.html" data-id="harmony-which-language">Harmony, which language for which job</a></li></ol></nav><article><p class="label">Projects · 15 min</p><h1>Harmony, one map of the whole stack</h1><h2 id="idea">idea</h2>
+<main><article><p class="label">projects · 15 min</p><h1>Harmony, one map of the whole stack</h1><h2 id="idea">idea</h2>
 <p>Every program you wrote sits on a stack of layers. Read it from the bottom.</p>
 <p class="term"><dfn>hardware</dfn> the machine itself: the processor, the memory, the disk, the screen</p>
 <p class="term"><dfn>kernel</dfn> the core of the system: it runs programs and keeps the files; programs ask it for things</p>
@@ -42,6 +42,7 @@ nvim and python3 both name libc.so.6. hello.py is text, so ldd says it is not a 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Thinking a pipe is something bash does: bash only asks; the kernel makes and keeps it.</li><li>Counting libc as part of your program: it is shared by nearly every program. <code>ldd</code> shows where it lies.</li><li>Thinking <code>hello.py</code> is a program of its own: <code>python3</code> is the program, <code>hello.py</code> is its text.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, one small program in five languages, and the one system call they all end in.</p><div class="review" data-id="harmony-stack-map"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="harmony-same-program.html">Harmony, one program in five languages</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<p>Next, one small program in five languages, and the one system call they all end in.</p><div class="review" data-id="harmony-stack-map"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
+<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
 <script src="../assets/app.js"></script>
 </body></html>

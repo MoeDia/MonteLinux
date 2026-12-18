@@ -3,7 +3,7 @@
 <title>Harmony, memory side by side</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
 <header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
-<main class="lesson"><nav class="list"><h3>Projects</h3><ol><li><a href="../lessons/harmony-stack-map.html" data-id="harmony-stack-map">Harmony, one map of the whole stack</a></li><li><a href="../lessons/harmony-same-program.html" data-id="harmony-same-program">Harmony, one program in five languages</a></li><li><a href="../lessons/harmony-data-between.html" data-id="harmony-data-between">Harmony, data between programs</a></li><li><a href="../lessons/harmony-c-abi.html" data-id="harmony-c-abi">Harmony, the C ABI</a></li><li><a href="../lessons/harmony-memory.html" class=here data-id="harmony-memory">Harmony, memory side by side</a></li><li><a href="../lessons/harmony-services.html" data-id="harmony-services">Harmony, programs as services</a></li><li><a href="../lessons/harmony-which-language.html" data-id="harmony-which-language">Harmony, which language for which job</a></li></ol></nav><article><p class="label">Projects · 20 min</p><h1>Harmony, memory side by side</h1><h2 id="idea">idea</h2>
+<main><article><p class="label">projects · 20 min</p><h1>Harmony, memory side by side</h1><h2 id="idea">idea</h2>
 <p>Every program asks the system for memory. The question in every language is the same: who gives it back, and when?</p>
 <p class="term"><dfn>free</dfn> to hand memory back so it can be used again; freeing the same memory twice is a bug</p>
 <p class="term"><dfn>leak</dfn> memory nobody can reach and nobody freed: it stays taken until the program ends</p>
@@ -56,6 +56,7 @@ Rust has no free to forget: the compiler frees the string when its owner goes aw
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting <code>free</code> in C: the program grows as long as it runs. Pair every <code>malloc</code> with one <code>free</code>, and check with valgrind.</li><li>Freeing twice, or using a pointer after <code>free</code>: the program may crash, or worse, seem to work. Set the pointer to <code>NULL</code> after freeing.</li><li>Giving C&#x27;s <code>free</code> memory that another library made: it frees the wrong way. Use that library&#x27;s own free function.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, programs as services: a program that stays up and answers others.</p><div class="review" data-id="harmony-memory"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="harmony-services.html">Harmony, programs as services</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<p>Next, programs as services: a program that stays up and answers others.</p><div class="review" data-id="harmony-memory"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
+<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
 <script src="../assets/app.js"></script>
 </body></html>

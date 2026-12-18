@@ -1,33 +1,19 @@
-// Typing: pick a stage, type each line; speed, accuracy and time update as you go.
+// Typing: the stage you reached, line by line; after its last line the next stage starts.
 "use strict";
 (function () {
-    const stages = window.STAGES || [], list = document.getElementById("stages"), box = document.getElementById("trainer");
+    const stages = window.STAGES || [], box = document.getElementById("trainer");
     if (!stages.length) { box.textContent = "No typing stages are installed."; return; }
     let stage, line, typed, keys, errors, started;
 
-    const ol = document.createElement("ol");
-    stages.forEach((s, i) => {
-        const li = document.createElement("li"), a = document.createElement("a");
-        a.href = "#" + s.id;
-        a.textContent = s.title;
-        a.addEventListener("click", e => { e.preventDefault(); open(i); });
-        li.append(a);
-        ol.append(li);
-    });
-    list.innerHTML = "<h3>Stages</h3>";
-    list.append(ol);
-
-    box.innerHTML = '<p class="label"></p><h1></h1><p class="goal"></p><div class="prompt"></div>' +
-        '<div class="stats"><div><b id="wpm">0</b><span class="label">speed · wpm</span></div>' +
-        '<div><b id="acc">100</b><span class="label">accuracy · %</span></div>' +
-        '<div><b id="time">0:00</b><span class="label">time</span></div></div>';
+    box.innerHTML = '<h1></h1><p class="label"></p><p class="goal"></p><div class="prompt"></div>' +
+        '<p class="stats"><b id="wpm">0</b> wpm · <b id="acc">100</b> % · <b id="time">0:00</b></p>';
     const prompt = box.querySelector(".prompt");
 
     function open(i) {
         stage = i; line = 0; keys = 0; errors = 0; started = 0;
-        ol.querySelectorAll("a").forEach((a, k) => a.classList.toggle("here", k === i));
-        box.querySelector(".label").textContent = `Stage ${i + 1} of ${stages.length}`;
-        box.querySelector("h1").textContent = stages[i].title;
+        const s = progress(); s.typing = i; store.write(s);
+        box.querySelector("h1").textContent = stages[i].title.toLowerCase();
+        box.querySelector(".label").textContent = `typing · stage ${i + 1} of ${stages.length}`;
         box.querySelector(".goal").textContent = stages[i].goal;
         next(0);
     }
@@ -48,7 +34,7 @@
     }
 
     document.addEventListener("keydown", e => {
-        if (stage === undefined || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
         const text = stages[stage].lines[line];
         if (e.key === "Backspace") { typed = typed.slice(0, -1); e.preventDefault(); draw(); return; }
         if (e.key.length !== 1) return;
@@ -57,10 +43,12 @@
         keys++;
         if (e.key !== text[typed.length]) errors++;
         typed += e.key;
-        if (typed === text) next((line + 1) % stages[stage].lines.length); else draw();
+        if (typed !== text) { draw(); return; }
+        if (line + 1 < stages[stage].lines.length) next(line + 1);
+        else { notice("stage done", stages[stage].title); open((stage + 1) % stages.length); }
     });
     setInterval(() => { if (started) draw(); }, 1000);
 
     const fromHash = stages.findIndex(s => "#" + s.id === location.hash);
-    open(fromHash >= 0 ? fromHash : 0);
+    open(fromHash >= 0 ? fromHash : Math.min(progress().typing || 0, stages.length - 1));
 })();

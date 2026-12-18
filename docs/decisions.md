@@ -109,7 +109,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 
 ## Learning site
 - **Form:** one offline static website, opened in Firefox from the launcher ("learn"), in the desktop's look. It is served on 127.0.0.1 only, started on first use, because Firefox runs Web Workers (the chess engine) only for http pages (18 Dec 2026).
-- **Look (17 Dec 2026):** built only from the desktop's own patterns: the header is a strip showing only the days finished out of the course's days (owner, 18 Dec 2026), menus are rofi lists, code is a terminal window, buttons are square pop-ups, and green marks only "here, active or matching" (the current lesson, section, move or focus).
+- **Look (owner, 18 Dec 2026):** a terminal app in the browser: one monospace font and size, one column, a status line with only the days finished out of the course's days, and a key line; today opens the next lesson with Enter, so there is almost nothing to choose. Green marks only "here, active or matching".
 - **Order:** Linux and the system, then programming, then typing, then chess.
 - **Programming:** Python, Bash, Lua, git, Neovim, SQL, the web, Textual, C and Rust, plus an agents track and weekly projects.
 - **Lessons:** read, then exercises with the answer hidden until revealed. Nothing grades the work.

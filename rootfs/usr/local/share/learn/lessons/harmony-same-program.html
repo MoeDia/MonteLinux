@@ -3,7 +3,7 @@
 <title>Harmony, one program in five languages</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
 <header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
-<main class="lesson"><nav class="list"><h3>Projects</h3><ol><li><a href="../lessons/harmony-stack-map.html" data-id="harmony-stack-map">Harmony, one map of the whole stack</a></li><li><a href="../lessons/harmony-same-program.html" class=here data-id="harmony-same-program">Harmony, one program in five languages</a></li><li><a href="../lessons/harmony-data-between.html" data-id="harmony-data-between">Harmony, data between programs</a></li><li><a href="../lessons/harmony-c-abi.html" data-id="harmony-c-abi">Harmony, the C ABI</a></li><li><a href="../lessons/harmony-memory.html" data-id="harmony-memory">Harmony, memory side by side</a></li><li><a href="../lessons/harmony-services.html" data-id="harmony-services">Harmony, programs as services</a></li><li><a href="../lessons/harmony-which-language.html" data-id="harmony-which-language">Harmony, which language for which job</a></li></ol></nav><article><p class="label">Projects · 20 min</p><h1>Harmony, one program in five languages</h1><h2 id="idea">idea</h2>
+<main><article><p class="label">projects · 20 min</p><h1>Harmony, one program in five languages</h1><h2 id="idea">idea</h2>
 <p>A program cannot touch the screen or a file by itself. It asks the kernel, and such a request is a system call.</p>
 <p class="term"><dfn>syscall</dfn> a system call: a request a program makes to the kernel, such as write or openat</p>
 <p class="term"><dfn>strace</dfn> a tool that prints every system call another program makes</p>
@@ -42,6 +42,7 @@ In the counts, C makes the fewest calls and Python the most, many times as many 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Thinking the language decides what the kernel sees: the kernel sees system calls, whoever made them.</li><li>Reading strace&#x27;s lines as the program&#x27;s output: strace prints on the error stream, the program on the output stream. Send the program&#x27;s output to <code>/dev/null</code> to tell them apart.</li><li>Forgetting <code>-f</code> for a script that starts other programs: strace then shows only the script&#x27;s own calls. Add <code>-f</code> to follow the children.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, data between programs: the bytes under text, UTF-8 and JSON.</p><div class="review" data-id="harmony-same-program"><button data-had="1">Had it <kbd>1</kbd></button><button data-had="0">Missed it <kbd>2</kbd></button></div><p class="next"><a href="harmony-data-between.html">Harmony, data between programs</a></p></article><nav class="outline"><h3>On this page</h3><ol><li><a href="#idea">idea</a></li><li><a href="#example">example</a></li><li><a href="#exercise">exercise</a></li><li><a href="#quiz">quiz</a></li><li><a href="#mistakes">mistakes</a></li><li><a href="#next">next</a></li></ol></nav></main>
+<p>Next, data between programs: the bytes under text, UTF-8 and JSON.</p><div class="review" data-id="harmony-same-program"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
+<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
 <script src="../assets/app.js"></script>
 </body></html>

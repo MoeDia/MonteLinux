@@ -164,7 +164,12 @@ def sequence(lessons: dict) -> list:
     return ordered
 
 
-def page(title: str, body: str, depth: int, total: int, script: str = "") -> str:
+def hints(*pairs: str) -> str:
+    """The bottom line: each key, then what it does."""
+    return "".join(f"<span><kbd>{html.escape(k)}</kbd>{html.escape(w)}</span>" for k, w in zip(pairs[::2], pairs[1::2]))
+
+
+def page(title: str, body: str, depth: int, total: int, keys: str, script: str = "") -> str:
     up = "../" * depth
     tail = f'<script src="{up}assets/{script}"></script>' if script else ""
     return f"""<!doctype html>
@@ -173,17 +178,10 @@ def page(title: str, body: str, depth: int, total: int, script: str = "") -> str
 <body data-root="{up}">
 <header class="bar"><a class="days" href="{up}index.html" data-total="{total}">{total} days</a></header>
 {body}
+<footer class="hints">{keys}</footer>
 <script src="{up}assets/app.js"></script>{tail}
 </body></html>
 """
-
-
-def nav(ordered: list, part: str, current: str, depth: int) -> str:
-    up = "../" * depth
-    rows = "".join(
-        f'<li><a href="{up}lessons/{l["id"]}.html"{" class=here" if l["id"] == current else ""} data-id="{l["id"]}">{html.escape(l["title"])}</a></li>'
-        for l in ordered if l["part"] == part)
-    return f'<nav class="list"><h3>{html.escape(dict(PARTS)[part])}</h3><ol>{rows}</ol></nav>'
 
 
 def build(out: Path) -> int:
@@ -206,31 +204,25 @@ def build(out: Path) -> int:
         print("\n".join(errors), file=sys.stderr)
         return 1
     ordered = sequence(lessons)
-    for i, l in enumerate(ordered):
-        same = [x for x in ordered if x["part"] == l["part"]]
-        k = same.index(l)
-        nxt = same[k + 1] if k + 1 < len(same) else None
-        outline = "".join(f'<li><a href="#{s}">{s}</a></li>' for s in SECTIONS)
-        body = (f'<main class="lesson">{nav(ordered, l["part"], l["id"], 1)}'
-                f'<article><p class="label">{html.escape(dict(PARTS)[l["part"]])} · {l["minutes"]} min</p>'
+    total = len(ordered)
+    for l in ordered:
+        body = (f'<main><article><p class="label">{html.escape(dict(PARTS)[l["part"]]).lower()} · {l["minutes"]} min</p>'
                 f'<h1>{html.escape(l["title"])}</h1>{l["html"]}'
-                f'<div class="review" data-id="{l["id"]}"><button data-had="1">Had it <kbd>1</kbd></button>'
-                f'<button data-had="0">Missed it <kbd>2</kbd></button></div>'
-                + (f'<p class="next"><a href="{nxt["id"]}.html">{html.escape(nxt["title"])}</a></p>' if nxt else "")
-                + f'</article><nav class="outline"><h3>On this page</h3><ol>{outline}</ol></nav></main>')
-        (out / "lessons" / f'{l["id"]}.html').write_text(page(l["title"], body, 1, len(ordered)), encoding="utf-8")
-    index = [{k: l[k] for k in ("id", "title", "part", "minutes")} for l in ordered]
-    parts = "".join(f'<section><h3>{html.escape(name)}</h3><ol class="list">'
+                f'<div class="review" data-id="{l["id"]}"><button data-had="1"><kbd>1</kbd>had it</button>'
+                f'<button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>')
+        keys = hints("1", "had it", "2", "missed it", "q", "today")
+        (out / "lessons" / f'{l["id"]}.html').write_text(page(l["title"], body, 1, total, keys), encoding="utf-8")
+    index = [{k: l[k] for k in ("id", "title", "minutes")} for l in ordered]
+    home = ('<main><article><h1>today</h1><div id="today"></div></article></main>'
+            f'<script>window.LESSONS={json.dumps(index, separators=(",", ":"))};</script>')
+    (out / "index.html").write_text(page("learn", home, 0, total, hints("enter", "start", "t", "typing", "c", "chess", "l", "all lessons")), encoding="utf-8")
+    parts = "".join(f'<h3>{html.escape(name).lower()}</h3><ol class="list">'
                     + "".join(f'<li><a href="lessons/{l["id"]}.html" data-id="{l["id"]}">{html.escape(l["title"])}</a></li>'
                               for l in ordered if l["part"] == key)
-                    + "</ol></section>" for key, name in PARTS if any(l["part"] == key for l in ordered))
-    home = (f'<main class="home"><article><h1>Today</h1><div id="today"></div>'
-            f'<p class="links"><a href="typing.html">Typing</a> · <a href="chess.html">Chess</a></p>'
-            f'<div class="course">{parts}</div></article></main>'
-            f'<script>window.LESSONS={json.dumps(index, separators=(",", ":"))};</script>')
-    (out / "index.html").write_text(page("learn", home, 0, len(ordered)), encoding="utf-8")
-    (out / "typing.html").write_text(page("Typing", '<main class="typing"><nav class="list" id="stages"></nav><section id="trainer"></section></main><script src="typing/stages.js"></script>', 0, len(ordered), "typing.js"), encoding="utf-8")
-    (out / "chess.html").write_text(page("Chess", '<main class="chess"><nav class="list" id="puzzles"></nav><section id="board"></section><aside id="panel"></aside></main><script src="chess/puzzles.js"></script><script src="assets/chess-rules.js"></script>', 0, len(ordered), "chess.js"), encoding="utf-8")
+                    + "</ol>" for key, name in PARTS if any(l["part"] == key for l in ordered))
+    (out / "lessons.html").write_text(page("lessons", f'<main><article class="course"><h1>all lessons</h1>{parts}</article></main>', 0, total, hints("q", "today")), encoding="utf-8")
+    (out / "typing.html").write_text(page("typing", '<main id="trainer"></main><script src="typing/stages.js"></script>', 0, total, hints("esc", "today"), "typing.js"), encoding="utf-8")
+    (out / "chess.html").write_text(page("chess", '<main class="chess"><section id="board"></section><aside id="panel"></aside></main><script src="chess/puzzles.js"></script><script src="assets/chess-rules.js"></script>', 0, total, hints("q", "today"), "chess.js"), encoding="utf-8")
     shutil.copytree(SRC / "assets", out / "assets")
     # data as scripts: Firefox does not let file:// pages fetch() local files
     for data, name in (("typing/stages.json", "STAGES"), ("chess/puzzles.json", "PUZZLES")):
