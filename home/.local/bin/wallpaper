@@ -21,24 +21,26 @@ set_wall() {   # $1 = a picture in $src
 pictures() {
     find "$src" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort
 }
-key() { b=${1##*/}; printf '%s' "${b%.*}" | tr -c 'A-Za-z0-9._-' '_'; }
+thumb() { printf '%s/%s.png' "$thumbs" "${1##*/}"; }   # one per file name, whatever its letters
 
 cache() {
-    keys=$(pictures | while IFS= read -r f; do
-        k=$(key "$f")
-        [ "$thumbs/$k.png" -nt "$f" ] || magick "$f" -resize 128x72^ -gravity center -extent 128x72 "$thumbs/$k.png"
-        echo "$k.png"
+    names=$(pictures | while IFS= read -r f; do
+        t=$(thumb "$f")
+        # a picture that cannot be read gets no thumbnail and stops nothing
+        [ "$t" -nt "$f" ] || magick "$f" -resize 128x72^ -gravity center -extent 128x72 "$t" 2>/dev/null ||
+            { rm -f "$t"; continue; }
+        echo "${t##*/}"
     done)
     # a deleted picture leaves nothing behind: its thumbnail goes, and it is no longer remembered
     for t in "$thumbs"/*.png; do
         [ -e "$t" ] || continue
-        printf '%s\n' "$keys" | grep -qxF "${t##*/}" || rm -f "$t"
+        printf '%s\n' "$names" | grep -qxF "${t##*/}" || rm -f "$t"
     done
     w=$(cat "$state" 2>/dev/null || true)
     if [ -n "$w" ] && [ ! -f "$w" ]; then rm -f "$state"; fi
 }
 
-title() {     # the listed work's name for a file key, or the key itself
+title() {     # the listed work's name for a file (its name without the extension), or that name
     awk -F'\t' -v k="$1" 'NR > 1 && $1 == k { print $2; found = 1 } END { if (!found) print k }' "$list" 2>/dev/null || echo "$1"
 }
 
@@ -53,8 +55,8 @@ pick)
     files=$(pictures)
     [ -n "$files" ] || exit 0
     choice=$(printf '%s\n' "$files" | while IFS= read -r f; do
-                 k=$(key "$f")
-                 printf '%s\0icon\037%s\n' "$(title "$k")" "$thumbs/$k.png"
+                 b=${f##*/}
+                 printf '%s\0icon\037%s\n' "$(title "${b%.*}")" "$(thumb "$f")"
              done | rofi -dmenu -show-icons -format i -theme ~/.config/rofi/wallpapers.rasi) || exit 0
     set_wall "$(printf '%s\n' "$files" | sed -n "$((choice + 1))p")" ;;
 *) echo "usage: wallpaper [pick|restore|cache]" >&2; exit 2 ;;

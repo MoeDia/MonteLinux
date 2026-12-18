@@ -37,73 +37,75 @@ for_window [app_id="^bluetui$"] floating enable, resize set 560 296, move absolu
 assign [class="^steam_app_.*$"] workspace number 3
 
 # --- programs ----------------------------------------------------------------
-bindsym $mod+Return exec $term
-bindsym $mod+d exec rofi -show drun -theme ~/.config/rofi/launcher.rasi
-bindsym $mod+c exec rofi -show calc -modi calc -no-show-match -no-sort -calc-command "echo -n '{result}' | wl-copy" -theme ~/.config/rofi/calc.rasi
-bindsym $mod+v exec $bin/clipboard
-bindsym $mod+s exec $bin/shot region
-bindsym $mod+Shift+s exec $bin/shot screen
-bindsym $mod+r exec $bin/record toggle
-bindsym $mod+Escape exec $bin/lock
-bindsym $mod+Shift+e exec $bin/power
-bindsym $mod+slash exec $bin/keys
-bindsym $mod+Shift+b exec foot --app-id bluetui bluetui
-bindsym $mod+Shift+w exec $bin/wallpaper
-bindsym $mod+minus exec $bin/level volume -5
-bindsym $mod+equal exec $bin/level volume +5
-bindsym $mod+0 exec $bin/level volume mute
-bindsym $mod+Shift+minus exec $bin/level brightness -5
-bindsym $mod+Shift+equal exec $bin/level brightness +5
-bindsym $mod+bracketleft exec $bin/media previous
-bindsym $mod+bracketright exec $bin/media next
-bindsym $mod+backslash exec $bin/media toggle
+# every key works the same on the Arabic layout (--to-code: bound by its place on the keyboard);
+# one press is one action (--no-repeat), except the levels, which follow a held key
+bindsym --to-code --no-repeat $mod+Return exec $term
+bindsym --to-code --no-repeat $mod+d exec rofi -show drun -theme ~/.config/rofi/launcher.rasi
+bindsym --to-code --no-repeat $mod+c exec rofi -show calc -modi calc -no-show-match -no-sort -calc-command "echo -n '{result}' | wl-copy" -theme ~/.config/rofi/calc.rasi
+bindsym --to-code --no-repeat $mod+v exec $bin/clipboard
+bindsym --to-code --no-repeat $mod+s exec $bin/shot region
+bindsym --to-code --no-repeat $mod+Shift+s exec $bin/shot screen
+bindsym --to-code --no-repeat $mod+r exec $bin/record toggle
+bindsym --to-code --no-repeat $mod+Escape exec $bin/lock
+bindsym --to-code --no-repeat $mod+Shift+e exec $bin/power
+bindsym --to-code --no-repeat $mod+slash exec $bin/keys
+bindsym --to-code --no-repeat $mod+Shift+b exec foot --app-id bluetui bluetui
+bindsym --to-code --no-repeat $mod+Shift+w exec $bin/wallpaper
+bindsym --to-code $mod+minus exec $bin/level volume -5
+bindsym --to-code $mod+equal exec $bin/level volume +5
+bindsym --to-code --no-repeat $mod+0 exec $bin/level volume mute
+bindsym --to-code $mod+Shift+minus exec $bin/level brightness -5
+bindsym --to-code $mod+Shift+equal exec $bin/level brightness +5
+bindsym --to-code $mod+bracketleft exec $bin/media previous
+bindsym --to-code $mod+bracketright exec $bin/media next
+bindsym --to-code --no-repeat $mod+backslash exec $bin/media toggle
 
 # --- windows (Sway defaults) -------------------------------------------------------
-bindsym $mod+Shift+q kill
+bindsym --to-code --no-repeat $mod+Shift+q kill
 floating_modifier $mod normal
-bindsym $mod+Shift+c reload
-bindsym $mod+$left focus left
-bindsym $mod+$down focus down
-bindsym $mod+$up focus up
-bindsym $mod+$right focus right
-bindsym $mod+Shift+$left move left
-bindsym $mod+Shift+$down move down
-bindsym $mod+Shift+$up move up
-bindsym $mod+Shift+$right move right
-bindsym $mod+1 workspace number 1
-bindsym $mod+2 workspace number 2
-bindsym $mod+3 workspace number 3
-bindsym $mod+4 workspace number 4
-bindsym $mod+5 workspace number 5
-bindsym $mod+6 workspace number 6
-bindsym $mod+7 workspace number 7
-bindsym $mod+8 workspace number 8
-bindsym $mod+9 workspace number 9
-bindsym $mod+Shift+1 move container to workspace number 1
-bindsym $mod+Shift+2 move container to workspace number 2
-bindsym $mod+Shift+3 move container to workspace number 3
-bindsym $mod+Shift+4 move container to workspace number 4
-bindsym $mod+Shift+5 move container to workspace number 5
-bindsym $mod+Shift+6 move container to workspace number 6
-bindsym $mod+Shift+7 move container to workspace number 7
-bindsym $mod+Shift+8 move container to workspace number 8
-bindsym $mod+Shift+9 move container to workspace number 9
-bindsym $mod+b splith
-bindsym $mod+e layout toggle split
-bindsym $mod+w layout tabbed
-bindsym $mod+f fullscreen
-bindsym $mod+Shift+space floating toggle
-bindsym $mod+space focus mode_toggle
-bindsym $mod+a focus parent
+bindsym --to-code --no-repeat $mod+Shift+c reload
+bindsym --to-code $mod+$left focus left
+bindsym --to-code $mod+$down focus down
+bindsym --to-code $mod+$up focus up
+bindsym --to-code $mod+$right focus right
+bindsym --to-code $mod+Shift+$left move left
+bindsym --to-code $mod+Shift+$down move down
+bindsym --to-code $mod+Shift+$up move up
+bindsym --to-code $mod+Shift+$right move right
+bindsym --to-code $mod+1 workspace number 1
+bindsym --to-code $mod+2 workspace number 2
+bindsym --to-code $mod+3 workspace number 3
+bindsym --to-code $mod+4 workspace number 4
+bindsym --to-code $mod+5 workspace number 5
+bindsym --to-code $mod+6 workspace number 6
+bindsym --to-code $mod+7 workspace number 7
+bindsym --to-code $mod+8 workspace number 8
+bindsym --to-code $mod+9 workspace number 9
+bindsym --to-code $mod+Shift+1 move container to workspace number 1
+bindsym --to-code $mod+Shift+2 move container to workspace number 2
+bindsym --to-code $mod+Shift+3 move container to workspace number 3
+bindsym --to-code $mod+Shift+4 move container to workspace number 4
+bindsym --to-code $mod+Shift+5 move container to workspace number 5
+bindsym --to-code $mod+Shift+6 move container to workspace number 6
+bindsym --to-code $mod+Shift+7 move container to workspace number 7
+bindsym --to-code $mod+Shift+8 move container to workspace number 8
+bindsym --to-code $mod+Shift+9 move container to workspace number 9
+bindsym --to-code --no-repeat $mod+b splith
+bindsym --to-code --no-repeat $mod+e layout toggle split
+bindsym --to-code --no-repeat $mod+w layout tabbed
+bindsym --to-code --no-repeat $mod+f fullscreen
+bindsym --to-code --no-repeat $mod+Shift+space floating toggle
+bindsym --to-code --no-repeat $mod+space focus mode_toggle
+bindsym --to-code --no-repeat $mod+a focus parent
 mode "resize" {
-    bindsym $left resize shrink width 10px
-    bindsym $down resize grow height 10px
-    bindsym $up resize shrink height 10px
-    bindsym $right resize grow width 10px
-    bindsym Return mode "default"
-    bindsym Escape mode "default"
+    bindsym --to-code $left resize shrink width 10px
+    bindsym --to-code $down resize grow height 10px
+    bindsym --to-code $up resize shrink height 10px
+    bindsym --to-code $right resize grow width 10px
+    bindsym --to-code Return mode "default"
+    bindsym --to-code Escape mode "default"
 }
-bindsym $mod+Shift+r mode "resize"
+bindsym --to-code --no-repeat $mod+Shift+r mode "resize"
 
 # --- session -----------------------------------------------------------------------
 bar swaybar_command waybar

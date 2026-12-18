@@ -2,7 +2,8 @@
 # Read the text in a screen region (English and Arabic) and copy it.
 set -eu
 geo=$(slurp) || exit 0
-text=$(grim -g "$geo" - | tesseract-ocr - - -l eng+ara 2>/dev/null)
+text=$(grim -g "$geo" - | tesseract-ocr - - -l eng+ara 2>/dev/null) || text=
 [ -n "$text" ] || { notify-send "no text found"; exit 0; }
 printf '%s' "$text" | wl-copy
-notify-send "text copied" "$(printf '%s' "$text" | head -c 120)"
+# the first 120 letters (not bytes: an Arabic letter is two)
+notify-send "text copied" "$(printf '%s' "$text" | tr '\n' ' ' | sed -E 's/^(.{120}).*/\1/')"

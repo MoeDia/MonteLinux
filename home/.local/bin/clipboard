@@ -1,16 +1,22 @@
 #!/bin/sh
-# Clipboard history in rofi; pictures show as thumbnails. Each picture is decoded once and
-# kept for the session.
+# Clipboard history in rofi; pictures show as thumbnails, made once and kept while the picture
+# is in the history.
 set -eu
 thumbs=${XDG_RUNTIME_DIR:?}/clipboard
 mkdir -p "$thumbs"
-pick=$(cliphist list | awk -F'\t' -v d="$thumbs" '
+list=$(cliphist list)
+for f in "$thumbs"/*.png; do
+    [ -e "$f" ] || continue
+    id=${f##*/}
+    printf '%s\n' "$list" | cut -f1 | grep -qxF "${id%.png}" || rm -f "$f"
+done
+pick=$(printf '%s\n' "$list" | awk -F'\t' -v d="$thumbs" '
     $2 ~ /^\[\[ binary data .* (png|jpe?g|bmp|webp) / {
         f = d "/" $1 ".png"
         if (system("test -f \"" f "\"") != 0)
-            system("printf %s \"" $1 "\" | cliphist decode > \"" f "\"")
+            system("printf %s \"" $1 "\" | cliphist decode | magick - -thumbnail 256x256 png:\"" f "\"")
         printf "%s\t \0icon\x1f%s\n", $1, f
         next
     }
-    { print }' | rofi -dmenu -display-columns 2 -theme ~/.config/rofi/clipboard.rasi) || exit 0
+    NF { print }' | rofi -dmenu -display-columns 2 -theme ~/.config/rofi/clipboard.rasi) || exit 0
 printf '%s' "$pick" | cliphist decode | wl-copy

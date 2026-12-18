@@ -7,11 +7,25 @@ set -eu
 
 mpd_state() { mpc status '%state%' 2>/dev/null || true; }
 
+active() {   # the player the keys act on: one that plays (mpd first), else a paused one
+    m=$(mpd_state)
+    [ "$m" = playing ] && { echo mpd; return; }
+    paused=
+    for p in $(playerctl -l 2>/dev/null); do
+        case $(playerctl -p "$p" status 2>/dev/null) in
+            Playing) echo "$p"; return ;;
+            Paused) paused=${paused:-$p} ;;
+        esac
+    done
+    if [ "$m" = paused ]; then echo mpd; elif [ -n "$paused" ]; then echo "$paused"; fi
+}
+
 state() {   # playing, paused or nothing
-    s=$(mpd_state)
-    case $s in
-        playing|paused) echo "$s" ;;
-        *) playerctl status 2>/dev/null | tr '[:upper:]' '[:lower:]' || true ;;
+    a=$(active)
+    case $a in
+        "") ;;
+        mpd) mpd_state ;;
+        *) playerctl -p "$a" status 2>/dev/null | tr '[:upper:]' '[:lower:]' || true ;;
     esac
 }
 
@@ -23,12 +37,11 @@ events() {   # one line per player change, from mpd and from every MPRIS player
 
 case ${1:-} in
     toggle|next|previous)
-        case $(mpd_state) in
-            playing|paused) cmd=$1; [ "$cmd" = previous ] && cmd=prev; mpc -q "$cmd" ;;
-            *) case $1 in
-                   toggle) playerctl play-pause ;;
-                   *) playerctl "$1" ;;
-               esac ;;
+        a=$(active)
+        case $a in
+            "") ;;
+            mpd) cmd=$1; [ "$cmd" = previous ] && cmd=prev; mpc -q "$cmd" ;;
+            *) [ "$1" = toggle ] && set -- play-pause; playerctl -p "$a" "$1" ;;
         esac ;;
     status)
         show() {

@@ -16,7 +16,8 @@
         "exec": "~/.local/bin/media status",
         "return-type": "json",
         "on-click": "~/.local/bin/media toggle",
-        "hide-empty-text": true
+        "hide-empty-text": true,
+        "restart-interval": 1
     },
     "custom/user": {
         "exec": "id -un",
@@ -26,12 +27,14 @@
     "custom/clock": {
         "exec": "~/.local/bin/clock",
         "return-type": "json",
+        "restart-interval": 1,
         "tooltip": false
     },
     "custom/recording": {
         "exec": "~/.local/bin/record status",
         "return-type": "json",
         "interval": 1,
+        "signal": 10,
         "hide-empty-text": true
     },
     "sway/workspaces": {
@@ -52,6 +55,7 @@
     "custom/layout": {
         "exec": "~/.local/bin/layout",
         "return-type": "json",
+        "restart-interval": 1,
         "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
     }
 }

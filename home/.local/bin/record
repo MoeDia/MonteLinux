@@ -29,7 +29,7 @@ case ${1:-} in
     status)
         if recording; then
             s=$(( $(date +%s) - $(cat "$start") ))
-            printf '{"text":"■ %d:%02d","class":"recording"}\n' $((s / 60)) $((s % 60))
+            printf '{"text":"■ %02d:%02d","class":"recording"}\n' $((s / 60)) $((s % 60))
         else
             printf '{"text":""}\n'
         fi ;;

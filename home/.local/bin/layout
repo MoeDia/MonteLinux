@@ -12,7 +12,8 @@ show() {   # $1: active layout index (0 English, 1 Arabic)
     fi
 }
 
-show "$(swaymsg -t get_inputs -r | jq '[.[] | select(.type == "keyboard")][0].xkb_active_layout_index')"
+# at start: the highest index among the keyboards (a power button counts as one and never switches)
+show "$(swaymsg -t get_inputs -r | jq '[.[] | select(.type == "keyboard") | .xkb_active_layout_index // 0] | max // 0')"
 swaymsg -t subscribe -m '["input"]' |
     jq --unbuffered 'select(.change == "xkb_layout") | .input.xkb_active_layout_index' |
     while read -r index; do show "$index"; done
