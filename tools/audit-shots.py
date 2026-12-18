@@ -88,14 +88,16 @@ def desktop(px):
     check("ain on the same rows as EN", en and ain and (ain[1], ain[3]) == (en[1], en[3]), ain)
 
 
-def launcher(px):
+def launcher(px, blink=None):
+    """blink: the same screen half a blink later, since the caret is drawn only every other half second"""
     frame = frame_of(px, 600, 200, 1320, 900, lambda c: near(c, STRONG, 6))
     check("launcher 280 x 218, centred", frame and (frame[2] - frame[0] + 1, frame[3] - frame[1] + 1) == (280, 218)
           and (frame[0] + frame[2]) / 2 == 959.5 and (frame[1] + frame[3]) / 2 == 539.5, frame)
     if frame:
         holder = ink(px, frame[0] + 20, frame[1] + 2, frame[2] - 1, frame[1] + 39, 60)
         check("placeholder centred on 959.5", holder and abs((holder[0] + holder[2]) / 2 - 959.5) <= 0.5, holder)
-        caret = box(px, ACCENT, frame[0] + 1, frame[1] + 1, frame[0] + 40, frame[1] + 40)
+        caret = next(filter(None, (box(p, ACCENT, frame[0] + 1, frame[1] + 1, frame[0] + 40, frame[1] + 40)
+                                   for p in (px, blink) if p)), None)
         check("caret at the field's left edge (x + 13)", caret and caret[0] == frame[0] + 13, caret)
         rule = [y for y in range(frame[1] + 1, frame[1] + 60) if px[frame[0] + 5, y] == (51, 51, 51)]
         check("field 40 tall (rule on its 40th row)", rule[:1] == [frame[1] + 40], rule[:1])
@@ -136,7 +138,8 @@ def main() -> int:
         if im.size != (1920, 1080):
             check(f"{name}: 1920 x 1080", False, im.size)
             continue
-        fn(im.load())
+        blink = folder / f"{name}-blink.png"
+        fn(im.load(), *([Image.open(blink).convert("RGB").load()] if blink.exists() else []))
     for ok, name, got in results:
         print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"   (got {got})"))
     fails = sum(not ok for ok, _, _ in results)

@@ -17,7 +17,7 @@ $1" --timeout 120 >/dev/null
 }
 guest 'swaymsg -q "[app_id=.*] kill"; pkill -x gtklock; sleep 1'
 vnc mousemove 1919 540 pause 1 capture "$out/desktop.png"
-vnc key super-d pause 3 capture "$out/launcher.png" key esc pause 1
+vnc key super-d pause 3 capture "$out/launcher.png" pause 0.6 capture "$out/launcher-blink.png" key esc pause 1
 vnc key super-shift-e pause 3 capture "$out/power.png" key esc pause 1
 # shellcheck disable=SC2016  # $HOME expands inside the VM
 guest '(sleep 1; eww open level --arg "picture=$HOME/.cache/levels/osd-volume-50.png" --duration 5s >/dev/null 2>&1 &)'
