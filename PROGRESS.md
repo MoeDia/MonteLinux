@@ -26,10 +26,17 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
 | M9 | Reproducible ISO, full VM run, release | `make check` exits 0 | — |
 
 ## Now (19 Dec 2026, hardening pass asked by the owner)
-- Fixed tonight, from the clean install: home folders (844327b), Firefox welcome tab (7a33bef),
-  stale comments (20367ba), chess finish shown early (4c9e93c); rules in docs/decisions.md.
-- Clean install from 20367ba running; release ISO building from 4c9e93c.
-- Code reviews running: install path, desktop scripts, learning site.
+- Fixed and committed tonight (each proven on the test PC unless noted):
+  home folders; Firefox welcome tab and restored blank tab; chess finish shown early; the day
+  model (no skipping, splitting or doubling; reloads keep their place; Enter on answers);
+  installer retries, clock, names, passwords, boot fallback, package cache (code + shell
+  proofs; clean install pending); every shortcut on the Arabic layout; no held-key repeats;
+  media keys; sleep locks; DDC probe once; wallpaper thumbnails per file name; clipboard
+  thumbnails; OCR cut by letters; bar scripts restart; clock and layout widths fixed; a Sway
+  reload keeps the wallpaper; keys list monospace and in words; chess panel wraps.
+- Running: app test and screen audit on the synced install.
+- Then: final TEST + release ISO from the last commit, clean install, app test, audit, name
+  scan, first-start Firefox check (one tab), release to ~/Downloads, merge.
 
 ## Stress plan (each item: trigger on the test PC, screenshot or command output as proof)
 1. Bar: workspaces 1-9 all open (left chunk grows evenly, order 1..9), back to 3; long media
@@ -45,6 +52,10 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
 8. Then: app test, screen audit, name scan, release ISO, merge.
 
 ## Notes
+- QEMU keeps its own Caps Lock/Shift state for VNC typing; a failed vncdo key name can leave
+  it stuck (typed "TEST"). Reboot the test PC to reset; check /sys/class/leds/*capslock.
+- Never send `!` to the serial shell (bash history expansion); write files through base64.
+- vncdo key names: `super-=` (not equal), `bsp`, `esc`, `caplk`; the `\s` sed class needs GNU sed.
 - In this tool shell `ls` is an alias that can hang; use `/bin/ls`.
 - vncdo types `:` only as `key shift-;`; it mangles `|` and `$`.
 - The test VM has no GPU: after a test install, write `export WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1` to the installed `/etc/profile.d/test-vm.sh` (with the serial login link). The shipped system has no VM code.

@@ -155,3 +155,7 @@ Each rule comes from something the owner had to point out.
 - **Firefox's first start on screen opens only what was asked for.** The password extension's welcome tab covered the learning site; setup's hidden first start now waits until both extensions are installed.
 - **Hidden means hidden.** `#panel button { display: block }` outranked `button[hidden]`, so the puzzle's finish showed before the puzzle was solved. The site uses one `[hidden] { display: none !important; }`.
 - **Unattended chains wait for success, not for any end.** A chain that waits for a build's `EXIT` line must require `EXIT 0`: stopping a build also writes an `EXIT` line.
+- **Every key binding is placed by position** (`bindsym --to-code`): with ع active, letter-bound shortcuts did nothing. Toggles also get `--no-repeat`.
+- **Text that changes width gets a fixed width** (the clock as wide as 10:00:00 AM, the layout as wide as EN), so a chunk's edges never move.
+- **One owner per screen layer.** Sway's own background covered the wallpaper after a reload; only the wallpaper script draws the background now.
+- **A shortcut that hides focus must give it back.** An opened answer kept focus and swallowed the Enter meant for finish.
