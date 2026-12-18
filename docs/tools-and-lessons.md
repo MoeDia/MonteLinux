@@ -34,7 +34,7 @@ Sections cited are from `decisions.md`: **Base**, **Desktop**, **Features**, **K
 | fzf, fd, ripgrep | terminal tools (Learn) | `fzf-fd-ripgrep.md` adapt | system |
 | zoxide, eza, bat | terminal tools (Learn) | `zoxide-eza-bat.md` adapt | system |
 | btop | terminal tool (Learn) | NEW: btop, what the PC is doing | system |
-| fastfetch | full Void logo in our colours (Learn, HW) | NEW: fastfetch, the system at a glance (could merge with btop) | system |
+| pfetch | small Void logo, a few facts | NEW: pfetch, the system at a glance | system |
 | mpd + rmpc | music, shown in Waybar (Desktop) | NEW: Music with mpd and rmpc | system |
 | mpv | video; new videos open in the running mpv (Desktop, Features) | `syncplay-and-mpv.md` adapt | system |
 | Syncplay 1.7.6 | watch together (Own) | `syncplay-and-mpv.md` adapt (same lesson) | system |
@@ -103,7 +103,7 @@ Sections cited are from `decisions.md`: **Base**, **Desktop**, **Features**, **K
 6. lazygit, git in one screen
 7. delta, diffs you can read
 8. btop, what the PC is doing
-9. fastfetch, the system at a glance
+9. pfetch, the system at a glance
 10. Music with mpd and rmpc
 11. Opening files: Thunar, imv, zathura, LibreOffice
 12. Torrents with Transmission

@@ -24,6 +24,8 @@ export FZF_DEFAULT_OPTS="--height 40% --layout reverse --border none --info inli
   --color fg:#8f8f8f,bg:-1,hl:#62b086,fg+:#62b086,bg+:-1,hl+:#62b086,info:#727272,prompt:#8f8f8f,pointer:#62b086,marker:#cccccc,spinner:#727272,header:#8f8f8f,border:#333333"
 export EZA_COLORS='di=34:ex=32:ln=36:da=90:ur=33:uw=31:ux=32:uu=37:gu=37'
 export BAT_THEME=ansi
+# pfetch: Void's small logo and five facts; names in green, values in the text colour
+export PF_INFO='ascii os kernel uptime pkgs memory' PF_COL1=2 PF_COL2=7
 
 command -v zoxide >/dev/null && eval "$(zoxide init bash --cmd cd)"
 # shellcheck source=/dev/null

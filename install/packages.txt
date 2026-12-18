@@ -115,7 +115,7 @@ ripgrep
 fd
 delta
 btop
-fastfetch
+pfetch
 
 # programming (the course works offline)
 git

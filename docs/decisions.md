@@ -63,7 +63,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 | Level pop-up | eww, showing pre-drawn pictures (avizo replaced: it did not draw reliably, 18 Dec 2026) |
 | Wallpaper | swaybg, picked in rofi |
 | Brightness | ddcutil over DDC/CI, from user space |
-| Terminal tools | fzf, zoxide, eza, bat, ripgrep, fd, delta, lazygit (`lg`), btop, fastfetch |
+| Terminal tools | fzf, zoxide, eza, bat, ripgrep, fd, delta, lazygit (`lg`), btop, pfetch (owner, 18 Dec 2026: replaces fastfetch) |
 
 - **Clock:** 12-hour with seconds; the date as a short weekday and dd/mm (`Wed 16/12 9:41:07 PM`).
 - **Folders:** standard names. Screenshots go to `~/Pictures/Screenshots`, recordings to `~/Videos/Recordings`; both are also copied to the clipboard.

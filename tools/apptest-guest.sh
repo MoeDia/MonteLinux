@@ -37,6 +37,7 @@ window rmpc          ".app_id == \"rmpc\""                     foot --app-id rmp
 window btop          ".app_id == \"btop\""                     foot --app-id btop btop
 window nvim          ".app_id == \"nvim\""                     foot --app-id nvim nvim
 window herdr         ".app_id == \"herdr\""                    foot --app-id herdr herdr
+tool foot-config   "foot --check-config"
 tool claude      "claude --version"
 tool lazygit     "lazygit --version"
 tool git-delta   "delta --version"
@@ -46,7 +47,7 @@ tool eza         "eza --version"
 tool bat         "bat --version"
 tool ripgrep     "rg --version"
 tool fd          "fd --version"
-tool fastfetch   "fastfetch --version"
+tool pfetch      "pfetch"
 tool tldr        "tldr --version"
 tool python-uv   "python3 --version && uv --version"
 tool lua         "lua5.4 -v"

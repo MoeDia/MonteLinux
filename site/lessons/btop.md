@@ -90,4 +90,4 @@ a: F1 (or ?)
 - Reading 100 % on one core as a problem: a game or a video encode uses the cores fully on purpose. Worry only when nothing you started is busy.
 
 ## next
-Next you meet fastfetch, which prints the system at a glance.
+Next you meet pfetch, which prints the system at a glance.

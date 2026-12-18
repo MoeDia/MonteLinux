@@ -5,4 +5,4 @@ set -eu
 grep -E '^\s*bindsym' "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config" |
     sed -E 's/^\s*bindsym (--[a-z-]+ )*//; s/\$mod/Super/g; s/\$left/H/; s/\$right/L/; s/\$up/K/; s/\$down/J/' |
     awk '{k=$1; $1=""; sub(/^ /,""); printf "%-22s %s\n", k, $0}' |
-    rofi -dmenu -i -theme ~/.config/rofi/launcher.rasi -theme-str 'entry { placeholder: "keys"; } element-icon { enabled: false; }' >/dev/null || true
+    rofi -dmenu -i -theme ~/.config/rofi/launcher.rasi -theme-str 'element-icon { enabled: false; }' >/dev/null || true

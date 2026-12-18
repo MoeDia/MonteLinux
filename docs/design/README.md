@@ -20,7 +20,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
 | **Focus** | 1 px `accent` frame, offset 3 | keyboard focus wherever there is no list or caret |
 
 **Colour has one meaning each:**
-- `accent` green means **here, active or matching**: the focused window or panel, the chosen item, anything under the pointer, the active workspace, today, the caret, the selected chess piece; a level's fill and a notice's progress; music while it plays; letters that match what you type, the matching bracket, shortcut letters; finished lessons' dots; the prompt's folder and fastfetch's labels beside the logo. Nothing else is green.
+- `accent` green means **here, active or matching**: the focused window or panel, the chosen item, anything under the pointer, the active workspace, today, the caret, the selected chess piece; a level's fill and a notice's progress; music while it plays; letters that match what you type, the matching bracket, shortcut letters; finished lessons' dots; the prompt's folder and pfetch's labels beside the logo. Nothing else is green.
 - `red` means **live or wrong**: recording, a critical notice, a typo, a failed command.
 - `ink` is content; `muted` is secondary; `faint` is inactive or waiting.
 - Void's logo greens appear only in Void's logo and in the PC's lights.
@@ -206,7 +206,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   - queue rows on the cell grid;
   - progress line on the last rows.
 - **bluetui:** see §6.8.
-- **fastfetch:** Void's ASCII logo, info in two columns with no divider.
+- **pfetch:** Void's small logo, then os, kernel, uptime, pkgs and memory: names in accent, values in ink.
 
 ### 6.14 Thunar and GTK apps
 - **Window:** opaque ground.

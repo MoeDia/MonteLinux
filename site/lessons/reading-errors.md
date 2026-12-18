@@ -38,13 +38,13 @@ Two failures, and the code each leaves.
 ```bash
 mv japn japan-old
 echo $?
-fastfetchh
+pfetchh
 echo $?
 ```
 ```output
 mv: cannot stat 'japn': No such file or directory
 1
-bash: fastfetchh: command not found
+bash: pfetchh: command not found
 127
 ```
 

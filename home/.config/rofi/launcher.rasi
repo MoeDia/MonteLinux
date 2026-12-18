@@ -1,11 +1,5 @@
 @import "base.rasi"
 window { width: 280px; }
 inputbar { children: [ entry ]; }
-/* the caret stays at the field's left edge; the placeholder alone is centred, pushed by the
-   letter-spacing of one leading space (Pango units, tuned by measuring the screen) */
-entry {
-    placeholder-markup: true;
-    placeholder: "<span letter_spacing='184656'> </span>what now?";
-}
 listview { lines: 5; }
 element { children: [ element-icon, element-text ]; }
