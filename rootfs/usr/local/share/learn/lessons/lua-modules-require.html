@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Lua modules and require</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 20 min</p><h1>Lua modules and require</h1><h2 id="idea">idea</h2>
 <p>Put related functions in one file. In it, make a local table <code>M</code>, hang the functions on it, and end the file with <code>return M</code>. That file is a module.</p>
 <p class="term"><dfn>Lua module</dfn> a file that builds a table of functions and returns it.</p>
@@ -59,7 +58,6 @@ After adding local function secret() to mathx.lua, print(mathx.secret) prints ni
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting <code>return M</code> at the end. <code>require</code> then gives back <code>true</code>, not your table, and the first call fails with &quot;attempt to index a boolean value&quot;.</li><li>Writing <code>require(&quot;mathx.lua&quot;)</code>. The name has no extension; Lua adds it.</li><li>Running <code>lua</code> from another folder. <code>require</code> looks in the folder you are in first, and does not find the file. <code>cd</code> into the project folder first.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a small project that counts the words in a text.</p><div class="review" data-id="lua-modules-require"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: a small project that counts the words in a text.</p><button class="finish" data-id="lua-modules-require"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Replaying a branch on newer work</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 15 min</p><h1>Replaying a branch on newer work</h1><h2 id="idea">idea</h2>
 <p>A branch <code>idea</code> began at commit <code>one</code>. Then <code>main</code> gained <code>two</code>. A merge would join the two lines with a commit of its own. A rebase instead lifts idea&#x27;s commits and sets them down again after <code>two</code>.</p>
 <p class="term"><dfn>rebase</dfn> replaying a branch&#x27;s commits on top of another commit, so the history is one straight line.</p>
@@ -63,7 +62,6 @@ The friend&#x27;s commits are the old copies, so their branch and yours no longe
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Rebasing a branch others already have. Their copies no longer match yours. Merge instead.</li><li>Typing <code>git rebase main</code> while standing on <code>main</code>. It has nothing to replay. Switch to your branch first.</li><li>Stopping at a conflict. Git says a rebase is in progress. Fix the file, <code>git add</code> it, then <code>git rebase --continue</code>, or <code>git rebase --abort</code> to undo.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: your own Neovim config, read line by line.</p><div class="review" data-id="git-rebase"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: your own Neovim config, read line by line.</p><button class="finish" data-id="git-rebase"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

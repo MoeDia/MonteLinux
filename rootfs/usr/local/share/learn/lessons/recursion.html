@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>A function that calls itself</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 15 min</p><h1>A function that calls itself</h1><h2 id="idea">idea</h2>
 <p>In the example, <code>countdown(3)</code> prints 3, then calls <code>countdown(2)</code>. That call prints 2 and calls <code>countdown(1)</code>, and so on, until <code>countdown(0)</code> prints <code>go</code>.</p>
 <p class="term"><dfn>recursion</dfn> a function that calls itself, on a smaller piece of the problem each time</p>
@@ -41,7 +40,6 @@ With countdown(n), the last line reads RecursionError: maximum recursion depth e
 <h2 id="mistakes">mistakes</h2>
 <ul><li>A recursion with no base case: it runs until Python raises RecursionError. Write the base case first.</li><li>A call that does not make the problem smaller, such as <code>countdown(n)</code>: the base case is never reached. Pass a smaller value, such as <code>n - 1</code>.</li><li>Expecting the calls to share one <code>n</code>: each call has its own. Hand the value down as an argument.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: reading a file line by line, into the lists and sets you now know.</p><div class="review" data-id="recursion"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: reading a file line by line, into the lists and sets you now know.</p><button class="finish" data-id="recursion"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

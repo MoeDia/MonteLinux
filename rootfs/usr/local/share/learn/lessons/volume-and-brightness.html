@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Volume and brightness</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">linux and this system · 12 min</p><h1>Volume and brightness</h1><h2 id="idea">idea</h2>
 <p>Volume and monitor brightness each have two keys, plus one for mute:</p>
 <table class="keys"><tr><td><kbd>Super+=</kbd></td><td>volume up 5 %</td></tr><tr><td><kbd>Super+-</kbd></td><td>volume down 5 %</td></tr><tr><td><kbd>Super+0</kbd></td><td>mute, or unmute</td></tr><tr><td><kbd>Super+Shift+=</kbd></td><td>brightness up 5 %</td></tr><tr><td><kbd>Super+Shift+-</kbd></td><td>brightness down 5 %</td></tr></table>
@@ -40,7 +39,6 @@ Press Super+Shift+= once: the script reads 50 from the monitor, adds 5, and the 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Pressing the brightness keys and seeing nothing at once: the monitor takes a moment to answer. Wait before pressing again.</li><li>Changing brightness with the monitor&#x27;s own buttons, then trusting the pop-up: the next key starts from the remembered value. Remove <code>$XDG_RUNTIME_DIR/level/brightness</code>, as in the exercise, or log in again.</li><li>Turning a song up past 100 % and hearing nothing louder: 100 % is the top on purpose. Turn up the speakers instead.</li><li>Running <code>ddcutil</code> and getting a &quot;no monitor&quot; answer: try <code>ddcutil detect</code>. If it lists none, check DDC/CI is on in the monitor&#x27;s own menu.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, the look of the desktop: its dark colours, icons, fonts, and how to pick a wallpaper.</p><div class="review" data-id="volume-and-brightness"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, the look of the desktop: its dark colours, icons, fonts, and how to pick a wallpaper.</p><button class="finish" data-id="volume-and-brightness"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

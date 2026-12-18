@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Lua iterators and metatables</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 20 min</p><h1>Lua iterators and metatables</h1><h2 id="idea">idea</h2>
 <p><code>for k in f do</code> calls <code>f()</code> each round and stops when it gives <code>nil</code>. So any closure that remembers its place, and gives <code>nil</code> at the end, is an iterator. <code>ipairs</code> and <code>pairs</code> work the same way.</p>
 <p class="term"><dfn>Lua iterator</dfn> a function the generic <code>for</code> calls each round until it returns <code>nil</code>.</p>
@@ -73,7 +72,6 @@ In words: the loop calls the function each round and stops when it gives nil; th
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Ending the loop with <code>0</code> or <code>false</code> instead of <code>nil</code>. The loop does not stop; only <code>nil</code> ends it.</li><li>Expecting <code>#</code> or <code>pairs</code> to see the defaults. They look at the table itself, not at its <code>__index</code>.</li><li>Putting <code>__index</code> in the table itself instead of in its metatable. The lookup never happens; pass it as the second argument of <code>setmetatable</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: git rebase, replaying a branch on top of newer work.</p><div class="review" data-id="lua-iterators-metatables"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: git rebase, replaying a branch on top of newer work.</p><button class="finish" data-id="lua-iterators-metatables"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

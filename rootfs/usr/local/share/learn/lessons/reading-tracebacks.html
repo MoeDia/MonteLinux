@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>An error is read from its last line</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 12 min</p><h1>An error is read from its last line</h1><h2 id="idea">idea</h2>
 <p>When Python stops on an error, it prints a report of where it was.</p>
 <p class="term"><dfn>traceback</dfn> what Python prints when it stops on an error: the lines it was running, then the error itself</p>
@@ -41,7 +40,6 @@ The bug is on line 2: pages was never given a value.</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Reading from the top: the first line only says a traceback follows. Start at the last line.</li><li>Looking at the wrong line: the bug is on the line the bottom <code>File</code> line names. Go to that number.</li><li>Running with a pipe and no <code>2&gt;&amp;1</code>: the error skips the pipe and <code>tail</code> sees nothing. Add <code>2&gt;&amp;1</code> before the <code>|</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: <code>return</code>, so a function can answer with a value instead of printing it.</p><div class="review" data-id="reading-tracebacks"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: <code>return</code>, so a function can answer with a value instead of printing it.</p><button class="finish" data-id="reading-tracebacks"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Undo, and what it cannot take back</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">agents · 15 min</p><h1>Undo, and what it cannot take back</h1><h2 id="idea">idea</h2>
 <p class="term"><dfn>checkpoint</dfn> a saved state of the files, taken before each of your prompts, so you can go back to it</p>
 <p>Every prompt that starts a turn makes a checkpoint. Type <code>/rewind</code>, or press <code>Esc</code> twice on an empty prompt, and pick a point in the list. Claude Code puts the files back as they were, and the conversation too if you choose.</p>
@@ -31,7 +30,6 @@ The rewind list showed one point for each prompt you sent in that session.</pre>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Trusting <code>/rewind</code> after the agent ran shell commands that changed files: those changes stay. Check with <code>git diff</code>.</li><li>Handing over a long job with uncommitted work in the folder: your work and the agent&#x27;s mix, and neither can be undone alone. Commit first.</li><li>Reading the agent&#x27;s summary and not the diff: the summary says what it meant to do. The diff shows what it did.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, which model, how hard it thinks, and the usage limit.</p><div class="review" data-id="agents-rewind"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, which model, how hard it thinks, and the usage limit.</p><button class="finish" data-id="agents-rewind"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

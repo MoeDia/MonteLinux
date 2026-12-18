@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Sound with PipeWire and wiremix</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">linux and this system · 14 min</p><h1>Sound with PipeWire and wiremix</h1><h2 id="idea">idea</h2>
 <p>Every sound on this PC goes through one program, PipeWire. Firefox, mpv, the music player and games all hand their sound to it, and PipeWire sends it to your speakers or headphones.</p>
 <p class="term"><dfn>PipeWire</dfn> the program that carries all sound (and screen sharing) between programs and devices</p>
@@ -41,7 +40,6 @@ New sound now goes to the monitor. Press q to leave wiremix.</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Restarting PipeWire with <code>sudo</code>: it is your own service, not a system one. Run <code>sv</code> without <code>sudo</code>, with <code>SVDIR=~/.config/service</code>.</li><li>Typing <code>pactl</code>: it is not installed here. Use <code>wpctl</code> or wiremix.</li><li>Turning a program&#x27;s volume to zero in wiremix and forgetting: the desktop&#x27;s volume keys change the sink, not that program. Look at the playback tab when one program stays silent.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, Bluetooth headphones and other devices with bluetui.</p><div class="review" data-id="sound-pipewire"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, Bluetooth headphones and other devices with bluetui.</p><button class="finish" data-id="sound-pipewire"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Worktrees, a second copy for a second job</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">agents · 15 min</p><h1>Worktrees, a second copy for a second job</h1><h2 id="idea">idea</h2>
 <p class="term"><dfn>worktree</dfn> a second working folder of the same git repository, on its own branch, sharing the same history</p>
 <p>Two agents in one folder collide. Two folders do not. A worktree gives the second agent its own folder and its own branch, while both still belong to one repository.</p>
@@ -33,7 +32,6 @@ hello.txt in /tmp/agents-demo is unchanged; the new line is only in the worktree
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Two agents in one folder because a worktree felt like effort: they overwrite each other. One <code>-w</code> is all it takes.</li><li>Forgetting <code>.claude/worktrees/</code> in <code>.gitignore</code>: git shows the worktree&#x27;s files as new in the main folder. Add the line once per project.</li><li>Merging a branch without reading it: you take in whatever the agent did. Read <code>git diff</code> first.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, undo: what you can take back, and what you cannot.</p><div class="review" data-id="agents-worktrees"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, undo: what you can take back, and what you cannot.</p><button class="finish" data-id="agents-worktrees"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

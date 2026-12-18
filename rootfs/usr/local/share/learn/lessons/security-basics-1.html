@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Secrets stay out of the code</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 15 min</p><h1>Secrets stay out of the code</h1><h2 id="idea">idea</h2>
 <p class="term"><dfn>secret</dfn> a key, a token or a password: whoever has it can act as you</p>
 <p>Code gets copied, committed, pushed and shared. A secret written into the code travels everywhere the code goes. Once it is pushed, treat it as stolen: a new commit that deletes it does not delete it from the history. Make a new key and retire the old one.</p>
@@ -48,7 +47,6 @@ The next lesson moves the key into a file only you can read, so no typed line ho
 <h2 id="mistakes">mistakes</h2>
 <ul><li>A key written in the code &quot;for now&quot;: it goes with the next commit and the next push. Read it from the environment from the first line.</li><li><code>print(key)</code> while debugging: the secret lands on the screen and in every log. Print <code>len(key)</code> instead.</li><li>A real key typed in front of a command: it lands in <code>~/.bash_history</code>. Keep keys in a file, as the next lesson shows.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a file only you can read, for the keys you keep.</p><div class="review" data-id="security-basics-1"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: a file only you can read, for the keys you keep.</p><button class="finish" data-id="security-basics-1"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

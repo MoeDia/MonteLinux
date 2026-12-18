@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Bluetooth with bluetui</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">linux and this system · 12 min</p><h1>Bluetooth with bluetui</h1><h2 id="idea">idea</h2>
 <p>Bluetooth on this PC has three parts. The <code>bluetoothd</code> system service talks to the Bluetooth radio; runit starts it at boot. Your user is in the <code>bluetooth</code> group, so you may use it without <code>sudo</code>. And bluetui is the window where you find, pair and connect devices.</p>
 <p class="term"><dfn>pair</dfn> introduce a device to this PC once, so they trust each other from then on</p>
@@ -32,7 +31,6 @@ or open wiremix, go to the output tab, choose them and press d.</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Scanning while the headphones are not in pairing mode: they never appear. Put them in pairing mode first, then press <code>s</code>.</li><li>Pairing again every time: a paired device only needs connecting. Trust it with <code>t</code> so it can connect by itself.</li><li>Headphones connected but no sound in them: they are not the default sink yet. Use <code>wpctl set-default</code> or <code>d</code> in wiremix.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, your music library with mpd and rmpc.</p><div class="review" data-id="bluetooth"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, your music library with mpd and rmpc.</p><button class="finish" data-id="bluetooth"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

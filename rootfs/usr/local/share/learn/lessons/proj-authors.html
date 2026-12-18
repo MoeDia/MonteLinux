@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Project: the authors, live</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>Project: the authors, live</h1><h2 id="idea">idea</h2>
 <p>Nothing new here. Your shelf page gets a live part: its authors, counted by the database each time the page opens.</p>
 <p>Build it in four pieces, and look after each one.</p>
@@ -120,7 +119,6 @@ The list sits inside the grid as one more card. The authors are not a book, so a
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing the new route under <code>app.mount</code>: <code>/authors</code> answers 404, and the list stays empty. Put every route above the mount.</li><li>Putting the name into the f-string without <code>escape</code>: an author whose name holds a <code>&lt;</code> breaks the page. Escape everything that comes from the database.</li><li>Selecting <code>b.title</code> as well: PostgreSQL refuses a column that is neither grouped nor counted. Select only <code>a.name</code> and the counts.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, you measure the site: its bytes, its requests, its contrast, and whether the keys alone can use it.</p><div class="review" data-id="proj-authors"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, you measure the site: its bytes, its requests, its contrast, and whether the keys alone can use it.</p><button class="finish" data-id="proj-authors"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

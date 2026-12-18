@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>The habit tracker and its .gitignore</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>The habit tracker and its .gitignore</h1><h2 id="idea">idea</h2>
 <p>A <code>.gitignore</code> lists what git must not record: private files, caches, secrets. Each line is a pattern for names.</p>
 <p class="term"><dfn>.gitignore</dfn> a file of patterns, one a line; git leaves out the untracked files whose names match</p>
@@ -64,7 +63,6 @@ The friend: git still tracks key.txt, because it was committed first. git rm --c
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing <code>.gitignore</code> after the first commit: what is tracked stays tracked. Commit the <code>.gitignore</code> first.</li><li>A secret kept in the project and hidden by <code>.gitignore</code>: one <code>git add -f</code>, and it is out. Keep secrets outside the project folder.</li><li>Leaving <code>.gitignore</code> itself untracked: the next person has no list. Commit it like any other file.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: the snake game and <code>make test</code>.</p><div class="review" data-id="proj-habits"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: the snake game and <code>make test</code>.</p><button class="finish" data-id="proj-habits"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

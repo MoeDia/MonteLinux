@@ -25,7 +25,7 @@ The middle row of letter keys, A S D F G H J K L ;. The fingers rest on it betwe
 
 ## example
 
-Open the typing page, choose the stage "Home keys" and place your hands before you press anything.
+In the typing part of today, the first stage is "Home keys": place your hands before you press anything.
 
 ```keys
 F         left index finger; feel the bump

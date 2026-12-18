@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>A branch as a safe experiment</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 15 min</p><h1>A branch as a safe experiment</h1><h2 id="idea">idea</h2>
 <p>A branch lets you try an idea without touching <code>main</code>. A good idea comes back in; a bad one is deleted, and <code>main</code> never saw it.</p>
 <p><code>git switch -c shout</code> makes a branch called <code>shout</code>, starting where you stand, and moves you onto it. Commits made there go on <code>shout</code> only. <code>git switch main</code> goes back: git puts main&#x27;s files in your folder again. <code>git branch</code> lists the branches, with a star by yours. The prompt on this PC shows the branch you stand on.</p>
@@ -59,7 +58,6 @@ The renaming goes on a branch, so a failed idea is one git branch -d away and ma
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Trying a risky idea on <code>main</code>. When it fails there is nothing clean to go back to. Make a branch first.</li><li>Forgetting which branch you are on. Look at the prompt, or the first line of <code>git status</code>.</li><li>Forcing a delete with <code>git branch -D</code>. It throws away commits never merged. Use <code>-d</code>, and read why it refuses.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, a remote: a second copy of the repository, kept somewhere else.</p><div class="review" data-id="git-branches"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, a remote: a second copy of the repository, kept somewhere else.</p><button class="finish" data-id="git-branches"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

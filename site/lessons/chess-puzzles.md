@@ -81,4 +81,4 @@ a: Checks, captures and threats, for both sides.
 
 ## next
 
-Next, play a game against the engine and review it with the steps from the lesson on analysing your own games.
+Next: the puzzle at the end of each day, and the habit of naming its theme before you move.

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Harmony, one program in five languages</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">projects · 20 min</p><h1>Harmony, one program in five languages</h1><h2 id="idea">idea</h2>
 <p>A program cannot touch the screen or a file by itself. It asks the kernel, and such a request is a system call.</p>
 <p class="term"><dfn>syscall</dfn> a system call: a request a program makes to the kernel, such as write or openat</p>
@@ -42,7 +41,6 @@ In the counts, C makes the fewest calls and Python the most, many times as many 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Thinking the language decides what the kernel sees: the kernel sees system calls, whoever made them.</li><li>Reading strace&#x27;s lines as the program&#x27;s output: strace prints on the error stream, the program on the output stream. Send the program&#x27;s output to <code>/dev/null</code> to tell them apart.</li><li>Forgetting <code>-f</code> for a script that starts other programs: strace then shows only the script&#x27;s own calls. Add <code>-f</code> to follow the children.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, data between programs: the bytes under text, UTF-8 and JSON.</p><div class="review" data-id="harmony-same-program"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, data between programs: the bytes under text, UTF-8 and JSON.</p><button class="finish" data-id="harmony-same-program"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

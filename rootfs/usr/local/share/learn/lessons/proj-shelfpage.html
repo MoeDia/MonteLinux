@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Project: a shelf page by hand</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>Project: a shelf page by hand</h1><h2 id="idea">idea</h2>
 <p>Nothing new here. You build a third page for your site: a shelf of the books you read. Each book is a card.</p>
 <p>Build it in four pieces, and look at the page after each one.</p>
@@ -108,7 +107,6 @@ grep -o &#x27;href=&quot;[a-z]*\.css&quot;&#x27; *.html</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing <code>--accent: #478061</code> again in <code>shelf.css</code>: now there are two places to change the day you pick another red. Read the colour with <code>var(--accent)</code> instead.</li><li>Forgetting the dot: <code>shelf { … }</code> picks an element named shelf, none exists, and nothing changes. Write <code>.shelf</code>.</li><li>Copying the nav of <code>index.html</code> without the third link: the shelf page cannot be reached from itself. Add Shelf to every nav.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: type that grows with the window, and rules nested inside rules.</p><div class="review" data-id="proj-shelfpage"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: type that grows with the window, and rules nested inside rules.</p><button class="finish" data-id="proj-shelfpage"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

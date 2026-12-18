@@ -1,5 +1,5 @@
-/* The learning site as a terminal app: one monospace size, a status line on top, the keys
-   on the bottom line, one column of text (docs/design/README.md §6.16). */
+/* The learning site as a terminal app: one monospace size, one column, one button per page
+   (docs/design/README.md §6.16). */
 :root {
     --ground: #000000; --surface: #1a1a1a; --band: #2a2a2a; --line: #333333; --strong: #4a4a4a;
     --ink: #cccccc; --muted: #8f8f8f; --faint: #727272; --accent: #62b086; --bwhite: #eeeeee;
@@ -8,25 +8,12 @@
     color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/32px var(--term); }
+html, body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/28px var(--term); }
 a { color: var(--ink); text-decoration: underline 1px var(--faint); text-underline-offset: 4px; }
 a:hover, a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
 :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 html { scrollbar-width: thin; scrollbar-color: var(--strong) transparent; }
 ::selection { background: var(--band); }
-
-/* status line on top, keys on the bottom line: 24 rows of ground and a 1 px rule */
-.bar, .hints {
-    position: fixed; left: 0; right: 0; z-index: 1; height: 25px; padding: 0 24px;
-    display: flex; align-items: center; background: var(--ground);
-    font: 13px/24px var(--term); color: var(--faint);
-}
-.bar { top: 0; justify-content: center; border-bottom: 1px solid var(--line); }
-.hints { bottom: 0; gap: 24px; border-top: 1px solid var(--line); }
-.hints kbd { font: inherit; color: var(--ink); margin-right: 8px; }
-.bar .days { color: var(--muted); text-decoration: none; }
-.bar .days b { font-weight: normal; color: var(--ink); }
-.bar .days:hover, .bar .days:hover b { color: var(--accent); }
 
 /* the one column: 80 characters */
 main { max-width: calc(80ch + 48px); margin: 0 auto; padding: 64px 24px 128px; }
@@ -36,18 +23,18 @@ h2 { margin-top: 48px; }
 h2::before { content: "## "; color: var(--faint); }
 h3, .label { color: var(--faint); }
 p, li { margin: 0 0 16px; }
-.label { margin-bottom: 32px; }
-h1 + * { margin-top: 32px; }
+.label { margin-bottom: 28px; }
+h1 + * { margin-top: 28px; }
 code, kbd, pre { font: inherit; }
 code { color: var(--ink); background: var(--surface); padding: 0 4px; }
 .term dfn { font-style: normal; color: var(--ink); }
 .term dfn::after { content: " ·"; color: var(--faint); }
 
 /* code: a pane with its name in the top border */
-figure.code { position: relative; margin: 32px 0; border: 1px solid var(--line); padding: 16px 20px; }
+figure.code { position: relative; margin: 28px 0; border: 1px solid var(--line); padding: 16px 20px; }
 figure.code figcaption { position: absolute; top: -16px; left: 16px; padding: 0 8px; background: var(--ground); color: var(--faint); }
 pre { margin: 0; white-space: pre-wrap; color: var(--ink); }
-table.keys { border-collapse: collapse; margin: 32px 0; }
+table.keys { border-collapse: collapse; margin: 28px 0; }
 table.keys td { padding: 0 24px 0 0; vertical-align: top; }
 table.keys td:first-child { color: var(--accent); white-space: nowrap; }
 
@@ -59,28 +46,23 @@ summary::before { content: "▸ "; color: var(--faint); }
 details[open] > summary::before { content: "▾ "; }
 summary:hover, summary:focus-visible { color: var(--accent); outline: none; }
 details > pre, details > p { margin: 16px 0 0 2ch; }
-.quiz { margin: 32px 0; }
+.quiz { margin: 28px 0; }
 .quiz > p { margin-bottom: 0; }
 
 /* buttons read as keys */
 button { all: unset; cursor: pointer; color: var(--muted); }
+button[hidden] { display: none; }
 button kbd { color: var(--ink); margin-right: 8px; }
-button:hover, button:focus-visible, button.here, button:hover kbd, button.here kbd { color: var(--accent); }
-.review { display: flex; gap: 48px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+button:hover, button:focus-visible, button:hover kbd { color: var(--accent); }
 
-/* today, and the list of lessons */
-ol.list { list-style: none; margin: 0 0 32px; padding: 0; }
-ol.list li { margin: 0; padding-left: 2ch; }
-ol.list a { text-decoration: none; color: var(--muted); }
-ol.list a:hover, ol.list li.here a { color: var(--accent); }
-ol.list li.here { padding-left: 0; }
-ol.list li.here::before { content: "❯ "; color: var(--accent); }
-ol.list .why { color: var(--faint); }
-ol.list a.done::after { content: " ✓"; color: var(--accent); }
-.course h3 { margin: 32px 0 0; }
+/* the home page: the day and its one button, in the middle of the window */
+main.day { min-height: 100vh; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+main.day .count { margin: 0; color: var(--ink); }
+main.day .state { margin: 0; color: var(--muted); }
+.finish { margin-top: 56px; }
 
 /* notices: the corner box, below the status line */
-.notice { position: fixed; top: 41px; right: 16px; width: 320px; padding: 8px 16px; border: 1px solid var(--strong); background: var(--ground); font-size: 13px; line-height: 24px; }
+.notice { position: fixed; top: 16px; right: 16px; width: 320px; padding: 8px 16px; border: 1px solid var(--strong); background: var(--ground); font-size: 13px; line-height: 24px; }
 .notice b { display: block; font-weight: normal; }
 .notice span { color: var(--muted); }
 
@@ -94,7 +76,7 @@ ol.list a.done::after { content: " ✓"; color: var(--accent); }
 
 /* chess: an ASCII board, ranks and files around it; your pieces green, the other side ink */
 main.chess { max-width: none; display: flex; justify-content: center; gap: 48px; }
-.board { display: grid; grid-template-columns: 32px repeat(8, 72px); grid-template-rows: repeat(8, 72px) 32px; align-self: start; font-size: 28px; }
+.board { display: grid; grid-template-columns: 28px repeat(8, 72px); grid-template-rows: repeat(8, 72px) 28px; align-self: start; font-size: 28px; }
 .board i { display: flex; align-items: center; justify-content: center; font: normal 13px var(--term); color: var(--faint); }
 .board div { display: flex; align-items: center; justify-content: center; background: var(--ground); color: var(--line); cursor: pointer; user-select: none; }
 .board div.light { background: var(--surface); }

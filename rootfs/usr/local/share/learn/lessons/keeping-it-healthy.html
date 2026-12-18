@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>A short routine keeps it healthy</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">linux and this system · 14 min</p><h1>A short routine keeps it healthy</h1><h2 id="idea">idea</h2>
 <p>This PC needs little care, but it needs some, and only when you choose. A short routine, once every few weeks, catches problems while they are small.</p>
 <p class="term"><dfn>routine</dfn> the same short list of checks, done in the same order each time</p>
@@ -32,7 +31,6 @@ sudo xbps-pkgdb -a           # quiet: every package checks out</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Answering <code>Y</code> to <code>xbps-remove -o</code> without reading: a program you use may be on the list. Read it, answer <code>n</code>, and mark the one you want with <code>sudo xbps-pkgdb -m manual NAME</code>.</li><li>Removing kernels with vkpurge before reading <code>man vkpurge</code>: check <code>uname -r</code> first and keep that kernel.</li><li>Reading the logs only after something breaks: a quick look in the routine shows the first warnings.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, see which doors this PC has open to the network, and who may use <code>sudo</code>.</p><div class="review" data-id="keeping-it-healthy"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, see which doors this PC has open to the network, and who may use <code>sudo</code>.</p><button class="finish" data-id="keeping-it-healthy"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

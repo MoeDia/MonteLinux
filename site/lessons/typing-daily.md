@@ -59,7 +59,7 @@ a: When the current stage feels easy: accuracy stays at 95% or higher across the
 
 - **Long sessions while tired.** Accuracy drops and you train mistakes. Stop while it still feels good.
 - **Skipping ahead to the code stages.** Symbols are hard without a sure grip on letters and numbers. Take the stages in order.
-- **Practising only on the typing page.** The habit stays tied to one page. Touch type in the terminal and in notes too.
+- **Practising only in the course's daily typing.** The habit stays tied to one page. Touch type in the terminal and in notes too.
 
 ## next
 

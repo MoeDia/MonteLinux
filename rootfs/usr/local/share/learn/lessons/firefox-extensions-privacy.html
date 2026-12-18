@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Few extensions, few leaks</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">linux and this system · 13 min</p><h1>Few extensions, few leaks</h1><h2 id="idea">idea</h2>
 <p>Firefox on this PC is set up by a rules file, not by clicking through its settings. The file is <code>/etc/firefox/policies/policies.json</code>. Firefox reads it at every start, and an update never replaces it.</p>
 <p class="term"><dfn>policy</dfn> a rule for Firefox written by the PC&#x27;s owner in a file; Firefox follows it and lists it at about:policies</p>
@@ -39,7 +38,6 @@ In about:addons, click Proton Pass, then its Permissions tab: the list of what i
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Adding many extensions &quot;just to try&quot;: each one with access to all websites sees every page. Keep only what you use.</li><li>Looking for Firefox&#x27;s update button: it is off on purpose; <code>sudo xbps-install -Su</code> updates Firefox with everything else.</li><li>Leaving uBlock Origin off for a site after testing: turn it back on unless the site truly needs it off.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, Reader View and fullscreen for long, calm reading.</p><div class="review" data-id="firefox-extensions-privacy"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, Reader View and fullscreen for long, calm reading.</p><button class="finish" data-id="firefox-extensions-privacy"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

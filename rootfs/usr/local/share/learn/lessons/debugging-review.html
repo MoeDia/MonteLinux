@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>All the bug habits, together</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 15 min</p><h1>All the bug habits, together</h1><h2 id="idea">idea</h2>
 <p>This lesson puts the debugging habits together, in order. Each one is a step you already know.</p>
 <ul><li>Say what you expected, and work it out by hand first.</li><li>Run it and read what comes back. An error? Read the last line of the traceback first: it names the error.</li><li>Cut in the middle with a print, or stop there with <code>breakpoint()</code>. Right in the middle means the bug is below; wrong means it is above.</li><li>Look closely at what is left, often a single line.</li><li>Fix one thing, then run again.</li></ul>
@@ -49,7 +48,6 @@ The last one: no error, since text plus text is allowed. It glues the pieces tog
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Running before saying what you expect. A wrong answer with no error then looks fine. Work the answer out by hand first.</li><li>Fixing three things at once. When it works, you do not know which fix did it. Fix one, run, then the next.</li><li>Reading a traceback from the top. The last line names the error; the line above it shows where.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: writing a test before the code it checks.</p><div class="review" data-id="debugging-review"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: writing a test before the code it checks.</p><button class="finish" data-id="debugging-review"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>pg_dump keeps a copy, psql puts it back</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>pg_dump keeps a copy, psql puts it back</h1><h2 id="idea">idea</h2>
 <p><code>pg_dump</code> writes a database, or with <code>-t</code> one table, as a file of SQL: the <code>CREATE TABLE</code>, the rows, then the keys. Reading that file with psql makes it all again. <code>createdb</code> makes a new, empty database and <code>dropdb</code> removes one; <code>psql -d</code> chooses which database to talk to. Inside psql, <code>\!</code> runs the rest of the line in the shell, so the example stays in one psql.</p>
 <p class="term"><dfn>pg_dump</dfn> pg_dump -t table -f file.sql: the table, written as SQL into a file.</p>
@@ -54,7 +53,6 @@ Restoring into your own database, where books still exists, gives errors: relati
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Restoring into a database that still has the table: three errors appear, &quot;already exists&quot;, &quot;duplicate key value&quot; and &quot;multiple primary keys&quot;. Restore into a new database, or dump with <code>--clean --if-exists</code> so the file drops the table first.</li><li>Taking a row reading <code>set_config</code> during a restore for an error: it is one of the dump&#x27;s own <code>SET</code> lines. <code>psql -q</code> does not hide it; <code>&gt;/dev/null</code> does.</li><li>Seeing &quot;pg_dump: error: no matching tables were found&quot; and trying again: the name after <code>-t</code> is not a table in this database. Look with <code>psql -c &#x27;\dt&#x27;</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: psycopg, which talks to PostgreSQL from Python, with the values kept apart from the SQL.</p><div class="review" data-id="sql-backups"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: psycopg, which talks to PostgreSQL from Python, with the values kept apart from the SQL.</p><button class="finish" data-id="sql-backups"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

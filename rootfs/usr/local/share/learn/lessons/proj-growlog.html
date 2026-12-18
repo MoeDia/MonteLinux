@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Project: a log that grows</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>Project: a log that grows</h1><h2 id="idea">idea</h2>
 <p>Nothing new here. You build a reading log that grows on the heap, from what you know. It is split into a header and two files, and make builds it.</p>
 <p>Build it in four pieces, and build after each one:</p>
@@ -149,7 +148,6 @@ Without log_free, valgrind reports 64 bytes in 1 blocks definitely lost: 16 ints
 <h2 id="mistakes">mistakes</h2>
 <ul><li><code>l-&gt;days = realloc(l-&gt;days, ...)</code>: on a failure the old address is lost, and its block leaks. Keep the answer in <code>bigger</code> first.</li><li>Spaces in front of a recipe line: make stops with <code>missing separator</code>. Use a Tab.</li><li><code>minutes.h</code> missing from <code>days.o</code>&#x27;s line: change the struct, and <code>days.o</code> is not built again. List every header an object uses.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: settings in a header, a small program whose settings live in <code>config.h</code>.</p><div class="review" data-id="proj-growlog"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: settings in a header, a small program whose settings live in <code>config.h</code>.</p><button class="finish" data-id="proj-growlog"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

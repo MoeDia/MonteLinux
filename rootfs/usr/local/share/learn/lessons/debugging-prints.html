@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Make the program say what it does</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 15 min</p><h1>Make the program say what it does</h1><h2 id="idea">idea</h2>
 <p>The method&#x27;s third step asks where expected and real differ. When you cannot see it in the code, make the program tell you, with a print in the right place.</p>
 <p class="term"><dfn>f&quot;{total=}&quot;</dfn> an f-string with <code>=</code> after a name prints the name, an <code>=</code>, then the value, for example <code>total=220</code>.</p>
@@ -50,7 +49,6 @@ The puzzle goes wrong at once: the first line is word=&#x27;red&#x27; counts={&#
 <h2 id="mistakes">mistakes</h2>
 <ul><li>A print after the loop. It shows only the end, not the turn where things went wrong. Put it inside.</li><li>A print with no name, just the value. You cannot tell your notes from the real output. Use <code>f&quot;{name=}&quot;</code>.</li><li>Leaving the prints in once the bug is fixed. The program&#x27;s real output gets lost among them.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, cutting a long program in halves, to find the bad line in few steps.</p><div class="review" data-id="debugging-prints"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, cutting a long program in halves, to find the bad line in few steps.</p><button class="finish" data-id="debugging-prints"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

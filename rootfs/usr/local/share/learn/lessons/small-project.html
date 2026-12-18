@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>A small tool, one piece at a time</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 15 min</p><h1>A small tool, one piece at a time</h1><h2 id="idea">idea</h2>
 <p>Today you build a tool from what you know: a function, a file, a dictionary, a loop and a <code>try</code>. It counts the words in a text file.</p>
 <p class="term"><dfn>split()</dfn> text.split() cuts the text at spaces and line breaks, and gives a list of the words</p>
@@ -65,7 +64,6 @@ After the extra line it prints red 3, blue 3, green 1, Red 1, then {}. A key mus
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Typing the whole program before the first run: when it fails, the bug could be anywhere. Run after every piece.</li><li>Writing <code>counts[word] = counts[word] + 1</code> for a new word: Python stops with a <code>KeyError</code>. Use <code>counts.get(word, 0) + 1</code>, which gives 0 for a new word.</li><li>Putting the printing inside <code>count_words</code>: the function can no longer be reused, and its caller gets <code>None</code>. Let the function answer with a value, and let the caller print.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a method for finding a bug, when a program runs but answers wrong.</p><div class="review" data-id="small-project"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: a method for finding a bug, when a program runs but answers wrong.</p><button class="finish" data-id="small-project"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

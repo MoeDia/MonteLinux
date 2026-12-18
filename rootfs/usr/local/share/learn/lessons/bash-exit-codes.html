@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Every command answers with a number</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 14 min</p><h1>Every command answers with a number</h1><h2 id="idea">idea</h2>
 <p>Every command ends with a whole number, its answer to bash. 0 means it worked. Any other number means it did not.</p>
 <p class="term"><dfn>exit code</dfn> the number a command ends with: 0 when it worked, 1 to 255 when it did not.</p>
@@ -64,7 +63,6 @@ With umbrella, grep finds no line and gives 1, so &amp;&amp; skips the rest. The
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Reading <code>$?</code> after another command. It now holds that command&#x27;s code, not the one you meant. Save it at once: <code>code=$?</code>.</li><li>Reading 0 as a failure. In bash, 0 is the one code that means it worked.</li><li>Leaving out <code>exit 1</code> at the end of a script. The script then ends with <code>echo</code>&#x27;s code, 0, even though the item is missing.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, <code>test</code> and <code>if</code>, which read a code and choose what to do.</p><div class="review" data-id="bash-exit-codes"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, <code>test</code> and <code>if</code>, which read a code and choose what to do.</p><button class="finish" data-id="bash-exit-codes"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

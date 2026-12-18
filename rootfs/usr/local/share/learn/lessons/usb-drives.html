@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>USB drives, from plug to eject</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">linux and this system · 11 min</p><h1>USB drives, from plug to eject</h1><h2 id="idea">idea</h2>
 <p>When you plug in a USB stick or disk, a small program called udiskie notices it, opens it for you and says so in a notice. When you are done, you eject it before you pull it out.</p>
 <p class="term"><dfn>mount</dfn> to attach a drive&#x27;s files to a folder, so programs can read and write them there</p>
@@ -48,7 +47,6 @@ The stick is gone from the list. Now pull it out.</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Pulling the stick out right after copying: the last writes can be lost and the files broken. Eject first, then pull.</li><li>Ejecting while a terminal or Thunar is still inside the drive&#x27;s folder: the drive is busy and stays mounted. Leave the folder, then eject again.</li><li>Looking for the drive in <code>~</code> or <code>/mnt</code>: udiskie puts it under <code>/run/media/</code>. Read the notice, or run <code>lsblk</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next you learn Firefox without the mouse.</p><div class="review" data-id="usb-drives"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next you learn Firefox without the mouse.</p><button class="finish" data-id="usb-drives"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

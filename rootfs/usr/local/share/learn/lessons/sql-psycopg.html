@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>&quot;psycopg 3: PostgreSQL from Python, safely&quot;</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>&quot;psycopg 3: PostgreSQL from Python, safely&quot;</h1><h2 id="idea">idea</h2>
 <p>psycopg is the library Python uses to talk to PostgreSQL; version 3 is imported as <code>psycopg</code>. It is not part of Python, so uv brings it for each run: <code>uv run --with &quot;psycopg[binary]&quot; file.py</code>. The first run downloads it and needs the internet once; after that it comes from uv&#x27;s cache.</p>
 <p><code>psycopg.connect(&quot;host=/tmp&quot;)</code> opens your own database, as plain <code>psql</code> does: the user and the database are your login name. The <code>host=/tmp</code> is the folder where the server&#x27;s socket lives. Void&#x27;s build keeps PostgreSQL&#x27;s usual folder, <code>/tmp</code>. The binary package brings its own copy of libpq, the client library, and that copy may look somewhere else, so the lesson says it plainly. <code>psql -c &#x27;SHOW unix_socket_directories&#x27;</code> shows the folder on your PC.</p>
@@ -59,7 +58,6 @@ With the f-string, the quote in Hokusai&#x27;s ends the SQL string early, and Po
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing one value as <code>(200)</code>: it is only a number, and psycopg stops with a TypeError. Write <code>(200,)</code>.</li><li>Using <code>%s</code> for a table or column name: PostgreSQL answers syntax error at or near &quot;$1&quot;. A placeholder stands for a value only; write names in the SQL itself.</li><li>Opening <code>conn = psycopg.connect(&quot;host=/tmp&quot;)</code> without a <code>with</code> block: nothing is kept until <code>conn.commit()</code>, so the rows are gone when the script ends. Use the <code>with</code> block, or call <code>conn.commit()</code>.</li><li>Leaving out <code>host=/tmp</code> and getting &quot;No such file or directory&quot; about a socket: the library looked in another folder. Add <code>host=/tmp</code>, or the folder <code>SHOW unix_socket_directories</code> names.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: the bookshelf, your own books in a schema of your own, the database a web app reads later.</p><div class="review" data-id="sql-psycopg"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: the bookshelf, your own books in a schema of your own, the database a web app reads later.</p><button class="finish" data-id="sql-psycopg"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

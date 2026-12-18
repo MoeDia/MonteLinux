@@ -1,14 +1,18 @@
-// Typing: the stage you reached, line by line; after its last line the next stage starts.
+// Typing, part of each day: five minutes at the stage you reached, line by line; after a stage's
+// last line the next one starts. At five minutes the finish button appears and leads to chess.
+const SESSION = 300;   // seconds
 "use strict";
 (function () {
     const stages = window.STAGES || [], box = document.getElementById("trainer");
     if (!stages.length) { box.textContent = "No typing stages are installed."; return; }
-    let stage, line, typed, keys, errors, started;
+    let stage, line, typed, keys, errors, started, begun = 0;   // begun: the session's first key
 
     box.innerHTML = '<h1></h1><p class="label"></p><p class="goal"></p>' +
         '<figure class="code"><figcaption>type</figcaption><pre class="prompt"></pre></figure>' +
-        '<p class="stats"><span id="bar"></span> <b id="lines"></b>   <b id="wpm">0</b> wpm   <b id="acc">100</b> %   <b id="time">0:00</b></p>';
-    const prompt = box.querySelector(".prompt");
+        '<p class="stats"><span id="bar"></span> <b id="lines"></b>   <b id="wpm">0</b> wpm   <b id="acc">100</b> %   <b id="time">0:00</b> of 5:00</p>' +
+        '<button class="finish" hidden><kbd>enter</kbd>finish</button>';
+    const prompt = box.querySelector(".prompt"), finish = box.querySelector(".finish");
+    oneButton(finish, () => go("chess.html"));
 
     function open(i) {
         stage = i; line = 0; keys = 0; errors = 0; started = 0;
@@ -36,6 +40,7 @@
         document.getElementById("acc").textContent = keys ? Math.round(100 * (keys - errors) / keys) : 100;
         const sec = started ? Math.floor((Date.now() - started) / 1000) : 0;
         document.getElementById("time").textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+        if (begun && (Date.now() - begun) / 1000 >= SESSION) finish.hidden = false;
     }
 
     document.addEventListener("keydown", e => {
@@ -45,6 +50,7 @@
         if (e.key.length !== 1) return;
         e.preventDefault();
         if (!started) started = Date.now();
+        if (!begun) begun = started;
         keys++;
         if (e.key !== text[typed.length]) errors++;
         typed += e.key;

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Writing something down</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 12 min</p><h1>Writing something down</h1><h2 id="idea">idea</h2>
 <p><code>open</code> takes a second argument, the mode. It says what you will do with the file.</p>
 <p class="term"><dfn>mode</dfn> open&#x27;s second argument: &quot;r&quot; to read (the default), &quot;w&quot; to write anew, &quot;a&quot; to add at the end.</p>
@@ -61,7 +60,6 @@ Without \n the file is one line: 1 12 43 94 165 25</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Opening a file with <code>&quot;w&quot;</code> to add to it. It is emptied first and the old lines are gone; use <code>&quot;a&quot;</code>.</li><li>Leaving out <code>\n</code>. The lines run together into one; end each write with <code>\n</code>.</li><li>Reading the file inside the writing block. Part of the text may still be in the buffer; close the writing block first.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, JSON and CSV: two ways to write data down that other programs can read.</p><div class="review" data-id="files-writing"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, JSON and CSV: two ways to write data down that other programs can read.</p><button class="finish" data-id="files-writing"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

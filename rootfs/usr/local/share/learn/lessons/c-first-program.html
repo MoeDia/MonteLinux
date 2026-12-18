@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>A first C program</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>A first C program</h1><h2 id="idea">idea</h2>
 <p>Python reads your file and runs it, every time. C does not. A compiler reads the whole file first and turns it into machine code: the numbers your CPU runs. You run that new file, not the text.</p>
 <p class="term"><dfn>compiler</dfn> a program that turns source text into machine code, once, before it runs.</p>
@@ -66,7 +65,6 @@ Without &quot;, day&quot; it does not build. gcc warns that %d expects a value t
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Leaving out a <code>;</code>. gcc says <code>expected &#x27;;&#x27;</code>, and may name the next line, as only there does it see the gap. Look at the line above the one it names.</li><li>Running <code>./hello</code> after a change without building again. You run the old program. Build, then run, every time.</li><li>Writing <code>printf(&quot;%d\n&quot;)</code> with no value. Pass one value for each <code>%d</code>.</li><li>Building with <code>-fsanitize</code> before <code>libsanitizer-devel</code> is installed. The link fails with an error about <code>libasan</code> or <code>libubsan</code>. Install the package, then build again.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, types: how many bytes a value takes, and what those bytes mean.</p><div class="review" data-id="c-first-program"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, types: how many bytes a value takes, and what those bytes mean.</p><button class="finish" data-id="c-first-program"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

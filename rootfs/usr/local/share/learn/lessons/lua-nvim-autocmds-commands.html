@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Lua in Neovim: autocommands and commands</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 20 min</p><h1>Lua in Neovim: autocommands and commands</h1><h2 id="idea">idea</h2>
 <p>Some things should happen by themselves: when a file is saved, when a window opens, when a file of some type is loaded. Neovim calls those moments events, and a function can wait for one.</p>
 <p class="term"><dfn>Neovim autocommand</dfn> a function Neovim calls each time an event happens, made with <code>nvim_create_autocmd</code>.</p>
@@ -67,7 +66,6 @@ Firing the event twice prints saved twice: two events, two calls. That is right.
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Leaving out the group, or making it with <code>clear = false</code>. Reloading the file runs every callback twice. Always use a group with <code>clear = true</code>.</li><li>Naming a user command in lower case. Neovim refuses it: the name must start with a capital letter.</li><li>Forgetting <code>nargs</code>. The command then refuses any argument. Set <code>nargs = 1</code>, or <code>&quot;*&quot;</code> for any number.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, a small Neovim plugin of your own, tested without a screen.</p><div class="review" data-id="lua-nvim-autocmds-commands"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, a small Neovim plugin of your own, tested without a screen.</p><button class="finish" data-id="lua-nvim-autocmds-commands"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>An index, and EXPLAIN showing the plan</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>An index, and EXPLAIN showing the plan</h1><h2 id="idea">idea</h2>
 <p><code>EXPLAIN</code> shows the plan: how the database will find the rows, without running the query. A <strong>Seq Scan</strong> reads every row and keeps the ones that pass the Filter. An index is a sorted list of one column&#x27;s values, each pointing at its row. An <strong>Index Scan</strong> looks the value up and reads only that row.</p>
 <p class="term"><dfn>database index</dfn> CREATE INDEX name ON table (column): a sorted lookup for that column.</p>
@@ -54,7 +53,6 @@ To see the difference in time, open psql and run EXPLAIN ANALYZE on the query be
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing <code>WHERE id + 0 = 500</code>: the index is on <code>id</code>, not on <code>id + 0</code>, so the plan is a Seq Scan again. Keep the column bare in the condition.</li><li>Treating a Seq Scan on a table of five rows as a bug: the whole table fits in one disk page, so reading it all is the fastest way. Indexes pay off on big tables.</li><li>Running <code>EXPLAIN ANALYZE</code> on an <code>UPDATE</code> or <code>DELETE</code> to look at it: it really runs the query and changes the rows. Use plain <code>EXPLAIN</code>, or wrap it in <code>BEGIN</code> and <code>ROLLBACK</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: <code>BEGIN</code>, <code>COMMIT</code> and <code>ROLLBACK</code>, so a change of several steps happens all at once or not at all.</p><div class="review" data-id="sql-indexes-explain"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: <code>BEGIN</code>, <code>COMMIT</code> and <code>ROLLBACK</code>, so a change of several steps happens all at once or not at all.</p><button class="finish" data-id="sql-indexes-explain"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Project: counting votes</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 15 min</p><h1>Project: counting votes</h1><h2 id="idea">idea</h2>
 <p>There is nothing new here. You build one small program from tools you have: a list, a loop, a dictionary, a comparison and a running value.</p>
 <p>The program counts votes. A list holds what each person chose. A dictionary counts each choice. A last loop finds the winner.</p>
@@ -53,7 +52,6 @@ With a tie, the first one that reached the number stays the winner: n &gt; top i
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Writing <code>counts[vote] += 1</code> for a vote not seen yet: Python stops with a KeyError. Use <code>counts.get(vote, 0) + 1</code>, which starts from 0.</li><li>Putting <code>top = 0</code> inside the loop: it forgets the best on each turn. Make it once, before the loop.</li><li>Printing the winner inside the loop: it prints on every turn. Put that print after the loop.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a review of everything so far, with nothing new.</p><div class="review" data-id="proj-tally"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: a review of everything so far, with nothing new.</p><button class="finish" data-id="proj-tally"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

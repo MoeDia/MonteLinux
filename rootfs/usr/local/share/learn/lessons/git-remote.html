@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Sharing a repository, with a key</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 15 min</p><h1>Sharing a repository, with a key</h1><h2 id="idea">idea</h2>
 <p>A remote is a second copy of your repository, somewhere else: on a server, or on another disk. If your disk dies, the history lives on.</p>
 <p class="term"><dfn>remote</dfn> another copy of a repository that yours sends commits to and fetches them from; usually on a server.</p>
@@ -55,7 +54,6 @@ id_ed25519.pub goes in. Anyone who clones the friend&#x27;s repository holds the
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Thinking a commit is on the server before <code>git push</code>. It is only on your disk until you push.</li><li>Pasting the file without <code>.pub</code> into a website. That is the private key. Make a new pair and use the <code>.pub</code> file.</li><li>Typing your account password for a push over ssh. The key pair is the proof; check that your public key is on the server.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: how to open Neovim and leave it, so you are never stuck in the editor.</p><div class="review" data-id="git-remote"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: how to open Neovim and leave it, so you are never stuck in the editor.</p><button class="finish" data-id="git-remote"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

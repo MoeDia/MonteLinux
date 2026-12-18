@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Editing real files</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 20 min</p><h1>Editing real files</h1><h2 id="idea">idea</h2>
 <p>Real work is finding things, and changing many at once.</p>
 <p>This PC&#x27;s config gives three finder keys, from the fzf-lua plugin. Each opens a list you narrow by typing a few letters; Enter opens the choice, Esc closes the list.</p>
@@ -43,7 +42,6 @@ Space g lists hello.py (and any other file in ~/code/python that says Konnichiwa
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting the <code>%</code>: <code>:s/old/new/g</code> changes only the cursor&#x27;s line. Undo with u and add the <code>%</code>.</li><li>Forgetting the <code>g</code>: a line with two matches keeps the second. Add <code>g</code> at the end.</li><li>Replacing a short word: <code>:%s/in/on/g</code> also changes print into pront. Search first with <code>/in</code> to see what matches, and u is there after.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: the daily keys, <code>Space</code> plus a letter.</p><div class="review" data-id="nvim-use-cases"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: the daily keys, <code>Space</code> plus a letter.</p><button class="finish" data-id="nvim-use-cases"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Memory bugs: ASan and valgrind catch them</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>Memory bugs: ASan and valgrind catch them</h1><h2 id="idea">idea</h2>
 <p>Four memory bugs cause most of C&#x27;s trouble, and a large share of the serious security holes in big C and C++ programs:</p>
 <ul><li>Overflow: reading or writing past the end of a block.</li><li>Use after free: touching a block after its <code>free</code>.</li><li>Double free: freeing one block twice.</li><li>Leak: never freeing a block.</li></ul>
@@ -138,7 +137,6 @@ valgrind on broken shows &quot;Invalid write of size 4&quot;, &quot;Invalid read
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Reading only the last lines of an ASan report. The <code>ERROR</code> line says what; the first <code>#</code> line with your file says where.</li><li>Freeing inside a helper that should only read. The caller still uses the block; free it where it was made, after its last use.</li><li>Running valgrind on an ASan build. The two get in each other&#x27;s way; build without <code>-fsanitize</code> first.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, preprocess, compile, link: headers and two files that make one program.</p><div class="review" data-id="c-memory-bugs"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, preprocess, compile, link: headers and two files that make one program.</p><button class="finish" data-id="c-memory-bugs"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

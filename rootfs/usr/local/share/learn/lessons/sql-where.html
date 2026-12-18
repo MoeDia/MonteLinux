@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>WHERE keeps the rows that match</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 20 min</p><h1>WHERE keeps the rows that match</h1><h2 id="idea">idea</h2>
 <p>WHERE comes after FROM and holds a condition. The database tests it on every row and keeps only the rows where it is true. A row where it is false stays out of the answer.</p>
 <p class="term"><dfn>WHERE</dfn> WHERE condition: keep only the rows where the condition is true</p>
@@ -50,7 +49,6 @@ With OR, four books come back: Kokoro, Botchan, No Longer Human and Rashomon. No
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Two equal signs: <code>==</code> is not SQL, and psql answers with an error. One <code>=</code> compares.</li><li>Text without quotes: <code>WHERE author = Soseki</code> looks for a column called soseki and fails. Put text in single quotes.</li><li><code>year = NULL</code>: it keeps nothing, with no error. Write <code>year IS NULL</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: ORDER BY puts the rows in order, and LIMIT keeps the first few.</p><div class="review" data-id="sql-where"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: ORDER BY puts the rows in order, and LIMIT keeps the first few.</p><button class="finish" data-id="sql-where"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

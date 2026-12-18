@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Project: the bookshelf by decade</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>Project: the bookshelf by decade</h1><h2 id="idea">idea</h2>
 <p>Nothing new today. You build one small program from the last few lessons. It uses a dictionary of lists, a file read, a file written, a path and a command-line argument.</p>
 <p>The program reads a table of books, groups the titles by decade, prints one line a decade, and can save the groups as JSON.</p>
@@ -71,7 +70,6 @@ With nope.csv, the traceback ends in FileNotFoundError: [Errno 2] No such file o
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Opening the file without <code>newline=&quot;&quot;</code>: the csv module may read line breaks inside a cell wrongly. Open CSV files with <code>newline=&quot;&quot;</code>, as the csv docs say.</li><li>Putting the printing loop inside the reading loop: every decade prints again on every row. Put it after the loop, at the left edge.</li><li>Passing the dictionary straight to <code>write_text</code>: it fails with a <code>TypeError</code>, because it needs a string. Turn it into JSON text with <code>json.dumps</code> first.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: big-O, how a program&#x27;s work grows with the size of its input.</p><div class="review" data-id="proj-shelf"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: big-O, how a program&#x27;s work grows with the size of its input.</p><button class="finish" data-id="proj-shelf"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

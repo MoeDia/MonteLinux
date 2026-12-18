@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Do it for each one</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 14 min</p><h1>Do it for each one</h1><h2 id="idea">idea</h2>
 <p><code>for</code> takes a name and a list. The commands between <code>do</code> and <code>done</code> run once for each item, with the name set to that item.</p>
 <p class="term"><dfn>loop</dfn> lines that run again and again: once for each value (<code>for</code>), or while a condition holds (<code>while</code>).</p>
@@ -57,7 +56,6 @@ With sandwich added, it also prints &quot;sandwich: missing&quot;. The body work
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting <code>done</code>. Bash waits for it, and the prompt shows a <code>&gt;</code> sign. Type <code>done</code>, or press Ctrl+C to start again.</li><li>Using <code>$item</code> before the loop. The name is set by the <code>for</code> line only, so it is empty above it.</li><li>Expecting <code>*.txt</code> to stay a pattern. Bash replaces it with the matching files. With no match at all, it keeps the pattern as the word <code>*.txt</code>, and the loop runs once with that word.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, pipes and redirects, which pass one command&#x27;s answer to another or into a file.</p><div class="review" data-id="bash-loops"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, pipes and redirects, which pass one command&#x27;s answer to another or into a file.</p><button class="finish" data-id="bash-loops"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

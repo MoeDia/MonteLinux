@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Headless, Claude as a command</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">agents · 15 min</p><h1>Headless, Claude as a command</h1><h2 id="idea">idea</h2>
 <p class="term"><dfn>headless</dfn> Claude run once from the command line, with no screen to talk to: it answers and exits</p>
 <p>Type <code>claude -p</code> with your question in quotes. It prints the answer and returns to the shell prompt. Because it is a plain command, it works in pipes and scripts:</p>
@@ -32,7 +31,6 @@ The daily summary and the pre-commit check suit headless runs: one question, one
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Putting a headless call in a script before trying it by hand: the script fails in ways you never saw. Run it in the terminal first.</li><li>Allowing every tool to make it work: the run can then do anything. Name only the tools the job needs.</li><li>Expecting a question back: nobody is there to answer, so it stops or refuses. Put everything it needs in the prompt.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, worktrees: a second copy of the folder for a second job.</p><div class="review" data-id="agents-headless"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, worktrees: a second copy of the folder for a second job.</p><button class="finish" data-id="agents-headless"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

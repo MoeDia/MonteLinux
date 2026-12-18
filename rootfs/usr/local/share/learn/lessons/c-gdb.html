@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>gdb: stop a program and look inside</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>gdb: stop a program and look inside</h1><h2 id="idea">idea</h2>
 <p>printf shows what you thought to print. A debugger shows everything, while the program runs: it stops it at a line, and you look.</p>
 <p class="term"><dfn>debugger</dfn> a program that runs another, stops it where you say, and shows its variables.</p>
@@ -107,7 +106,6 @@ Then make week and ./week print: longest streak 4</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Debugging a program built without <code>-g</code>. gdb finds no line numbers and no variable names. Build with the track&#x27;s flags.</li><li>Reading the shown line as done. It has not run yet.</li><li>Typing <code>run</code> to go on. It starts over from the beginning; <code>continue</code> goes on.</li><li>Forgetting <code>ASAN_OPTIONS=detect_leaks=0</code>. As the program ends, the leak check stops it with a fatal error.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a project with a log that grows.</p><div class="review" data-id="c-gdb"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: a project with a log that grows.</p><button class="finish" data-id="c-gdb"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

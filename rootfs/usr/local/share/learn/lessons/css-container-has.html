@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Parts that fit where they are</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>Parts that fit where they are</h1><h2 id="idea">idea</h2>
 <p>A media query asks about the window. A container query asks about the box a part sits in. The same card can sit in a wide main or a narrow side column, and fit each.</p>
 <p class="term"><dfn>container query</dfn> <code>@container (width &gt; 25rem) { rules }</code>: the rules apply while the nearest container is over 25rem wide.</p>
@@ -78,7 +77,6 @@ With :is(:hover, :focus-visible), a link under the pointer or under the keys tur
 <h2 id="mistakes">mistakes</h2>
 <ul><li><code>@container</code> with no <code>container-type</code> above it: no container is found, and the rules never apply.</li><li><code>container-type</code> on the article itself: an article&#x27;s rules ask about its parent container, never about itself. Put it on main.</li><li>Motion for everyone: a reader who set reduced motion can be spared it with <code>@media (prefers-reduced-motion: no-preference)</code> around the transition.</li><li><code>nav a:hover img</code> for the seal: that picks an image inside the link, and there is none. <code>:has()</code> reaches the seal beside it.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, JavaScript: your first module and one click.</p><div class="review" data-id="css-container-has"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, JavaScript: your first module and one click.</p><button class="finish" data-id="css-container-has"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

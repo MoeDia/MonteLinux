@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Lua functions and closures</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 20 min</p><h1>Lua functions and closures</h1><h2 id="idea">idea</h2>
 <p><code>function</code> makes a function. In Lua a function is a value like any other: it can sit in a local name, in a table, or be passed to another function. <code>return</code> hands values back, and it may hand back several at once.</p>
 <p class="term"><dfn>Lua function</dfn> a named piece of work; it takes values in and may hand values back.</p>
@@ -78,7 +77,6 @@ It prints 15. The inner function keeps k: adder has finished, yet plus5 still se
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting <code>return</code>. The function hands back nothing, and the caller sees <code>nil</code>. Check the last line of the function.</li><li>Leaving out <code>local</code> before <code>function</code>. The name becomes global and can clash with another file. Write <code>local function</code>.</li><li>Expecting two counters to share a count. Each call of <code>counter()</code> makes its own <code>n</code>; share a count by making one counter and passing it around.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, modules: a file that hands back a table of functions.</p><div class="review" data-id="lua-functions-closures"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, modules: a file that hands back a table of functions.</p><button class="finish" data-id="lua-functions-closures"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

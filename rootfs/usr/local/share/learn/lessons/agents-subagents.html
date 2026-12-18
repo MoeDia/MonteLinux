@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Subagents, a helper with its own room</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">agents · 15 min</p><h1>Subagents, a helper with its own room</h1><h2 id="idea">idea</h2>
 <p class="term"><dfn>subagent</dfn> a helper Claude starts for one job, with its own context, tools and rules</p>
 <p>A subagent does not see your conversation. Claude hands it a job in words, it works in its own context, and only its short answer comes back. All the reading it did stays out of your main context.</p>
@@ -34,7 +33,6 @@ The search and the diff review go to a subagent: they read much and answer short
 <h2 id="mistakes">mistakes</h2>
 <ul><li>A one-word job such as &quot;review it&quot;: the subagent does not know what you decided or what the file is for, so it guesses. Say the goal and the files.</li><li>Sending a tiny job to a subagent: the start-up costs more than the job. Do it in the main session.</li><li>Thinking it is free: it counts toward the same usage limit. It saves context, not usage.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, skills, hooks and MCP: three ways to give Claude more to work with.</p><div class="review" data-id="agents-subagents"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, skills, hooks and MCP: three ways to give Claude more to work with.</p><button class="finish" data-id="agents-subagents"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>A first page, by hand</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 20 min</p><h1>A first page, by hand</h1><h2 id="idea">idea</h2>
 <p>HTML is plain text with tags. A tag is a word in angle brackets. Most come in pairs: <code>&lt;p&gt;</code> opens a paragraph and <code>&lt;/p&gt;</code> closes it. Whatever is between them is the paragraph.</p>
 <p class="term"><dfn>HTML</dfn> the language web pages are written in: plain text, with tags that say what each part is.</p>
@@ -66,7 +65,6 @@ The bug: the line has no &lt;/em&gt;. Without it the browser keeps the stress go
 <h2 id="mistakes">mistakes</h2>
 <ul><li>A closing tag without its slash: <code>&lt;p&gt;</code> where <code>&lt;/p&gt;</code> belongs opens a second paragraph. Check that every closing tag starts with <code>&lt;/</code>.</li><li>Text outside body: browsers move it into body anyway, so the tree is not what you wrote. Keep everything you show between <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code>.</li><li><code>&lt;b&gt;</code> or <code>&lt;i&gt;</code> for meaning: say it with <code>&lt;strong&gt;</code> (important) or <code>&lt;em&gt;</code> (stressed) instead.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, header, nav, main, article and footer: the parts every page of your site shares.</p><div class="review" data-id="html-first-page"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, header, nav, main, article and footer: the parts every page of your site shares.</p><button class="finish" data-id="html-first-page"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Keys and the rules a table keeps</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>Keys and the rules a table keeps</h1><h2 id="idea">idea</h2>
 <p>A rule on a column is a constraint. The table checks it on every change and refuses the change that breaks it, with an ERROR that names the rule.</p>
 <p class="term"><dfn>PRIMARY KEY</dfn> the column that names each row: never NULL, never twice</p>
@@ -58,7 +57,6 @@ The DELETE is refused too, with an ERROR that the key is still referenced from t
 <h2 id="mistakes">mistakes</h2>
 <ul><li><code>DROP TABLE authors</code> while books points at it: refused. Drop books first, or both in one DROP: <code>DROP TABLE books, authors;</code>.</li><li>REFERENCES to a column that is not a key: refused. It needs a PRIMARY KEY or UNIQUE column.</li><li>No NOT NULL on the foreign key: a book with no author is allowed, because NULL points nowhere and breaks no rule. Add NOT NULL when every book must have one.</li><li>Two authors in one cell, &#x27;Soseki, Dazai&#x27;: <code>=</code> finds neither. One value per cell; use another table for the pairs.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: a small project that puts keys, WHERE, ORDER BY and LIMIT to work: who has my book.</p><div class="review" data-id="sql-keys"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: a small project that puts keys, WHERE, ORDER BY and LIMIT to work: who has my book.</p><button class="finish" data-id="sql-keys"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

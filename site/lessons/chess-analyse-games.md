@@ -14,7 +14,7 @@ You learn most from your own games, especially the ones you lose. A short review
 1. **Write down your thoughts first.** Right after the game, before any engine, note what you were planning and where you felt unsure. Your memory of what you were thinking fades in minutes.
 2. **Replay the game on your own.** Go through the moves and find the **turning points**: where the game changed from even to better, or from better to lost. Ask at each: what did I miss?
 3. **Name each mistake.** Most mistakes fall into a few groups: a piece left undefended, a tactic missed (fork, pin, skewer, discovered attack), a threat of the opponent not seen, or a weak plan. Write the group next to the move.
-4. **Only then ask the engine.** Stockfish shows where the evaluation jumped. Compare its turning points with yours. Where it disagrees, find out why by playing its suggested line on the board; do not just read the numbers.
+4. **Only then ask an engine.** A chess engine shows where the evaluation jumped. Compare its turning points with yours. Where it disagrees, find out why by playing its suggested line on the board; do not just read the numbers.
 5. **Keep one lesson.** End the review with one sentence you can use next game, such as "before each move, check what the opponent's last move attacks".
 
 The best single habit during play is a short check before every move: **checks, captures and threats** for both sides. It takes a few seconds and catches many simple oversights.

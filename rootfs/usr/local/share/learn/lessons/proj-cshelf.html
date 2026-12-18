@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Project: the shelf in C</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>Project: the shelf in C</h1><h2 id="idea">idea</h2>
 <p>Nothing new here. You build your shelf in C from what you know. A struct is a book, and an array holds three. Functions take pointers, and a string is walked to its zero byte.</p>
 <p>Build it in four pieces, and build and run after each one:</p>
@@ -99,7 +98,6 @@ longest title: Spring Snow, 11 letters</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Passing <code>shelf[1]</code> in place of <code>&amp;shelf[1]</code>: gcc refuses, because a book is not the address of a book. Pass the address.</li><li>A title array exactly as long as its letters: there is no room for the zero byte, and <code>letters</code> walks past the end. Give every string one byte more.</li><li>One <code>%</code> before the newline in <code>printf</code>&#x27;s text: with <code>-Wall -Werror</code> gcc refuses it as an unknown conversion. Write <code>%%</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: the stack and the heap: where your variables live, and for how long.</p><div class="review" data-id="proj-cshelf"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: the stack and the heap: where your variables live, and for how long.</p><button class="finish" data-id="proj-cshelf"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

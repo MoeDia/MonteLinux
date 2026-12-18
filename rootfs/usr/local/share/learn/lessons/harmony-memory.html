@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Harmony, memory side by side</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">projects · 20 min</p><h1>Harmony, memory side by side</h1><h2 id="idea">idea</h2>
 <p>Every program asks the system for memory. The question in every language is the same: who gives it back, and when?</p>
 <p class="term"><dfn>free</dfn> to hand memory back so it can be used again; freeing the same memory twice is a bug</p>
@@ -56,7 +55,6 @@ Rust has no free to forget: the compiler frees the string when its owner goes aw
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting <code>free</code> in C: the program grows as long as it runs. Pair every <code>malloc</code> with one <code>free</code>, and check with valgrind.</li><li>Freeing twice, or using a pointer after <code>free</code>: the program may crash, or worse, seem to work. Set the pointer to <code>NULL</code> after freeing.</li><li>Giving C&#x27;s <code>free</code> memory that another library made: it frees the wrong way. Use that library&#x27;s own free function.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, programs as services: a program that stays up and answers others.</p><div class="review" data-id="harmony-memory"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, programs as services: a program that stays up and answers others.</p><button class="finish" data-id="harmony-memory"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

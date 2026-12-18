@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Harmony, the C ABI</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">projects · 20 min</p><h1>Harmony, the C ABI</h1><h2 id="idea">idea</h2>
 <p>A pipe joins two programs. A call joins two pieces of one program: numbers go into the processor&#x27;s registers, the function runs, a number comes back. For two pieces of machine code to call each other, they must agree on where the numbers go. That agreement is the ABI, and the one nearly every language speaks is C&#x27;s.</p>
 <p class="term"><dfn>ABI</dfn> the agreement between compiled pieces: where arguments go, where the answer comes back, what a name is</p>
@@ -47,7 +46,6 @@ unsafe is there because rustc cannot check code it never saw: you vouch for the 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting <code>-shared</code>: gcc tries to build a program and stops because there is no <code>main</code>. Add <code>-shared -fPIC</code>.</li><li>Calling with the wrong types: the ABI checks nothing, so you get garbage or a crash. Declare the exact types on both sides.</li><li>Expecting a string to cross by itself: only a pointer crosses. Agree on who frees the bytes; the next lesson is about that.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, memory side by side: who owns a thing, and who frees it.</p><div class="review" data-id="harmony-c-abi"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, memory side by side: who owns a thing, and who frees it.</p><button class="finish" data-id="harmony-c-abi"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

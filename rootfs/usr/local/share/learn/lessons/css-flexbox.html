@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>A row with flexbox</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 20 min</p><h1>A row with flexbox</h1><h2 id="idea">idea</h2>
 <p>Block elements, like <code>p</code> and <code>h1</code>, stack one under the other. Links run along like words. <code>display: flex</code> makes an element a flex container: every child becomes an item in one row, and you space them.</p>
 <p class="term"><dfn>flex container</dfn> an element with <code>display: flex</code>; its children, the flex items, line up in a row.</p>
@@ -68,7 +67,6 @@ At 400 pixels without wrap, the row squeezes and the name breaks over two lines.
 <h2 id="mistakes">mistakes</h2>
 <ul><li><code>display: flex</code> on each link instead of on nav: every link becomes a block of its own, and they do not form one row. Put it on the parent.</li><li>A gap with no unit, <code>gap: 1</code>: the browser drops it, and the items touch. Write <code>1rem</code>.</li><li>Spaces typed between links to space them: the space then comes from the HTML, not the CSS, and changes with the font. Use <code>gap</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, grid, and the whole page laid out in rows.</p><div class="review" data-id="css-flexbox"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, grid, and the whole page laid out in rows.</p><button class="finish" data-id="css-flexbox"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

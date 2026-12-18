@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Preprocess, compile, link: one program</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>Preprocess, compile, link: one program</h1><h2 id="idea">idea</h2>
 <p><code>gcc main.c score.c</code> looks like one step. It is four, and each has its own errors:</p>
 <ul><li>Preprocess: <code>#include</code> pastes a file in, as text.</li><li>Compile: each .c file, with what was pasted into it, becomes assembly on its own. No .c file sees another.</li><li>Assemble: the assembly becomes an object file, <code>.o</code>: machine code with holes where other files&#x27; functions go.</li><li>Link: the linker, <code>ld</code>, puts the objects and the C library together and fills every hole. The result is the program.</li></ul>
@@ -87,7 +86,6 @@ nm main.o shows U average, U best, T main and U printf. Linked alone, ld says &q
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Putting a function&#x27;s body in a header. Two .c files include it, and the linker finds it twice: <code>multiple definition</code>. Keep bodies in one .c file.</li><li>Leaving a .c file off the gcc line. The linker says <code>undefined reference</code>.</li><li>Writing a header with no include guard. Pasted twice into one file, its types are declared twice and the build stops.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, make: a Makefile that builds only what changed.</p><div class="review" data-id="c-compile-link"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, make: a Makefile that builds only what changed.</p><button class="finish" data-id="c-compile-link"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

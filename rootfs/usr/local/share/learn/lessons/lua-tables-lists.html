@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Lua tables as lists</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 20 min</p><h1>Lua tables as lists</h1><h2 id="idea">idea</h2>
 <p>A table is Lua&#x27;s one container. Curly braces make it. Used as a list, it counts from 1, not from 0: <code>books[1]</code> is the first item, and <code>books[0]</code> is <code>nil</code>.</p>
 <p class="term"><dfn>Lua table</dfn> Lua&#x27;s one container, made with curly braces; it holds a list, a map, or both</p>
@@ -54,7 +53,6 @@ The second file prints &quot;3  nil&quot; (with a tab between). b and a are one 
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Counting from 0: <code>books[0]</code> is <code>nil</code>, and the first book is skipped. The first item is <code>books[1]</code>.</li><li>Copying with <code>b = a</code>: both names are one table, so changing one changes the other. Build a new table and insert the items if you need a real copy.</li><li>Leaving a <code>nil</code> in a list: <code>#</code> and <code>ipairs</code> may stop early. Remove items with <code>table.remove</code>, which closes the gap.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: tables as maps, where the keys are names instead of numbers.</p><div class="review" data-id="lua-tables-lists"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: tables as maps, where the keys are names instead of numbers.</p><button class="finish" data-id="lua-tables-lists"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

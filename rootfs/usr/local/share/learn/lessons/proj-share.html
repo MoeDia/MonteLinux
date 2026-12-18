@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Project: sharing a bill</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 15 min</p><h1>Project: sharing a bill</h1><h2 id="idea">idea</h2>
 <p>There is nothing new here. You build one small program from what you know: <code>input</code>, <code>int</code>, numbers, an f-string and <code>if</code> with <code>else</code>.</p>
 <p>The program shares a bill. It asks for the bill and for the number of people. Each person pays the whole part. If something is left over, the first person adds it.</p>
@@ -47,7 +46,6 @@ With 9 and 3 it prints each pays 3, then nothing left over.</pre></details>
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Forgetting <code>int</code>: <code>input</code> gives text, and <code>&quot;10&quot; // 3</code> stops with a TypeError. Wrap each <code>input</code> in <code>int(...)</code>.</li><li>One <code>=</code> in the <code>if</code> line: <code>if left = 0:</code> is a SyntaxError. Use <code>==</code> to compare, or <code>&gt;</code> as above.</li><li>Typing the whole program before the first run: a mistake could be anywhere. Run after each piece.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: comparisons, the questions an <code>if</code> can ask.</p><div class="review" data-id="proj-share"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: comparisons, the questions an <code>if</code> can ask.</p><button class="finish" data-id="proj-share"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

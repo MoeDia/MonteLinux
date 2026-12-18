@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Project: a diary on a branch</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>Project: a diary on a branch</h1><h2 id="idea">idea</h2>
 <p>Nothing new today. You build one small thing from what you know: a diary kept in git. Each day goes in on a branch of its own, comes into main, and main is sent to a second copy.</p>
 <p>Build it in four pieces and look after each one.</p>
@@ -52,7 +51,6 @@ To put tuesday&#x27;s line above monday&#x27;s in nvim: with the cursor on tuesd
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Merging while still on the branch: git says Already up to date and nothing changes. <code>git switch main</code> first.</li><li>Writing the line in nvim and leaving with <code>:q!</code>: the line is thrown away and the diff is empty. Leave with <code>:wq</code>.</li><li>A plain <code>git push</code> before the first <code>-u</code> push: git does not know where to send main. Push once with <code>-u origin main</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: editing real files in Neovim, from opening one to saving it.</p><div class="review" data-id="proj-diary"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: editing real files in Neovim, from opening one to saving it.</p><button class="finish" data-id="proj-diary"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

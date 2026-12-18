@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Updates happen when you ask</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">linux and this system · 12 min</p><h1>Updates happen when you ask</h1><h2 id="idea">idea</h2>
 <p>Every program on this PC came as a package from Void&#x27;s official repositories. The package manager, xbps, fetches packages, installs them and updates them. Nothing updates on its own: an update runs only when you start one.</p>
 <p class="term"><dfn>package</dfn> one program&#x27;s files, with its name and version, as Void builds and signs them</p>
@@ -36,7 +35,6 @@ If they differ, restart. If the dry run lists linux6.18, run update, then restar
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Answering <code>Y</code> without reading the list: you miss a kernel update or a large download. Read the lines, then answer.</li><li>Stopping after the first run when it only updated xbps: the rest stays old. Run <code>update</code> a second time.</li><li>Removing <code>/etc/xbps.d/10-kernel.conf</code> to &quot;get everything&quot;: the next update can pull a new kernel series. Leave the file, or read the kernel page at https://docs.voidlinux.org/config/kernel.html first.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, see the services that runit starts and keeps running.</p><div class="review" data-id="updates"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, see the services that runit starts and keeps running.</p><button class="finish" data-id="updates"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

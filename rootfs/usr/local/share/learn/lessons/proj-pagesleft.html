@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Project: pages left, in Rust</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 25 min</p><h1>Project: pages left, in Rust</h1><h2 id="idea">idea</h2>
 <p>Nothing new here. You build one small tool in Rust from what you know. It says how many pages are left in each book, and says plainly what is wrong with a bad line.</p>
 <p>Build it in four pieces, and build and run after each one:</p>
@@ -86,7 +85,6 @@ Spring Snow: read past the end
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Using <code>.unwrap()</code> on <code>number(read)</code>: the <code>9x7</code> line stops the whole program with a panic. Match it and return an <code>Err</code>.</li><li>Forgetting the <code>Err</code> arm in <code>main</code>: rustc refuses a match that leaves a case out. Add the arm that prints why.</li><li>Leaving out the <code>r &gt; p</code> check: Spring Snow then prints -25 pages left. Check it before giving back <code>Ok</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next: the word counter, rebuilt as a small tool in Rust that reads a file.</p><div class="review" data-id="proj-pagesleft"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next: the word counter, rebuilt as a small tool in Rust that reads a file.</p><button class="finish" data-id="proj-pagesleft"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>

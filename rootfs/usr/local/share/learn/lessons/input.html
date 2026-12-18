@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Read the user&#x27;s answer</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
-<header class="bar"><a class="days" href="../index.html" data-total="233">233 days</a></header>
 <main><article><p class="label">programming · 13 min</p><h1>Read the user&#x27;s answer</h1><h2 id="idea">idea</h2>
 <p>Until now a program knew everything before it ran. <code>input</code> lets it ask.</p>
 <p><code>input(&quot;name? &quot;)</code> prints the question and waits. The user types a line and presses Enter. <code>input</code> gives back what they typed, without the Enter. Keep it in a variable, like any value.</p>
@@ -45,7 +44,6 @@ With &quot;three&quot;, the last line is a ValueError: invalid literal for int()
 <h2 id="mistakes">mistakes</h2>
 <ul><li>Adding to <code>input</code>&#x27;s answer without <code>int</code>. A string and a number do not add; wrap the <code>input</code> in <code>int</code> first.</li><li>Putting <code>int</code> around a word. <code>int(&quot;ten&quot;)</code> is a ValueError; only digits turn into a number.</li><li>Expecting a question mark or space for free. <code>input(&quot;cups?&quot;)</code> prints exactly what you give it, so leave a space at the end: <code>&quot;cups? &quot;</code>.</li></ul>
 <h2 id="next">next</h2>
-<p>Next, a program that chooses what to do by the answer.</p><div class="review" data-id="input"><button data-had="1"><kbd>1</kbd>had it</button><button data-had="0"><kbd>2</kbd>missed it</button></div></article></main>
-<footer class="hints"><span><kbd>1</kbd>had it</span><span><kbd>2</kbd>missed it</span><span><kbd>q</kbd>today</span></footer>
+<p>Next, a program that chooses what to do by the answer.</p><button class="finish" data-id="input"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>
 </body></html>
