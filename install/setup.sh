@@ -80,3 +80,5 @@ xbps-reconfigure -fa
 # reconfiguring runit-void links its default logins again: screen 1 is the desktop's autologin,
 # screen 2 stays as a spare console, screens 3-6 are not needed
 rm -f /etc/runit/runsvdir/default/agetty-tty1 /etc/runit/runsvdir/default/agetty-tty[3-6]
+# nothing of the install stays behind in root's home
+rm -rf /root/.cache

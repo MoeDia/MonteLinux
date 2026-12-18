@@ -19,3 +19,6 @@ fetch herdr https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-lin
 
 # Claude Code, from its official installer, which verifies its own download
 command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
+# what the installer leaves behind besides the program: npm's log and update check, backups of
+# a config that has never been edited
+rm -rf ~/.npm ~/.claude/backups ~/.claude/downloads
