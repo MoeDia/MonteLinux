@@ -9,8 +9,8 @@
 }
 window {
     location: center;  anchor: center;
-    /* rofi centres in the area above the bar (1043 px) and rounds down: 19 puts the centre on 539.5 */
-    y-offset: 19px;
+    /* rofi centres in the area below the bar (rows 25-1079) and rounds down: -12 puts the centre on 539.5 */
+    y-offset: -12px;
     border: 1px;  border-color: @strong;  border-radius: 0;
     background-color: @ground;
 }

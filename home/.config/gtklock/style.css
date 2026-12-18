@@ -16,9 +16,8 @@ window {
     border: 1px solid #4a4a4a;
     background-color: #000000;
     color: #cccccc;
-    caret-color: #62b086;
     font-family: "IBM Plex Mono";
-    font-size: 22px;
+    font-size: 16px;
     box-shadow: none;
 }
 #input-field:focus-within { border-color: #62b086; }

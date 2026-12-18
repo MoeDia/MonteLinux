@@ -164,14 +164,14 @@ def sequence(lessons: dict) -> list:
     return ordered
 
 
-def page(title: str, body: str, depth: int, script: str = "") -> str:
+def page(title: str, body: str, depth: int, total: int, script: str = "") -> str:
     up = "../" * depth
     tail = f'<script src="{up}assets/{script}"></script>' if script else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>{html.escape(title)}</title><link rel="stylesheet" href="{up}assets/style.css"></head>
 <body data-root="{up}">
-<header class="bar"><a class="name" href="{up}index.html">learn</a><span class="week" aria-hidden="true"></span><span class="date"></span></header>
+<header class="bar"><a class="days" href="{up}index.html" data-total="{total}">{total} days</a></header>
 {body}
 <script src="{up}assets/app.js"></script>{tail}
 </body></html>
@@ -218,7 +218,7 @@ def build(out: Path) -> int:
                 f'<button data-had="0">Missed it <kbd>2</kbd></button></div>'
                 + (f'<p class="next"><a href="{nxt["id"]}.html">{html.escape(nxt["title"])}</a></p>' if nxt else "")
                 + f'</article><nav class="outline"><h3>On this page</h3><ol>{outline}</ol></nav></main>')
-        (out / "lessons" / f'{l["id"]}.html').write_text(page(l["title"], body, 1), encoding="utf-8")
+        (out / "lessons" / f'{l["id"]}.html').write_text(page(l["title"], body, 1, len(ordered)), encoding="utf-8")
     index = [{k: l[k] for k in ("id", "title", "part", "minutes")} for l in ordered]
     parts = "".join(f'<section><h3>{html.escape(name)}</h3><ol class="list">'
                     + "".join(f'<li><a href="lessons/{l["id"]}.html" data-id="{l["id"]}">{html.escape(l["title"])}</a></li>'
@@ -228,9 +228,9 @@ def build(out: Path) -> int:
             f'<p class="links"><a href="typing.html">Typing</a> · <a href="chess.html">Chess</a></p>'
             f'<div class="course">{parts}</div></article></main>'
             f'<script>window.LESSONS={json.dumps(index, separators=(",", ":"))};</script>')
-    (out / "index.html").write_text(page("learn", home, 0), encoding="utf-8")
-    (out / "typing.html").write_text(page("Typing", '<main class="typing"><nav class="list" id="stages"></nav><section id="trainer"></section></main><script src="typing/stages.js"></script>', 0, "typing.js"), encoding="utf-8")
-    (out / "chess.html").write_text(page("Chess", '<main class="chess"><nav class="list" id="puzzles"></nav><section id="board"></section><aside id="panel"></aside></main><script src="chess/puzzles.js"></script><script src="assets/chess-rules.js"></script>', 0, "chess.js"), encoding="utf-8")
+    (out / "index.html").write_text(page("learn", home, 0, len(ordered)), encoding="utf-8")
+    (out / "typing.html").write_text(page("Typing", '<main class="typing"><nav class="list" id="stages"></nav><section id="trainer"></section></main><script src="typing/stages.js"></script>', 0, len(ordered), "typing.js"), encoding="utf-8")
+    (out / "chess.html").write_text(page("Chess", '<main class="chess"><nav class="list" id="puzzles"></nav><section id="board"></section><aside id="panel"></aside></main><script src="chess/puzzles.js"></script><script src="assets/chess-rules.js"></script>', 0, len(ordered), "chess.js"), encoding="utf-8")
     shutil.copytree(SRC / "assets", out / "assets")
     # data as scripts: Firefox does not let file:// pages fetch() local files
     for data, name in (("typing/stages.json", "STAGES"), ("chess/puzzles.json", "PUZZLES")):

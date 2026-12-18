@@ -1,17 +1,14 @@
-// Waybar: a 33 px square-cornered strip, 4 px from the screen edges.
+// Waybar: a line along the top edge, 24 px of black above a 1 px grey rule.
 {
     "layer": "top",
-    "position": "bottom",
-    "height": 33,
-    "margin-top": 0,
-    "margin-bottom": 4,
-    "margin-left": 8,
-    "margin-right": 8,
+    "position": "top",
+    "height": 25,
     "spacing": 0,
     "fixed-center": true,
-    "modules-left":   ["custom/media", "image#volume-icon", "custom/volume", "image#volume", "custom/clock", "custom/recording"],
-    "modules-center": ["sway/workspaces"],
-    "modules-right":  ["clock#date", "image#brightness-icon", "custom/brightness", "image#brightness", "custom/layout"],
+    "modules-left":   ["sway/workspaces"],
+    "modules-center": ["custom/clock"],
+    "modules-right":  ["custom/media", "custom/recording", "image#volume-icon", "custom/volume", "image#volume",
+                       "image#brightness-icon", "custom/brightness", "image#brightness", "clock#date", "custom/layout"],
 
     "custom/media": {
         "exec": "~/.local/bin/media status",

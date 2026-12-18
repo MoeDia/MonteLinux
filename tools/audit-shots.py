@@ -71,21 +71,21 @@ def frame_of(px, x0, y0, x1, y1, test, run_min=30):
 
 
 def desktop(px):
-    frame = [y for y in range(1000, 1080) if near(px[400, y], STRONG)]
-    check("bar frame rows 1043-1075", frame[:1] + frame[-1:] == [1043, 1075], frame[:1] + frame[-1:])
-    left = run(px, -1, 1059, 1, 0, lambda c: near(c, STRONG))
-    check("bar left edge at x 8", left and left[0] == 8, left)
-    lit = [(x, y) for y in range(1044, 1075) for x in range(900, 1020) if px[x, y][1] > 60 and px[x, y][1] > px[x, y][0] + 30]
+    rule = [y for y in range(0, 60) if px[960, y] == (51, 51, 51)]
+    check("bar: 24 black rows, the grey rule on row 24 across the screen", rule == [24]
+          and px[0, 24] == px[1919, 24] == (51, 51, 51), rule)
+    lit = [(x, y) for y in range(0, 24) for x in range(0, 200) if px[x, y][1] > 60 and px[x, y][1] > px[x, y][0] + 30]
     here = (min(p[0] for p in lit), min(p[1] for p in lit), max(p[0] for p in lit), max(p[1] for p in lit)) if lit else None
-    check("current workspace brackets 16 x 13", here and (here[2] - here[0] + 1, here[3] - here[1] + 1) == (16, 13), here)
-    check("brackets centred on row 1059", here and (here[1] + here[3]) / 2 == 1059, here)
-    # every workspace has a 16 px slot, 18 apart; a slot is used when a numeral sits inside it
-    used = [x for x in (here[0] + 18 * k for k in range(-9, 10))
-            if any(px[c, y][0] > 60 for c in range(x + 3, x + 13) for y in range(1054, 1065))] if here else []
-    check("workspaces centred on 959.5", used and abs((used[0] + used[-1] + 15) / 2 - 959.5) <= 0.5, used)
-    en, ain = ink(px, 1840, 1048, 1873, 1072), ink(px, 1874, 1048, 1905, 1072)
-    check("EN on rows 1055-1063", en and (en[1], en[3]) == (1055, 1063), en)
-    check("ain on the same rows as EN", en and ain and (ain[1], ain[3]) == (en[1], en[3]), ain)
+    check("current workspace brackets 16 x 13, the first 24 from the left", here
+          and (here[2] - here[0] + 1, here[3] - here[1] + 1) == (16, 13) and here[0] == 24, here)
+    time = ink(px, 700, 0, 1220, 24)
+    check("time centred on 959.5", time and (time[0] + time[2]) / 2 == 959.5, time)
+    check("brackets and text centred on the same row", here and time and here[1] + here[3] == time[1] + time[3], (here, time))
+    right = ink(px, 1700, 0, 1920, 24)
+    check("last ink 24 from the right edge", right and right[2] == 1895, right)
+    en, ain = ink(px, 1860, 0, 1880, 24), ink(px, 1880, 0, 1910, 24)
+    check("EN and ain on the same rows as the time", en and ain and time
+          and (en[1], en[3]) == (ain[1], ain[3]) == (time[1], time[3]), (en, ain))
 
 
 def launcher(px, blink=None):
@@ -122,6 +122,9 @@ def lock(px):
     field = (xs[0], rows[0], xs[-1], rows[-1]) if rows and xs else None
     check("lock field 200 x 40, centred on (959.5, 539.5)", field and (field[2] - field[0] + 1, field[3] - field[1] + 1) == (200, 40)
           and (field[0] + field[2]) / 2 == 959.5 and (field[1] + field[3]) / 2 == 539.5, field)
+    caret = [(x, y) for x in range(field[0] + 2, field[2] - 1) for y in range(field[1] + 2, field[3] - 1)
+             if green(px[x, y])] if field else None
+    check("no caret in the lock field", caret == [], caret[:2] if caret else caret)
 
 
 SCREENS = {"desktop": desktop, "launcher": launcher, "power": power, "level": level, "lock": lock}

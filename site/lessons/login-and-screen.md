@@ -16,10 +16,10 @@ the PC logs in your user by itself at start, with no password asked
 
 Your password still matters. You type it in two places: on the lock screen, and when a command asks for the right to change the system. Keep it to yourself.
 
-The desktop is plain on purpose. There is a wallpaper, the windows you open, and one bar at the bottom of the screen. There is no start button, no tray of small icons, and no title bars on windows. You reach things by keys, and the bar tells you what is going on.
+The desktop is plain on purpose. There is a wallpaper, the windows you open, and one bar along the top of the screen. There is no start button, no tray of small icons, and no title bars on windows. You reach things by keys, and the bar tells you what is going on.
 
 ```term bar
-the black strip along the bottom edge: sound and time on the left, your desks in the middle, date, brightness and keyboard layout on the right
+the black line along the top edge: your desks on the left, the time in the middle, sound, brightness, date and keyboard layout on the right
 ```
 
 At the right end of the bar you see `EN ع`. The bright one is the keyboard layout you are typing in: English or Arabic. `Alt+Shift` switches between them.

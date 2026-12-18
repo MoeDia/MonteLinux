@@ -10,20 +10,12 @@ const store = {
 };
 function progress() { const s = store.read(); s.done ||= {}; s.due ||= {}; s.days ||= []; return s; }
 
-// header: the date, and this week like the bar's workspaces (today bracketed, days with work muted)
+// header: days with a finished lesson, out of the course's days (one new lesson a day)
 (function header() {
-    const now = new Date(), s = progress();
-    document.querySelector(".bar .date").textContent =
-        now.toLocaleDateString("en-GB", { weekday: "short" }) + " " +
-        String(now.getDate()).padStart(2, "0") + "/" + String(now.getMonth() + 1).padStart(2, "0");
-    const monday = today() - ((now.getDay() + 6) % 7) * DAY, week = document.querySelector(".week");
-    for (let d = 0; d < 7; d++) {
-        const t = monday + d * DAY, i = document.createElement("i");
-        i.textContent = "MTWTFSS"[d];
-        if (t === today()) i.className = "today";
-        else if (s.days.includes(t)) i.className = "done";
-        week.append(i);
-    }
+    const s = progress(), days = document.querySelector(".bar .days"), done = document.createElement("b");
+    done.textContent = s.days.length;
+    days.textContent = ` / ${days.dataset.total} days`;
+    days.prepend(done);
     document.querySelectorAll("a[data-id]").forEach(a => { if (s.done[a.dataset.id]) a.classList.add("done"); });
 })();
 

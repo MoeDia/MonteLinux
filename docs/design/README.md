@@ -9,13 +9,14 @@ Every surface is built from these few parts, used the same way everywhere. A new
 
 | Part | Looks like | Used for |
 |---|---|---|
-| **Strip** | square, 1 px `line-strong`, opaque ground | what is always there or speaks for it: the bar, the level pop-up, the lock field, the site header |
+| **Strip** | square, 1 px `line-strong`, opaque ground | what is always there or speaks for it: the level pop-up, the lock field, the site header |
+| **Line** | opaque ground over a 1 px `line` rule, no frame | the bar along the top edge |
 | **Pop-up** | square, 1 px `line-strong`, opaque ground, centred on the screen | anything summoned: rofi menus, the calculator, clipboard, power, the boot menu |
 | **Window** | square, 1 px `line`; `accent` while focused | apps: terminals, editors, Thunar, the site's code examples |
 | **Notice** | square, 320 wide, 1 px `line-strong`; `red` when critical | messages that arrive on their own |
 | **List** | rows 32, text `muted`, no boxes; the chosen row `accent`, weight 500 | every list: menus, Thunar's sidebar, the boot menu, the site's nav, rmpc, btop, lazygit |
 | **Level** | the icon, the number, a 2 px line filled to the level | volume and brightness, in the bar and the pop-up alike |
-| **Marks** | numerals (letters for days) in Plex Mono 13/500, 18 apart; the current one `ink` between 1 px `accent` brackets (16 × 13, 3 px ticks); with content `muted`; empty `faint` | workspaces, and the site's week |
+| **Marks** | numerals in Plex Mono 13/500, 18 apart; the current one `ink` between 1 px `accent` brackets (16 × 13, 3 px ticks); with content `muted`; empty `faint` | workspaces |
 | **Label** | small caps 11/500, tracking 0.16em, `muted` | group headings everywhere |
 | **Focus** | 1 px `accent` frame, offset 3 | keyboard focus wherever there is no list or caret |
 
@@ -39,8 +40,8 @@ Every surface is built from these few parts, used the same way everywhere. A new
 | ground | `#000000` | every surface background |
 | surface | `#1a1a1a` | chess light squares |
 | band | `#2a2a2a` | chess dark squares |
-| line | `#333333` | window frames (unfocused), pane rules, level-line track |
-| line-strong | `#4a4a4a` | bar frame, pop-up frames, inactive slider tracks |
+| line | `#333333` | window frames (unfocused), pane rules, the bar's rule, level-line track |
+| line-strong | `#4a4a4a` | pop-up frames, inactive slider tracks |
 | ink | `#cccccc` | primary text |
 | muted | `#8f8f8f` | secondary text, small caps |
 | faint | `#727272` | hints, inactive items, muted level |
@@ -87,7 +88,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
   - padding "in increments of 8dp or 4dp".
 - **Scale:** 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64.
 - **Window gap and outer margin:** 8.
-- **Bar to screen edge and bar to windows:** 4. This is the one agreed exception to the 8 rule.
+- **Bar to windows:** 8, like every other gap.
 - **Strokes:** every frame and rule is 1 px.
 - **Radii:** none. Every corner is square (0): frames, marks, fields, buttons, pop-ups, windows.
 - **Opacity:** every surface is opaque pitch black. The one exception is the terminal (foot, 98 %), so a hint of the wallpaper shows behind text.
@@ -101,35 +102,32 @@ Every surface is built from these few parts, used the same way everywhere. A new
 Each subsection: what it looks like, its measurements, then the stock app and keys that make it.
 
 ### 6.1 Bar (Waybar)
-- **Frame:** x 8–1911, rows 1043–1075 (33 tall), square corners, 1 px `line-strong`, opaque ground. 4 px to the screen edge, 4 px to the windows.
-- **Text:** IBM Plex Mono 13/500. Every glyph is centred on row 1059 (±0.5); digits and capitals span rows 1055–1063.
-- **Groups**, mirrored around the centre (left reads outer → inner, right reads inner → outer):
+- **Shape (owner, 18 Dec 2026: "top line, everything"):** along the top edge, the full width: rows 0–23 opaque ground, a 1 px `line` rule on row 24, no frame. Windows start 8 below the rule.
+- **Text:** IBM Plex Mono 13/500. Capitals and digits span rows 8–16, centred on row 12; the brackets share that centre.
+- **Groups:**
 
   | Left | Centre | Right |
   |---|---|---|
-  | pause / play | workspaces | date `Wed 16/12` |
-  | speaker icon, volume `40`, line | | sun icon, brightness `60`, line |
-  | clock `9:41:07 PM` (seconds in `muted`) | | layout `EN ع` (active in ink, other in `faint`) |
-  | while recording: ● `0:42` in red | | |
+  | workspaces | clock `9:41:07 PM` (seconds in `muted`) | while playing: pause / play |
+  | | | while recording: ■ `0:42` in red |
+  | | | speaker icon, volume `40`, line |
+  | | | sun icon, brightness `60`, line |
+  | | | date `Wed 16/12` |
+  | | | layout `EN ع` (active in ink, other in `faint`) |
 
-- **Rhythm:** 8 between items inside a group, 24 between groups, 24 from each end to the first and last ink.
+- **Rhythm:** 8 between items inside a group, 24 between groups, 24 from each screen edge to the first and last ink. The clock is centred on 959.5 whatever the sides hold.
 - **Level groups:** the pop-up in miniature, for both volume and brightness: its icon at 18 px (the speaker 9 px tall, like the capitals; strokes about 1.2 px), the number, then the pop-up's line at 24 × 2 (a `line-strong` track filled in accent to the level; faint while muted). Icon, number and line share the text's centre row.
-- **Recording:** a red `■` centred on the timer's cap height (row 1059), 8 from the timer. It is its own group, right of the clock. The workspaces stay at 959.5 because the centre column is independent.
 - **States:**
   - **Muted:** the crossed speaker, the number and the line's fill all `faint`, as in the pop-up.
-  - **Nothing playing:** the media group is hidden.
+  - **Nothing playing, not recording:** those groups are hidden.
   - **Arabic layout:** ع lit, EN `faint`.
-  - All 8 states keep the rhythm. Volume 0 and 100 may sit ±1 from it, because of the digits' side bearings.
-- **Optical corrections:** text sits in whole-pixel boxes (Plex Mono advance 7.8); a pair of glyphs may need a 1–3 px nudge to look centred.
 - **Make it:**
-  - `waybar` config: `modules-left` media, pulseaudio, clock, custom/recording; `modules-center` sway/workspaces; `modules-right` clock (date), backlight, sway/language.
-  - CSS: `window#waybar { background: transparent; }` and `.modules … { … }`. The bar box gets `background: #000000; border: 1px solid #4a4a4a; border-radius: 0; margin: 0 8px 4px;`.
-  - Group margins 24, item spacing 8.
-  - Recording is a `custom` module fed by a script that watches `wf-recorder`.
+  - `waybar` config: `"position": "top"`, `"height": 25`; `modules-left` sway/workspaces; `modules-center` the clock; `modules-right` media, recording, volume, brightness, date, layout.
+  - CSS: `window#waybar { background: #000000; border-bottom: 1px solid #333333; }`; group margins 24, item spacing 8.
 
 ### 6.2 Workspaces
-- **Marks (owner, 18 Dec 2026: "bracketed"):** the workspace numbers, 18 apart, each in a 16 px slot. Here is `ink` between 1 px `accent` brackets, 13 tall with 3 px ticks, centred on row 1059; with windows `muted`; empty `faint`; urgent `red`. Every slot keeps the brackets' room, so nothing moves when the focus does.
-- **Pitch:** 18 (16 + 2), an even step. The group stays centred on 959.5 with any count (measured with 3, 4 and 6 workspaces).
+- **Marks (owner, 18 Dec 2026: "bracketed"):** the workspace numbers, 18 apart, each in a 16 px slot. Here is `ink` between 1 px `accent` brackets, 13 tall with 3 px ticks, centred on the bar's row 12; with windows `muted`; empty `faint`; urgent `red`. Every slot keeps the brackets' room, so nothing moves when the focus does.
+- **Pitch:** 18 (16 + 2), an even step. The first slot starts 24 from the screen's left edge.
 - **Make it:** Waybar `sway/workspaces`, `"persistent-workspaces": {"1": [], "2": [], "3": []}`. Workspaces 4 and up appear only while they exist. `format: "{name}"`; the brackets are six 1 px `linear-gradient` layers on `.focused` (GTK CSS has no `::before`, and the `focused` icon would replace the number).
 
 ### 6.3 Windows (sway)
@@ -173,12 +171,12 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   - volume: ink icon, accent fill;
   - brightness: the sun icon in ink, accent fill;
   - muted: the crossed speaker and fill in `faint`.
-- **The picture method:** a script draws every pop-up as a PNG once: frame, icon and line, in **5 % steps**, with `rsvg-convert` from `librsvg-utils`. eww shows the picture as an overlay that never takes focus, opened fresh for each change (`eww open level --arg picture=<png> --duration 1s`), 240 × 48, centred across, its bottom edge 209 above the bar's reserved area, which eww measures from (rows 786–833).
+- **The picture method:** a script draws every pop-up as a PNG once: frame, icon and line, in **5 % steps**, with `rsvg-convert` from `librsvg-utils`. eww shows the picture as an overlay that never takes focus, opened fresh for each change (`eww open level --arg picture=<png> --duration 1s`), 240 × 48, centred across, its bottom edge 246 above the screen's bottom (rows 786–833).
 - **Icons:** `home/.local/share/levels/vol.svg`, `sun.svg`, `mute.svg`.
 
 ### 6.11 Lock (gtklock 5)
 - **Background:** the wallpaper, dimmed by ground at 50 %.
-- **Field:** 200 × 40, square corners, centred at (959.5, 539.5). The frame is ink at 22 % while waiting and accent at 85 % while typing. Password dots are `*`, 22 px.
+- **Field:** 200 × 40, square corners, centred at (959.5, 539.5). The frame is ink at 22 % while waiting and accent at 85 % while typing. Password dots are `*`, 16 px, with no caret (owner, 18 Dec 2026).
 - **Nothing else:** no clock, no name, no text (owner, 18 Dec 2026).
 - **Wrong password:** no message; the box just clears.
 - **Make it:** gtklock `-x` custom layout (.ui) for the label and entry, `-s` CSS for colours and size. Entry `invisible-char` 42 for `*`.
@@ -220,15 +218,14 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 ### 6.15 GRUB
 - **Menu:** a pop-up: 400 × 114, centred on the screen, square, 1 px `line-strong`. Rows 32, list padding 8, the chosen entry `accent`. Measured 19/19.
 - **Logo:** Void Linux's official logo in Void greens (`rootfs/boot/grub/themes/void/logo.png`): 58 × 48, its box centred, 24 above the menu.
-- **Key hint:** `enter start · ↑↓ choose` (no countdown: the menu shows only while a key is held), 11 mono `faint`, its cap top 24 below the menu.
-- **Make it:** GRUB `theme.txt`: `+ boot_menu { left = 50%-200; top = 50%-57; width = 400; height = 114; item_height = 32; … }`, `+ image { file = "logo.png" … }`, `+ label` for the hint. Fonts converted with `grub-mkfont`.
+- **No hint line:** the menu shows only while a key is held, and nothing is written under it (owner, 18 Dec 2026).
+- **Make it:** GRUB `theme.txt`: `+ boot_menu { left = 50%-200; top = 50%-57; width = 400; height = 114; item_height = 32; … }`, `+ image { file = "logo.png" … }`. Fonts converted with `grub-mkfont`.
 
 ### 6.16 Learning site
 The site is a page in Firefox, built only from patterns the desktop already uses, so it reads as part of the system. All of §2–§5 applies: the palette, the 8 px grid, 1 px frames, square corners on everything, and green for "here, active or matching".
 
-- **Header (like the bar):** a 33 px strip, square corners, 1 px `line-strong`, 16 from the window's top and sides, IBM Plex Mono 13/500.
-  - Left, 24 in: `learn`. Right, 24 in: the date `Wed 16/12`.
-  - Centre: the week as workspace marks. The days as letters M T W T F S S in 16 px slots, 18 apart: today `ink` between the green brackets; days with work `muted`; the rest `faint`.
+- **Header:** a 33 px strip, square corners, 1 px `line-strong`, 16 from the window's top and sides, IBM Plex Mono 13/500.
+  - Only, centred: the days with a finished lesson out of the course's days, `12 / 232 days`: the count `ink`, the rest `muted`; it links home (owner, 18 Dec 2026: "all I care about is how many days out of the total I finished").
 - **Columns:** nav at 228, reading column 536–1383 (848, centred on 959.5), outline at 1460. Content starts 32 below the header.
 - **Nav and outline (like rofi lists):** rows 32, text 17 `muted`, no boxes. The current lesson (nav) and the current section (outline) are green, weight 500. Group headings are small caps 11 `muted`, 24 above their first row.
 - **Reading:** title 48 `ink`; lead 20/32 `muted`; body 20/36 `bwhite`, at most 680 wide; headings 24 `ink`, 48 above and 16 below.

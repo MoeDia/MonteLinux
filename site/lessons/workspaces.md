@@ -20,7 +20,7 @@ a desk: a full screen of its own for one kind of work; Sway calls it a workspace
 move the focused window to another desk without going there yourself
 ```
 
-The middle of the bar shows your desks by number. Desks 1, 2 and 3 are always shown. A higher desk shows only while it holds a window.
+The left end of the bar shows your desks by number. Desks 1, 2 and 3 are always shown. A higher desk shows only while it holds a window.
 
 - A dim grey number is an empty desk.
 - A brighter grey number is a desk with windows on it.

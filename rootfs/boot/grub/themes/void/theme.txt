@@ -1,5 +1,5 @@
 # GRUB theme: menu 400 x 114 centred, rows 32,
-# list padding 8, the chosen entry green (medium), the Void logo 24 above, the hint 24 below.
+# list padding 8, the chosen entry green (medium), the Void logo 24 above; nothing below.
 title-text: ""
 desktop-color: "#000000"
 terminal-font: "IBM Plex Mono Regular 11"
@@ -27,14 +27,4 @@ terminal-font: "IBM Plex Mono Regular 11"
     icon_height = 0
     item_icon_space = 0
     scrollbar = false
-}
-
-+ label {
-    left = 50%-200
-    top = 50%+81
-    width = 400
-    align = "center"
-    font = "IBM Plex Mono Regular 11"
-    color = "#727272"
-    text = "enter start · ↑↓ choose"
 }

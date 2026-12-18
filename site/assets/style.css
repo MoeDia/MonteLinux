@@ -18,24 +18,13 @@ html { scrollbar-width: thin; scrollbar-color: var(--strong) transparent; }
 /* header: the bar */
 .bar {
     position: sticky; top: 16px; z-index: 1; margin: 16px; height: 33px;
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 24px;
+    display: flex; align-items: center; justify-content: center;
     border: 1px solid var(--strong); background: var(--ground);
     font: 500 13px/1 var(--mono);
 }
-.bar .name { text-decoration: none; justify-self: start; }
-.bar .date { justify-self: end; }
-.week { display: flex; gap: 2px; align-items: center; }
-.week i { display: block; width: 16px; line-height: 13px; text-align: center; font-style: normal; color: var(--faint); }
-.week i.done { color: var(--muted); }
-.week i.today {
-    color: var(--ink);
-    background: linear-gradient(var(--accent), var(--accent)) left top / 1px 13px no-repeat,
-                linear-gradient(var(--accent), var(--accent)) left top / 3px 1px no-repeat,
-                linear-gradient(var(--accent), var(--accent)) left bottom / 3px 1px no-repeat,
-                linear-gradient(var(--accent), var(--accent)) right top / 1px 13px no-repeat,
-                linear-gradient(var(--accent), var(--accent)) right top / 3px 1px no-repeat,
-                linear-gradient(var(--accent), var(--accent)) right bottom / 3px 1px no-repeat;
-}
+.bar .days { color: var(--muted); text-decoration: none; }
+.bar .days b { font-weight: 500; color: var(--ink); }
+.bar .days:hover, .bar .days:hover b { color: var(--accent); }
 
 /* labels: small caps */
 h3, .label { margin: 0 0 8px; font: 500 11px/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }

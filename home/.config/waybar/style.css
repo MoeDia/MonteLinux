@@ -21,32 +21,28 @@
 
 window#waybar {
     background: #000000;
-    border: 1px solid @strong;
-    border-radius: 0;
+    border-bottom: 1px solid @line;
     color: @ink;
 }
 
-/* each group: 24 px apart; the outermost 24 px from the frame */
-#custom-media, #image.volume-icon, #custom-clock, #custom-recording,
-#clock.date, #custom-layout {
+/* each group on the right: 24 px apart, the last 24 px from the screen's edge */
+#custom-media, #custom-recording, #image.volume-icon, #image.brightness-icon, #clock.date, #custom-layout {
     padding: 0;
     margin: 0 0 0 24px;
     color: @ink;
 }
-.modules-left > widget:first-child > * { margin-left: 24px; }
-#clock.date { margin: 0 24px 0 0; }
+#custom-clock { padding: 0; margin: 0; color: @ink; }
+#custom-layout { margin-right: 24px; }
 /* inside a level group (icon, number, line): 8 apart */
 #custom-volume, #custom-brightness { padding: 0; margin: 0 0 0 8px; color: @ink; }
-#image.brightness-icon { margin: 0; }
-#image.volume { margin: 0 0 0 8px; }
-#image.brightness { margin: 0 24px 0 8px; }
-#custom-layout { margin: 0 24px 0 0; }
+#image.volume, #image.brightness { margin: 0 0 0 8px; }
 #custom-volume.muted, #custom-brightness.none { color: @faint; }
 
 /* workspaces: numerals 18 apart. Here is ink between 1 px green brackets, 13 tall with 3 px
    ticks, centred on the text row; with windows muted, empty faint. Every button keeps the
    brackets' room (16 wide), so nothing moves when the focus does. */
-#workspaces { margin: 0; padding: 0; }
+/* the first bracket 24 px from the screen's left edge (its button's 1 px margin included) */
+#workspaces { margin: 0 0 0 23px; padding: 0; }
 #workspaces button {
     padding: 0 4px;
     margin: 0 1px;
@@ -63,7 +59,7 @@ window#waybar {
                       linear-gradient(@accent, @accent), linear-gradient(@accent, @accent),
                       linear-gradient(@accent, @accent), linear-gradient(@accent, @accent);
     background-size: 1px 13px, 3px 1px, 3px 1px, 1px 13px, 3px 1px, 3px 1px;
-    background-position: left 10px, left 10px, left 22px, right 10px, right 10px, right 22px;
+    background-position: left 6px, left 6px, left 18px, right 6px, right 6px, right 18px;
     background-repeat: no-repeat;
 }
 #workspaces button.urgent { color: @red; }

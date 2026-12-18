@@ -8,25 +8,23 @@ needs: [workspaces]
 ---
 
 ## idea
-The bar is the black strip along the bottom of the screen. It is drawn by a program called Waybar. It is not a window: it never takes the focus, and it is always there. Read it from left to right.
+The bar is the black line along the top of the screen, with a thin grey rule under it. It is drawn by a program called Waybar. It is not a window: it never takes the focus, and it is always there. Read it from left to right.
 
 ```term Waybar
 the program that draws the bar and keeps each part of it up to date
 ```
 
-On the left:
+On the left: your desks, as numbers.
 
-- A play or pause sign, only while music or a video is playing or paused. `⏸` means it is playing; click it to pause. `▶` means it is paused.
-- The volume: a speaker, a number from 0 to 100, and a short line that fills with it. A faint number means the sound is muted. Click the number to mute or unmute; turn the mouse wheel over it to change the volume by 5.
-- The time, 12-hour, with the seconds in grey.
-- A red square and a running time, only while the screen is being recorded.
-
-In the middle: your desks, as marks.
+In the middle: the time, 12-hour, with the seconds in grey.
 
 On the right:
 
-- The date, as a short weekday and day/month, like `Wed 16/12`. Rest the mouse on it and a month calendar appears, today in green.
+- A play or pause sign, only while music or a video is playing or paused. `⏸` means it is playing; click it to pause. `▶` means it is paused.
+- A red square and a running time, only while the screen is being recorded.
+- The volume: a speaker, a number from 0 to 100, and a short line that fills with it. A faint number means the sound is muted. Click the number to mute or unmute; turn the mouse wheel over it to change the volume by 5.
 - The monitor's brightness: a sun, a number and a line.
+- The date, as a short weekday and day/month, like `Wed 16/12`. Rest the mouse on it and a month calendar appears, today in green.
 - The keyboard layout, `EN ع`. The bright one is active. A click switches, like `Alt+Shift`.
 
 ```term tooltip
@@ -69,7 +67,7 @@ q: The volume number is faint. What does that mean?
 a: The sound is muted.
 ```
 ```quiz
-q: A red square with a time appears on the left. What is happening?
+q: A red square with a time appears on the right. What is happening?
 a: The screen is being recorded.
 ```
 
