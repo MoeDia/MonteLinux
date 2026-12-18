@@ -9,13 +9,13 @@ Every surface is built from these few parts, used the same way everywhere. A new
 
 | Part | Looks like | Used for |
 |---|---|---|
-| **Capsule** | radius = half its height, 1 px `line-strong`, opaque ground | what is always there or speaks for it: the bar, the level pop-up, the lock field, the site header |
+| **Strip** | square, 1 px `line-strong`, opaque ground | what is always there or speaks for it: the bar, the level pop-up, the lock field, the site header |
 | **Pop-up** | square, 1 px `line-strong`, opaque ground, centred on the screen | anything summoned: rofi menus, the calculator, clipboard, power, the boot menu |
 | **Window** | square, 1 px `line`; `accent` while focused | apps: terminals, editors, Thunar, the site's code examples |
 | **Notice** | square, 320 wide, 1 px `line-strong`; `red` when critical | messages that arrive on their own |
 | **List** | rows 32, text `muted`, no boxes; the chosen row `accent`, weight 500 | every list: menus, Thunar's sidebar, the boot menu, the site's nav, rmpc, btop, lazygit |
 | **Level** | the icon, the number, a 2 px line filled to the level | volume and brightness, in the bar and the pop-up alike |
-| **Marks** | 7 px dots; the current one a 20 × 7 `accent` capsule | workspaces, and the site's week |
+| **Marks** | 7 px squares; the current one a 20 × 7 `accent` bar | workspaces, and the site's week |
 | **Label** | small caps 11/500, tracking 0.16em, `muted` | group headings everywhere |
 | **Focus** | 1 px `accent` frame, offset 3 | keyboard focus wherever there is no list or caret |
 
@@ -49,7 +49,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
 
 **Terminal ANSI colours** (terminal only): red `#f58e84`, green `#62b086`, yellow `#e2b540`, blue `#97acc8`, magenta `#ca92a8`, cyan `#78cdd0`.
 
-**Red** is also the recording dot and timer, because it means "live", not "here".
+**Red** is also the recording square and timer, because it means "live", not "here".
 
 **Contrast** (WCAG 2.2, on pitch-black ground): ink 13.08, muted 6.49, faint 4.37, accent 8.07. Surfaces are opaque, so these hold everywhere.
 
@@ -90,26 +90,19 @@ Every surface is built from these few parts, used the same way everywhere. A new
 - **Window gap and outer margin:** 8.
 - **Bar to screen edge and bar to windows:** 4. This is the one agreed exception to the 8 rule.
 - **Strokes:** every frame and rule is 1 px.
-- **Radii:**
-  - square (0) for pop-ups, menus, notices, windows;
-  - 16.5 for the bar and the level pop-ups (equal by measurement);
-  - 20 for the lock capsule (200 × 40);
-  - 3.5 for the active-workspace capsule (20 × 7).
+- **Radii:** none. Every corner is square (0): frames, marks, fields, buttons, pop-ups, windows.
 - **Opacity:** every surface is opaque pitch black. The one exception is the terminal (foot, 98 %), so a hint of the wallpaper shows behind text.
 - **Centring:** pop-ups centre on the screen, not the window area, which is rofi's default `location: center`. Sizes are even, so centres land exactly on (959.5, 539.5).
 
 ## 5. The shape rule and the accent rule
-- **Shape:**
-  - capsules mean "always there": the bar, the lock capsule, the active workspace;
-  - square corners mean "pop-up": menus, notices, windows.
-  - The level pop-up deliberately borrows the bar's 16.5 corner: it is the bar's own control speaking for a moment.
-- **Accent:** green appears only for "here".
+- **Shape:** one shape everywhere, the box: square corners on every frame, mark, field and button, so every edge lines up with every other (18 Dec 2026).
+- **Accent:** green appears only for "here, active or matching" (§1).
 
 ## 6. Surfaces
 Each subsection: what it looks like, its measurements, then the stock app and keys that make it.
 
 ### 6.1 Bar (Waybar)
-- **Frame:** x 8–1911, rows 1043–1075 (33 tall), radius 16.5, 1 px `line-strong`, opaque ground. 4 px to the screen edge, 4 px to the windows.
+- **Frame:** x 8–1911, rows 1043–1075 (33 tall), square corners, 1 px `line-strong`, opaque ground. 4 px to the screen edge, 4 px to the windows.
 - **Text:** IBM Plex Mono 13/500. Every glyph is centred on row 1059 (±0.5); digits and capitals span rows 1055–1063.
 - **Groups**, mirrored around the centre (left reads outer → inner, right reads inner → outer):
 
@@ -122,7 +115,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 
 - **Rhythm:** 8 between items inside a group, 24 between groups, 24 from each end to the first and last ink.
 - **Level groups:** the pop-up in miniature, for both volume and brightness: its icon at 18 px (the speaker 9 px tall, like the capitals; strokes about 1.2 px), the number, then the pop-up's line at 24 × 2 (a `line-strong` track filled in accent to the level; faint while muted). Icon, number and line share the text's centre row.
-- **Recording:** a 7 px red dot centred on the timer's cap height (row 1059), 8 from the timer. It is its own group, right of the clock. The workspaces stay at 959.5 because the centre column is independent.
+- **Recording:** a red `■` centred on the timer's cap height (row 1059), 8 from the timer. It is its own group, right of the clock. The workspaces stay at 959.5 because the centre column is independent.
 - **States:**
   - **Muted:** the crossed speaker, the number and the line's fill all `faint`, as in the pop-up.
   - **Nothing playing:** the media group is hidden.
@@ -131,12 +124,12 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Optical corrections:** text sits in whole-pixel boxes (Plex Mono advance 7.8); a pair of glyphs may need a 1–3 px nudge to look centred.
 - **Make it:**
   - `waybar` config: `modules-left` media, pulseaudio, clock, custom/recording; `modules-center` sway/workspaces; `modules-right` clock (date), backlight, sway/language.
-  - CSS: `window#waybar { background: transparent; }` and `.modules … { … }`. The bar box gets `background: #000000; border: 1px solid #4a4a4a; border-radius: 16.5px; margin: 0 8px 4px;`.
+  - CSS: `window#waybar { background: transparent; }` and `.modules … { … }`. The bar box gets `background: #000000; border: 1px solid #4a4a4a; border-radius: 0; margin: 0 8px 4px;`.
   - Group margins 24, item spacing 8.
   - Recording is a `custom` module fed by a script that watches `wf-recorder`.
 
 ### 6.2 Workspaces
-- **Marks:** active is a 20 × 7 capsule in accent; occupied a 7 px `ink` dot; empty a 7 px `faint` dot; urgent a 7 px accent ring.
+- **Marks:** active is a 20 × 7 bar in accent; occupied a 7 px `ink` square; empty a 7 px `faint` square; urgent a 7 px `red` frame.
 - **Gap:** 11, so 7 + 11 = 18, an even step. The group stays centred on 959.5 with any count (measured with 3, 4 and 6 workspaces).
 - **Make it:** Waybar `sway/workspaces`, `"persistent-workspaces": {"1": [], "2": [], "3": []}`. Workspaces 4 and up appear only while they exist. Text replaced by CSS marks (`format: ""` plus per-state CSS).
 
@@ -175,24 +168,24 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Make it:** fnott: `anchor=top-right`, `edge-margin-vertical=16`, `edge-margin-horizontal=16`, `min-width=320`, `max-width=320`, `border-size=1`, `border-radius=0`, `padding-vertical=12`, `padding-horizontal=16`, `background=000000fa`, `border-color=4a4a4aff`. Critical uses `border-color=f58e84ff`.
 
 ### 6.10 Level pop-ups (volume, brightness, muted)
-- **Shape:** 240 × 48, corner 16.5 (pixel-identical to the bar's corner).
+- **Shape:** 240 × 48, square corners, 1 px `line-strong`, like the bar.
 - **Layout:** the icon in a 20 px slot at x 20–39, then a 16 gap, then a 2 px line at x 56–219, ending 20 from the right edge. Icon centre and line centre share row 23.5.
 - **States:**
-  - volume: ink icon and fill;
-  - brightness: the sun icon, also ink;
+  - volume: ink icon, accent fill;
+  - brightness: the sun icon in ink, accent fill;
   - muted: the crossed speaker and fill in `faint`.
 - **The picture method:** a script draws every pop-up as a PNG once: frame, icon and line, in **5 % steps**, with `rsvg-convert` from `librsvg-utils`. eww shows the picture as an overlay that never takes focus, opened fresh for each change (`eww open level --arg picture=<png> --duration 1s`), 240 × 48, centred across, its bottom edge 209 above the bar's reserved area, which eww measures from (rows 786–833).
 - **Icons:** `home/.local/share/levels/vol.svg`, `sun.svg`, `mute.svg`.
 
 ### 6.11 Lock (gtklock 5)
 - **Background:** the wallpaper, dimmed by ground at 50 %.
-- **Capsule:** 200 × 40, radius 20, centred at (959.5, 539.5). The frame is ink at 22 % while waiting and accent at 85 % while typing. Password dots are `*`, 22 px.
-- **Quote:** "A cage went in search of a bird." Upright, 15 px Plex Sans, `muted`, 16 above the capsule.
+- **Field:** 200 × 40, square corners, centred at (959.5, 539.5). The frame is ink at 22 % while waiting and accent at 85 % while typing. Password dots are `*`, 22 px.
+- **Quote:** "A cage went in search of a bird." Upright, 15 px Plex Sans, `muted`, 16 above the field.
 - **Wrong password:** no message; the box just clears.
-- **Make it:** gtklock `-x` custom layout (.ui) for the label and entry, `-s` CSS for colours and radius. Entry `invisible-char` 42 for `*`.
+- **Make it:** gtklock `-x` custom layout (.ui) for the label and entry, `-s` CSS for colours and size. Entry `invisible-char` 42 for `*`.
 
 ### 6.12 Wallpaper picker
-- **Box:** a pop-up, 722 wide, centred. Five 128 × 72 tiles. Every tile carries a 1 px ring at offset 3; only the chosen tile's ring shows, in green. Gaps between rings 4, so tiles sit 12 apart; outer padding 16 to the rings (20 to the tiles). The caption, the work's name, is centred below in `muted`.
+- **Box:** a pop-up, 722 wide, centred. Five 128 × 72 tiles. Every tile carries a 1 px square frame at offset 3; only the chosen tile's frame shows, in green. Gaps between frames 4, so tiles sit 12 apart; outer padding 16 to the frames (20 to the tiles). The caption, the work's name, is centred below in `muted`.
 - **Make it:** rofi, `listview { columns: 5; spacing: 4px; padding: 16px 16px 0 16px; }`, `element { padding: 3px; border: 1px; border-color: transparent; }`, `element selected.normal { border-color: @accent; }`. The chosen wallpaper is set with `swaybg`.
 
 ### 6.13 Terminals and apps (foot)
@@ -234,9 +227,9 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 ### 6.16 Learning site
 The site is a page in Firefox, built only from patterns the desktop already uses, so it reads as part of the system. All of §2–§5 applies: the palette, the 8 px grid, 1 px frames, square pop-ups, capsules for what is always there, and one green for "here".
 
-- **Header (like the bar):** a 33 px capsule, radius 16.5, 1 px `line-strong`, 16 from the window's top and sides, IBM Plex Mono 13/500.
+- **Header (like the bar):** a 33 px strip, square corners, 1 px `line-strong`, 16 from the window's top and sides, IBM Plex Mono 13/500.
   - Left, 24 in: `learn`. Right, 24 in: the date `Wed 16/12`.
-  - Centre: the week as workspace marks. Today is the 20 × 7 green capsule; finished days 7 px `ink` dots; days ahead 7 px `faint` dots; 11 apart.
+  - Centre: the week as workspace marks. Today is the 20 × 7 green bar; finished days 7 px `ink` squares; days ahead 7 px `faint` squares; 11 apart.
 - **Columns:** nav at 228, reading column 536–1383 (848, centred on 959.5), outline at 1460. Content starts 32 below the header.
 - **Nav and outline (like rofi lists):** rows 32, text 17 `muted`, no boxes. The current lesson (nav) and the current section (outline) are green, weight 500. Group headings are small caps 11 `muted`, 24 above their first row.
 - **Reading:** title 48 `ink`; lead 20/32 `muted`; body 20/36 `bwhite`, at most 680 wide; headings 24 `ink`, 48 above and 16 below.
@@ -257,7 +250,7 @@ The site is a page in Firefox, built only from patterns the desktop already uses
 
 ### 6.18 Chess
 - **Board:** 8 × 104 = 832, x 544–1375, centred on 959.5. Light squares `surface`, dark squares `band`. Square, no frame shadow; a 1 px `line` frame.
-- **Here:** the selected piece's square gets a 2 px green inset frame; its legal targets show 16 px `muted` dots (rings of 2 px on captures).
+- **Here:** the selected piece's square gets a 2 px green inset frame; its legal targets show 16 px `muted` squares (a 2 px square frame on captures).
 - **Last move:** both squares framed 1 px `line-strong`, inset.
 - **Panels:** puzzle list at 152 and side panel at 1440, each 64 from the board group, styled like the nav (rows 32, the current puzzle green). The move list in Fira Mono 17, the current move green.
 - **Pieces:** Chessnut, recoloured (`assets/chess/`):
@@ -266,13 +259,13 @@ The site is a page in Firefox, built only from patterns the desktop already uses
 
 ## 7. Unverified: test these first in the build
 1. Package names for IBM Plex Sans, Mono and Sans Arabic on Void.
-2. Waybar (GTK3 CSS) renders `border-radius: 16.5px` and the 1 px optical text corrections like the mockup. GTK's text layout may need re-measuring.
+2. Waybar (GTK3 CSS) renders the square frame and the 1 px optical text corrections like the mockup. GTK's text layout may need re-measuring.
 3. Plex Mono 13 advance = 7.8 px in Pango.
 4. foot with Fira Mono 13 gives 20 px rows; `line-height` may be needed. Also `pad … center` behaviour.
 5. foot `alpha=0.98` with Neovim `Normal` background NONE; herdr panes use the default background.
 6. fnott accepts RRGGBBAA in `background`.
 7. eww shows a transparent window and the PNG pixel-exact.
-8. gtklock `-x` places the label 16 above the entry, and the entry can be styled as a 200 × 40 capsule.
+8. gtklock `-x` places the label 16 above the entry, and the entry can be styled as a 200 × 40 box.
 9. rofi: placeholder with the caret before it; centred entry text with the cursor after it; 18 px icons.
 10. lazygit can match frame placement, titles and colours (its border styles are fixed sets).
 11. Claude Code has an ANSI-only theme.

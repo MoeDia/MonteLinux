@@ -99,17 +99,17 @@ What the system is and why, as it stands. The design's measurements are in `desi
   - Void's logo greens (`#478061`, `#295340`): only Void's logo and the PC's lights.
 - **One accent means "here":** the focused window, the active workspace, the text cursor, and the chosen item in any list or menu. No exceptions: folders are grey (owner, 17 Dec 2026).
 - **Red means live or wrong:** recording, critical notices (owner, 17 Dec 2026), typos, a failed command.
-- **Shapes:** capsules for what is always there (bar, lock, workspaces, level pop-up); square corners for pop-ups. Pop-ups centred on the screen. No grey box behind a chosen item; its text turns accent green instead (owner, 17 Dec 2026).
+- **Shapes (owner, 18 Dec 2026):** square corners everywhere, nothing rounded: the bar, marks, the level pop-up, the lock field, menus, notices, windows, GTK apps, Firefox and the site. Pop-ups centred on the screen. No grey box behind a chosen item; its text turns accent green instead (owner, 17 Dec 2026).
 - **Spacing:** an 8 px grid; the bar 4 px from the screen edges and windows. Everything opaque pitch black except the terminal, which stays 98 % (owner, 17 Dec 2026).
 - **Fonts:** IBM Plex Sans for the interface, IBM Plex Mono for the bar, Fira Mono for terminals, IBM Plex Sans Arabic for Arabic. Packaged fonts only.
 - **Cursor (18 Dec 2026):** Adwaita's black cursor, the only cursor theme Void packages; it suits the pitch-black ground, and a recoloured one would need a build pipeline and files no package provides.
 - **Icons:** each app's own icon; folders and file types from Papirus, folders grey.
-- **Lock screen:** the wallpaper dimmed, a password capsule, the quote "A cage went in search of a bird." above it in muted; a wrong password just clears the box.
+- **Lock screen:** the wallpaper dimmed, a square password field, the quote "A cage went in search of a bird." above it in muted; a wrong password just clears the box.
 - **Launcher:** the empty field reads "what now?".
 
 ## Learning site
 - **Form:** one offline static website, opened in Firefox from the launcher ("learn"), in the desktop's look. It is served on 127.0.0.1 only, started on first use, because Firefox runs Web Workers (the chess engine) only for http pages (18 Dec 2026).
-- **Look (17 Dec 2026):** built only from the desktop's own patterns: the header is a bar capsule with the week as workspace marks, menus are rofi lists, code is a terminal window, buttons are square pop-ups, and green marks only "here" (the current lesson, section, move or focus).
+- **Look (17 Dec 2026):** built only from the desktop's own patterns: the header is the bar's strip with the week as workspace marks, menus are rofi lists, code is a terminal window, buttons are square pop-ups, and green marks only "here, active or matching" (the current lesson, section, move or focus).
 - **Order:** Linux and the system, then programming, then typing, then chess.
 - **Programming:** Python, Bash, Lua, git, Neovim, SQL, the web, Textual, C and Rust, plus an agents track and weekly projects.
 - **Lessons:** read, then exercises with the answer hidden until revealed. Nothing grades the work.

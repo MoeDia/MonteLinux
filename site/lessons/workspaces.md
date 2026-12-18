@@ -22,9 +22,9 @@ move the focused window to another desk without going there yourself
 
 The middle of the bar shows your desks as small marks. Desks 1, 2 and 3 are always shown. A higher desk shows only while it holds a window.
 
-- A faint grey dot is an empty desk.
-- A light grey dot is a desk with windows on it.
-- The wider green capsule is the desk you are on now.
+- A faint grey square is an empty desk.
+- A light grey square is a desk with windows on it.
+- The wide green bar is the desk you are on now.
 - A red ring means a window there wants your attention.
 
 You can click a mark to go to that desk.
@@ -35,9 +35,9 @@ Give each kind of work the same desk every day, for example 1 the browser, 2 ter
 A terminal on desk 2, the file manager on desk 1:
 
 ```keys
-Super+2        desk 2: empty; the green capsule moves to the second mark
+Super+2        desk 2: empty; the green bar moves to the second mark
 Super+Return   a terminal fills desk 2
-Super+1        desk 1; the second mark is now a light grey dot
+Super+1        desk 1; the second mark is now a light grey square
 Super+D        the launcher; type thu and press Enter for Thunar
 Super+2        back to the terminal, untouched
 ```
@@ -62,7 +62,7 @@ q: Which chord sends the focused window to desk 4?
 a: Super+Shift+4
 ```
 ```quiz
-q: In the bar, what does the green capsule mean?
+q: In the bar, what does the wide green mark mean?
 a: The desk you are on now.
 ```
 ```quiz
@@ -72,7 +72,7 @@ a: Desk 3.
 
 ## mistakes
 - Pressing `Super+Shift+2` and expecting to follow the window: you stay. Press `Super+2` to go after it.
-- A window seems gone: look at the bar for a light grey dot, and visit that desk.
+- A window seems gone: look at the bar for a light grey square, and visit that desk.
 - Looking for desk 5 in the bar while it is empty: higher desks show only while they hold a window. `Super+5` still takes you there.
 
 ## next

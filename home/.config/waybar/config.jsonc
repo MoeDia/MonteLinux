@@ -1,4 +1,4 @@
-// Waybar: a 33 px capsule, 4 px from the screen edges.
+// Waybar: a 33 px square-cornered strip, 4 px from the screen edges.
 {
     "layer": "top",
     "position": "bottom",

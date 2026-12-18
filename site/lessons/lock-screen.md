@@ -14,7 +14,7 @@ needs: [power-and-session]
 the screen that hides your desktop until your password is typed
 ```
 
-The lock program is gtklock. It shows your wallpaper, dimmed, a line in grey, "A cage went in search of a bird.", and a password box shaped like a capsule. It shows no clock, no name and no list of keys, so a passer-by learns nothing from it. Type your password and press `Enter`. A wrong password just clears the box: try again.
+The lock program is gtklock. It shows your wallpaper, dimmed, a line in grey, "A cage went in search of a bird.", and a plain square-cornered password box. It shows no clock, no name and no list of keys, so a passer-by learns nothing from it. Type your password and press `Enter`. A wrong password just clears the box: try again.
 
 ```term gtklock
 the program that draws the lock screen and checks your password

@@ -4,7 +4,7 @@ and the two icons the bar shows beside the numbers.
 
 Bar lines (24 x 8) and pop-up lines (164 long) are the same 2 px line, filled in green to the level
 (dim grey while muted); icons stay in ink.
-Pop-ups (240 x 48): frame radius 16.5, 20 px icon slot at x 20, 2 px line x 56–219, row 23.5.
+Pop-ups (240 x 48): square frame, 20 px icon slot at x 20, 2 px line x 56–219, row 23.5.
 Icons: ~/.local/share/levels/*.svg. Output: ~/.cache/levels/*.png, via rsvg-convert.
 """
 import os
@@ -57,7 +57,7 @@ def popup(level: int, name: str) -> str:
     muted = name == "mute"
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48">'
-        f'<rect x="0.5" y="0.5" width="239" height="47" rx="16.5" ry="16.5" '
+        f'<rect x="0.5" y="0.5" width="239" height="47" '
         f'fill="{GROUND}" stroke="{STRONG}" stroke-width="1"/>'
         f'{icon(name, FAINT if muted else INK)}'
         f'{line(56, 23, 164, level, FAINT if muted else ACCENT)}'

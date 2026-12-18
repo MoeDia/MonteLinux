@@ -31,7 +31,7 @@ satty closes after a copy or a save, so choose one. A region shot becomes a file
 the small window where you draw on a region screenshot before you copy or save it
 ```
 
-`Super+R` starts a recording of the whole screen, without sound. A red dot and the time show on the bar, like `● 0:12`. `Super+R` again stops it. The video is saved in `~/Videos/Recordings` as an `.mp4`. It is not copied to the clipboard.
+`Super+R` starts a recording of the whole screen, without sound. A red square and the time show on the bar, like `■ 0:12`. `Super+R` again stops it. The video is saved in `~/Videos/Recordings` as an `.mp4`. When it stops, the file is put on the clipboard, so you can paste it into a chat or a file manager.
 
 ```term recording
 a video of the screen, saved as an .mp4 file
@@ -62,7 +62,7 @@ The launcher is `Super+D`; type "read". The terminal pastes with `Ctrl+Shift+V`.
 ```
 
 ```answer
-Super+R: the red dot and the time appear on the bar. Count to five. Super+R again: the dot goes.
+Super+R: the red square and the time appear on the bar. Count to five. Super+R again: the square goes.
 In a terminal:
 ls ~/Videos/Recordings
 The newest name, like 2026-12-18_14-10-02.mp4, is the recording.
@@ -88,7 +88,7 @@ a: ~/Videos/Recordings; press Super+R again.
 
 ## mistakes
 - Pressing `Enter` in satty and looking for the file: it was only copied. Press `Ctrl+S` when you want a file.
-- Forgetting a recording is running: the red dot on the bar says it is. Press `Super+R` to stop it.
+- Forgetting a recording is running: the red square on the bar says it is. Press `Super+R` to stop it.
 - Expecting sound in a recording: these recordings have none.
 - Pressing `Super+Shift+R` for a recording: that is the resize mode for windows. Press `Esc` to leave it, then `Super+R`.
 

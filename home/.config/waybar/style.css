@@ -22,7 +22,7 @@
 window#waybar {
     background: #000000;
     border: 1px solid @strong;
-    border-radius: 16.5px;
+    border-radius: 0;
     color: @ink;
 }
 
@@ -43,7 +43,7 @@ window#waybar {
 #custom-layout { margin: 0 24px 0 0; }
 #custom-volume.muted, #custom-brightness.none { color: @faint; }
 
-/* workspaces: a 20 x 7 green capsule for here, 7 px dots for the rest, 11 px apart */
+/* workspaces: a 20 x 7 green bar for here, 7 px squares for the rest, 11 px apart */
 #workspaces { margin: 0; padding: 0; }
 #workspaces button {
     padding: 0;
@@ -51,7 +51,7 @@ window#waybar {
     margin: 13px 5.5px;
     min-width: 7px;
     min-height: 7px;
-    border-radius: 3.5px;
+    border-radius: 0;
     background: @faint;
     color: transparent;
     font-size: 0;

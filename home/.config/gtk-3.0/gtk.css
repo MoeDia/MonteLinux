@@ -9,7 +9,7 @@
 @define-color borders #333333;
 @define-color insensitive_fg_color #727272;
 
-* { box-shadow: none; text-shadow: none; -gtk-outline-radius: 0; outline-color: #62b086; }
+* { box-shadow: none; text-shadow: none; border-radius: 0; -gtk-outline-radius: 0; outline-color: #62b086; }   /* every corner square */
 window, .background, headerbar, toolbar, statusbar, .sidebar, treeview, iconview, viewport,
 scrolledwindow, notebook, notebook > header, .view, menubar { background-color: #000000; background-image: none; }
 * { border-radius: 0; }
@@ -31,5 +31,5 @@ menu, .menu, .context-menu, popover, tooltip {
 menuitem:hover, modelbutton:hover { background-color: transparent; color: #62b086; font-weight: 500; }
 scrollbar slider { background-color: #4a4a4a; min-width: 4px; min-height: 4px; }
 scrollbar { background-color: transparent; border: none; }
-/* the lock screen's password field, a 200 x 40 capsule: this file outranks gtklock's own CSS */
-#input-field { border-radius: 20px; min-height: 38px; }
+/* the lock screen's password field, a 200 x 40 box: this file outranks gtklock's own CSS */
+#input-field { min-height: 38px; }

@@ -68,6 +68,10 @@
     },
     "HttpsOnlyMode": "enabled",
     "Preferences": {
+      "toolkit.legacyUserProfileCustomizations.stylesheets": {
+        "Value": true,
+        "Status": "default"
+      },
       "sidebar.verticalTabs": {
         "Value": false,
         "Status": "default"

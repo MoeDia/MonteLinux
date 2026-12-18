@@ -1,0 +1,15 @@
+/* Firefox's own tabs, toolbar and menus: every corner square, like the rest of this PC.
+   The variables reach inside Firefox's widgets; the rule catches the rest. */
+:root {
+    --border-radius-small: 0 !important;
+    --border-radius-medium: 0 !important;
+    --border-radius-large: 0 !important;
+    --border-radius-xlarge: 0 !important;
+    --border-radius-circle: 0 !important;
+    --tab-border-radius: 0 !important;
+    --toolbarbutton-border-radius: 0 !important;
+    --arrowpanel-border-radius: 0 !important;
+    --panel-border-radius: 0 !important;
+    --urlbar-icon-border-radius: 0 !important;
+}
+* { border-radius: 0 !important; }

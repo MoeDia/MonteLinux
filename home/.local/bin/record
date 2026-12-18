@@ -1,7 +1,7 @@
 #!/bin/sh
 # Screen recording with wf-recorder into ~/Videos/Recordings.
 #   record toggle   start, or stop the recording this script started
-#   record status   for Waybar: a red dot and the elapsed time while recording
+#   record status   for Waybar: a red square and the elapsed time while recording
 set -eu
 run=${XDG_RUNTIME_DIR:?}/record
 pid=$run/pid start=$run/start
@@ -29,7 +29,7 @@ case ${1:-} in
     status)
         if recording; then
             s=$(( $(date +%s) - $(cat "$start") ))
-            printf '{"text":"● %d:%02d","class":"recording"}\n' $((s / 60)) $((s % 60))
+            printf '{"text":"■ %d:%02d","class":"recording"}\n' $((s / 60)) $((s % 60))
         else
             printf '{"text":""}\n'
         fi ;;

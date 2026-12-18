@@ -1,4 +1,4 @@
-/* Lock screen: the wallpaper dimmed by ground at 50 %; a 200 x 40 capsule, radius 20, centred;
+/* Lock screen: the wallpaper dimmed by ground at 50 %; a 200 x 40 box, square corners, centred;
    frame line-strong while waiting, green while typing; the quote 16 above. */
 window {
     background-color: #000000;
@@ -14,7 +14,7 @@ window {
     margin-bottom: 16px;
 }
 #input-field {
-    /* 166 + 2 x 16 padding + 2 x 1 frame = the 200 x 40 capsule; the radius is set in
+    /* 166 + 2 x 16 padding + 2 x 1 frame = the 200 x 40 box; the height is set in
        gtk.css, whose user-level rules outrank this file */
     min-width: 166px;
     min-height: 38px;

@@ -26,3 +26,10 @@ pkill -f "^wl-paste --watch cliphist" 2>/dev/null || true
 wl-paste --watch cliphist store >/dev/null &
 start udiskie --no-tray --notify
 wallpaper restore
+
+# Firefox's square corners: each profile reads chrome/userChrome.css (Firefox 147+ may keep
+# profiles under ~/.config/mozilla instead of ~/.mozilla)
+for p in "$HOME"/.mozilla/firefox/*/ "${XDG_CONFIG_HOME:-$HOME/.config}"/mozilla/firefox/*/; do
+    [ -f "$p/compatibility.ini" ] || continue
+    mkdir -p "$p/chrome" && ln -sf /usr/local/share/firefox/userChrome.css "$p/chrome/userChrome.css"
+done

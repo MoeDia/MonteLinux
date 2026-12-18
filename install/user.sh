@@ -6,3 +6,7 @@ xdg-user-dirs-update
 sh "$here/upstream.sh"
 ~/.local/bin/icons
 ~/.local/bin/render-levels
+# a first, invisible Firefox start makes the profile, so the session can give it its style
+shot=$(mktemp)
+timeout 60 firefox --headless --screenshot "$shot" about:blank >/dev/null 2>&1 || true
+rm -f "$shot"

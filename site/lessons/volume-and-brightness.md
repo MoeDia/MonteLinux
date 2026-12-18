@@ -21,7 +21,7 @@ Super+Shift+-    brightness down 5 %
 Each press shows a small pop-up for one second, low in the middle of the screen: an icon and a line that fills with the level. The bar shows the same levels all the time: volume on the left, brightness on the right, each as an icon, a number and a line. On the bar's volume number, a click mutes and the mouse wheel turns it up or down.
 
 ```term level pop-up
-the capsule that shows the new level for a second after a volume or brightness key
+the box that shows the new level for a second after a volume or brightness key
 ```
 
 All five keys run one script, `~/.local/bin/level`. For volume it asks PipeWire, the sound system, through its command `wpctl`. Volume stops at 100 %. For brightness it talks to the monitor itself over its cable, using a standard called DDC/CI and the program ddcutil. So the monitor's own backlight changes, the same as its buttons would do.

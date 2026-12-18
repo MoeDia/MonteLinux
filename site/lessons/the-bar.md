@@ -8,7 +8,7 @@ needs: [workspaces]
 ---
 
 ## idea
-The bar is the black capsule along the bottom of the screen. It is drawn by a program called Waybar. It is not a window: it never takes the focus, and it is always there. Read it from left to right.
+The bar is the black strip along the bottom of the screen. It is drawn by a program called Waybar. It is not a window: it never takes the focus, and it is always there. Read it from left to right.
 
 ```term Waybar
 the program that draws the bar and keeps each part of it up to date
@@ -19,7 +19,7 @@ On the left:
 - A play or pause sign, only while music or a video is playing or paused. `⏸` means it is playing; click it to pause. `▶` means it is paused.
 - The volume: a speaker, a number from 0 to 100, and a short line that fills with it. A faint number means the sound is muted. Click the number to mute or unmute; turn the mouse wheel over it to change the volume by 5.
 - The time, 12-hour, with the seconds in grey.
-- A red dot and a running time, only while the screen is being recorded.
+- A red square and a running time, only while the screen is being recorded.
 
 In the middle: your desks, as marks.
 
@@ -69,7 +69,7 @@ q: The volume number is faint. What does that mean?
 a: The sound is muted.
 ```
 ```quiz
-q: A red dot with a time appears on the left. What is happening?
+q: A red square with a time appears on the left. What is happening?
 a: The screen is being recorded.
 ```
 
