@@ -8,7 +8,8 @@
 		<property name="halign">center</property>
 		<property name="valign">center</property>
 		<property name="orientation">vertical</property>
-		<property name="spacing">16</property>
+		<!-- gtklock looks up the hidden clock and date by id; nothing above the field is shown -->
+		<property name="spacing">0</property>
 		<child>
 			<object class="GtkBox" id="info-box">
 				<property name="name">info-box</property>
@@ -32,13 +33,6 @@
 								<property name="name">date-label</property>
 								<property name="halign">center</property>
 								<property name="no-show-all">1</property>
-							</object>
-						</child>
-						<child>
-							<object class="GtkLabel" id="quote">
-								<property name="name">quote</property>
-								<property name="halign">center</property>
-								<property name="label">A cage went in search of a bird.</property>
 							</object>
 						</child>
 					</object>

@@ -1,6 +1,24 @@
-/* Firefox's own tabs, toolbar and menus: every corner square, like the rest of this PC.
-   The variables reach inside Firefox's widgets; the rule catches the rest. */
+/* Firefox's own tabs, toolbar and menus in this PC's look: pitch black, 1 px grey lines,
+   green for what is active, and every corner square.
+   The variables reach inside Firefox's widgets; the last rule catches the rest. */
 :root {
+    --toolbox-bgcolor: #000000 !important;
+    --toolbox-bgcolor-inactive: #000000 !important;
+    --toolbar-bgcolor: #000000 !important;
+    --toolbar-color: #cccccc !important;
+    --toolbar-field-background-color: #1a1a1a !important;
+    --toolbar-field-focus-background-color: #1a1a1a !important;
+    --toolbar-field-color: #cccccc !important;
+    --toolbar-field-focus-color: #cccccc !important;
+    --tab-selected-bgcolor: #1a1a1a !important;
+    --tab-selected-textcolor: #cccccc !important;
+    --chrome-content-separator-color: #333333 !important;
+    --arrowpanel-background: #000000 !important;
+    --arrowpanel-color: #cccccc !important;
+    --arrowpanel-border-color: #4a4a4a !important;
+    --focus-outline-color: #62b086 !important;
+    --color-accent-primary: #62b086 !important;
+
     --border-radius-small: 0 !important;
     --border-radius-medium: 0 !important;
     --border-radius-large: 0 !important;
@@ -12,4 +30,7 @@
     --panel-border-radius: 0 !important;
     --urlbar-icon-border-radius: 0 !important;
 }
+/* Firefox's built-in dark theme paints these itself */
+#navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar { background: #000000 !important; color: #cccccc !important; }
+.tab-background:is([selected], [multiselected]) { background: #1a1a1a !important; }
 * { border-radius: 0 !important; }

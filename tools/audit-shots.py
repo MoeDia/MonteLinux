@@ -115,13 +115,13 @@ def level(px):
 
 
 def lock(px):
-    green = lambda c: c[1] > 80 and c[1] > c[0] + 40   # the frame's green, even where it blends at the round ends
+    green = lambda c: c[1] > 80 and c[1] > c[0] + 40   # the frame's green
     rows = [y for y in range(450, 700) if any(green(px[x, y]) for x in range(940, 980))]
     mid = (rows[0] + rows[-1]) // 2 if rows else 565
     xs = [x for x in range(600, 1320) if green(px[x, mid])]
     field = (xs[0], rows[0], xs[-1], rows[-1]) if rows and xs else None
-    check("lock field 200 x 40, centred on 959.5", field and (field[2] - field[0] + 1, field[3] - field[1] + 1) == (200, 40)
-          and (field[0] + field[2]) / 2 == 959.5, field)
+    check("lock field 200 x 40, centred on (959.5, 539.5)", field and (field[2] - field[0] + 1, field[3] - field[1] + 1) == (200, 40)
+          and (field[0] + field[2]) / 2 == 959.5 and (field[1] + field[3]) / 2 == 539.5, field)
 
 
 SCREENS = {"desktop": desktop, "launcher": launcher, "power": power, "level": level, "lock": lock}

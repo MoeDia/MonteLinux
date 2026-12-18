@@ -1,5 +1,5 @@
 /* Lock screen: the wallpaper dimmed by ground at 50 %; a 200 x 40 box, square corners, centred;
-   frame line-strong while waiting, green while typing; the quote 16 above. */
+   frame line-strong while waiting, green while typing; nothing else. */
 window {
     background-color: #000000;
     background-size: cover;
@@ -7,12 +7,6 @@ window {
 }
 #window-box { background-color: rgba(0, 0, 0, 0.5); }
 #unlock-button, #warning-label, #error-label, #message-revealer { opacity: 0; min-width: 0; min-height: 0; }
-#quote {
-    font-family: "IBM Plex Sans";
-    font-size: 15px;
-    color: #8f8f8f;
-    margin-bottom: 16px;
-}
 #input-field {
     /* 166 + 2 x 16 padding + 2 x 1 frame = the 200 x 40 box; the height is set in
        gtk.css, whose user-level rules outrank this file */

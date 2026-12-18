@@ -42,7 +42,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
 | line | `#333333` | window frames (unfocused), pane rules, level-line track |
 | line-strong | `#4a4a4a` | bar frame, pop-up frames, inactive slider tracks |
 | ink | `#cccccc` | primary text |
-| muted | `#8f8f8f` | secondary text, small caps, the lock quote |
+| muted | `#8f8f8f` | secondary text, small caps |
 | faint | `#727272` | hints, inactive items, muted level |
 | accent (Void dark-mode green) | `#62b086` | here, active or matching (rule below) |
 | bwhite | `#eeeeee` | terminal bright white; lesson body text and inline code on the learning site |
@@ -68,7 +68,6 @@ Every surface is built from these few parts, used the same way everywhere. A new
 | 11 | small caps: weight 500, letter-spacing 0.16em, `muted` |
 | 13 | secondary text, the bar, terminals |
 | 14 | pop-up rows and fields |
-| 15 | the lock quote |
 | 17 | site body and menu rows |
 | 20 | site lead |
 | 24 | the calculator result |
@@ -180,7 +179,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 ### 6.11 Lock (gtklock 5)
 - **Background:** the wallpaper, dimmed by ground at 50 %.
 - **Field:** 200 × 40, square corners, centred at (959.5, 539.5). The frame is ink at 22 % while waiting and accent at 85 % while typing. Password dots are `*`, 22 px.
-- **Quote:** "A cage went in search of a bird." Upright, 15 px Plex Sans, `muted`, 16 above the field.
+- **Nothing else:** no clock, no name, no text (owner, 18 Dec 2026).
 - **Wrong password:** no message; the box just clears.
 - **Make it:** gtklock `-x` custom layout (.ui) for the label and entry, `-s` CSS for colours and size. Entry `invisible-char` 42 for `*`.
 
@@ -280,7 +279,6 @@ The site is a page in Firefox, built only from patterns the desktop already uses
 - **Text ink insets** include the font's side bearing (≤ 2 px).
 - **Bar digits:** volume 0 and 100 sit ±1 from the rhythm (digit side bearings change with the value).
 - **Odd-width icons** (speaker 19, muted 15) sit ±0.5 from their slot centre.
-- **The lock-screen quote** centres at 959.0, because of its glyph shapes.
 - **The typing prompt's ink** is within ±3 of the axis; its box is centred.
 - **The Void logo** is asymmetric; its box is centred.
 - **Terminal text** sits in cells: the font's cap and baseline offsets inside a 20 px row are fixed by foot. bluetui compensates with pad 15 / 19.
