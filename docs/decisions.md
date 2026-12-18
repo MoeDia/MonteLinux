@@ -140,22 +140,4 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - A work branch, merged to main at each milestone once its checks pass.
 - Every option offered states what is given up.
 
-## Lessons from corrections (18 Dec 2026)
-Each rule comes from something the owner had to point out.
-- **A visual request is done only when the screen proves it.** Each one gets a measured check in `tools/audit-shots.py` (position, size, colour), seen failing on the old screen and passing on the new one. The green lock stars were "done" in a file but grey on screen.
-- **gtk.css outranks an app's own CSS.** Colours and sizes for GTK apps (the lock field's stars and caret) go in `home/.config/gtk-3.0/gtk.css`, or they silently lose.
-- **Edges line up with the windows.** The bar's first and last ink sit on the windows' frame columns, x 8 and 1911; a new surface's edges are checked against them.
-- **Keys are tested by pressing them in the installed Firefox.** A page handler must claim (`preventDefault`) every key it acts on: Firefox's own Esc action cancelled the move to today.
-- **A failed ISO build can leave /proc, /sys and /dev mounted in its folder.** Unmount (`findmnt -R`) before removing it; never `rm -rf` a build folder blind.
-- **Shipped files never name another project or distribution, not even in a comment** (two sysctl comments credited other distributions' values). Sources belong in `docs/`, never in `rootfs/`, `home/`, `install/` or `iso/`; the whole-word name scan runs before every commit that touches them.
-- **Before reporting, every request is checked against its proof**: a list of what was asked, each with the command, screenshot or check that shows it.
-
-## Found on the final clean install (19 Dec 2026)
-- **A tool that repoints missing folders runs after they exist.** `xdg-user-dirs-update` set Documents, Downloads, Music and Videos to the home folder because they did not exist yet; `install/user.sh` now makes the five first.
-- **Firefox's first start on screen opens only what was asked for.** The password extension's welcome tab covered the learning site; setup's hidden first start now waits until both extensions are installed.
-- **Hidden means hidden.** `#panel button { display: block }` outranked `button[hidden]`, so the puzzle's finish showed before the puzzle was solved. The site uses one `[hidden] { display: none !important; }`.
-- **Unattended chains wait for success, not for any end.** A chain that waits for a build's `EXIT` line must require `EXIT 0`: stopping a build also writes an `EXIT` line.
-- **Every key binding is placed by position** (`bindsym --to-code`): with ع active, letter-bound shortcuts did nothing. Toggles also get `--no-repeat`.
-- **Text that changes width gets a fixed width** (the clock as wide as 10:00:00 AM, the layout as wide as EN), so a chunk's edges never move.
-- **One owner per screen layer.** Sway's own background covered the wallpaper after a reload; only the wallpaper script draws the background now.
-- **A shortcut that hides focus must give it back.** An opened answer kept focus and swallowed the Enter meant for finish.
+The rules learned from corrections and incidents are in [lessons.md](lessons.md).
