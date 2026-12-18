@@ -21,10 +21,12 @@ o.winborder = "single"
 o.clipboard = "unnamedplus"
 o.updatetime = 250
 
+-- lazy.nvim itself, at the commit the lockfile names
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
-  vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable",
-    "https://github.com/folke/lazy.nvim.git", lazypath })
+  local lock = vim.json.decode(table.concat(vim.fn.readfile(vim.fn.stdpath("config") .. "/lazy-lock.json"), "\n"))
+  vim.fn.system({ "git", "clone", "--filter=blob:none", "https://github.com/folke/lazy.nvim.git", lazypath })
+  vim.fn.system({ "git", "-C", lazypath, "checkout", "-q", lock["lazy.nvim"].commit })
 end
 vim.opt.rtp:prepend(lazypath)
 
