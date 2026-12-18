@@ -1,0 +1,7 @@
+/* the keys list (Super+/): two columns, so one width per letter keeps them in line */
+@import "base.rasi"
+* { font: "IBM Plex Mono 10"; }
+window { width: 416px; }   /* the longest line, 47 letters of 8 px, with the 12 px sides */
+inputbar { children: [ entry ]; }
+listview { lines: 12; }
+element { children: [ element-text ]; }
