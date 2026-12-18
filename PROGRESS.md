@@ -26,16 +26,15 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
 | M9 | Reproducible ISO, full VM run, release | `make check` exits 0 | — |
 
 ## Now (18 Dec 2026)
-- M3 design: `tools/vm-shots.sh` + `tools/audit-shots.py` pass 14 of 14 on the test VM (bar, workspaces, ain/EN, launcher, power, level pop-up, lock).
-- M6 site engine and M7 content done: 232 lessons build; `make check` passes (shellcheck, Python, chess perft, site up to date).
-- M8: wallpaper list being researched; the picker fetches Wikimedia's 1920 px copies.
-- A TEST=1 ISO is building from ec33974 for the clean reinstall.
+- A clean install from the ISO of 680e806 stopped at the boot loader: the kernel hold also skipped dracut and the firmware. Fixed (linux-base); also OCR languages, qt6-wayland, the session stopping before Firefox's style. On the repaired test PC: `tools/vm-apptest.sh` 41 of 41, `tools/vm-shots.sh` 14 of 14.
+- Owner's design changes done and audited: square corners, top-line bar, no words in the launcher or on the lock screen, pfetch, line caret, site header shows days finished only.
+- Lesson facts checked on the installed system: postgresql18 paths, svlogtail, vkpurge, socklog folders, xbps .new-<version>, Transmission 51413. `xbps-install -Syu` runs clean with the kernel held.
+- A TEST=1 ISO is building from 4dafe7a.
 
 ## Next
-1. Clean install from the new ISO; `tools/vm-apptest.sh`; `tools/vm-shots.sh`; verify the facts the lesson writers flagged (svlogtail, vkpurge, xbps .new files, postgresql service and socket, Transmission port).
-2. Wallpaper list in; fetch test.
-3. Neovim lazy-lock.json and pinned lazy.nvim; the cursor theme; fastfetch logo colours.
-4. Release ISO (xz), final review, merge to main.
+1. Fresh install from that ISO; it must boot without help; app test and screen audit again.
+2. Release ISO (xz), banned-word scan of ISO and install, copy outside the repo with its checksum, merge to main.
+3. One confirmation list to the owner, then the clean-up.
 
 ## Notes
 - In this tool shell `ls` is an alias that can hang; use `/bin/ls`.
