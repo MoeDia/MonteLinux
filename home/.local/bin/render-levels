@@ -2,7 +2,8 @@
 """Draw the volume and brightness pictures for the bar and the pop-up, in 5 % steps,
 and the two icons the bar shows beside the numbers.
 
-Bar lines (24 x 8) and pop-up lines (164 long) are the same 2 px line, filled to the level.
+Bar lines (24 x 8) and pop-up lines (164 long) are the same 2 px line, filled in green to the level
+(dim grey while muted); icons stay in ink.
 Pop-ups (240 x 48): frame radius 16.5, 20 px icon slot at x 20, 2 px line x 56–219, row 23.5.
 Icons: ~/.local/share/levels/*.svg. Output: ~/.cache/levels/*.png, via rsvg-convert.
 """
@@ -11,7 +12,7 @@ import pathlib
 import subprocess
 import sys
 
-INK, FAINT, STRONG, GROUND = "#cccccc", "#727272", "#4a4a4a", "#000000"
+INK, FAINT, STRONG, GROUND, ACCENT = "#cccccc", "#727272", "#4a4a4a", "#000000", "#62b086"
 HOME = pathlib.Path.home()
 ICONS = pathlib.Path(os.environ.get("XDG_DATA_HOME", HOME / ".local/share")) / "levels"
 OUT = pathlib.Path(os.environ.get("XDG_CACHE_HOME", HOME / ".cache")) / "levels"
@@ -53,13 +54,13 @@ def bar_icon(name: str, colour: str) -> str:
 
 
 def popup(level: int, name: str) -> str:
-    colour = FAINT if name == "mute" else INK
+    muted = name == "mute"
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48">'
         f'<rect x="0.5" y="0.5" width="239" height="47" rx="16.5" ry="16.5" '
         f'fill="{GROUND}" stroke="{STRONG}" stroke-width="1"/>'
-        f'{icon(name, colour)}'
-        f'{line(56, 23, 164, level, colour)}'
+        f'{icon(name, FAINT if muted else INK)}'
+        f'{line(56, 23, 164, level, FAINT if muted else ACCENT)}'
         '</svg>'
     )
 
@@ -72,9 +73,9 @@ def main() -> int:
     png("icon-brightness-none.png", bar_icon("sun", FAINT))
     png("line-none.png", bar(0, FAINT))
     for level in range(0, 101, 5):
-        png(f"volume-lit-{level}.png", bar(level, INK))
+        png(f"volume-lit-{level}.png", bar(level, ACCENT))
         png(f"volume-muted-{level}.png", bar(level, FAINT))
-        png(f"brightness-lit-{level}.png", bar(level, INK))
+        png(f"brightness-lit-{level}.png", bar(level, ACCENT))
         png(f"osd-volume-{level}.png", popup(level, "vol"))
         png(f"osd-brightness-{level}.png", popup(level, "sun"))
         png(f"osd-muted-{level}.png", popup(level, "mute"))

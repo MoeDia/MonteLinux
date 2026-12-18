@@ -41,10 +41,10 @@ Every surface is built from these few parts, used the same way everywhere. A new
 | band | `#2a2a2a` | chess dark squares |
 | line | `#333333` | window frames (unfocused), pane rules, level-line track |
 | line-strong | `#4a4a4a` | bar frame, pop-up frames, inactive slider tracks |
-| ink | `#cccccc` | primary text, level fill |
+| ink | `#cccccc` | primary text |
 | muted | `#8f8f8f` | secondary text, small caps, the lock quote |
 | faint | `#727272` | hints, inactive items, muted level |
-| accent (Void dark-mode green) | `#62b086` | "here" only: the chosen item in any list or menu, focused frame, active workspace, caret |
+| accent (Void dark-mode green) | `#62b086` | "here" only: the chosen item in any list or menu, focused frame, active workspace, caret; the level fill |
 | bwhite | `#eeeeee` | terminal bright white; lesson body text and inline code on the learning site |
 
 **Terminal ANSI colours** (terminal only): red `#f58e84`, green `#62b086`, yellow `#e2b540`, blue `#97acc8`, magenta `#ca92a8`, cyan `#78cdd0`.
@@ -121,7 +121,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   | while recording: ● `0:42` in red | | |
 
 - **Rhythm:** 8 between items inside a group, 24 between groups, 24 from each end to the first and last ink.
-- **Level groups:** the pop-up in miniature, for both volume and brightness: its icon at 18 px (the speaker 9 px tall, like the capitals; strokes about 1.2 px), the number, then the pop-up's line at 24 × 2 (a `line-strong` track filled in ink to the level). Icon, number and line share the text's centre row.
+- **Level groups:** the pop-up in miniature, for both volume and brightness: its icon at 18 px (the speaker 9 px tall, like the capitals; strokes about 1.2 px), the number, then the pop-up's line at 24 × 2 (a `line-strong` track filled in accent to the level; faint while muted). Icon, number and line share the text's centre row.
 - **Recording:** a 7 px red dot centred on the timer's cap height (row 1059), 8 from the timer. It is its own group, right of the clock. The workspaces stay at 959.5 because the centre column is independent.
 - **States:**
   - **Muted:** the crossed speaker, the number and the line's fill all `faint`, as in the pop-up.
