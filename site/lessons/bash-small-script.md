@@ -92,4 +92,4 @@ a: `$( )`, as in `n=$(wc -l < file)`.
 - Expecting `rg` to print 0. With no match it prints nothing and ends with code 1. Add `|| echo 0` when you need a number.
 
 ## next
-Next, git, which keeps the history of your files so you can go back.
+Next: least privilege, giving a job only the access it needs.

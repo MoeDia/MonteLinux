@@ -116,4 +116,4 @@ a: GROUP BY
 - Writing `WHERE sum(s.minutes) >= 30`: `WHERE` sees single rows, never a group's sum, so PostgreSQL refuses it. Use `HAVING`.
 
 ## next
-Next: the web, starting with a page of plain HTML; later lessons show your shelf on it.
+Next: HTTP, how a browser and a server talk.

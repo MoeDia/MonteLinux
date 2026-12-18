@@ -157,4 +157,4 @@ a: the h2
 - Copying the nav of `index.html` without the third link: the shelf page cannot be reached from itself. Add Shelf to every nav.
 
 ## next
-Next, the shelf page gets a live part: its authors, counted by the database each time the page opens.
+Next: type that grows with the window, and rules nested inside rules.

@@ -127,4 +127,4 @@ a: No. It puts `color` into `cfg` itself.
 - Putting `__index` in the table itself instead of in its metatable. The lookup never happens; pass it as the second argument of `setmetatable`.
 
 ## next
-Next, Lua inside Neovim: options and keymaps.
+Next: git rebase, replaying a branch on top of newer work.

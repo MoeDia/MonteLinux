@@ -117,4 +117,4 @@ a: A string.
 - Passing the dictionary straight to `write_text`: it fails with a `TypeError`, because it needs a string. Turn it into JSON text with `json.dumps` first.
 
 ## next
-Next: regular expressions, patterns that find text.
+Next: big-O, how a program's work grows with the size of its input.

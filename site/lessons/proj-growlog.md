@@ -195,4 +195,4 @@ a: Three: room for 4, 8, then 16.
 - `minutes.h` missing from `days.o`'s line: change the struct, and `days.o` is not built again. List every header an object uses.
 
 ## next
-Next: more C on your own, with the same tools: make, gdb and valgrind.
+Next: settings in a header, a small program whose settings live in `config.h`.

@@ -147,4 +147,4 @@ a: 77; the part after the point is dropped.
 - Adding a second read for the same book and day: duplicate key value violates unique constraint "reads_pkey". Change that day's row with `UPDATE` instead.
 
 ## next
-Next: the web, starting with a page of plain HTML; later lessons show this shelf on it.
+Next: a small project that adds up minutes by author.

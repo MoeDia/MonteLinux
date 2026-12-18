@@ -142,4 +142,4 @@ a: `1fr`
 - `min-height: 100dvh` without `box-sizing: border-box`: the padding makes the page scroll by 2rem.
 
 ## next
-Next, type that grows with the window, and rules nested inside rules.
+Next: a project that builds a shelf page by hand.

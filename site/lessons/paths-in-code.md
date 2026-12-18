@@ -107,4 +107,4 @@ a: .md and notes/japan
 - A relative path in a program run from elsewhere: it starts where you are, not where the program is. Build it from `Path.home()`.
 
 ## next
-Next: command-line arguments, the words you type after a program's name, read inside it.
+Next: errors and exceptions, and how a failure has a name.

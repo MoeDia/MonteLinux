@@ -100,4 +100,4 @@ a: No. It says how the steps grow with the input.
 - Counting only one of two nested loops. The work is the product of the loops.
 
 ## next
-Next, a program that runs from anywhere, by its own name.
+Next: `try` and `except`, catching the failure of one step and carrying on.

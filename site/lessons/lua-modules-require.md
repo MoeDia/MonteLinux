@@ -113,4 +113,4 @@ a: `require("mathx")`, without the `.lua`.
 - Running `lua` from another folder. `require` looks in the folder you are in first, and does not find the file. `cd` into the project folder first.
 
 ## next
-Next, errors in Lua, and how `pcall` catches them.
+Next: a small project that counts the words in a text.

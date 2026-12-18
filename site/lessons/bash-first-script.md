@@ -117,4 +117,4 @@ a: `#`
 - A space or an empty line before `#!`. The shebang is then ignored. It must be the very first characters of the file.
 
 ## next
-Next, variables in bash, and the quotes that keep a value whole.
+Next: why a project keeps its history, and what git gives you.

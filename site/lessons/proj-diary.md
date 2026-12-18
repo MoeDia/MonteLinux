@@ -99,4 +99,4 @@ a: That main goes to origin's main, so a plain git push works from then on.
 - A plain `git push` before the first `-u` push: git does not know where to send main. Push once with `-u origin main`.
 
 ## next
-Next: tests first, writing down what a program must do before it does it.
+Next: editing real files in Neovim, from opening one to saving it.

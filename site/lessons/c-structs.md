@@ -137,4 +137,4 @@ a: 8: one byte, three of padding, four for the int.
 - Putting an 8-letter name into `char app[8]`. There is no room for the zero; make the array longer.
 
 ## next
-Next, the stack and the heap: where your variables live, and for how long.
+Next: a project that builds the shelf in C.

@@ -147,4 +147,4 @@ a: `nvim -l file.lua`
 - Running `nvim -l` from another folder. `wordcount.lua` is not found. `cd ~/code/lua` first.
 
 ## next
-Next, C: a first program that `gcc` turns into machine code.
+Next: SQL, starting with a table and the question you ask it.

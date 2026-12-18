@@ -94,4 +94,4 @@ a: return
 - Reading a local name from another function: each call has its own names. Pass the value in as an argument.
 
 ## next
-Next: sets and tuples, the other ways to hold data.
+Next: a small project that prints a table of temperatures with the tools you have.

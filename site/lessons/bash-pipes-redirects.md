@@ -97,4 +97,4 @@ a: To stderr, which stays on the screen even after a pipe or a `>`.
 - Expecting a pipe to pass errors. Only normal output goes down the pipe; errors still show on the screen.
 
 ## next
-Next, functions and arguments, which make a script do one job with any input.
+Next: a small project that builds a packing report with a script.

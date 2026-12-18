@@ -80,4 +80,4 @@ a: RecursionError
 - Expecting the calls to share one `n`: each call has its own. Hand the value down as an argument.
 
 ## next
-Next: sets and tuples, the other ways to hold data.
+Next: reading a file line by line, into the lists and sets you now know.

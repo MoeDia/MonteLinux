@@ -101,4 +101,4 @@ a: One `sudo` command.
 - Giving a key or a program more access than the job needs. A leak or a bug then costs more. Start from nothing and add only what fails.
 
 ## next
-Next, a small project where these ideas meet.
+Next: Lua values, `local` and `nil`.

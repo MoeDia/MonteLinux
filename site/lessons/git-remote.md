@@ -119,4 +119,4 @@ a: `git remote -v`
 - Typing your account password for a push over ssh. The key pair is the proof; check that your public key is on the server.
 
 ## next
-Next, rebase: replaying a branch on top of newer work.
+Next: how to open Neovim and leave it, so you are never stuck in the editor.

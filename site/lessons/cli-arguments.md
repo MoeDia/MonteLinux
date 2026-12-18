@@ -115,4 +115,4 @@ a: `-h`, or `--help`.
 - Typing a long flag with one dash. `--times` needs two.
 
 ## next
-Next, regex: a pattern that finds text when plain words are not enough.
+Next: a small project that sorts your bookshelf by decade.

@@ -92,4 +92,4 @@ a: :!python3 %
 - Replacing a short word: `:%s/in/on/g` also changes print into pront. Search first with `/in` to see what matches, and u is there after.
 
 ## next
-Next: a project that puts git and the editor to work together, a diary kept on a branch.
+Next: the daily keys, `Space` plus a letter.

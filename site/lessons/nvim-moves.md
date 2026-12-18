@@ -79,4 +79,4 @@ a: u undoes; Ctrl+R redoes.
 - Many changes, then panic: u undoes one change at a time, as far back as you need.
 
 ## next
-Next: finding files and changing a word everywhere at once.
+Next: a small project that keeps a diary on a git branch.

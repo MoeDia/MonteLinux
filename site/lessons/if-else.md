@@ -106,4 +106,4 @@ a: They are indented under it.
 - Uneven indents. Every line of a block starts with the same four spaces.
 
 ## next
-Next, all six ways to compare, and joining conditions with `and`, `or` and `not`.
+Next: a small project that shares a bill, using input, numbers and `if`.

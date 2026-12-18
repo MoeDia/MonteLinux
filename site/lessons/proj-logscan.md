@@ -113,4 +113,4 @@ a: An empty list.
 - Printing a line straight from the file: each line ends in a newline, so `print` shows an empty line after it. Use `line.strip()` when you print it.
 
 ## next
-Next: debugging with prints, a look inside a running program.
+Next: regular expressions, patterns that find text when plain words are not enough.

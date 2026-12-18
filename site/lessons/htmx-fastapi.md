@@ -164,4 +164,4 @@ a: `escape`, from Python's `html` module.
 - Running `uvicorn` without `uv run`: the shell may not find it, or finds one without your packages. Run it inside the project with `uv run`.
 
 ## next
-Next, speed and access, measured: bytes, requests, contrast and keys.
+Next: a project where the authors on the page are counted live by the database.

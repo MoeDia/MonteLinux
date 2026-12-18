@@ -91,4 +91,4 @@ a: ]d
 - Pressing u too many times: each u undoes one more change, even changes from last week. Ctrl+R redoes.
 
 ## next
-Next: keeping a key in a file that only you can read.
+Next: a coding session from start to finish.

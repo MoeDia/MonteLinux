@@ -122,4 +122,4 @@ a: `raise`
 - Carrying on with a value that makes no sense. The bad value spreads; raise as soon as you see it.
 
 ## next
-Next, `try` and `except`: catching a failure you expected and carrying on.
+Next: command-line arguments, the words you type after a script's name, read inside it.

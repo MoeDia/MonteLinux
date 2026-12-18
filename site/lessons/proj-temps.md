@@ -92,4 +92,4 @@ a: mild
 - Expecting the function to see the loop's `c`: it only sees its own `c`, the argument handed in. Pass the value in the call.
 
 ## next
-Next: recursion, a function that calls itself.
+Next: sets and tuples, the other ways to hold data.

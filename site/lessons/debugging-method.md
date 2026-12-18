@@ -110,4 +110,4 @@ a: One.
 - Guessing before you have said what you expected. Without the expected value you cannot measure a gap.
 
 ## next
-Next, prints that make a program say what it sees, step by step.
+Next: a small project that scans a log file for what matters.

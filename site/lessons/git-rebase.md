@@ -109,4 +109,4 @@ a: `git rebase --continue`
 - Stopping at a conflict. Git says a rebase is in progress. Fix the file, `git add` it, then `git rebase --continue`, or `git rebase --abort` to undo.
 
 ## next
-Next, lazygit, which shows branches, diffs and commits in one screen.
+Next: your own Neovim config, read line by line.

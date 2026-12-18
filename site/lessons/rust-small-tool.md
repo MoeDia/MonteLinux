@@ -118,4 +118,4 @@ a: The first value of the pair: its word.
 - A `;` after the last line `counts`: the function then gives back nothing, and rustc says mismatched types. Leave the `;` off.
 
 ## next
-Next: a first terminal app in Rust, with ratatui.
+Next: the captures project, told in commits.

@@ -104,4 +104,4 @@ a: `git log --oneline`
 - A message like "stuff". In a month it tells you nothing. Say what the commit does.
 
 ## next
-Next, reading what changed: `git diff` and `git log`.
+Next: a small project with a bug on purpose, where a trip's average speed comes out wrong.

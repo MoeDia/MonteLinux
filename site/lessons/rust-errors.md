@@ -115,4 +115,4 @@ a: It panics: the program stops with exit code 101.
 - A match that covers only `Ok`: it does not build. Add the `Err` arm, as rustc's `help:` line shows.
 
 ## next
-Next: the word counter, rebuilt as a small tool in Rust.
+Next: a project that counts pages left, in Rust.

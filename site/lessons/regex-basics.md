@@ -104,4 +104,4 @@ a: Any one character. Write \. for a real dot.
 - Reaching for a pattern for everything: for a fixed word, `"error" in line` is simpler and clearer. Use a pattern when you need a shape.
 
 ## next
-Next: HTTP, how a browser and a server talk.
+Next: making a program print what it sees, step by step, so you can tell what it does.

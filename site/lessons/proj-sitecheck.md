@@ -142,4 +142,4 @@ a: compose
 - Calling `check` in code that runs on every redraw: it reads the disk each time. Once, in `compose`, is enough.
 
 ## next
-Next, Rust's variables and types, and why a value cannot change unless you say so.
+Next: your first C program, which `gcc` turns into machine code.

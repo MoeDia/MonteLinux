@@ -95,4 +95,4 @@ a: After it, at the left edge.
 - Printing the winner inside the loop: it prints on every turn. Put that print after the loop.
 
 ## next
-Next: the terminal, and the first script of the shell, bash.
+Next: a review of everything so far, with nothing new.

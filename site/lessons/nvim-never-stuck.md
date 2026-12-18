@@ -83,4 +83,4 @@ a: It refuses with E37: No write since last change. Use :wq or :q!.
 - Ctrl+Z in normal mode, hoping to undo: it stops Neovim and hides it behind the shell. Type `fg` and press Enter to get it back; undo is u.
 
 ## next
-Next you read this PC's Neovim config, the one file that decides how the editor behaves.
+Next: your first print, the first thing a Python program says.

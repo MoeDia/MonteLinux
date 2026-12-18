@@ -132,4 +132,4 @@ a: -O
 - A build without `-O` measured: nobody runs that one. Measure the build people use.
 
 ## next
-Next: a log that grows, in C, and the tools that find what goes wrong in it.
+Next: a first terminal app in Rust, with ratatui.

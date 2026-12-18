@@ -98,4 +98,4 @@ a: `TypeError`
 - Reading a traceback from the top. The last line names the error; the line above it shows where.
 
 ## next
-Next, why a project's history is worth keeping, with git.
+Next: writing a test before the code it checks.

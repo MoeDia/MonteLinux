@@ -91,4 +91,4 @@ a: -B 1
 - Trusting a forum answer over the `--help` of the version you have: options change between versions. Check the help on this PC.
 
 ## next
-Next: SQL, a database and the first question you ask it.
+Next: bash variables, names for values, and the quotes that keep them whole.

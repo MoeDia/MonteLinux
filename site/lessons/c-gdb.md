@@ -183,4 +183,4 @@ a: No. It runs on your next `next` or `step`.
 - Forgetting `ASAN_OPTIONS=detect_leaks=0`. As the program ends, the leak check stops it with a fatal error.
 
 ## next
-Next, settings in a header: a small program whose settings are C, in config.h.
+Next: a project with a log that grows.
