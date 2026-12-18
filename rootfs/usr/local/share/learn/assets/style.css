@@ -51,7 +51,7 @@ details > pre, details > p { margin: 16px 0 0 2ch; }
 
 /* buttons read as keys */
 button { all: unset; cursor: pointer; color: var(--muted); }
-button[hidden] { display: none; }
+[hidden] { display: none !important; }   /* hidden stays hidden, whatever sets display */
 button kbd { color: var(--ink); margin-right: 8px; }
 button:hover, button:focus-visible, button:hover kbd { color: var(--accent); }
 
