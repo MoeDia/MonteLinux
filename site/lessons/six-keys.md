@@ -39,7 +39,7 @@ The key list is read straight from the desktop's own settings. So it is never ou
 Start the file manager without the mouse:
 
 ```keys
-Super+D        the launcher opens; the empty field reads "what now?"
+Super+D        the launcher opens, its field empty and waiting
 thu            the list narrows to Thunar, the file manager
 Enter          Thunar opens on your home folder
 Super+Shift+Q  Thunar closes again

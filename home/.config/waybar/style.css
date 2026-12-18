@@ -38,14 +38,14 @@ window#waybar {
 #image.volume, #image.brightness { margin: 0 0 0 8px; }
 #custom-volume.muted, #custom-brightness.none { color: @faint; }
 
-/* workspaces: numerals 18 apart. Here is ink between 1 px green brackets, 13 tall with 3 px
+/* workspaces: numerals 24 apart (an 18 px slot and 6 between slots). Here is ink between 1 px green brackets, 13 tall with 3 px
    ticks, centred on the text row; with windows muted, empty faint. Every button keeps the
-   brackets' room (16 wide), so nothing moves when the focus does. */
-/* the first bracket 24 px from the screen's left edge (its button's 1 px margin included) */
-#workspaces { margin: 0 0 0 23px; padding: 0; }
+   brackets' room (18 wide), so nothing moves when the focus does. */
+/* the first slot 24 px from the screen's left edge (its button's 3 px margin included) */
+#workspaces { margin: 0 0 0 21px; padding: 0; }
 #workspaces button {
-    padding: 0 4px;
-    margin: 0 1px;
+    padding: 0 5px;
+    margin: 0 3px;
     min-width: 0;
     background: transparent;
     color: @faint;

@@ -76,8 +76,8 @@ def desktop(px):
           and px[0, 24] == px[1919, 24] == (51, 51, 51), rule)
     lit = [(x, y) for y in range(0, 24) for x in range(0, 200) if px[x, y][1] > 60 and px[x, y][1] > px[x, y][0] + 30]
     here = (min(p[0] for p in lit), min(p[1] for p in lit), max(p[0] for p in lit), max(p[1] for p in lit)) if lit else None
-    check("current workspace brackets 16 x 13, the first 24 from the left", here
-          and (here[2] - here[0] + 1, here[3] - here[1] + 1) == (16, 13) and here[0] == 24, here)
+    check("current workspace brackets 18 x 13, the first 24 from the left", here
+          and (here[2] - here[0] + 1, here[3] - here[1] + 1) == (18, 13) and here[0] == 24, here)
     time = ink(px, 700, 0, 1220, 24)
     check("time centred on 959.5", time and (time[0] + time[2]) / 2 == 959.5, time)
     check("brackets and text centred on the same row", here and time and here[1] + here[3] == time[1] + time[3], (here, time))

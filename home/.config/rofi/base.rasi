@@ -23,7 +23,7 @@ inputbar {
 }
 entry {
     expand: true;  vertical-align: 0.5;  text-color: @ink;
-    placeholder-color: @faint;  cursor-color: @accent;  cursor-width: 2px;
+    placeholder-color: @faint;  cursor-color: @accent;  cursor-width: 1px;
 }
 listview { padding: 8px 0; scrollbar: false; fixed-height: true; dynamic: false; }
 /* 6 + a 19 px line + 7 = the 32 px row: Plex capitals sit 1 px low, so the text is lifted 1 px */

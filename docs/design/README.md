@@ -16,7 +16,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
 | **Notice** | square, 320 wide, 1 px `line-strong`; `red` when critical | messages that arrive on their own |
 | **List** | rows 32, text `muted`, no boxes; the chosen row `accent`, weight 500 | every list: menus, Thunar's sidebar, the boot menu, the site's nav, rmpc, btop, lazygit |
 | **Level** | the icon, the number, a 2 px line filled to the level | volume and brightness, in the bar and the pop-up alike |
-| **Marks** | numerals in Plex Mono 13/500, 18 apart; the current one `ink` between 1 px `accent` brackets (16 × 13, 3 px ticks); with content `muted`; empty `faint` | workspaces |
+| **Marks** | numerals in Plex Mono 13/500, 24 apart; the current one `ink` between 1 px `accent` brackets (18 × 13, 3 px ticks); with content `muted`; empty `faint` | workspaces |
 | **Label** | small caps 11/500, tracking 0.16em, `muted` | group headings everywhere |
 | **Focus** | 1 px `accent` frame, offset 3 | keyboard focus wherever there is no list or caret |
 
@@ -126,8 +126,8 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   - CSS: `window#waybar { background: #000000; border-bottom: 1px solid #333333; }`; group margins 24, item spacing 8.
 
 ### 6.2 Workspaces
-- **Marks (owner, 18 Dec 2026: "bracketed"):** the workspace numbers, 18 apart, each in a 16 px slot. Here is `ink` between 1 px `accent` brackets, 13 tall with 3 px ticks, centred on the bar's row 12; with windows `muted`; empty `faint`; urgent `red`. Every slot keeps the brackets' room, so nothing moves when the focus does.
-- **Pitch:** 18 (16 + 2), an even step. The first slot starts 24 from the screen's left edge.
+- **Marks (owner, 18 Dec 2026: "bracketed"):** the workspace numbers, 24 apart, each centred in an 18 px slot. Here is `ink` between 1 px `accent` brackets, 13 tall with 3 px ticks, centred on the bar's row 12; with windows `muted`; empty `faint`; urgent `red`. Every slot keeps the brackets' room, so nothing moves when the focus does.
+- **Pitch:** 24 (18 + 6), on the 8 grid: a bracket stands 2–3 px from its numeral and 12 from the next one. The first slot starts 24 from the screen's left edge.
 - **Make it:** Waybar `sway/workspaces`, `"persistent-workspaces": {"1": [], "2": [], "3": []}`. Workspaces 4 and up appear only while they exist. `format: "{name}"`; the brackets are six 1 px `linear-gradient` layers on `.focused` (GTK CSS has no `::before`, and the `focused` icon would replace the number).
 
 ### 6.3 Windows (sway)
@@ -137,10 +137,10 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 
 ### 6.4 Launcher (rofi)
 - **Box:** 280 × 218, centred, 1 px `line-strong`, square.
-- **Field:** 40 tall (39 + a 1 px `line` rule). Placeholder "what now?"; the caret is accent.
+- **Field:** 40 tall (39 + a 1 px `line` rule). Empty, no placeholder (owner, 18 Dec 2026); the caret a 1 px accent line at the left edge.
 - **List:** padding 8 top and bottom, 12 at the sides. Rows 32; Papirus icon 18 px with a 12 gap. The chosen row is accent green, with no background.
 - **Measured:** field 11/12 (odd ±1); list 16/17.
-- **Make it:** `rofi -show drun`, rasi theme: `window { width: 280px; border: 1px; border-color: #4a4a4a; border-radius: 0; background-color: #000000; location: center; }`, `entry { placeholder: "what now?"; }`, `element { padding: 0 12px; spacing: 12px; }`, `element-icon { size: 18px; }`, `listview { lines: 5; padding: 8px 0; }`.
+- **Make it:** `rofi -show drun`, rasi theme: `window { width: 280px; border: 1px; border-color: #4a4a4a; border-radius: 0; background-color: #000000; location: center; }`, `entry { cursor-width: 1px; }`, `element { padding: 0 12px; spacing: 12px; }`, `element-icon { size: 18px; }`, `listview { lines: 5; padding: 8px 0; }`.
 
 ### 6.5 Calculator
 - **Box:** 240 × 106. Centred field; result 24 px Plex Mono with `AED` in 13.

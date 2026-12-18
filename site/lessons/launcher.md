@@ -8,7 +8,7 @@ needs: [six-keys]
 ---
 
 ## idea
-The launcher is the quickest way to start anything. Press `Super+D`. A box opens in the middle of the screen. Its empty field reads "what now?", and below it a short list of programs.
+The launcher is the quickest way to start anything. Press `Super+D`. A box opens in the middle of the screen. Its field is empty, waiting for you to type, and below it is a short list of programs.
 
 ```term rofi
 the program that draws the launcher and every other menu on this PC
@@ -36,7 +36,7 @@ Each program in the list comes with its own icon. The launcher does not run comm
 Start Firefox in four key presses:
 
 ```keys
-Super+D        the launcher opens: "what now?"
+Super+D        the launcher opens
 fir            the list narrows to Firefox
 Enter          Firefox opens
 ```

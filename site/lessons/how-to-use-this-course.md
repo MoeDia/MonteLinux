@@ -35,7 +35,7 @@ Your progress stays on this PC. Only the typing part shows numbers: speed, accur
 Open the course from the launcher:
 
 ```keys
-Super+D        the launcher opens; the empty field reads "what now?"
+Super+D        the launcher opens, its field empty and waiting
 learn          the list narrows to Learn
 Enter          Firefox opens the course's first page
 ```

@@ -105,7 +105,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Cursor (18 Dec 2026):** Adwaita's black cursor, the only cursor theme Void packages; it suits the pitch-black ground, and a recoloured one would need a build pipeline and files no package provides.
 - **Icons:** each app's own icon; folders and file types from Papirus, folders grey.
 - **Lock screen:** the wallpaper dimmed, a square password field and nothing else (no quote: owner, 18 Dec 2026); a wrong password just clears the box.
-- **Launcher:** the empty field reads "what now?".
+- **Launcher:** an empty field, no words (owner, 18 Dec 2026).
 
 ## Learning site
 - **Form:** one offline static website, opened in Firefox from the launcher ("learn"), in the desktop's look. It is served on 127.0.0.1 only, started on first use, because Firefox runs Web Workers (the chess engine) only for http pages (18 Dec 2026).
