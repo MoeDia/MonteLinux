@@ -43,5 +43,5 @@ cd "$work/void-mklive"
 # kernel's linux-base would bring.
 ./mklive.sh -a x86_64 -T "Void Linux" -k us -l en_US.UTF-8 $comp -C "$cmdline" \
     -b base-minimal -v linux6.18 -g "linux-firmware-nvidia linux-firmware-intel sof-firmware alsa-firmware" \
-    -p "bash kmod eudev kbd ncurses iproute2 dhcpcd curl e2fsprogs dosfstools grub-x86_64-efi efibootmgr" \
+    -p "bash kmod eudev kbd ncurses iproute2 iputils ca-certificates dhcpcd curl e2fsprogs dosfstools grub-x86_64-efi efibootmgr" \
     -I "$inc" -o "$out"
