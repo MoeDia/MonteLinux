@@ -11,7 +11,14 @@ sh "$here/upstream.sh"
 ~/.local/bin/wallpaper cache   # thumbnails of the paintings in ~/Pictures/Wallpapers
 # Neovim's plugins at the versions in lazy-lock.json, so the editor is ready on first start
 nvim --headless "+Lazy! restore" +qa
-# a first, invisible Firefox start makes the profile, so the session can give it its style
-shot=$(mktemp)
-timeout 60 firefox --headless --screenshot "$shot" about:blank >/dev/null 2>&1 || true
-rm -f "$shot"
+# a first, invisible Firefox start makes the profile, so the session can give it its style, and
+# installs the two extensions, so their welcome tabs open here and never on the screen
+firefox --headless about:blank >/dev/null 2>&1 &
+ff=$!
+for _ in $(seq 120); do
+    [ "$(find ~/.config/mozilla/firefox -path '*/extensions/*.xpi' 2>/dev/null | wc -l)" -ge 2 ] && break
+    sleep 1
+done
+sleep 10   # an extension opens its welcome tab just after it is installed
+kill "$ff" 2>/dev/null || true
+wait "$ff" 2>/dev/null || true
