@@ -8,7 +8,7 @@
     color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--ground); color: var(--ink); font: 20px/36px var(--term); }
+html, body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/32px var(--term); }
 a { color: var(--ink); text-decoration: underline 1px var(--faint); text-underline-offset: 4px; }
 a:hover, a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
 :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
@@ -29,47 +29,47 @@ html { scrollbar-width: thin; scrollbar-color: var(--strong) transparent; }
 .bar .days:hover, .bar .days:hover b { color: var(--accent); }
 
 /* the one column: 80 characters */
-main { max-width: calc(80ch + 48px); margin: 0 auto; padding: 81px 24px 144px; }
+main { max-width: calc(80ch + 48px); margin: 0 auto; padding: 64px 24px 128px; }
 h1, h2, h3 { margin: 0; font: inherit; color: var(--ink); }
 h1::before { content: "# "; color: var(--faint); }
-h2 { margin-top: 54px; }
+h2 { margin-top: 48px; }
 h2::before { content: "## "; color: var(--faint); }
 h3, .label { color: var(--faint); }
-p, li { margin: 0 0 18px; }
-.label { margin-bottom: 36px; }
-h1 + * { margin-top: 36px; }
+p, li { margin: 0 0 16px; }
+.label { margin-bottom: 32px; }
+h1 + * { margin-top: 32px; }
 code, kbd, pre { font: inherit; }
 code { color: var(--ink); background: var(--surface); padding: 0 4px; }
 .term dfn { font-style: normal; color: var(--ink); }
 .term dfn::after { content: " ·"; color: var(--faint); }
 
 /* code: a pane with its name in the top border */
-figure.code { position: relative; margin: 36px 0; border: 1px solid var(--line); padding: 18px 20px; }
-figure.code figcaption { position: absolute; top: -18px; left: 16px; padding: 0 8px; background: var(--ground); color: var(--faint); }
+figure.code { position: relative; margin: 32px 0; border: 1px solid var(--line); padding: 16px 20px; }
+figure.code figcaption { position: absolute; top: -16px; left: 16px; padding: 0 8px; background: var(--ground); color: var(--faint); }
 pre { margin: 0; white-space: pre-wrap; color: var(--ink); }
-table.keys { border-collapse: collapse; margin: 36px 0; }
+table.keys { border-collapse: collapse; margin: 32px 0; }
 table.keys td { padding: 0 24px 0 0; vertical-align: top; }
 table.keys td:first-child { color: var(--accent); white-space: nowrap; }
 
 /* hidden answers: a line that opens */
-details { margin: 0 0 18px; }
+details { margin: 0 0 16px; }
 summary { cursor: pointer; list-style: none; color: var(--muted); }
 summary::-webkit-details-marker { display: none; }
 summary::before { content: "▸ "; color: var(--faint); }
 details[open] > summary::before { content: "▾ "; }
 summary:hover, summary:focus-visible { color: var(--accent); outline: none; }
-details > pre, details > p { margin: 18px 0 0 2ch; }
-.quiz { margin: 36px 0; }
+details > pre, details > p { margin: 16px 0 0 2ch; }
+.quiz { margin: 32px 0; }
 .quiz > p { margin-bottom: 0; }
 
 /* buttons read as keys */
 button { all: unset; cursor: pointer; color: var(--muted); }
 button kbd { color: var(--ink); margin-right: 8px; }
 button:hover, button:focus-visible, button.here, button:hover kbd, button.here kbd { color: var(--accent); }
-.review { display: flex; gap: 48px; margin-top: 72px; padding-top: 36px; border-top: 1px solid var(--line); }
+.review { display: flex; gap: 48px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
 
 /* today, and the list of lessons */
-ol.list { list-style: none; margin: 0 0 36px; padding: 0; }
+ol.list { list-style: none; margin: 0 0 32px; padding: 0; }
 ol.list li { margin: 0; padding-left: 2ch; }
 ol.list a { text-decoration: none; color: var(--muted); }
 ol.list a:hover, ol.list li.here a { color: var(--accent); }
@@ -77,7 +77,7 @@ ol.list li.here { padding-left: 0; }
 ol.list li.here::before { content: "❯ "; color: var(--accent); }
 ol.list .why { color: var(--faint); }
 ol.list a.done::after { content: " ✓"; color: var(--accent); }
-.course h3 { margin: 36px 0 0; }
+.course h3 { margin: 32px 0 0; }
 
 /* notices: the corner box, below the status line */
 .notice { position: fixed; top: 41px; right: 16px; width: 320px; padding: 8px 16px; border: 1px solid var(--strong); background: var(--ground); font-size: 13px; line-height: 24px; }
@@ -85,7 +85,7 @@ ol.list a.done::after { content: " ✓"; color: var(--accent); }
 .notice span { color: var(--muted); }
 
 /* typing: the line in a pane, the caret a thin green line */
-.prompt { padding: 18px 0; }
+.prompt { padding: 16px 0; }
 .prompt .typed { color: var(--accent); } .prompt .typo { color: var(--red); } .prompt .rest { color: var(--ink); }
 .prompt .caret { border-left: 1px solid var(--accent); margin-left: -1px; }
 .stats { color: var(--faint); white-space: pre; }
@@ -106,6 +106,6 @@ main.chess { max-width: none; display: flex; justify-content: center; gap: 48px;
 .board div.target { color: var(--accent); }
 .board div.target.capture { box-shadow: inset 0 0 0 1px var(--accent); }
 #panel { width: 36ch; }
-#panel button { display: block; margin-top: 18px; }
+#panel button { display: block; margin-top: 16px; }
 .moves { color: var(--muted); }
 .moves .here { color: var(--accent); }
