@@ -8,7 +8,7 @@
     },
     "display": {
         "separator": "  ",
-        "color": { "keys": "#727272", "output": "#cccccc" },
+        "color": { "keys": "#62b086", "output": "#cccccc" },
         "key": { "width": 7 }
     },
     "modules": [

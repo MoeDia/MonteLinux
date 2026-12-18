@@ -64,6 +64,9 @@ window#waybar {
 #workspaces button.urgent { background: transparent; box-shadow: inset 0 0 0 1px @red; }
 #workspaces button:hover { background: @accent; }
 
+/* green where it is live or under the pointer: the playing sign, and labels that answer a click */
+#custom-media.playing { color: @accent; }
+#custom-media:hover, #custom-volume:hover, #custom-brightness:hover, #custom-layout:hover { color: @accent; }
 #custom-recording { color: @red; }
 tooltip { background: @ground; border: 1px solid @strong; border-radius: 0; }
 tooltip label { color: @ink; font-family: "IBM Plex Mono"; }

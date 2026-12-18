@@ -7,9 +7,9 @@ gui:
   showBottomLine: false
   nerdFontsVersion: ""
   theme:
-    activeBorderColor: ["#8f8f8f"]
+    activeBorderColor: ["#62b086"]
     inactiveBorderColor: ["#333333"]
-    searchingActiveBorderColor: ["#8f8f8f"]
+    searchingActiveBorderColor: ["#62b086"]
     optionsTextColor: ["#727272"]
     selectedLineFgColor: ["#62b086", "bold"]
     selectedLineBgColor: ["default"]

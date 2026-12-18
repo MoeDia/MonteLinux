@@ -2,7 +2,7 @@
 theme[main_bg]=""
 theme[main_fg]="#cccccc"
 theme[title]="#cccccc"
-theme[hi_fg]="#cccccc"
+theme[hi_fg]="#62b086"
 theme[selected_bg]="#000000"
 theme[selected_fg]="#62b086"
 theme[inactive_fg]="#727272"

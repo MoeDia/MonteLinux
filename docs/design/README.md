@@ -20,7 +20,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
 | **Focus** | 1 px `accent` frame, offset 3 | keyboard focus wherever there is no list or caret |
 
 **Colour has one meaning each:**
-- `accent` green means **here**: the focused window, the chosen item, the active workspace, today, the caret, the selected chess piece. Nothing else is green; there are no exceptions.
+- `accent` green means **here, active or matching**: the focused window or panel, the chosen item, anything under the pointer, the active workspace, today, the caret, the selected chess piece; a level's fill and a notice's progress; music while it plays; letters that match what you type, the matching bracket, shortcut letters; finished lessons' dots; the prompt's folder and fastfetch's labels beside the logo. Nothing else is green.
 - `red` means **live or wrong**: recording, a critical notice, a typo, a failed command.
 - `ink` is content; `muted` is secondary; `faint` is inactive or waiting.
 - Void's logo greens appear only in Void's logo and in the PC's lights.
@@ -44,7 +44,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
 | ink | `#cccccc` | primary text |
 | muted | `#8f8f8f` | secondary text, small caps, the lock quote |
 | faint | `#727272` | hints, inactive items, muted level |
-| accent (Void dark-mode green) | `#62b086` | "here" only: the chosen item in any list or menu, focused frame, active workspace, caret; the level fill |
+| accent (Void dark-mode green) | `#62b086` | here, active or matching (rule below) |
 | bwhite | `#eeeeee` | terminal bright white; lesson body text and inline code on the learning site |
 
 **Terminal ANSI colours** (terminal only): red `#f58e84`, green `#62b086`, yellow `#e2b540`, blue `#97acc8`, magenta `#ca92a8`, cyan `#78cdd0`.

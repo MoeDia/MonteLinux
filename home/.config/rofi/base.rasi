@@ -29,7 +29,7 @@ listview { padding: 8px 0; scrollbar: false; fixed-height: true; dynamic: false;
 /* 6 + a 19 px line + 7 = the 32 px row: Plex capitals sit 1 px low, so the text is lifted 1 px */
 element { padding: 6px 12px 7px 12px; spacing: 12px; children: [ element-icon, element-text ]; }
 element-icon { size: 18px; vertical-align: 0.5; }
-element-text { vertical-align: 0.5; text-color: inherit; highlight: none; }
+element-text { vertical-align: 0.5; text-color: inherit; highlight: @accent; }   /* letters that match the typing */
 element normal.normal, element alternate.normal { text-color: @muted; }
 element selected.normal { text-color: @accent; background-color: transparent; }
 element normal.urgent, element selected.urgent { text-color: @red; }

@@ -36,7 +36,7 @@ h3, .label { margin: 0 0 8px; font: 500 11px/1.4 var(--sans); letter-spacing: .1
 .list ol, ol.list { list-style: none; margin: 0 0 24px; padding: 0; }
 .list a, ol.list a { display: block; padding: 4px 0; color: var(--muted); text-decoration: none; }
 .list a:hover, .list a.here, ol.list a:hover { color: var(--accent); font-weight: 500; }
-.list a.done::after, ol.list a.done::after { content: " ·"; color: var(--faint); }
+.list a.done::after, ol.list a.done::after { content: " ·"; color: var(--accent); }
 
 /* the three columns */
 /* nav from x 228, reading column 536-1383, outline from x 1460 (design §6.16) */
