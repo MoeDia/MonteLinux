@@ -145,4 +145,5 @@ Each rule comes from something the owner had to point out.
 - **Edges line up with the windows.** The bar's first and last ink sit on the windows' frame columns, x 8 and 1911; a new surface's edges are checked against them.
 - **Keys are tested by pressing them in the installed Firefox.** A page handler must claim (`preventDefault`) every key it acts on: Firefox's own Esc action cancelled the move to today.
 - **A failed ISO build can leave /proc, /sys and /dev mounted in its folder.** Unmount (`findmnt -R`) before removing it; never `rm -rf` a build folder blind.
+- **Shipped files never name another project or distribution, not even in a comment** (two sysctl comments credited other distributions' values). Sources belong in `docs/`, never in `rootfs/`, `home/`, `install/` or `iso/`; the whole-word name scan runs before every commit that touches them.
 - **Before reporting, every request is checked against its proof**: a list of what was asked, each with the command, screenshot or check that shows it.
