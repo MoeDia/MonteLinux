@@ -25,19 +25,24 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
 | M8 | Wallpapers: 200 links, credits, downloader, 1080p cache | download and cache test | — |
 | M9 | Reproducible ISO, full VM run, release | `make check` exits 0 | — |
 
-## Now (19 Dec 2026)
-- Final test ISO and release ISO built from 7e53092; the release ISO is 356 MB (lean live system,
-  everything else downloaded fresh during the install), SHA-256 1a8efdfb…56d0, copied to
-  ~/Downloads/void-20261218.iso with its .sha256 (checked OK).
-- Name scan of the release ISO's live root and boot files: no project, outside or personal names
-  (the one substring hit is "sensor" in Void's own /etc/services).
-- Clean install from the final test ISO boots to the desktop by itself (chunk bar, green seconds and
-  user name, EN); services: autologin tty1, spare tty2, no tty3-6.
-- Running: app test, screen audit, file checks on that install.
+## Now (19 Dec 2026, hardening pass asked by the owner)
+- Fixed tonight, from the clean install: home folders (844327b), Firefox welcome tab (7a33bef),
+  stale comments (20367ba), chess finish shown early (4c9e93c); rules in docs/decisions.md.
+- Clean install from 20367ba running; release ISO building from 4c9e93c.
+- Code reviews running: install path, desktop scripts, learning site.
 
-## Next
-1. Finish the checks above; merge design into main; push.
-2. The owner's one confirmation list, then the clean-up.
+## Stress plan (each item: trigger on the test PC, screenshot or command output as proof)
+1. Bar: workspaces 1-9 all open (left chunk grows evenly, order 1..9), back to 3; long media
+   title (right chunk never reaches the clock); Arabic layout (width change, no jump of other
+   chunks); recording indicator on.
+2. Pop-ups: volume 0, 100, mute, past 100; brightness with no DDC monitor.
+3. Wallpapers: a picture with spaces/quotes/non-ASCII name; a portrait picture; delete the
+   current one (thumbnail and state cleaned, black, no error); picker with 95 pictures.
+4. Lock: wrong password, then right; lock twice.
+5. Launcher: open twice; keys list; power menu.
+6. Learning site: reload mid-typing, back button, midnight, day 234, old progress data.
+7. Install path: review findings; network drop; NVMe naming.
+8. Then: app test, screen audit, name scan, release ISO, merge.
 
 ## Notes
 - In this tool shell `ls` is an alias that can hang; use `/bin/ls`.
