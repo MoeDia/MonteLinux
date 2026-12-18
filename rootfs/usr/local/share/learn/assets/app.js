@@ -32,6 +32,9 @@ function notice(title, text) {
     setTimeout(() => n.remove(), 6000);
 }
 
+// an answer, once opened or closed, gives the focus back, so the next Enter reaches the button
+document.addEventListener("click", e => e.target.closest?.("summary")?.blur());
+
 // a page's one button: a click or Enter presses it; Firefox's own Enter action is claimed.
 // Enter on an answer or a link opens that instead, and a held Enter presses nothing.
 function oneButton(button, act) {

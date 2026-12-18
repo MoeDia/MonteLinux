@@ -22,3 +22,5 @@ done
 sleep 10   # an extension opens its welcome tab just after it is installed
 kill "$ff" 2>/dev/null || true
 wait "$ff" 2>/dev/null || true
+# its blank tab is not a session to bring back on the first real start
+rm -rf ~/.config/mozilla/firefox/*/sessionstore-backups ~/.config/mozilla/firefox/*/sessionstore.jsonlz4
