@@ -61,7 +61,7 @@ main.day .count { margin: 0; color: var(--ink); }
 main.day .state { margin: 0; color: var(--muted); }
 .finish { margin-top: 56px; }
 
-/* notices: the corner box, below the status line */
+/* notices: a box in the top right corner */
 .notice { position: fixed; top: 16px; right: 16px; width: 320px; padding: 8px 16px; border: 1px solid var(--strong); background: var(--ground); font-size: 13px; line-height: 24px; }
 .notice b { display: block; font-weight: normal; }
 .notice span { color: var(--muted); }
