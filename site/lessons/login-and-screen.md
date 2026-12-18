@@ -22,7 +22,7 @@ The desktop is plain on purpose. There is a wallpaper, the windows you open, and
 the black line along the top edge: your desks on the left, the time in the middle, sound, brightness, date and keyboard layout on the right
 ```
 
-At the right end of the bar you see `EN ع`. The bright one is the keyboard layout you are typing in: English or Arabic. `Alt+Shift` switches between them.
+At the right end of the bar you see `EN` or `ع`: the keyboard layout you are typing in, English or Arabic. `Alt+Shift` switches between them.
 
 ```term window
 a program's own rectangle on the screen; it stays until you close it

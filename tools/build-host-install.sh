@@ -12,7 +12,7 @@ mkdir -p /mnt/var/db/xbps/keys
 cp /var/db/xbps/keys/* /mnt/var/db/xbps/keys/
 XBPS_ARCH=x86_64 xbps-install -Sy -r /mnt -R "$repo" \
     base-system grub git make qemu-user-static squashfs-tools xorriso mtools \
-    dosfstools e2fsprogs liblz4 curl
+    dosfstools e2fsprogs liblz4 curl ImageMagick
 for d in dev proc sys; do mount --rbind "/$d" "/mnt/$d"; done
 cp /etc/resolv.conf /mnt/etc/
 chroot /mnt /bin/sh -eu <<'EOF'

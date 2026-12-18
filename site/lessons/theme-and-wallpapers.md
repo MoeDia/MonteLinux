@@ -32,7 +32,7 @@ The wallpaper is the picture behind your windows. `Super+Shift+W`, "Wallpapers" 
 the picture behind your windows
 ```
 
-The picker shows every `.jpg`, `.png` or `.webp` in `~/Pictures/Wallpapers`. Add your own picture there and it is in the strip the next time you open it. The script makes a 1920 × 1080 copy and a thumbnail of each one in `~/.cache/wallpapers`, so the strip opens fast.
+The picker shows every `.jpg`, `.png` or `.webp` in `~/Pictures/Wallpapers`. 100 dark old paintings come with this PC, already sized to the screen; their titles and painters are in `~/.local/share/wallpapers/list.tsv`. Add your own picture to the folder and it is in the strip the next time you open it. Delete one and the next time the picker opens, or at your next login, its thumbnail in `~/.cache/wallpapers` goes too; if it was the one set, it is forgotten.
 
 ## example
 Add a picture of your own and set it.
@@ -55,8 +55,8 @@ The picker writes down its choice in your state folder, `~/.local/state`. Fonts 
 
 ```answer
 cat ~/.local/state/wallpaper
-It prints the path of the 1920 x 1080 copy in use, for example
-/home/<your name>/.cache/wallpapers/full/mountain.png
+It prints the path of the picture in use, for example
+/home/<your name>/Pictures/Wallpapers/mountain.jpg
 fc-list : family | grep Plex
 The list includes IBM Plex Sans, IBM Plex Mono and IBM Plex Sans Arabic.
 ```

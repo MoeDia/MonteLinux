@@ -33,9 +33,8 @@ window#waybar {
 }
 #custom-clock { padding: 0; margin: 0; color: @ink; }
 #custom-layout { margin-right: 8px; }
-/* inside a level group (icon, number, line): 8 apart */
+/* inside a level group (icon, then the number with %): 8 apart */
 #custom-volume, #custom-brightness { padding: 0; margin: 0 0 0 8px; color: @ink; }
-#image.volume, #image.brightness { margin: 0 0 0 8px; }
 #custom-volume.muted, #custom-brightness.none { color: @faint; }
 
 /* workspaces: numerals 24 apart (an 18 px slot and 6 between slots). Here is ink between 1 px green brackets, 13 tall with 3 px

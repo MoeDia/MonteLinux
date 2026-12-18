@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Draw the volume and brightness pictures for the bar and the pop-up, in 5 % steps,
-and the two icons the bar shows beside the numbers.
+"""Draw the volume and brightness pop-ups in 5 % steps, and the two icons the bar shows
+beside its numbers.
 
-Bar lines (24 x 8) and pop-up lines (164 long) are the same 2 px line, filled in green to the level
-(dim grey while muted); icons stay in ink.
+The pop-up's 2 px line is filled in green to the level (dim grey while muted); icons stay in ink.
 Pop-ups (240 x 48): square frame, 20 px icon slot at x 20, 2 px line x 56–219, row 23.5.
 Icons: ~/.local/share/levels/*.svg. Output: ~/.cache/levels/*.png, via rsvg-convert.
 """
@@ -23,15 +22,10 @@ def png(name: str, svg: str) -> None:
 
 
 def line(x: int, y: int, length: int, level: int, colour: str) -> str:
-    """The level line shared by the bar and the pop-up: a 2 px track, filled to the level."""
+    """The pop-up's level line: a 2 px track, filled to the level."""
     fill = round(length * level / 100)
     return (f'<rect x="{x}" y="{y}" width="{length}" height="2" fill="{STRONG}"/>'
             f'<rect x="{x}" y="{y}" width="{fill}" height="2" fill="{colour}"/>')
-
-
-def bar(level: int, colour: str) -> str:
-    """The bar's line: 24 x 8, the line on rows 3-4, centred like the bar's text."""
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="8">{line(0, 3, 24, level, colour)}</svg>'
 
 
 def icon(name: str, colour: str) -> str:
@@ -71,11 +65,7 @@ def main() -> int:
     png("icon-muted.png", bar_icon("mute", FAINT))
     png("icon-brightness.png", bar_icon("sun", INK))
     png("icon-brightness-none.png", bar_icon("sun", FAINT))
-    png("line-none.png", bar(0, FAINT))
     for level in range(0, 101, 5):
-        png(f"volume-lit-{level}.png", bar(level, ACCENT))
-        png(f"volume-muted-{level}.png", bar(level, FAINT))
-        png(f"brightness-lit-{level}.png", bar(level, ACCENT))
         png(f"osd-volume-{level}.png", popup(level, "vol"))
         png(f"osd-brightness-{level}.png", popup(level, "sun"))
         png(f"osd-muted-{level}.png", popup(level, "mute"))

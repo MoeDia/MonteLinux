@@ -23,7 +23,7 @@ The first window fills the screen. A second one takes half of it, beside the fir
 the window that gets your typing; a thin green frame shows it
 ```
 
-You move the focus with Super and the keys `H`, `J`, `K`, `L`: left, down, up, right. Add `Shift` and the window itself moves that way.
+You move the focus with Super and the keys `H`, `J`, `K`, `L`: left, down, up, right, or simply with the mouse: the window under the pointer has the focus. Add `Shift` and the window itself moves that way.
 
 Side by side is not the only shape. `Super+E` turns the current row of windows into a column, one above the other, and back again. `Super+W` stacks them as tabs, one visible at a time. `Super+B` makes the next window split sideways again. `Super+F` makes one window fill the whole screen; press it again to undo.
 

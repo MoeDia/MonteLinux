@@ -12,7 +12,7 @@
 <p>The fonts are IBM Plex Sans for windows and menus, IBM Plex Mono for the bar, Fira Mono in the terminal, and IBM Plex Sans Arabic for Arabic. The pointer is Adwaita&#x27;s black cursor, at size 24.</p>
 <p>The wallpaper is the picture behind your windows. <code>Super+Shift+W</code>, &quot;Wallpapers&quot; in the launcher, or the command <code>wallpaper</code> opens a strip of thumbnails. Pick one with the arrows and <code>Enter</code>. It is set at once, remembered, and set again at every login. The lock screen shows it too, dimmed.</p>
 <p class="term"><dfn>wallpaper</dfn> the picture behind your windows</p>
-<p>The picker shows every <code>.jpg</code>, <code>.png</code> or <code>.webp</code> in <code>~/Pictures/Wallpapers</code>. Add your own picture there and it is in the strip the next time you open it. The script makes a 1920 × 1080 copy and a thumbnail of each one in <code>~/.cache/wallpapers</code>, so the strip opens fast.</p>
+<p>The picker shows every <code>.jpg</code>, <code>.png</code> or <code>.webp</code> in <code>~/Pictures/Wallpapers</code>. 100 dark old paintings come with this PC, already sized to the screen; their titles and painters are in <code>~/.local/share/wallpapers/list.tsv</code>. Add your own picture to the folder and it is in the strip the next time you open it. Delete one and the next time the picker opens, or at your next login, its thumbnail in <code>~/.cache/wallpapers</code> goes too; if it was the one set, it is forgotten.</p>
 <h2 id="example">example</h2>
 <p>Add a picture of your own and set it.</p>
 <figure class="code"><figcaption>bash</figcaption><pre>cp ~/Downloads/mountain.jpg ~/Pictures/Wallpapers/
@@ -23,8 +23,8 @@ Enter on it: the picture is behind your windows at once</pre></figure>
 <p>Find out which wallpaper is set right now, without opening the picker. Then check that the IBM Plex fonts are installed.</p>
 <details class="hint"><summary>show hint</summary><pre>The picker writes down its choice in your state folder, `~/.local/state`. Fonts are listed by `fc-list`.</pre></details>
 <details class="answer"><summary>show answer</summary><pre>cat ~/.local/state/wallpaper
-It prints the path of the 1920 x 1080 copy in use, for example
-/home/&lt;your name&gt;/.cache/wallpapers/full/mountain.png
+It prints the path of the picture in use, for example
+/home/&lt;your name&gt;/Pictures/Wallpapers/mountain.jpg
 fc-list : family | grep Plex
 The list includes IBM Plex Sans, IBM Plex Mono and IBM Plex Sans Arabic.</pre></details>
 <h2 id="quiz">quiz</h2>

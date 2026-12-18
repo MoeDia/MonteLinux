@@ -91,7 +91,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
 - **Bar to windows:** 8, like every other gap.
 - **Strokes:** every frame and rule is 1 px.
 - **Radii:** none. Every corner is square (0): frames, marks, fields, buttons, pop-ups, windows.
-- **Opacity:** every surface is opaque pitch black. The one exception is the terminal (foot, 98 %), so a hint of the wallpaper shows behind text.
+- **Opacity:** every surface is opaque pitch black. The one exception is the terminal (foot, 90 %), so the wallpaper shows through, dimmed (owner, 18 Dec 2026).
 - **Centring:** pop-ups centre on the screen, not the window area, which is rofi's default `location: center`. Sizes are even, so centres land exactly on (959.5, 539.5).
 
 ## 5. The shape rule and the accent rule
@@ -108,19 +108,19 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 
   | Left | Centre | Right |
   |---|---|---|
-  | workspaces | clock `9:41:07 PM` (seconds in `muted`) | while playing: pause / play |
+  | workspaces | clock `9:41:07 PM`, all in ink | while playing: pause / play |
   | | | while recording: ■ `0:42` in red |
-  | | | speaker icon, volume `40`, line |
-  | | | sun icon, brightness `60`, line |
+  | | | speaker icon, volume `40%` |
+  | | | sun icon, brightness `60%` |
   | | | date `Wed 16/12` |
-  | | | layout `EN ع` (active in ink, other in `faint`) |
+  | | | the active layout only: `EN` or `ع` |
 
 - **Rhythm:** 8 between items inside a group, 24 between groups; the first and last ink 8 from the screen edges, on the same columns as the windows' frames (x 8 and 1911; owner, 18 Dec 2026). The clock is centred on 959.5 whatever the sides hold.
-- **Level groups:** the pop-up in miniature, for both volume and brightness: its icon at 18 px (the speaker 9 px tall, like the capitals; strokes about 1.2 px), the number, then the pop-up's line at 24 × 2 (a `line-strong` track filled in accent to the level; faint while muted). Icon, number and line share the text's centre row.
+- **Level groups (owner, 18 Dec 2026: no lines on the bar):** the icon at 18 px (the speaker 9 px tall, like the capitals; strokes about 1.2 px) and the level with a percent sign, `40%`, 8 apart, on the text's centre row. The line lives only in the pop-up.
 - **States:**
-  - **Muted:** the crossed speaker, the number and the line's fill all `faint`, as in the pop-up.
+  - **Muted:** the crossed speaker and the number `faint`, as in the pop-up.
   - **Nothing playing, not recording:** those groups are hidden.
-  - **Arabic layout:** ع lit, EN `faint`.
+  - **Arabic layout:** `ع` alone in place of `EN`.
 - **Make it:**
   - `waybar` config: `"position": "top"`, `"height": 25`; `modules-left` sway/workspaces; `modules-center` the clock; `modules-right` media, recording, volume, brightness, date, layout.
   - CSS: `window#waybar { background: #000000; border-bottom: 1px solid #333333; }`; group margins 24, item spacing 8.
@@ -186,7 +186,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Make it:** rofi, `listview { columns: 5; spacing: 4px; padding: 16px 16px 0 16px; }`, `element { padding: 3px; border: 1px; border-color: transparent; }`, `element selected.normal { border-color: @accent; }`. The chosen wallpaper is set with `swaybg`.
 
 ### 6.13 Terminals and apps (foot)
-- **foot:** `font=Fira Mono:size=…` so cells are 20 px tall (verify), `pad=16x16 center`, `[colors] alpha=0.98`, palette from §2. All terminal text is 13, with no tracking and no second size.
+- **foot:** `font=Fira Mono:size=…` so cells are 20 px tall (verify), `pad=16x16 center`, `[colors] alpha=0.90`, palette from §2. All terminal text is 13, with no tracking and no second size.
 - **herdr:**
   - sidebar 208 wide: SPACES / AGENTS in caps lines, items on whole cell rows, `herdr  ctrl a ?` on the last row;
   - panes split by 1 px `line` rules.
@@ -241,7 +241,7 @@ The site is a terminal app in Firefox (owner, 18 Dec 2026: "minimal, the least c
 2. Waybar (GTK3 CSS) renders the square frame and the 1 px optical text corrections like the mockup. GTK's text layout may need re-measuring.
 3. Plex Mono 13 advance = 7.8 px in Pango.
 4. foot with Fira Mono 13 gives 20 px rows; `line-height` may be needed. Also `pad … center` behaviour.
-5. foot `alpha=0.98` with Neovim `Normal` background NONE; herdr panes use the default background.
+5. foot `alpha=0.90` with Neovim `Normal` background NONE; herdr panes use the default background.
 6. fnott accepts RRGGBBAA in `background`.
 7. eww shows a transparent window and the PNG pixel-exact.
 8. gtklock `-x` places the label 16 above the entry, and the entry can be styled as a 200 × 40 box.

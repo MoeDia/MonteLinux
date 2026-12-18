@@ -27,7 +27,8 @@ client.focused_inactive #333333  #000000    #8f8f8f  #333333   #333333
 client.unfocused        #333333  #000000    #8f8f8f  #333333   #333333
 client.urgent           #f58e84  #000000    #cccccc  #f58e84   #f58e84
 font pango:IBM Plex Sans 11
-focus_follows_mouse no
+# the window under the pointer has the focus
+focus_follows_mouse yes
 
 # pop-up windows float, centred on the screen
 for_window [app_id="^popup$"] floating enable, border pixel 1, move absolute position center

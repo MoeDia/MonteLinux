@@ -1,5 +1,5 @@
 -- Neovim colour scheme.
--- Backgrounds are NONE so foot's 98 % shows through; green for here and matches: the cursor line's number, the mode, the matching bracket, the current search hit.
+-- Backgrounds are NONE so foot's 90 % shows through; green for here and matches: the cursor line's number, the mode, the matching bracket, the current search hit.
 vim.cmd("highlight clear")
 vim.g.colors_name = "void"
 vim.o.termguicolors = true

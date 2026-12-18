@@ -90,7 +90,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
   - Monitor on: every light steady Void green `#478061` at 50 %; the cooler display shows the CPU temperature.
   - Monitor off or asleep: all of it off at the same moment. No transitions, no cycling.
   - Locked: the monitor turns off 5 s after locking; a key wakes it and the lights with it; left alone, it goes off again after 5 s.
-- **Wallpapers:** 200 links with credits (Japanese art, anime, pixel art, Renaissance painting), downloaded on demand for personal use, scaled to 1080p and cached. No image files in the repo or ISO.
+- **Wallpapers (owner, 18 Dec 2026):** 100 dark, apocalyptic old-master works (public domain or CC0), downloaded once when the ISO is built (`iso/wallpapers`), cut to 1920 × 1080 and installed into `~/Pictures/Wallpapers`; the PC never downloads them. The picker keeps only thumbnails, and a deleted picture leaves nothing behind. No image files in the repo.
 
 ## Keys (Super, plus Sway's defaults)
 - **Apps:** Super+D apps, Super+C calculator, Super+V clipboard, Super+/ key help.
@@ -98,6 +98,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Lock and power:** Super+Escape lock, Super+Shift+E power menu.
 - **Sound:** Super+- / Super+= volume, Super+0 mute, Super+[ ] \ music.
 - **Brightness:** Super+Shift+- / Super+Shift+= (they replace Sway's scratchpad key).
+- **Focus:** the window under the pointer has the focus (owner, 18 Dec 2026).
 - **Bluetooth:** Super+Shift+B.
 - **Wallpapers:** Super+Shift+W (owner, 18 Dec 2026).
 - **Wallpapers and learning:** from the launcher.
@@ -110,7 +111,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **One accent means "here":** the focused window, the active workspace, the text cursor, and the chosen item in any list or menu. No exceptions: folders are grey (owner, 17 Dec 2026).
 - **Red means live or wrong:** recording, critical notices (owner, 17 Dec 2026), typos, a failed command.
 - **Shapes (owner, 18 Dec 2026):** square corners everywhere, nothing rounded: the bar, marks, the level pop-up, the lock field, menus, notices, windows, GTK apps, Firefox and the site. Pop-ups centred on the screen. No grey box behind a chosen item; its text turns accent green instead (owner, 17 Dec 2026).
-- **Spacing:** an 8 px grid; the bar 4 px from the screen edges and windows. Everything opaque pitch black except the terminal, which stays 98 % (owner, 17 Dec 2026).
+- **Spacing:** an 8 px grid; windows 8 px apart and 8 px from the edges and from the bar, whose ends line up with the windows' frames. Everything opaque pitch black except the terminal, which is 90 % solid so the wallpaper shows through, dimmed (owner, 18 Dec 2026).
 - **Fonts:** IBM Plex Sans for the interface, IBM Plex Mono for the bar, Fira Mono for terminals, IBM Plex Sans Arabic for Arabic. Packaged fonts only.
 - **Cursor (18 Dec 2026):** Adwaita's black cursor, the only cursor theme Void packages; it suits the pitch-black ground, and a recoloured one would need a build pipeline and files no package provides.
 - **Icons:** each app's own icon; folders and file types from Papirus, folders grey.

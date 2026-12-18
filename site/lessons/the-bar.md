@@ -16,16 +16,16 @@ the program that draws the bar and keeps each part of it up to date
 
 On the left: your desks, as numbers.
 
-In the middle: the time, 12-hour, with the seconds in grey.
+In the middle: the time, 12-hour, with seconds.
 
 On the right:
 
 - A play or pause sign, only while music or a video is playing or paused. `⏸` means it is playing; click it to pause. `▶` means it is paused.
 - A red square and a running time, only while the screen is being recorded.
-- The volume: a speaker, a number from 0 to 100, and a short line that fills with it. A faint number means the sound is muted. Click the number to mute or unmute; turn the mouse wheel over it to change the volume by 5.
-- The monitor's brightness: a sun, a number and a line.
+- The volume: a speaker and the level, like `40%`. A faint number means the sound is muted. Click the number to mute or unmute; turn the mouse wheel over it to change the volume by 5.
+- The monitor's brightness: a sun and the level, like `60%`.
 - The date, as a short weekday and day/month, like `Wed 16/12`. Rest the mouse on it and a month calendar appears, today in green.
-- The keyboard layout, `EN ع`. The bright one is active. A click switches, like `Alt+Shift`.
+- The keyboard layout you are typing in: `EN` or `ع`. A click switches, like `Alt+Shift`.
 
 ```term tooltip
 a small box that appears while the mouse rests on something, and goes when it leaves
@@ -54,7 +54,7 @@ Read the number before and after one click.
 ```
 
 ```answer
-Each click changes the volume by 5: up three clicks adds 15, down three takes it back. The active layout is the bright one of EN and ع at the right end of the bar.
+Each click changes the volume by 5: up three clicks adds 15, down three takes it back. The active layout is the one shown at the right end of the bar: EN or ع.
 ```
 
 ## quiz

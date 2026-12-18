@@ -7,8 +7,8 @@
     "fixed-center": true,
     "modules-left":   ["sway/workspaces"],
     "modules-center": ["custom/clock"],
-    "modules-right":  ["custom/media", "custom/recording", "image#volume-icon", "custom/volume", "image#volume",
-                       "image#brightness-icon", "custom/brightness", "image#brightness", "clock#date", "custom/layout"],
+    "modules-right":  ["custom/media", "custom/recording", "image#volume-icon", "custom/volume",
+                       "image#brightness-icon", "custom/brightness", "clock#date", "custom/layout"],
 
     "custom/media": {
         "exec": "~/.local/bin/media status",
@@ -45,16 +45,6 @@
         "exec": "~/.local/bin/level brightness icon",
         "signal": 9,
         "size": 18
-    },
-    "image#volume": {
-        "exec": "~/.local/bin/level volume line",
-        "signal": 8,
-        "size": 24
-    },
-    "image#brightness": {
-        "exec": "~/.local/bin/level brightness line",
-        "signal": 9,
-        "size": 24
     },
     "sway/workspaces": {
         "persistent-workspaces": { "1": [], "2": [], "3": [] },

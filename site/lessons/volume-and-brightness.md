@@ -18,7 +18,7 @@ Super+Shift+=    brightness up 5 %
 Super+Shift+-    brightness down 5 %
 ```
 
-Each press shows a small pop-up for one second, low in the middle of the screen: an icon and a line that fills with the level. The bar shows the same levels all the time, side by side on its right, each as an icon, a number and a line. On the bar's volume number, a click mutes and the mouse wheel turns it up or down.
+Each press shows a small pop-up for one second, low in the middle of the screen: an icon and a line that fills with the level. The bar shows the same levels all the time, side by side on its right, each as an icon and the level with a percent sign, like `40%`. On the bar's volume number, a click mutes and the mouse wheel turns it up or down.
 
 ```term level pop-up
 the box that shows the new level for a second after a volume or brightness key

@@ -87,9 +87,8 @@ def desktop(px):
     check("brackets and text centred on the same row", here and time and here[1] + here[3] == time[1] + time[3], (here, time))
     right = ink(px, 1700, 0, 1920, 24)
     check("last ink on x 1911, the windows' frame line", right and right[2] == 1911, right)
-    en, ain = ink(px, 1870, 0, 1901, 24), ink(px, 1901, 0, 1920, 24)
-    check("EN and ain on the same rows as the time", en and ain and time
-          and (en[1], en[3]) == (ain[1], ain[3]) == (time[1], time[3]), (en, ain))
+    layout = ink(px, 1880, 0, 1912, 24)
+    check("the layout (EN) on the same rows as the time", layout and time and (layout[1], layout[3]) == (time[1], time[3]), layout)
 
 
 def launcher(px, blink=None):
