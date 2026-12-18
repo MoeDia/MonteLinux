@@ -1,4 +1,5 @@
-/* Firefox's own tabs, toolbar and menus in this PC's look: pitch black, 1 px grey lines,
+/* Firefox's own tabs, toolbar and menus in this PC's look, showing only the tabs, back,
+   forward and the address (owner, 18 Dec 2026): pitch black, 1 px grey lines,
    green for what is active, and every corner square.
    The variables reach inside Firefox's widgets; the last rule catches the rest. */
 :root {
@@ -33,4 +34,13 @@
 /* Firefox's built-in dark theme paints these itself */
 #navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar { background: #000000 !important; color: #cccccc !important; }
 .tab-background:is([selected], [multiselected]) { background: #1a1a1a !important; }
+/* nothing but tabs, back, forward and the address; keys still reach the rest
+   (Ctrl+R reload, Ctrl+T new tab, Alt the menus) */
+#sidebar-button, #stop-reload-button, #home-button, #fxa-toolbar-menu-button,
+#unified-extensions-button, #PanelUI-button, #alltabs-button, #firefox-view-button,
+#tabs-newtab-button, #new-tab-button, #star-button-box, #page-action-buttons,
+#tracking-protection-icon-container, #tracking-protection-icon-box, #identity-box, #identity-permission-box,
+#trust-icon-container, #identity-icon-box, #urlbar-searchmode-switcher,
+#reader-mode-button, #picture-in-picture-button, #translations-button,
+.titlebar-buttonbox-container, .titlebar-spacer { display: none !important; }
 * { border-radius: 0 !important; }

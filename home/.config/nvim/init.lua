@@ -54,7 +54,10 @@ require("lazy").setup({
 }, {
   install = { colorscheme = { "void" } },
   change_detection = { notify = false },
-  ui = { border = "single" },
+  -- plain characters: this PC's fonts have no icon glyphs
+  ui = { border = "single", icons = { cmd = ":", config = "*", event = "@", favorite = "*", ft = "#", init = "*",
+    import = ">", keys = "k", lazy = "z", loaded = "o", not_loaded = ".", plugin = "+", runtime = "r",
+    require = "r", source = "s", start = ">", task = "-", list = { "-", "-", "-", "-" } } },
   rocks = { enabled = false },
 })
 
