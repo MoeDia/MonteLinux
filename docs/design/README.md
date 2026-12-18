@@ -59,7 +59,7 @@ Every surface is built from these few parts, used the same way everywhere. A new
 |---|---|---|
 | IBM Plex Sans | interface: pop-ups, GRUB, notices, lock, site | `font-ibm-plex-sans` (verify name) |
 | IBM Plex Mono 13 / 500 | the bar | `font-ibm-plex-mono` (verify name) |
-| Fira Mono 13 | every terminal (foot) | `font-fira-otf` |
+| Fira Mono 20 | every terminal (foot), like the learning site's text (owner, 18 Dec 2026) | `font-fira-otf` |
 | IBM Plex Sans Arabic | the ع layout label | `font-ibm-plex-sans-arabic` (verify name) |
 
 **Scale:**
@@ -184,7 +184,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Make it:** rofi, `listview { columns: 5; spacing: 4px; padding: 16px 16px 0 16px; }`, `element { padding: 3px; border: 1px; border-color: transparent; }`, `element selected.normal { border-color: @accent; }`. The chosen wallpaper is set with `swaybg`.
 
 ### 6.13 Terminals and apps (foot)
-- **foot:** `font=Fira Mono:size=…` so cells are 20 px tall (verify), `pad=16x16 center`, `[colors] alpha=0.90`, palette from §2. All terminal text is 13, with no tracking and no second size.
+- **foot:** `font=Fira Mono:pixelsize=20`, `line-height=30px`, `pad=16x16 center`, `[colors] alpha=0.90`, palette from §2. All terminal text is 20, with no tracking and no second size.
 - **herdr:**
   - sidebar 208 wide: SPACES / AGENTS in caps lines, items on whole cell rows, `herdr  ctrl a ?` on the last row;
   - panes split by 1 px `line` rules.
@@ -238,7 +238,7 @@ The site is a terminal app in Firefox (owner, 18 Dec 2026: "minimal, the least c
 1. Package names for IBM Plex Sans, Mono and Sans Arabic on Void.
 2. Waybar (GTK3 CSS) renders the square frame and the 1 px optical text corrections like the mockup. GTK's text layout may need re-measuring.
 3. Plex Mono 13 advance = 7.8 px in Pango.
-4. foot with Fira Mono 13 gives 20 px rows; `line-height` may be needed. Also `pad … center` behaviour.
+4. foot with Fira Mono 20 and `line-height=30px`; `pad … center` behaviour.
 5. foot `alpha=0.90` with Neovim `Normal` background NONE; herdr panes use the default background.
 6. fnott accepts RRGGBBAA in `background`.
 7. eww shows a transparent window and the PNG pixel-exact.
