@@ -135,4 +135,5 @@ Each rule comes from something the owner had to point out.
 - **gtk.css outranks an app's own CSS.** Colours and sizes for GTK apps (the lock field's stars and caret) go in `home/.config/gtk-3.0/gtk.css`, or they silently lose.
 - **Edges line up with the windows.** The bar's first and last ink sit on the windows' frame columns, x 8 and 1911; a new surface's edges are checked against them.
 - **Keys are tested by pressing them in the installed Firefox.** A page handler must claim (`preventDefault`) every key it acts on: Firefox's own Esc action cancelled the move to today.
+- **A failed ISO build can leave /proc, /sys and /dev mounted in its folder.** Unmount (`findmnt -R`) before removing it; never `rm -rf` a build folder blind.
 - **Before reporting, every request is checked against its proof**: a list of what was asked, each with the command, screenshot or check that shows it.
