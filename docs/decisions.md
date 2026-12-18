@@ -39,7 +39,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
   - games: Mesa keeps up to 12 GB of compiled shaders (`MESA_SHADER_CACHE_MAX_SIZE=12G`, set at login), and file data is written out early in small amounts (`vm.dirty_bytes` 256 MB, `vm.dirty_background_bytes` 64 MB, Omarchy's values), so installs never stall the desktop (owner, 18 Dec 2026; [research](research/cachyos-omarchy-performance.md));
   - NTSYNC for Proton is built into Void's 6.18 kernel already; sched-ext would need the non-LTS 7.3 kernel and was declined (18 Dec 2026).
   - glibc, not musl: Steam and its 32-bit libraries exist only for glibc (checked against Void's repositories, 18 Dec 2026).
-  - only the services that are needed run (runit); nothing else starts.
+  - only the services that are needed run (runit); nothing else starts. Screen 1 is the desktop's autologin, screen 2 a spare console; Void's logins on screens 3-6 are removed (18 Dec 2026).
 - **Logs:** Void's socklog (`socklog-unix`, `nanoklogd`), so problems can be read back in `/var/log/socklog/`.
 - **Not used:** zram, gamemode.
 - **Secure Boot:** off on this PC (owner, 18 Dec 2026), so nothing is signed; GRUB and the kernel boot as Void ships them.

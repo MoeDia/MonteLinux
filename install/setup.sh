@@ -42,7 +42,6 @@ make -C "$src/src/lights" clean
 for sv in dbus seatd turnstiled socklog-unix nanoklogd dhcpcd chronyd bluetoothd agetty-autologin-tty1 lights; do
     ln -sf "/etc/sv/$sv" /etc/runit/runsvdir/default/
 done
-rm -f /etc/runit/runsvdir/default/agetty-tty1
 
 # --- the user -----------------------------------------------------------------
 if ! id "$user" >/dev/null 2>&1; then
@@ -78,3 +77,6 @@ grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=void 
 # also at the fallback path every UEFI firmware tries, for boards that lose their boot list
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable --recheck
 xbps-reconfigure -fa
+# reconfiguring runit-void links its default logins again: screen 1 is the desktop's autologin,
+# screen 2 stays as a spare console, screens 3-6 are not needed
+rm -f /etc/runit/runsvdir/default/agetty-tty1 /etc/runit/runsvdir/default/agetty-tty[3-6]
