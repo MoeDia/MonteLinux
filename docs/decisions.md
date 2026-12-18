@@ -30,10 +30,14 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Performance (owner, 17 Dec 2026: "squeeze out maximum performance"):**
   - CPU mitigations off (`mitigations=off`), accepting the security cost;
   - the Ryzen's amd-pstate energy preference set to `performance` at boot (Void's `/etc/rc.local`);
-  - a host-only initramfs (dracut), so boot loads only this PC's drivers;
+  - a host-only initramfs (dracut), so boot loads only this PC's drivers, packed with lz4, which unpacks fastest;
+  - the kernel's watchdog timers off (`nowatchdog nmi_watchdog=0`), for fewer interrupts (owner, 18 Dec 2026);
+  - games: `split_lock_detect=off`, so the kernel does not slow games that do split locks, and `vm.max_map_count = 1048576` (`/etc/sysctl.d/10-games.conf`), as Fedora, Arch and SteamOS set (owner, 18 Dec 2026);
+  - the SSD trimmed at every start, in the background (`/etc/runit/core-services/95-trim.sh`; owner, 18 Dec 2026);
   - only the services that are needed run (runit); nothing else starts.
 - **Logs:** Void's socklog (`socklog-unix`, `nanoklogd`), so problems can be read back in `/var/log/socklog/`.
 - **Not used:** zram, gamemode.
+- **Secure Boot:** off on this PC (owner, 18 Dec 2026), so nothing is signed; GRUB and the kernel boot as Void ships them.
 - **Files on the PC:** plain files. `rootfs/` is copied to `/`, `home/` into the user's home; the installer keeps nothing else.
 
 ## Desktop

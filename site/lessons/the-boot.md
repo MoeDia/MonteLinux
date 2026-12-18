@@ -12,9 +12,9 @@ From the power button to the desktop, each step starts the next. Knowing the cha
 
 1. **The firmware** (UEFI) finds GRUB on the small EFI partition.
 2. **GRUB** waits 1 second, hidden. Hold `Shift`, or press `Esc` or `F4`, and its menu appears, black with a green chosen line. Otherwise it starts the kernel.
-3. **The kernel**, `linux6.18`, starts with the options `quiet loglevel=3 mitigations=off`: few messages, and the CPU's security slowdowns turned off for speed.
+3. **The kernel**, `linux6.18`, starts with the options `quiet loglevel=3 mitigations=off split_lock_detect=off nowatchdog nmi_watchdog=0`: few messages, the CPU's security slowdowns off for speed, no slowing of games that do split locks, and no watchdog timers.
 4. **The initramfs**, made by dracut for this PC's hardware only, finds the disk and hands over.
-5. **runit, stage 1** (`/etc/runit/1`) runs the scripts in `/etc/runit/core-services` once: they load drivers, mount the disks and set the computer name. `ls /etc/runit/core-services` lists them. One of them, `90-cpu-performance.sh`, tells every Ryzen core to prefer speed over saving power.
+5. **runit, stage 1** (`/etc/runit/1`) runs the scripts in `/etc/runit/core-services` once: they load drivers, mount the disks and set the computer name. `ls /etc/runit/core-services` lists them. One of them, `90-cpu-performance.sh`, tells every Ryzen core to prefer speed over saving power; `95-trim.sh` tells the SSD which blocks are free, in the background.
 6. **runit, stage 2** starts every service linked in `/var/service`.
 7. **agetty-autologin-tty1** logs you in on the first console, with no password.
 8. **bash** reads `~/.bash_profile`, which starts Sway on tty1. Sway's messages go to `~/.local/state/sway.log`.
@@ -41,7 +41,7 @@ cat /proc/cmdline
 ```
 ```output
 6.18.8_1
-BOOT_IMAGE=/boot/vmlinuz-6.18.8_1 root=UUID=5f0e... ro quiet loglevel=3 mitigations=off
+BOOT_IMAGE=/boot/vmlinuz-6.18.8_1 root=UUID=5f0e... ro quiet loglevel=3 mitigations=off split_lock_detect=off nowatchdog nmi_watchdog=0
 ```
 
 The options at the end are the ones set in `/etc/default/grub` on the line `GRUB_CMDLINE_LINUX_DEFAULT`. Your version and UUID will differ.

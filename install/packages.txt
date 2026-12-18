@@ -5,6 +5,7 @@ base-system
 linux6.18
 # what the held-back linux package would bring: dracut and the firmware
 linux-base
+lz4
 socklog-void
 grub-x86_64-efi
 grub-utils
