@@ -25,13 +25,18 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
 | M8 | Wallpapers: 200 links, credits, downloader, 1080p cache | download and cache test | — |
 | M9 | Reproducible ISO, full VM run, release | `make check` exits 0 | — |
 
-## Now (18 Dec 2026)
-- Done condition met on the final test ISO (0045570): a clean install boots by itself; `tools/vm-apptest.sh` 42 of 42; `tools/vm-shots.sh` 14 of 14; the learning site's keys (Enter, 1, t, Esc, c) work in the installed Firefox after the Esc fix (baa005d); `make check` passes.
-- Name scans: the release ISO (label VOID_LIVE, host void-live) and the installed system hold no project or personal names.
-- Release ISO (xz, no serial console) building from baa005d.
+## Now (19 Dec 2026)
+- Final test ISO and release ISO built from 7e53092; the release ISO is 356 MB (lean live system,
+  everything else downloaded fresh during the install), SHA-256 1a8efdfb…56d0, copied to
+  ~/Downloads/void-20261218.iso with its .sha256 (checked OK).
+- Name scan of the release ISO's live root and boot files: no project, outside or personal names
+  (the one substring hit is "sensor" in Void's own /etc/services).
+- Clean install from the final test ISO boots to the desktop by itself (chunk bar, green seconds and
+  user name, EN); services: autologin tty1, spare tty2, no tty3-6.
+- Running: app test, screen audit, file checks on that install.
 
 ## Next
-1. Copy the release ISO outside the repo with its SHA-256; merge design into main.
+1. Finish the checks above; merge design into main; push.
 2. The owner's one confirmation list, then the clean-up.
 
 ## Notes

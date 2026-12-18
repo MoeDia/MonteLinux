@@ -2,6 +2,8 @@
 # Finish the user's home. Runs as the user, from setup.sh.
 set -eu
 here=$(dirname "$0")
+# the five folders of ~/.config/user-dirs.dirs; xdg-user-dirs-update points a missing one at ~
+mkdir -p ~/Documents ~/Downloads ~/Music ~/Pictures ~/Videos
 xdg-user-dirs-update
 sh "$here/upstream.sh"
 ~/.local/bin/icons
