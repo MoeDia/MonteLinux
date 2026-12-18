@@ -225,7 +225,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Make it:** GRUB `theme.txt`: `+ boot_menu { left = 50%-200; top = 50%-57; width = 400; height = 114; item_height = 32; … }`, `+ image { file = "logo.png" … }`, `+ label` for the hint. Fonts converted with `grub-mkfont`.
 
 ### 6.16 Learning site
-The site is a page in Firefox, built only from patterns the desktop already uses, so it reads as part of the system. All of §2–§5 applies: the palette, the 8 px grid, 1 px frames, square pop-ups, capsules for what is always there, and one green for "here".
+The site is a page in Firefox, built only from patterns the desktop already uses, so it reads as part of the system. All of §2–§5 applies: the palette, the 8 px grid, 1 px frames, square corners on everything, and green for "here, active or matching".
 
 - **Header (like the bar):** a 33 px strip, square corners, 1 px `line-strong`, 16 from the window's top and sides, IBM Plex Mono 13/500.
   - Left, 24 in: `learn`. Right, 24 in: the date `Wed 16/12`.
