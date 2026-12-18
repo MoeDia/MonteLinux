@@ -12,13 +12,12 @@ mode=${1:?new ISO | boot | rescue ISO}
 [ -f "$VM/test.pid" ] && kill "$(cat "$VM/test.pid")" 2>/dev/null && sleep 2
 rm -f "$VM/test.sock"
 if [ "$mode" = new ]; then
-    iso=${2:?ISO path}
     rm -f "$VM/test.qcow2" "$VM/test-vars.fd"
     qemu-img create -q -f qcow2 "$VM/test.qcow2" 60G
     : > "$VM/test-vars.fd"; truncate -s 540672 "$VM/test-vars.fd"
-    set -- -cdrom "$iso" -boot d
-elif [ "$mode" = rescue ]; then
-    # bootindex puts the ISO ahead of the disk's saved UEFI entry
+fi
+if [ "$mode" != boot ]; then
+    # bootindex puts the ISO first: with any bootindex set, the firmware offers only marked devices
     set -- -drive file="${2:?ISO path}",media=cdrom,if=none,id=cd -device ide-cd,drive=cd,bootindex=0
 else
     set -- -boot c
