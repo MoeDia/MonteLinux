@@ -37,3 +37,4 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
 ## Notes
 - In this tool shell `ls` is an alias that can hang; use `/bin/ls`.
 - vncdo types `:` only as `key shift-;`; it mangles `|` and `$`.
+- The test VM has no GPU: after a test install, write `export WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1` to the installed `/etc/profile.d/test-vm.sh` (with the serial login link). The shipped system has no VM code.
