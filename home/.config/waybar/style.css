@@ -1,4 +1,4 @@
-/* Waybar. Rhythm: 24 px from each end to the first and last ink, 24 between groups, 8 inside a group. */
+/* Waybar. Rhythm: the first and last ink 8 px from the screen edges, in line with the windows' frames; 24 between groups, 8 inside a group. */
 @define-color ground  #000000;
 @define-color line    #333333;
 @define-color strong  #4a4a4a;
@@ -25,14 +25,14 @@ window#waybar {
     color: @ink;
 }
 
-/* each group on the right: 24 px apart, the last 24 px from the screen's edge */
+/* each group on the right: 24 px apart; the last ink 8 px from the screen's edge, on the windows' frame line */
 #custom-media, #custom-recording, #image.volume-icon, #image.brightness-icon, #clock.date, #custom-layout {
     padding: 0;
     margin: 0 0 0 24px;
     color: @ink;
 }
 #custom-clock { padding: 0; margin: 0; color: @ink; }
-#custom-layout { margin-right: 24px; }
+#custom-layout { margin-right: 8px; }
 /* inside a level group (icon, number, line): 8 apart */
 #custom-volume, #custom-brightness { padding: 0; margin: 0 0 0 8px; color: @ink; }
 #image.volume, #image.brightness { margin: 0 0 0 8px; }
@@ -41,8 +41,8 @@ window#waybar {
 /* workspaces: numerals 24 apart (an 18 px slot and 6 between slots). Here is ink between 1 px green brackets, 13 tall with 3 px
    ticks, centred on the text row; with windows muted, empty faint. Every button keeps the
    brackets' room (18 wide), so nothing moves when the focus does. */
-/* the first slot 24 px from the screen's left edge (its button's 3 px margin included) */
-#workspaces { margin: 0 0 0 21px; padding: 0; }
+/* the first slot 8 px from the screen's left edge, on the windows' frame line (its button's 3 px margin included) */
+#workspaces { margin: 0 0 0 5px; padding: 0; }
 #workspaces button {
     padding: 0 5px;
     margin: 0 3px;

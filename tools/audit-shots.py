@@ -76,14 +76,18 @@ def desktop(px):
           and px[0, 24] == px[1919, 24] == (51, 51, 51), rule)
     lit = [(x, y) for y in range(0, 24) for x in range(0, 200) if px[x, y][1] > 60 and px[x, y][1] > px[x, y][0] + 30]
     here = (min(p[0] for p in lit), min(p[1] for p in lit), max(p[0] for p in lit), max(p[1] for p in lit)) if lit else None
-    check("current workspace brackets 18 x 13, the first 24 from the left", here
-          and (here[2] - here[0] + 1, here[3] - here[1] + 1) == (18, 13) and here[0] == 24, here)
+    check("current workspace brackets 18 x 13, the first on x 8, the windows' frame line", here
+          and (here[2] - here[0] + 1, here[3] - here[1] + 1) == (18, 13) and here[0] == 8, here)
+    # numerals 24 apart: each centred in its 18 px slot (±1 for the digits' own shapes)
+    slots = [ink(px, here[0] + 24 * k, 4, here[0] + 24 * k + 18, 21) for k in range(1, 3)] if here else []
+    check("workspace numerals 24 apart, centred in their slots", here and all(
+        s and abs((s[0] + s[2]) / 2 - (here[0] + 24 * k + 8.5)) <= 1 for k, s in enumerate(slots, 1)), slots)
     time = ink(px, 700, 0, 1220, 24)
     check("time centred on 959.5", time and (time[0] + time[2]) / 2 == 959.5, time)
     check("brackets and text centred on the same row", here and time and here[1] + here[3] == time[1] + time[3], (here, time))
     right = ink(px, 1700, 0, 1920, 24)
-    check("last ink 24 from the right edge", right and right[2] == 1895, right)
-    en, ain = ink(px, 1860, 0, 1880, 24), ink(px, 1880, 0, 1910, 24)
+    check("last ink on x 1911, the windows' frame line", right and right[2] == 1911, right)
+    en, ain = ink(px, 1870, 0, 1901, 24), ink(px, 1901, 0, 1920, 24)
     check("EN and ain on the same rows as the time", en and ain and time
           and (en[1], en[3]) == (ain[1], ain[3]) == (time[1], time[3]), (en, ain))
 
@@ -99,6 +103,7 @@ def launcher(px, blink=None):
         caret = next(filter(None, (box(p, ACCENT, frame[0] + 1, frame[1] + 1, frame[0] + 40, frame[1] + 40)
                                    for p in (px, blink) if p)), None)
         check("caret at the field's left edge (x + 13)", caret and caret[0] == frame[0] + 13, caret)
+        check("caret 1 px wide, like the terminal's", caret and caret[2] == caret[0], caret)
         rule = [y for y in range(frame[1] + 1, frame[1] + 60) if px[frame[0] + 5, y] == (51, 51, 51)]
         check("field 40 tall (rule on its 40th row)", rule[:1] == [frame[1] + 40], rule[:1])
 
@@ -122,9 +127,12 @@ def lock(px):
     field = (xs[0], rows[0], xs[-1], rows[-1]) if rows and xs else None
     check("lock field 200 x 40, centred on (959.5, 539.5)", field and (field[2] - field[0] + 1, field[3] - field[1] + 1) == (200, 40)
           and (field[0] + field[2]) / 2 == 959.5 and (field[1] + field[3]) / 2 == 539.5, field)
-    caret = [(x, y) for x in range(field[0] + 2, field[2] - 1) for y in range(field[1] + 2, field[3] - 1)
-             if green(px[x, y])] if field else None
-    check("no caret in the lock field", caret == [], caret[:2] if caret else caret)
+    # inside the field: the stars are green and short; a caret would be a green column 18+ tall
+    inside = [(x, y) for x in range(field[0] + 2, field[2] - 1) for y in range(field[1] + 2, field[3] - 1)
+              if green(px[x, y])] if field else []
+    check("the stars are green", len(inside) > 20, len(inside))
+    tall = [x for x in {p[0] for p in inside} if sum(1 for p in inside if p[0] == x) >= 18]
+    check("no caret in the lock field", field and tall == [], tall)
 
 
 SCREENS = {"desktop": desktop, "launcher": launcher, "power": power, "level": level, "lock": lock}

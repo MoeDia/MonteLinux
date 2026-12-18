@@ -128,3 +128,11 @@ What the system is and why, as it stands. The design's measurements are in `desi
 ## How we work
 - A work branch, merged to main at each milestone once its checks pass.
 - Every option offered states what is given up.
+
+## Lessons from corrections (18 Dec 2026)
+Each rule comes from something the owner had to point out.
+- **A visual request is done only when the screen proves it.** Each one gets a measured check in `tools/audit-shots.py` (position, size, colour), seen failing on the old screen and passing on the new one. The green lock stars were "done" in a file but grey on screen.
+- **gtk.css outranks an app's own CSS.** Colours and sizes for GTK apps (the lock field's stars and caret) go in `home/.config/gtk-3.0/gtk.css`, or they silently lose.
+- **Edges line up with the windows.** The bar's first and last ink sit on the windows' frame columns, x 8 and 1911; a new surface's edges are checked against them.
+- **Keys are tested by pressing them in the installed Firefox.** A page handler must claim (`preventDefault`) every key it acts on: Firefox's own Esc action cancelled the move to today.
+- **Before reporting, every request is checked against its proof**: a list of what was asked, each with the command, screenshot or check that shows it.

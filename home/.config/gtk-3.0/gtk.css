@@ -32,4 +32,4 @@ menuitem:hover, modelbutton:hover { background-color: transparent; color: #62b08
 scrollbar slider { background-color: #4a4a4a; min-width: 4px; min-height: 4px; }
 scrollbar { background-color: transparent; border: none; }
 /* the lock screen's password field, a 200 x 40 box: this file outranks gtklock's own CSS */
-#input-field { min-height: 38px; caret-color: transparent; }   /* no caret: the stars are enough */
+#input-field { min-height: 38px; color: #62b086; caret-color: transparent; }   /* green stars, no caret */

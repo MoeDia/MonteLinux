@@ -115,7 +115,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   | | | date `Wed 16/12` |
   | | | layout `EN ع` (active in ink, other in `faint`) |
 
-- **Rhythm:** 8 between items inside a group, 24 between groups, 24 from each screen edge to the first and last ink. The clock is centred on 959.5 whatever the sides hold.
+- **Rhythm:** 8 between items inside a group, 24 between groups; the first and last ink 8 from the screen edges, on the same columns as the windows' frames (x 8 and 1911; owner, 18 Dec 2026). The clock is centred on 959.5 whatever the sides hold.
 - **Level groups:** the pop-up in miniature, for both volume and brightness: its icon at 18 px (the speaker 9 px tall, like the capitals; strokes about 1.2 px), the number, then the pop-up's line at 24 × 2 (a `line-strong` track filled in accent to the level; faint while muted). Icon, number and line share the text's centre row.
 - **States:**
   - **Muted:** the crossed speaker, the number and the line's fill all `faint`, as in the pop-up.
@@ -127,7 +127,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 
 ### 6.2 Workspaces
 - **Marks (owner, 18 Dec 2026: "bracketed"):** the workspace numbers, 24 apart, each centred in an 18 px slot. Here is `ink` between 1 px `accent` brackets, 13 tall with 3 px ticks, centred on the bar's row 12; with windows `muted`; empty `faint`; urgent `red`. Every slot keeps the brackets' room, so nothing moves when the focus does.
-- **Pitch:** 24 (18 + 6), on the 8 grid: a bracket stands 2–3 px from its numeral and 12 from the next one. The first slot starts 24 from the screen's left edge.
+- **Pitch:** 24 (18 + 6), on the 8 grid: a bracket stands 2–3 px from its numeral and 12 from the next one. The first slot starts on x 8, the windows' frame line.
 - **Make it:** Waybar `sway/workspaces`, `"persistent-workspaces": {"1": [], "2": [], "3": []}`. Workspaces 4 and up appear only while they exist. `format: "{name}"`; the brackets are six 1 px `linear-gradient` layers on `.focused` (GTK CSS has no `::before`, and the `focused` icon would replace the number).
 
 ### 6.3 Windows (sway)
@@ -176,7 +176,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 
 ### 6.11 Lock (gtklock 5)
 - **Background:** the wallpaper, dimmed by ground at 50 %.
-- **Field:** 200 × 40, square corners, centred at (959.5, 539.5). The frame is ink at 22 % while waiting and accent at 85 % while typing. Password dots are `*`, 16 px, with no caret (owner, 18 Dec 2026).
+- **Field:** 200 × 40, square corners, centred at (959.5, 539.5). The frame is ink at 22 % while waiting and accent at 85 % while typing. Password dots are `*`, 16 px, in accent green, with no caret (owner, 18 Dec 2026). Both are set in gtk.css, which outranks gtklock's own file.
 - **Nothing else:** no clock, no name, no text (owner, 18 Dec 2026).
 - **Wrong password:** no message; the box just clears.
 - **Make it:** gtklock `-x` custom layout (.ui) for the label and entry, `-s` CSS for colours and size. Entry `invisible-char` 42 for `*`.
@@ -226,7 +226,7 @@ The site is a terminal app in Firefox (owner, 18 Dec 2026: "minimal, the least c
 
 - **Status line (top):** like the bar, 24 rows of ground over a 1 px `line` rule, full width, Fira Mono 13. Only, centred: the days with a finished lesson out of the course's days, `12 / 233 days`, the count `ink`, the rest `muted`; it links to today.
 - **Key line (bottom):** the same line upside down: each key `ink`, then what it does `faint`, 24 apart, 24 from the left edge. Today: `enter start`, `t typing`, `c chess`, `l all lessons`. A lesson: `1 had it`, `2 missed it`, `q today`. Typing: `esc today` (every letter is typed).
-- **Column:** 80 characters wide, centred; text Fira Mono 17/30 `ink`. Headings are the same size, prefixed `#` and `##` in `faint`. A lesson's part and minutes sit above its title in `faint`.
+- **Column:** 80 characters wide, centred; text Fira Mono 20/36 `ink` (owner, 18 Dec 2026: larger, easier to read). Headings are the same size, prefixed `#` and `##` in `faint`. A lesson's part and minutes sit above its title in `faint`.
 - **Today:** the lessons due for review, then the next new one. The first line is marked `❯` in accent and opens with `Enter`; after `1` or `2` at the end of a lesson, today comes back. When nothing is left: "done for today."
 - **Code (a pane):** a 1 px `line` frame, padding 15/16, its language in the top border on a ground patch, `faint`. Inline code on `surface`.
 - **Hidden answers:** a line `▸ show answer` in `muted`; open, `▾`. Hover turns it green.
