@@ -24,7 +24,7 @@ img=$HOME/.cache/levels/osd-volume-50.png
 window foot          ".app_id == \"foot\""                     foot
 window firefox       ".app_id == \"firefox\""                  firefox --new-instance
 window thunar        ".app_id == \"thunar\""                   thunar
-window transmission  ".app_id == \"transmission-gtk\""         transmission-gtk
+window transmission  ".app_id == \"com.transmissionbt.transmission\"" transmission-gtk
 window libreoffice   ".app_id == \"libreoffice-writer\" or .app_id == \"soffice\"" libreoffice --writer
 window zathura       ".app_id == \"org.pwmt.zathura\""         zathura
 window mpv           ".app_id == \"mpv\""                      mpv --idle --force-window
@@ -54,7 +54,7 @@ tool c-tools     "gcc --version && make --version && gdb --version && valgrind -
 tool rust        "rustc --version && cargo --version"
 tool postgresql  "psql --version"
 tool ddcutil     "ddcutil --version"
-tool ocr         "tesseract --list-langs | grep -qx ara && tesseract --list-langs | grep -qx eng"
+tool ocr         "tesseract-ocr --list-langs | grep -qx ara && tesseract-ocr --list-langs | grep -qx eng"
 tool calculator  "qalc -t 2+2 | grep -q 4"
 tool clipboard   "echo test | wl-copy && wl-paste | grep -qx test"
 tool screenshot  "grim /tmp/apptest.png && test -s /tmp/apptest.png"

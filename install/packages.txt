@@ -3,6 +3,8 @@
 # base
 base-system
 linux6.18
+# what the held-back linux package would bring: dracut and the firmware
+linux-base
 socklog-void
 grub-x86_64-efi
 grub-utils
@@ -73,6 +75,8 @@ bsdtar
 playerctl
 mpc
 tesseract-ocr
+tesseract-ocr-eng
+tesseract-ocr-ara
 ImageMagick
 
 # fonts and look
@@ -98,6 +102,7 @@ rmpc
 wiremix
 bluetui
 syncplay
+qt6-wayland
 steam
 lazygit
 

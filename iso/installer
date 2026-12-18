@@ -86,7 +86,7 @@ step "2/4 downloading and installing programs"
 pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/install/packages.txt")
 repos=$(printf '%s\n' "$pkgs" | grep '^void-repo-' | tr '\n' ' ')
 # shellcheck disable=SC2086  # word lists on purpose
-XBPS_ARCH=x86_64 xbps-install -Sy -r /mnt -R "$REPO" base-system linux6.18 $repos
+XBPS_ARCH=x86_64 xbps-install -Sy -r /mnt -R "$REPO" base-system linux6.18 linux-base $repos
 for d in dev proc sys sys/firmware/efi/efivars; do mount --rbind "/$d" "/mnt/$d"; done
 cp /etc/resolv.conf /mnt/etc/
 # shellcheck disable=SC2086
