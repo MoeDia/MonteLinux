@@ -9,12 +9,19 @@ LOG=/tmp/installer.log
 
 say()  { printf '\n  %s\n' "$*"; }
 die()  { printf '\n  stopped: %s\n  details: %s\n\n' "$1" "$LOG"; exit 1; }
-ask()  { printf '  %s ' "$1"; read -r REPLY; }
+ask()  { printf '  %s ' "$1"; IFS= read -r REPLY; }   # IFS=: spaces in a password are kept
+retry() { for _ in 1 2 3; do "$@" && return; sleep 5; done; return 1; }
 
 [ "$(id -u)" -eq 0 ] || die "run as root"
 [ -d /sys/firmware/efi ] || die "this PC did not start in UEFI mode (Secure Boot off, UEFI on)"
+# Ctrl-C at the password must not leave typing invisible
+trap 'stty echo' EXIT
+trap 'exit 1' INT
 # The live image starts no network service: ask the router for an address, then reach the repo.
 ip route | grep -q '^default' || dhcpcd -w -t 30 -q >>"$LOG" 2>&1 || true
+# a PC whose clock battery died would fail every certificate check: take the time from the repo
+now=$(curl -skI -m 10 "$REPO/" 2>>"$LOG" | sed -n 's/^[Dd]ate: //p' | tr -d '\r')
+[ -z "$now" ] || date -s "$now" >>"$LOG" 2>&1 || true
 online=no
 for _ in 1 2 3 4 5 6 7 8 9 10; do
     if curl -fsS -m 10 -o /dev/null "$REPO/" >>"$LOG" 2>&1; then online=yes; break; fi
@@ -25,11 +32,15 @@ done
 clear
 say "Void Linux"
 
-# name: lower-case letters, digits, - and _; starts with a letter
+# name: lower-case letters, digits, - and _; starts with a letter; not a system account or group
 while :; do
     ask "your name (lower case):"; user=$REPLY
-    printf '%s' "$user" | grep -Eq '^[a-z][a-z0-9_-]{0,30}$' && break
-    say "use lower-case letters and digits, starting with a letter"
+    if printf '%s' "$user" | grep -Eq '^[a-z][a-z0-9_-]{0,30}$'; then
+        getent passwd "$user" >/dev/null || getent group "$user" >/dev/null || break
+        say "that name belongs to the system; choose another"
+    else
+        say "use lower-case letters and digits, starting with a letter"
+    fi
 done
 
 # computer name (how the router and other devices see this PC): RFC 1123 hostname label
@@ -69,8 +80,9 @@ case $disk in *nvme*|*mmcblk*) part=${disk}p ;; *) part=$disk ;; esac
 
 # partitions: 512 MiB EFI + the rest ext4
 step "1/4 preparing the disk"
+umount -R /mnt 2>/dev/null || true   # a stopped earlier try may still hold the disk
 wipefs -af "$disk"
-printf 'label: gpt\n,512M,U\n,,L\n' | sfdisk -q "$disk"
+printf 'label: gpt\n,512M,U\n,,L\n' | sfdisk -q -W always "$disk"
 udevadm settle
 mkfs.vfat -F32 -n EFI "${part}1"
 mkfs.ext4 -qF -L void "${part}2"
@@ -86,16 +98,19 @@ step "2/4 downloading and installing programs"
 pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/install/packages.txt")
 repos=$(printf '%s\n' "$pkgs" | grep '^void-repo-' | tr '\n' ' ')
 # shellcheck disable=SC2086  # word lists on purpose
-XBPS_ARCH=x86_64 xbps-install -Sy -r /mnt -R "$REPO" base-system linux6.18 linux-base $repos
+# a dropped connection is tried again; packages already downloaded are kept
+retry env XBPS_ARCH=x86_64 xbps-install -Sy -r /mnt -R "$REPO" base-system linux6.18 linux-base $repos
 for d in dev proc sys sys/firmware/efi/efivars; do mount --rbind "/$d" "/mnt/$d"; done
 cp /etc/resolv.conf /mnt/etc/
 # shellcheck disable=SC2086
-chroot /mnt xbps-install -Sy $pkgs
+retry chroot /mnt xbps-install -Sy $pkgs
 
 step "3/4 setting up the system"
 cp -a "$SRC" /mnt/tmp/setup
 uuid_root=$(blkid -s UUID -o value "${part}2")
 uuid_efi=$(blkid -s UUID -o value "${part}1")
+[ -n "$uuid_root" ] || exit 1   # an empty ID would write an fstab that cannot boot
+[ -n "$uuid_efi" ] || exit 1
 # /tmp lives in memory: faster, and no SSD writes for throwaway files
 printf 'UUID=%s / ext4 defaults,noatime 0 1\nUUID=%s /boot/efi vfat defaults,umask=0077 0 2\ntmpfs /tmp tmpfs defaults,nosuid,nodev,mode=1777 0 0\n' \
     "$uuid_root" "$uuid_efi" > /mnt/etc/fstab

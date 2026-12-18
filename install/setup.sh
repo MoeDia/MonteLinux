@@ -44,11 +44,9 @@ for sv in dbus seatd turnstiled socklog-unix nanoklogd dhcpcd chronyd bluetoothd
 done
 
 # --- the user -----------------------------------------------------------------
-if ! id "$user" >/dev/null 2>&1; then
-    skel=$(mktemp -d)   # empty: every dotfile comes from home/
-    useradd -m -k "$skel" -s /bin/bash "$user"
-    rmdir "$skel"
-fi
+skel=$(mktemp -d)   # empty: every dotfile comes from home/
+useradd -m -k "$skel" -s /bin/bash "$user"
+rmdir "$skel"
 usermod -G wheel,audio,video,input,_seatd,_pipewire,bluetooth,socklog "$user"
 printf '%s:%s\n' "$user" "$pass" | chpasswd
 unset pass
@@ -69,16 +67,18 @@ sed -i -e '/^GRUB_TIMEOUT=/d' -e '/^GRUB_TIMEOUT_STYLE=/d' -e '/^GRUB_THEME=/d' 
 cat >> /etc/default/grub <<EOF
 GRUB_TIMEOUT=1
 GRUB_TIMEOUT_STYLE=hidden
-GRUB_GFXMODE=1920x1080
+GRUB_GFXMODE=1920x1080,auto
 GRUB_THEME=$theme/theme.txt
 GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3 mitigations=off split_lock_detect=off nowatchdog nmi_watchdog=0 preempt=full"
 EOF
-grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=void --recheck
-# also at the fallback path every UEFI firmware tries, for boards that lose their boot list
+# first at the fallback path every UEFI firmware tries, then as a named boot entry, which some
+# firmware refuses (a full boot list); the PC starts either way
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable --recheck
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=void --recheck ||
+    echo "no boot entry saved; the PC starts from the fallback path"
 xbps-reconfigure -fa
 # reconfiguring runit-void links its default logins again: screen 1 is the desktop's autologin,
 # screen 2 stays as a spare console, screens 3-6 are not needed
 rm -f /etc/runit/runsvdir/default/agetty-tty1 /etc/runit/runsvdir/default/agetty-tty[3-6]
-# nothing of the install stays behind in root's home
-rm -rf /root/.cache
+# nothing of the install stays behind: root's cache, the downloaded packages
+rm -rf /root/.cache /var/cache/xbps/*
