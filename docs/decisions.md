@@ -99,6 +99,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Sound:** Super+- / Super+= volume, Super+0 mute, Super+[ ] \ music.
 - **Brightness:** Super+Shift+- / Super+Shift+= (they replace Sway's scratchpad key).
 - **Bluetooth:** Super+Shift+B.
+- **Wallpapers:** Super+Shift+W (owner, 18 Dec 2026).
 - **Wallpapers and learning:** from the launcher.
 
 ## Look

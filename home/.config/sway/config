@@ -47,6 +47,7 @@ bindsym $mod+Escape exec $bin/lock
 bindsym $mod+Shift+e exec $bin/power
 bindsym $mod+slash exec $bin/keys
 bindsym $mod+Shift+b exec foot --app-id bluetui bluetui
+bindsym $mod+Shift+w exec $bin/wallpaper
 bindsym $mod+minus exec $bin/level volume -5
 bindsym $mod+equal exec $bin/level volume +5
 bindsym $mod+0 exec $bin/level volume mute

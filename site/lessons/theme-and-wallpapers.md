@@ -26,7 +26,7 @@ Icons come from a theme called Void, which the `icons` script builds in `~/.loca
 
 The fonts are IBM Plex Sans for windows and menus, IBM Plex Mono for the bar, Fira Mono in the terminal, and IBM Plex Sans Arabic for Arabic. The pointer is Adwaita's black cursor, at size 24.
 
-The wallpaper is the picture behind your windows. "Wallpapers" in the launcher, or the command `wallpaper`, opens a strip of thumbnails. Pick one with the arrows and `Enter`. It is set at once, remembered, and set again at every login. The lock screen shows it too, dimmed.
+The wallpaper is the picture behind your windows. `Super+Shift+W`, "Wallpapers" in the launcher, or the command `wallpaper` opens a strip of thumbnails. Pick one with the arrows and `Enter`. It is set at once, remembered, and set again at every login. The lock screen shows it too, dimmed.
 
 ```term wallpaper
 the picture behind your windows
