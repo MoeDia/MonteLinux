@@ -55,6 +55,7 @@
     "custom/layout": {
         "exec": "~/.local/bin/layout",
         "return-type": "json",
+        "align": 1,
         "restart-interval": 1,
         "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
     }

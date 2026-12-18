@@ -35,9 +35,11 @@ window#waybar { background: transparent; color: @ink; }
     margin: 0 24px 0 0;
     color: @ink;
 }
-#custom-clock { padding: 0; margin: 0; color: @ink; }
+/* as wide as "10:00:00 AM", so the chunk keeps its edges when the hour gains a digit */
+#custom-clock { padding: 0; margin: 0; min-width: 88px; color: @ink; }
 #custom-user { color: @accent; }   /* who is here */
-#custom-layout { margin-right: 0; }
+/* as wide as EN whichever layout shows, so the chunk keeps its edge; ع sits on the right */
+#custom-layout { margin-right: 0; min-width: 16px; }
 
 /* workspaces: numerals 24 apart, each in an 8 px slot with 8 px either side, the first 16 px
    inside the frame. Here in Void green; with windows muted; empty faint. */

@@ -12,9 +12,12 @@ state=${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper
 list=${XDG_DATA_HOME:-$HOME/.local/share}/wallpapers/list.tsv
 mkdir -p "$src" "$thumbs" "${state%/*}"
 
-set_wall() {   # $1 = a picture in $src
+background() {   # the picture $1, or black without one
     pkill -x swaybg 2>/dev/null || true
-    swaybg -m fill -i "$1" >/dev/null 2>&1 &
+    if [ -n "$1" ]; then swaybg -m fill -i "$1"; else swaybg -c '#000000'; fi >/dev/null 2>&1 &
+}
+set_wall() {   # $1 = a picture in $src
+    background "$1"
     printf '%s\n' "$1" > "$state.new" && mv "$state.new" "$state"
 }
 
@@ -47,8 +50,7 @@ title() {     # the listed work's name for a file (its name without the extensio
 case ${1:-pick} in
 restore)
     cache
-    w=$(cat "$state" 2>/dev/null || true)
-    if [ -n "$w" ]; then set_wall "$w"; fi ;;   # none chosen yet: black
+    background "$(cat "$state" 2>/dev/null || true)" ;;   # none chosen yet: black
 cache) cache ;;
 pick)
     cache

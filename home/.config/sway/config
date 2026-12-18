@@ -8,7 +8,9 @@ set $right l
 set $bin ~/.local/bin
 
 # --- output, input -------------------------------------------------------------
-output * bg #000000 solid_color
+# the wallpaper script alone draws the background (black until a picture is chosen), so a
+# reload never covers it
+swaybg_command -
 input type:keyboard {
     xkb_layout us,ara
     xkb_options grp:alt_shift_toggle
