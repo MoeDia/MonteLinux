@@ -121,7 +121,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   - **Arabic layout:** `ع` alone in place of `EN`.
 - **Make it:**
   - `waybar` config: `"position": "top"`, `"height": 26`, margins 8 at the top and sides; `modules-left` sway/workspaces; `modules-center` the clock; `modules-right` media, recording, volume, brightness, date, layout.
-  - CSS: `window#waybar { background: transparent; }`; `.modules-left, .modules-center, .modules-right { background: rgba(0, 0, 0, 0.90); border: 1px solid #333333; padding: 0 16px; }`; group margins 24, item spacing 8.
+  - CSS: `window#waybar { background: transparent; }`; `.modules-left, .modules-center, .modules-right { background: rgba(0, 0, 0, 0.90); border: 1px solid #62b086; }`; group margins 24, item spacing 8.
 
 ### 6.2 Workspaces
 - **Marks (owner, 18 Dec 2026: no brackets):** the workspace numbers, each in an 8 px slot, 24 apart. Here is `accent`; with windows `muted`; empty `faint`; urgent `red`.

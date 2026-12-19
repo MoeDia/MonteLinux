@@ -16,7 +16,7 @@ the program that draws the bar and keeps each part of it up to date
 
 The left box: your desks, as numbers; the green one is the desk you are on.
 
-The middle box: the time, 12-hour, the seconds in green. Click it for the timer; while one runs, an hourglass and the time left show beside the clock.
+The middle box: the time, 12-hour, the seconds in green. Click it for the timer; while one runs, the time left and a circle that slowly empties show beside it. Click again and the menu closes.
 
 The right box:
 

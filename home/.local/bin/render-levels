@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Draw the volume and brightness pop-ups in 5 % steps.
+"""Draw the volume and brightness pop-ups in 5 % steps, and the timer's circle in 60.
 
 Each pop-up: its icon, a 2 px line filled in green to the level (dim grey while muted) and the
 level as "40%" in ink, right-aligned 20 px from the frame.
 Pop-ups (240 x 48): square frame, 20 px icon slot at x 20, 2 px line x 56–175 on row 23.5, the level ending at x 220.
 Icons: ~/.local/share/levels/*.svg. Output: ~/.cache/levels/*.png, via rsvg-convert.
 """
+import math
 import os
 import pathlib
 import subprocess
@@ -56,12 +57,24 @@ def popup(level: int, name: str) -> str:
     )
 
 
+def circle(step: int) -> str:
+    """What is left of the timer, 60 to 1: a green disc that empties clockwise from the top."""
+    turn = 2 * math.pi * (60 - step) / 60
+    x, y = 7 + 6 * math.sin(turn), 7 - 6 * math.cos(turn)
+    disc = ('<circle cx="7" cy="7" r="6"' if step == 60 else
+            f'<path d="M7 7 L{x:.3f} {y:.3f} A6 6 0 {int(step > 30)} 1 7 1 Z"') + f' fill="{ACCENT}"/>'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14">'
+            f'{disc}<circle cx="7" cy="7" r="6" fill="none" stroke="{ACCENT}" stroke-width="1"/></svg>')
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     for level in range(0, 101, 5):
         png(f"osd-volume-{level}.png", popup(level, "vol"))
         png(f"osd-brightness-{level}.png", popup(level, "sun"))
         png(f"osd-muted-{level}.png", popup(level, "mute"))
+    for step in range(1, 61):
+        png(f"timer-{step}.png", circle(step))
     return 0
 
 

@@ -1,12 +1,14 @@
 #!/bin/sh
 # Timer: pick or type minutes; what is left shows beside the clock and a notice comes at the end.
 # Stopwatch: start and stop. Opened by the launcher or a click on the clock.
-#   ~run/end   when the timer ends (seconds since 1970): the clock script reads it
+#   $run/end   when the timer ends (seconds since 1970) and how long it is: the clock script reads it
 set -eu
 run=${XDG_RUNTIME_DIR:?}/timer
 mkdir -p "$run"
+# a second click on the clock closes the menu
+if pkill -F "$run/menu" -x rofi 2>/dev/null; then exit 0; fi
 left=0
-[ -s "$run/end" ] && left=$(( $(cat "$run/end") - $(date +%s) ))
+[ -s "$run/end" ] && left=$(( $(cut -d' ' -f1 "$run/end") - $(date +%s) ))
 
 menu() {
     [ "$left" -gt 0 ] && printf 'stop the timer\n'
@@ -15,7 +17,7 @@ menu() {
 }
 stop() { pkill -F "$run/waiting" 2>/dev/null || true; rm -f "$run/end" "$run/waiting"; }
 
-choice=$(menu | rofi -dmenu -sync -i -theme ~/.config/rofi/timer.rasi) || exit 0
+choice=$(menu | rofi -pid "$run/menu" -dmenu -sync -i -theme ~/.config/rofi/timer.rasi) || exit 0
 case $choice in
     'stop the timer') stop ;;
     'stop the stopwatch')
@@ -31,5 +33,5 @@ case $choice in
                rm -f "$2/end" "$2/waiting"
                notify-send -u critical Timer "$3 min are up"' timer "$end" "$run" "$minutes" >/dev/null 2>&1 &
         echo $! > "$run/waiting"
-        echo "$end" > "$run/end" ;;
+        echo "$end $((minutes * 60))" > "$run/end" ;;
 esac

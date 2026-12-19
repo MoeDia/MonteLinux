@@ -5,20 +5,18 @@ window { background-color: transparent; }
 .calendar {
     background-color: #000000;
     border: 1px solid #4a4a4a;
-    padding: 12px 16px;
-}
-calendar {
+    padding: 8px 16px;
     font-family: "IBM Plex Mono";
     font-size: 13px;
     color: #cccccc;
-    padding: 4px;
 }
-calendar.header { color: #cccccc; }
-calendar.button { color: #8f8f8f; }
-calendar.button:hover { color: #62b086; }
-calendar.highlight { color: #8f8f8f; }          // the weekday names
-calendar:indeterminate { color: #4a4a4a; }      // days of the months either side
-calendar:selected { color: #62b086; font-weight: 600; }
+.calendar .step { color: #8f8f8f; }
+.calendar .step:hover, .calendar .name:hover { color: #62b086; }
+.calendar label { min-height: 26px; }
+.calendar .head label { min-height: 32px; }
+.calendar .names { color: #8f8f8f; }
+.calendar .out { color: #4a4a4a; }      // days of the months either side
+.calendar .today { color: #62b086; font-weight: 600; }
 
 .drives {
     background-color: #000000;

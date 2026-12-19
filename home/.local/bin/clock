@@ -1,12 +1,21 @@
 #!/bin/bash
-# Waybar: the time as "9:41:07 PM", the seconds in Void green; while a timer runs, an hourglass
-# and what is left beside it (its low line height keeps the text on its row). Wakes at the start of each second, so the seconds never drift, and
-# starts no other program.
-end=${XDG_RUNTIME_DIR:?}/timer/end
+# Waybar: the time as "9:41:07 PM", the seconds in Void green; while a timer runs, what is left
+# beside it, and a circle that empties (Waybar's image, told by signal when it changes). Wakes at
+# the start of each second, so the seconds never drift, and starts no program but for that signal.
+run=${XDG_RUNTIME_DIR:?}/timer pictures=${XDG_CACHE_HOME:-$HOME/.cache}/levels
+mkdir -p "$run"
+last=none
 while :; do
-    left=
-    if [[ -r $end ]] && read -r t < "$end" && (( s = t - EPOCHSECONDS, s > 0 )); then
-        printf -v left '   <span font_family=\\"Noto Sans Symbols 2\\" size=\\"9000\\" line_height=\\"0.5\\" foreground=\\"#62b086\\">⏳︎</span> %d:%02d' $((s / 60)) $((s % 60))
+    left= step=
+    if [[ -r $run/end ]] && read -r end whole < "$run/end" && (( s = end - EPOCHSECONDS, s > 0 )); then
+        printf -v left '   %d:%02d' $((s / 60)) $((s % 60))
+        step=$(((60 * s + whole - 1) / whole))
+    fi
+    if [[ $step != "$last" ]]; then
+        last=$step
+        # Waybar hides the circle when there is no such picture
+        echo "$pictures/timer-${step:-off}.png" > "$run/circle"
+        pkill -RTMIN+11 -x waybar
     fi
     printf '{"text":"%(%-I:%M:)T<span foreground=\\"#62b086\\">%(%S)T</span>%( %p)T%s"}\n' -1 -1 -1 "$left"
     sleep "0.$(printf '%06d' $((999999 - 10#${EPOCHREALTIME#*.})))"

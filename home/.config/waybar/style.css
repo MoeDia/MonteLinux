@@ -24,24 +24,27 @@
 window#waybar { background: transparent; color: @ink; }
 .modules-left, .modules-center, .modules-right {
     background: rgba(0, 0, 0, 0.90);
-    border: 1px solid @line;
-    padding: 0 16px;
+    border: 1px solid @accent;
+    padding: 0;
 }
 .modules-left { padding: 0 8px; }   /* the workspace buttons bring their own 8 px */
+.modules-right { padding: 0 4px; }
 
-/* each group on the right ends with 24 px before the next; the layout is always last */
+/* the 24 px between groups are halved into their own 12 px sides, so a click beside the letters
+   counts too: every spot of a box belongs to the nearest group */
 #custom-media, #custom-recording, #custom-drives, #custom-user, #clock.date, #custom-layout {
-    padding: 0;
-    margin: 0 24px 0 0;
+    padding: 0 12px;
+    margin: 0;
     color: @ink;
 }
 /* both signs share one width, so nothing moves between them */
-#custom-media { min-width: 16px; margin: 3px 24px -3px 0; }   /* 3 px lower, on the text's middle row */
+#custom-media { min-width: 16px; margin: 3px 0 -3px 0; }   /* 3 px lower, on the text's middle row */
 /* as wide as "10:00:00 AM", so the chunk keeps its edges when the hour gains a digit */
-#custom-clock { padding: 0; margin: 0; min-width: 88px; color: @ink; }
+#custom-clock { padding: 0 16px; margin: 0; min-width: 88px; color: @ink; }
+#image.timer { padding: 0 16px 0 0; margin: 0 0 0 -8px; }
 #custom-user { color: @accent; }   /* who is here */
 /* as wide as EN whichever layout shows, so the chunk keeps its edge; ع sits in its middle */
-#custom-layout { margin-right: 0; min-width: 16px; }
+#custom-layout { min-width: 16px; }
 #custom-layout.ar { margin: -1px 0 1px 0; }   /* 1 px higher, on the text's middle row */
 
 /* workspaces: numerals 24 apart, each in an 8 px slot with 8 px either side, the first 16 px
@@ -65,7 +68,7 @@ window#waybar { background: transparent; color: @ink; }
 #custom-media.playing { color: @accent; }
 /* a resize under way (Super+Shift+R) */
 #mode { color: @accent; margin: 0 8px 0 16px; }
-#custom-media:hover, #custom-drives:hover, #custom-layout:hover { color: @accent; }
+#custom-media:hover, #custom-drives:hover, #clock.date:hover, #custom-layout:hover { color: @accent; }
 #custom-recording { color: @red; }
 tooltip { background: @ground; border: 1px solid @strong; border-radius: 0; }
 tooltip label { color: @ink; font-family: "IBM Plex Mono"; }

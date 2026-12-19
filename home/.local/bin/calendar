@@ -1,0 +1,39 @@
+#!/bin/bash
+# The calendar under the bar's date: six weeks from Sunday, today in green.
+#   calendar           open it at this month, or close it
+#   calendar MONTHS    go that many months on, or back (-1, 12)
+#   calendar today     back to this month
+set -eu
+shown=${XDG_RUNTIME_DIR:?}/calendar   # the month on show, as months since the year 0
+printf -v now '%(%Y %m %d)T' -1
+read -r y m d <<< "$now"
+this=$((y * 12 + 10#$m - 1))
+
+show() {
+    local month=$1 first day i k days='' name
+    echo "$month" > "$shown"
+    y=$((month / 12)) m=$((month % 12 + 1))
+    # noon, so a change to summer time never skips or repeats a day
+    first=$(date -d "$y-$m-1 12:00" +%s)
+    printf -v name '%(%B)T' "$first"
+    printf -v i '%(%w)T' "$first"
+    first=$((first - i * 86400))
+    for ((i = 0; i < 42; i++)); do
+        printf -v day '%(%Y %-m %-d)T' $((first + i * 86400))
+        set -- $day
+        if [ "$2" != "$m" ]; then k=out; elif [ "$month" = "$this" ] && [ "$3" = "$((10#$d))" ]; then k=today; else k=in; fi
+        case $((i % 7)) in 0) days+=',[' ;; *) days+=',' ;; esac
+        days+="{\"d\":$3,\"k\":\"$k\"}"
+        [ $((i % 7)) != 6 ] || days+=']'
+    done
+    eww update "month={\"name\":\"$name\",\"year\":$y,\"weeks\":[${days#,}]}"
+}
+
+case ${1:-} in
+    '') if eww active-windows | grep -q '^calendar:'; then eww close calendar; exit; fi
+        ! eww active-windows | grep -q '^drives:' || eww close drives
+        show "$this"
+        eww open calendar ;;
+    today) show "$this" ;;
+    *) show $(($(cat "$shown") + $1)) ;;
+esac

@@ -9,15 +9,32 @@
   :focusable false
   (image :path picture))
 
-; The calendar: a click on the bar's date opens it, another closes it. Its frame sits on the
-; windows' frames: 8 px below the bar, 8 px from the right edge.
+; The calendar: a click on the bar's date opens it, another closes it (the calendar script). Its
+; frame sits on the windows' frames: 8 px below the bar, 8 px from the right edge. Seven columns
+; of 36 px; the month and the year each stand in the middle between their own arrows.
+(defvar month "{}")
+; a label in an eventbox, not a button: the GTK theme frames every button
+(defwidget press [class width do text]
+  (eventbox :class class :onclick "~/.local/bin/calendar ${do} &" (label :width width :text text)))
 (defwindow calendar
   :monitor 0
-  :geometry (geometry :anchor "top right" :x "8px" :y "8px" :width "280px")
+  :geometry (geometry :anchor "top right" :x "8px" :y "8px" :width "286px")
   :stacking "overlay"
   :exclusive false
   :focusable false
-  (box :class "calendar" (calendar :show-details false)))
+  (box :class "calendar" :orientation "v" :space-evenly false
+    (box :class "head" :space-evenly false
+      (press :class "step" :width 36 :do -1 :text "<")
+      (press :class "name" :width 72 :do "today" :text {month.name ?: ""})
+      (press :class "step" :width 36 :do 1 :text ">")
+      (press :class "step" :width 36 :do -12 :text "<")
+      (press :class "name" :width 36 :do "today" :text {month.year ?: ""})
+      (press :class "step" :width 36 :do 12 :text ">"))
+    (box :class "names" (label :text "Su") (label :text "Mo") (label :text "Tu") (label :text "We")
+      (label :text "Th") (label :text "Fr") (label :text "Sa"))
+    (box :orientation "v" :space-evenly false
+      (for week in {month.weeks ?: "[]"}
+        (box (for day in week (label :class {day.k} :text {day.d})))))))
 
 ; The USB drives: a click on their sign in the bar opens this where the calendar opens. The
 ; drives script fills the list and closes it when the last drive has gone.

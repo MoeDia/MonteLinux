@@ -3,5 +3,9 @@ configuration {
     icon-theme: "Launcher";
     drun-display-format: "{name}";
     disable-history: false;
+    /* the mouse: the row under it is the chosen one, and one click takes it */
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
 }
 @theme "launcher.rasi"

@@ -84,7 +84,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Media:** one mpv window reused; music and any MPRIS player controlled from the keys and the bar's play/pause sign.
 - **mpv:** any format, GPU decoding with automatic CPU fallback, the high-quality profile, display-resample for 144 Hz, a 1 GiB / 512 MiB in-memory cache so seeks inside it skip the disk, resume where stopped.
 - **Screen:** OCR of a region to the clipboard (tesseract, English and Arabic); a rofi picker for screen sharing.
-- **Everyday:** a timer and stopwatch, opened by a click on the clock, with what is left shown beside it; a calendar, opened by a click on the date (owner, 19 Dec 2026).
+- **Everyday:** a timer and stopwatch, opened by a click on the clock, with what is left shown beside it and a circle that empties; a calendar, opened by a click on the date, its month and year each centred between their arrows. The same click closes either (owner, 19 Dec 2026).
 - **Files:** shrink or convert a picture or PDF (`shrink FILE`); USB drives mount by themselves (udiskie) and show by name in the bar; a click gives room left, Open and Eject (owner, 19 Dec 2026).
 - **System:** a key-help sheet generated from the Sway config; a Bluetooth pop-up.
 - **Lights and cooler display:** the MSI Mystic Light board, the Redragon K617, the card's logo and the cooler display (USB 1a2c:4184).
@@ -119,6 +119,8 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Icons:** each app's own icon; folders and file types from Papirus, folders grey.
 - **Lock screen:** the desktop's wallpaper as it is (owner, 19 Dec 2026), a square password field and nothing else (no quote: owner, 18 Dec 2026); a wrong password just clears the box.
 - **Launcher:** an empty field, no words (owner, 18 Dec 2026).
+- **The bar's three boxes** have the green frame of a window in use (owner, 19 Dec 2026). Every spot of a box answers a click.
+- **The mouse in menus:** the row under it is the chosen one, and one click takes it (owner, 19 Dec 2026).
 - **No lines inside menus, panels or app bars** (owner, 19 Dec 2026): space parts things; a line is only a frame.
 - **Questions ("Save Document?"):** framed like a window, the question, then buttons 8 px apart, the default one green (owner, 19 Dec 2026).
 - **Music:** rmpc in the desktop's look: no boxes, the title in the middle, one thin green line for the time (owner, 19 Dec 2026).

@@ -37,3 +37,4 @@ Each rule comes from a correction by the owner or an incident; the newest are la
 - **A speed measured once is not a speed kept.** A mirror won the 4-second test at 22 MB/s, then gave 0.2 MB/s for ten minutes; the installer now watches the download and changes mirrors.
 - **The copy of a folder brings its mode.** `cp -a home/. ~/` made the home folder 775; the mode is set after the copy.
 - **Look at a fresh install, not only at this PC.** The welcome box and the pink app showed only where nobody had been before.
+- **Test the mouse as a person uses it.** Menus picked only on a double click, and the bar answered only on the letters; keys-only tests saw neither.

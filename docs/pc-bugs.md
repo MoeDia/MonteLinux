@@ -13,8 +13,8 @@ what they saw.
 
 ## Lock screen
 - [x] 6. The lock screen shows the same picture as the desktop.
-- [ ] 7. After waking it, the monitor never goes off while the password is typed: 8 s from the last key (owner, walkthrough).
-- [ ] 8. After locking, about 8 s before everything goes off (5 now).
+- [x] 7. After waking it, the monitor never goes off while the password is typed: 8 s from the last key (owner, walkthrough).
+- [x] 8. After locking, about 8 s before everything goes off (5 now).
 
 ## The look
 - [ ] 9. Text is smooth (anti-aliased) in Firefox's top bar and everywhere else.
@@ -28,7 +28,7 @@ what they saw.
 - [ ] 15. The calendar opens on a click on the date, not on hover.
 - [ ] 16. The play and pause sign stays centred and does not move.
 - [ ] 17. The media button controls the right source (it drove a closed YouTube video whose tab was still open).
-- [ ] 18. ع is centred in the layout sign when switching.
+- [x] 18. ع is centred in the layout sign when switching.
 - [ ] 19. The red recording sign is centred and aligned.
 
 ## Pop-ups and menus
@@ -76,5 +76,9 @@ what they saw.
   - Enter in the screenshot editor did nothing; now it copies and closes, as the lesson says.
 
 ## From the walkthrough (19 Dec 2026)
-- [ ] 48. Awake again behind the lock, everything goes off after the same 8 s.
-- [ ] 49. A wrong password is refused at once (2 s before).
+- [x] 48. Awake again behind the lock, everything goes off after the same 8 s.
+- [x] 49. A wrong password is refused at once (2 s before).
+- [ ] 50. The bar's boxes have a Void green frame.
+- [ ] 51. The timer's menu closes on a second click, and one click picks a row in every menu.
+- [ ] 52. The timer shows a circle that empties, not an hourglass.
+- [ ] 53. The calendar's month and year are centred between their arrows; clicks beside the letters count.

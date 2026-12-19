@@ -38,7 +38,7 @@ status)
         show
     done ;;
 panel)
-    eww close calendar >/dev/null 2>&1 || true
+    ! eww active-windows | grep -q "^calendar:" || eww close calendar
     eww update "drives=$(list)"
     eww open --toggle drives ;;
 open)
