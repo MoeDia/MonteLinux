@@ -87,4 +87,4 @@ a: Only play, pause, the position and chat; each of you plays your own file.
 - Expecting the desktop's media keys to control mpv: they control the music player and players that announce themselves to the desktop. Type `playerctl -l` to see which players they can reach; use mpv's own keys in its window.
 
 ## next
-Next, downloading with torrents in Transmission.
+Next, torrents and magnet links.

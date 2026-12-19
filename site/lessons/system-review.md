@@ -30,7 +30,9 @@ Super+/          rofi                  ~/.local/bin/keys
 Super+- / =      wpctl, eww            ~/.local/bin/level
 Super+Shift+- /= ddcutil, eww          ~/.local/bin/level
 Super+[ ] \      mpc, playerctl        ~/.local/bin/media
-Super+Shift+B    bluetui               (in a foot window)
+Super+Shift+B    bluetui               ~/.local/bin/popup
+Super+M          wiremix               ~/.local/bin/popup
+Super+T          rTorrent, rofi, fzf   ~/.local/bin/torrent
 ```
 
 Under the keys sits the system. runit starts the services linked in `/var/service`, and turnstile starts yours from `~/.config/service`. xbps installs and updates every package, when you type `update`. socklog keeps the logs in `/var/log/socklog/`. Your settings are plain files in your home; the system's are in `/etc` and `/usr/local`, where updates do not overwrite them.
@@ -60,7 +62,7 @@ grep -n 'Shift+b\|+0 ' ~/.config/sway/config
 
 ```answer
 grep -n 'Shift+b\|+0 ' ~/.config/sway/config
-  Super+Shift+B: exec foot --app-id bluetui bluetui
+  Super+Shift+B: exec ~/.local/bin/popup bluetooth bluetui --ascii
       bluetui talks to the bluetoothd system service: sudo sv status bluetoothd
   Super+0: exec $bin/level volume mute
       ~/.local/bin/level runs wpctl, which talks to PipeWire,

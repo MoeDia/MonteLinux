@@ -28,7 +28,7 @@ SVDIR=~/.config/service sv restart pipewire
 
 `wpctl` is the command-line tool. `wpctl status` lists the devices, sinks and sources; a `*` marks the default. `wpctl set-default` with an ID number from that list makes another sink the default. The volume keys, `Super+-`, `Super+=` and `Super+0`, use `wpctl` too.
 
-wiremix is the mixer: type `wiremix` in a terminal. Its tabs are playback, recording, output, input and configuration. `Tab` and `Shift+Tab` (or `L` and `H`) change tab. `j` and `k` move. `h` and `l` change the volume, `m` mutes, `d` makes the chosen device the default. `Enter` opens a list to send a program's sound somewhere else. `?` shows help, `q` quits.
+wiremix is the mixer: press `Super+M`, or start Sound from the launcher. Its tabs are playback, recording, output, input and configuration. `Tab` and `Shift+Tab` (or `L` and `H`) change tab. `j` and `k` move. `h` and `l` change the volume, `m` mutes, `d` makes the chosen device the default. `Enter` opens a list to send a program's sound somewhere else. `?` shows help, `q` quits.
 
 ## example
 See where sound goes now.
@@ -62,7 +62,7 @@ In wpctl, the number to use is the one in front of the sink's name.
 With wpctl: run wpctl status, read the number of the HDMI sink (52 in the example), then
   wpctl set-default 52
 and run wpctl status again: the * is now in front of it.
-In wiremix: type wiremix, press Tab until the output tab, move to the HDMI device with j or k, press d.
+In wiremix: press Super+M, then Tab until the output tab, move to the HDMI device with j or k, press d.
 New sound now goes to the monitor. Press q to leave wiremix.
 ```
 

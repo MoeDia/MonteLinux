@@ -55,7 +55,7 @@ In the key list, type a part of the word that the command line contains.
 ```answer
 Super+D, type "tim": the list narrows to Timer, in green. Press Esc: the launcher closes and no timer starts.
 Super+/, type "blue": the line reads
-Super+Shift+b          exec foot --app-id bluetui bluetui
+Super+Shift+b          exec $bin/popup bluetooth bluetui --ascii
 So Super+Shift+B opens Bluetooth. Press Esc to close the list.
 ```
 

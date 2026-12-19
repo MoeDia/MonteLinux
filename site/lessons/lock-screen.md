@@ -14,13 +14,13 @@ needs: [power-and-session]
 the screen that hides your desktop until your password is typed
 ```
 
-The lock program is gtklock. It shows your wallpaper, dimmed, and a plain square-cornered password box. It shows no clock, no name and no list of keys, so a passer-by learns nothing from it. Type your password and press `Enter`. A wrong password just clears the box: try again.
+The lock program is gtklock. It shows your wallpaper and a plain square-cornered password box. It shows no clock, no name and no list of keys, so a passer-by learns nothing from it. Type your password and press `Enter`. A wrong password just clears the box: try again.
 
 ```term gtklock
 the program that draws the lock screen and checks your password
 ```
 
-The key runs a small script, `~/.local/bin/lock`. Before it starts gtklock, it starts swayidle, a helper that watches for idle time. While the lock is up, five seconds with no key or mouse turns the monitor off, and the PC's lights with it. A key or a mouse move turns them back on. Left alone again, they go off again after five seconds. When you unlock, the monitor and lights come on and the helper stops.
+The key runs a small script, `~/.local/bin/lock`. Before it starts gtklock, it starts swayidle, a helper that watches for idle time. Eight seconds after you lock, the monitor turns off, and the PC's lights with it. A key or a mouse move turns them back on. From then on they wait 30 seconds without a key or the mouse before they go off again, so you have time to type. When you unlock, the monitor and lights come on and the helper stops.
 
 ```term swayidle
 a helper that runs a command after a set time with no key or mouse, and another when you come back
@@ -32,8 +32,8 @@ Nothing on this PC locks or blanks the screen by itself. If you walk away withou
 Lock, watch the monitor go dark, and come back.
 
 ```keys
-Super+Escape     the lock screen: dimmed wallpaper, the line, the password box
-(wait 5 s)       the monitor turns off, and the lights with it
+Super+Escape     the lock screen: your wallpaper and the password box
+(wait 8 s)       the monitor turns off, and the lights with it
 Shift            the monitor and lights come back; the lock is still there
 (your password)  a mark appears in the box for each character
 Enter            the desktop is back, every window as you left it
@@ -44,7 +44,7 @@ the right one: the lock closes
 ```
 
 ## exercise
-Open a terminal and type a word at the prompt without pressing `Enter`. Lock the screen, type a wrong password on purpose, then the right one. Check whether the word is still waiting in the terminal. Then find the number 5 in the lock script.
+Open a terminal and type a word at the prompt without pressing `Enter`. Lock the screen, type a wrong password on purpose, then the right one. Check whether the word is still waiting in the terminal. Then find the two waiting times in the lock script.
 
 ```hint
 The script lives in the folder of small programs in your home: `~/.local/bin`.
@@ -55,8 +55,8 @@ Super+Return, type: hello (no Enter).
 Super+Escape. Type a wrong password and press Enter: the box clears, the lock stays.
 Type the right password and press Enter: the desktop returns, and "hello" is still at the prompt, because locking closes nothing.
 Then, in the terminal (Ctrl+U clears the word first):
-grep -n 5 ~/.local/bin/lock
-The swayidle line shows "timeout 5": the monitor goes off after 5 seconds untouched.
+grep -n 'for after' ~/.local/bin/lock
+The line reads "for after in 8 30": 8 seconds after locking, then 30 seconds once you have woken it.
 ```
 
 ## quiz
@@ -71,7 +71,7 @@ a: No. It locks only when you press Super+Escape or choose Lock in the power men
 ```
 
 ```quiz
-q: What happens after five seconds untouched while the screen is locked?
+q: What happens eight seconds after you lock the screen?
 a: The monitor and the PC's lights turn off; a key or the mouse turns them back on.
 ```
 

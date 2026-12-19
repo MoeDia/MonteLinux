@@ -18,11 +18,11 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Test machine:** an Apple M1 Mac (8 GB) running the ISO under QEMU; from 19 Dec 2026 the PC itself, where the final ISO is built.
 
 ## Base
-- **Distro:** Void Linux, glibc. Packages from Void's official repositories only; no Flatpak. Exceptions, from their official releases: herdr (pinned by checksum) and Claude Code (its own installer).
+- **Distro:** Void Linux, glibc. Packages from Void's official repositories only; no Flatpak. Exceptions, from their official releases: herdr and LocalSend (both pinned by checksum; LocalSend: owner, 19 Dec 2026) and Claude Code (its own installer).
 - **Updates:** by hand, once a month, with `update`, then a restart (owner, 19 Dec 2026). It updates everything and leaves nothing behind: orphans, downloads and kernels older than the running one go, and the settings files this PC changes get no `.new-*` copies (`/etc/xbps.d/20-keep.conf`). The kernel that was running stays as a spare until a later update. No snapshots, no backups in the system.
-- **Installer:** an ISO built with Void's `void-mklive`. It asks for a user name, a computer name (no suggestion), a password and the disk (no default; typed twice). UEFI only; the disk is wiped. Timezone Asia/Dubai. The ISO is minimal (owner, 18 Dec 2026): a live system that only runs the installer over a wired network, with no firmware but the wired Realtek files; every package, firmware included, is downloaded fresh during the install.
+- **Installer:** an ISO built with Void's `void-mklive`. It opens by itself from the USB: large letters, one centred question at a time (owner, 19 Dec 2026). It asks for a user name, a computer name (no suggestion), a password and the disk (no default; chosen with the arrows, then a last page that starts on "Go back"). It measures Void's mirrors, keeps the fastest for the PC, and downloads 16 packages at once. UEFI only; the disk is wiped. Timezone Asia/Dubai. The ISO is minimal (owner, 18 Dec 2026): a live system that only runs the installer over a wired network, with no firmware but the wired Realtek files; every package, firmware included, is downloaded fresh during the install.
 - **Login:** auto-login on tty1, no disk encryption.
-- **Boot:** quiet. GRUB stays hidden unless a key is held, and when shown matches the palette.
+- **Boot:** silent: no text and no cursor between the firmware's logo and the desktop (owner, 19 Dec 2026); the kernel writes to screen 3. GRUB stays hidden unless a key is held, and when shown matches the palette.
 - **Session:** seatd for the seat; turnstile for `XDG_RUNTIME_DIR` and Void's per-user runit services (`~/.config/service`): the session bus, PipeWire and mpd start at login, restart if they crash, and stop at logout. Sway starts straight from the login shell.
 - **Real-time audio:** the user is in `_pipewire`, whose limits Void's PipeWire ships (rtprio 95); no RTKit.
 - **Drivers:** AMD per Void's AMD page (firmware with CPU microcode, mesa, radeon Vulkan, `mesa-vaapi`); the 32-bit stack and Proton's open-file limit per the steam package's README.voidlinux. Codecs through ffmpeg.
@@ -59,7 +59,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 | Launcher | rofi + rofi-calc (Qalculate, currency included) |
 | Notifications | fnott |
 | Lock | gtklock, styled; swayidle only turns the monitor off while locked |
-| Files | Thunar, with unpack and pack actions |
+| Files | Thunar, with unpack and pack actions, and thumbnails (tumbler) |
 | Sound | PipeWire with WirePlumber, the Pulse bridge and ALSA; wiremix |
 | Steam | Void's package (multilib) |
 | Video / pictures | mpv / imv |
@@ -67,8 +67,9 @@ What the system is and why, as it stands. The design's measurements are in `desi
 | Screenshots / recording | grim + slurp + satty / wf-recorder |
 | Clipboard | cliphist, in rofi with thumbnails |
 | Network / Bluetooth | dhcpcd / bluetui |
-| Torrents | Transmission (GTK) |
-| Office | LibreOffice + zathura |
+| Torrents | rTorrent behind dtach, driven by the `torrent` script: magnet in, files picked, magnet out (owner, 19 Dec 2026) |
+| Phone and PC files | LocalSend (owner, 19 Dec 2026) |
+| Office | LibreOffice Writer, Calc and Impress only (owner, 19 Dec 2026) + zathura |
 | Level pop-up | eww, showing pre-drawn pictures (18 Dec 2026) |
 | Wallpaper | swaybg, picked in rofi |
 | Brightness | ddcutil over DDC/CI, from user space |
@@ -99,6 +100,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Sound:** Super+- / Super+= volume, Super+0 mute, Super+[ ] \ music.
 - **Brightness:** Super+Shift+- / Super+Shift+= (they replace Sway's scratchpad key).
 - **Focus:** the window under the pointer has the focus (owner, 18 Dec 2026).
+- **Torrents:** Super+T the list, Super+Shift+T takes the copied magnet link (19 Dec 2026).
 - **Bluetooth:** Super+Shift+B. **Sound mixer:** Super+M. The same key closes them, and so does Super+Shift+Q.
 - **Wallpapers:** Super+Shift+W (owner, 18 Dec 2026).
 - **Wallpapers and learning:** from the launcher.
@@ -112,7 +114,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Red means live or wrong:** recording, critical notices (owner, 17 Dec 2026), typos, a failed command.
 - **Shapes (owner, 18 Dec 2026):** square corners everywhere, nothing rounded: the bar, marks, the level pop-up, the lock field, menus, notices, windows, GTK apps, Firefox and the site. Pop-ups centred on the screen. No grey box behind a chosen item; its text turns accent green instead (owner, 17 Dec 2026).
 - **Spacing:** an 8 px grid; windows 8 px apart and 8 px from the edges and from the bar, whose ends line up with the windows' frames. Everything opaque pitch black except the terminal, which is 90 % solid so the wallpaper shows through, dimmed (owner, 18 Dec 2026).
-- **Fonts:** IBM Plex Sans for the interface, IBM Plex Mono for the bar, Fira Mono for terminals and notices, IBM Plex Sans Arabic for Arabic. Packaged fonts only.
+- **Fonts:** IBM Plex Sans for the interface, IBM Plex Mono for the bar, Fira Mono for terminals and notices, IBM Plex Sans Arabic for Arabic. Packaged fonts only. Smoothed for the monitor's red-green-blue stripes (`/etc/fonts/local.conf`; owner, 19 Dec 2026).
 - **Cursor (owner, 19 Dec 2026):** Adwaita's black cursor at 16 px. Its smallest is 24, so the `pointer` script draws the smaller one from it, beside the icon theme.
 - **Icons:** each app's own icon; folders and file types from Papirus, folders grey.
 - **Lock screen:** the desktop's wallpaper as it is (owner, 19 Dec 2026), a square password field and nothing else (no quote: owner, 18 Dec 2026); a wrong password just clears the box.

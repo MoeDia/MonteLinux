@@ -238,8 +238,9 @@ download() {   # every package at once, 16 at a time, into the new system's cach
     # HTTP/1.1 gives each download a connection of its own: 25 MB/s instead of 17 here
     # a connection that goes quiet for 15 s is dropped and tried again; what is already here is
     # kept. xbps checks every package's signature when it installs it
-    cd "$cache" && curl -fsS --http1.1 --parallel --parallel-max 16 --connect-timeout 15 --speed-limit 1000 --speed-time 15 \
-        --retry 5 --retry-all-errors --skip-existing --remove-on-error --remote-name-all -K "$TMP/urls"
+    # (in brackets: staying in that folder would keep the disk busy at the end)
+    (cd "$cache" && curl -fsS --http1.1 --parallel --parallel-max 16 --connect-timeout 15 --speed-limit 1000 --speed-time 15 \
+        --retry 5 --retry-all-errors --skip-existing --remove-on-error --remote-name-all -K "$TMP/urls")
 }
 
 install_all() {   # $user $host $p1 $disk; any failure ends it

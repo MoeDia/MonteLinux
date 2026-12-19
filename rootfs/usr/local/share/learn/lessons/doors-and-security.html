@@ -21,11 +21,11 @@ udp   UNCONN 0      0              [::1]:323          [::]:*
 tcp   LISTEN 0      5          127.0.0.1:6600      0.0.0.0:*    users:((&quot;mpd&quot;,pid=1043,fd=8))</pre></figure>
 <p>Your list will look something like this. Lines for system services show no program name unless you add <code>sudo</code> in front.</p>
 <h2 id="exercise">exercise</h2>
-<p>Open Transmission from the launcher, then run <code>ss -tulpn</code> again. Find its new lines and say who can reach them. Close Transmission and check that they are gone. Then run <code>sudo -l</code> and read which commands need no password.</p>
-<details class="hint"><summary>show hint</summary><pre>Look for the port number Transmission&#x27;s Preferences show on its Network page.</pre></details>
-<details class="answer"><summary>show answer</summary><pre>With Transmission open, new lines appear on its peer port (51413 by default),
+<p>Open LocalSend from the launcher, then run <code>ss -tulpn</code> again. Find its new lines and say who can reach them. Close LocalSend and check that they are gone. Then run <code>sudo -l</code> and read which commands need no password.</p>
+<details class="hint"><summary>show hint</summary><pre>LocalSend waits on port 53317.</pre></details>
+<details class="answer"><summary>show answer</summary><pre>With LocalSend open, new lines appear on port 53317,
 listening on 0.0.0.0 and [::]: other machines can reach them.
-After closing Transmission, those lines are gone.
+After closing LocalSend, those lines are gone.
 
 sudo -l
     (ALL : ALL) ALL
@@ -35,7 +35,7 @@ sudo -l
 <div class="quiz"><p>Which commands may you run with sudo without a password?</p><details><summary>show answer</summary><p>zzz, reboot and poweroff, for the power menu. Everything else asks for your password.</p></details></div>
 <div class="quiz"><p>What does mitigations=off trade away?</p><details><summary>show answer</summary><p>Protections against attacks where one program reads another&#x27;s memory through the CPU, in exchange for speed.</p></details></div>
 <h2 id="mistakes">mistakes</h2>
-<ul><li>Reading <code>0.0.0.0</code> as &quot;nothing&quot;: it means every address. That door is open to the network.</li><li>Assuming a firewall is there because another PC had one: check with <code>xbps-query -l</code>.</li><li>Leaving Transmission open all day without need: its door stays open while it runs. Close it when the downloads are done.</li></ul>
+<ul><li>Reading <code>0.0.0.0</code> as &quot;nothing&quot;: it means every address. That door is open to the network.</li><li>Assuming a firewall is there because another PC had one: check with <code>xbps-query -l</code>.</li><li>Leaving LocalSend open all day without need: its door stays open while it runs. Close it when the files have arrived.</li></ul>
 <h2 id="next">next</h2>
 <p>Next, put the whole system part together in one review.</p><button class="finish" data-id="doors-and-security" data-after="keeping-it-healthy"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>

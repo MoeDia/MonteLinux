@@ -16,14 +16,14 @@ the program that draws the bar and keeps each part of it up to date
 
 The left box: your desks, as numbers; the green one is the desk you are on.
 
-The middle box: the time, 12-hour, the seconds in green.
+The middle box: the time, 12-hour, the seconds in green. Click it for the timer; while one runs, an hourglass and the time left show beside the clock.
 
 The right box:
 
 - A play or pause sign, only while music or a video is playing or paused. `⏸` means it is playing; click it to pause. `▶` means it is paused.
 - A red square and a running time, only while the screen is being recorded.
 - Your user name, in green.
-- The date, as a short weekday and day/month, like `Wed 16/12`. Rest the mouse on it and a month calendar appears, today in green.
+- The date, as a short weekday and day/month, like `Wed 16/12`. Click it and a month calendar appears, today in green; click again and it goes.
 - The keyboard layout you are typing in: `EN` or `ع`. A click switches, like `Alt+Shift`.
 
 ```term tooltip
@@ -36,8 +36,8 @@ There is no tray of icons. Volume and brightness are not on the bar either: thei
 Ask the bar two things with the mouse:
 
 ```keys
-rest on the date      a calendar of this month appears; today is green
-move away             the calendar goes
+click the date        a calendar of this month appears; today is green
+click it again        the calendar goes
 click EN              the layout switches: ع shows instead
 click ع               back to EN
 ```
@@ -59,7 +59,7 @@ The desk is the green number in the left box. The layout is the last thing in th
 ## quiz
 ```quiz
 q: Where do you look to see today's date in a calendar?
-a: Rest the mouse on the date at the right of the bar.
+a: Click the date at the right of the bar.
 ```
 ```quiz
 q: Where do you see the volume?
@@ -72,7 +72,7 @@ a: The screen is being recorded.
 
 ## mistakes
 - Looking for a tray of small icons: there is none. Each program has a part of the bar or a key.
-- Clicking the date and waiting for a menu: nothing opens. The calendar shows when the mouse rests on it.
+- Resting the mouse on the date and waiting: nothing shows. Click it.
 - Thinking the play sign is missing because music is broken: it shows only while something is playing or paused.
 
 ## next

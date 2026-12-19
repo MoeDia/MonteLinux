@@ -18,9 +18,9 @@ introduce a device to this PC once, so they trust each other from then on
 start using a paired device now; a paired device can be disconnected and connected again any time
 ```
 
-`Super+Shift+B` opens bluetui in a small floating window in the middle of the screen. It has three boxes: the adapter (this PC's radio), paired devices, and new devices. `Tab` moves between the boxes. `j` and `k` (or the arrow keys) move inside one. The bottom of the window lists the keys for the chosen box.
+`Super+Shift+B` opens bluetui in a floating window in the middle of the screen. It has three boxes: the adapter (this PC's radio), paired devices, and new devices. `Tab` moves between the boxes. `j` and `k` (or the arrow keys) move inside one. The bottom of the window lists the keys for the chosen box.
 
-To add headphones: put them in pairing mode (their manual says how; often a long press). Press `s` to start scanning. They appear under new devices. Move to them and press `Space` or `Enter` to pair. If a code appears, check it matches and press `Enter`. They move to paired devices. There, `Space` or `Enter` connects and disconnects, `t` trusts (so they may connect by themselves), `u` unpairs, and `e` renames. In the adapter box, `o` turns the radio on and off. `q` quits.
+To add headphones: put them in pairing mode (their manual says how; often a long press). Press `s` to start scanning. They appear under new devices. Move to them and press `Space` or `Enter` to pair. If a code appears, check it matches and press `Enter`. They move to paired devices. There, `Space` or `Enter` connects and disconnects, `t` trusts (so they may connect by themselves), `u` unpairs, and `e` renames. In the adapter box, `o` turns the radio on and off. `q` quits, and so does `Super+Shift+B` again.
 
 Bluetooth headphones are a sink in PipeWire like any other. When they connect, they appear in `wpctl status` and in wiremix.
 

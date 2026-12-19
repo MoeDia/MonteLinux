@@ -13,6 +13,7 @@
 <p>To eject, use <code>udiskie-umount</code> with the folder:</p>
 <ul><li><code>udiskie-umount -d /run/media/you/STICK</code> unmounts the drive and powers it down. When the command returns, pull it out.</li><li><code>udiskie-umount -a</code> unmounts every drive udiskie handles.</li></ul>
 <p><code>lsblk</code> lists every disk and where it is mounted. Run it before and after, and you see the drive come and go.</p>
+<p>To move files between this PC and a phone, you need no stick. <strong>LocalSend</strong> sends them over your home network. Start it from the launcher and open LocalSend on the phone too. On the sending side, choose Send, pick the files, then the other device. On the receiving side, accept. Files sent to this PC land in <code>~/Downloads</code>. It receives only while its window is open.</p>
 <h2 id="example">example</h2>
 <p>Plug in a USB stick, look at it, and eject it.</p>
 <figure class="code"><figcaption>bash</figcaption><pre>lsblk -o NAME,SIZE,LABEL,MOUNTPOINTS
@@ -45,7 +46,7 @@ The stick is gone from the list. Now pull it out.</pre></details>
 <div class="quiz"><p>Which command unmounts a drive and powers it down?</p><details><summary>show answer</summary><p>udiskie-umount -d FOLDER</p></details></div>
 <div class="quiz"><p>Why eject before pulling the drive out, even when copying looks finished?</p><details><summary>show answer</summary><p>Writes may still be going on; ejecting waits until they are done.</p></details></div>
 <h2 id="mistakes">mistakes</h2>
-<ul><li>Pulling the stick out right after copying: the last writes can be lost and the files broken. Eject first, then pull.</li><li>Ejecting while a terminal or Thunar is still inside the drive&#x27;s folder: the drive is busy and stays mounted. Leave the folder, then eject again.</li><li>Looking for the drive in <code>~</code> or <code>/mnt</code>: udiskie puts it under <code>/run/media/</code>. Read the notice, or run <code>lsblk</code>.</li></ul>
+<ul><li>Pulling the stick out right after copying: the last writes can be lost and the files broken. Eject first, then pull.</li><li>Ejecting while a terminal or Thunar is still inside the drive&#x27;s folder: the drive is busy and stays mounted. Leave the folder, then eject again.</li><li>Opening LocalSend on the phone only: each device finds the other only while LocalSend is open on both, on the same network.</li><li>Looking for the drive in <code>~</code> or <code>/mnt</code>: udiskie puts it under <code>/run/media/</code>. Read the notice, or run <code>lsblk</code>.</li></ul>
 <h2 id="next">next</h2>
 <p>Next you learn Firefox without the mouse.</p><button class="finish" data-id="usb-drives" data-after="opening-files"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>

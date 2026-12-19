@@ -12,7 +12,7 @@ Your home folder, `~`, is the one branch of the tree that is yours. Outside it y
 
 When this PC was set up, it made the standard folders: `Desktop`, `Documents`, `Downloads`, `Music`, `Pictures`, `Public`, `Templates` and `Videos`. Programs know them by name, so they put things in the right place on their own:
 
-- `Downloads`: what Firefox and Transmission save.
+- `Downloads`: what Firefox, torrents and LocalSend save.
 - `Pictures/Screenshots`: every picture taken with `Super+S` or `Super+Shift+S`.
 - `Videos/Recordings`: every recording made with `Super+R`.
 - `Pictures/Wallpapers`: the pictures the wallpaper picker offers.

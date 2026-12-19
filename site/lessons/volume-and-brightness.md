@@ -56,10 +56,10 @@ the monitor dims after a moment
 ```
 
 ## exercise
-Mute the sound with the key and read the volume line again in the terminal: what is added? Then set brightness back to 50 with `ddcutil`. Notice that the next key press starts from the old number, and make the script read the monitor again.
+Mute the sound with the key and read the volume line again in the terminal: what is added? Then set brightness back to 50 with `ddcutil`. The script remembers its last number for a minute; make it read the monitor again at once.
 
 ```hint
-The script keeps the last brightness in a small file under `$XDG_RUNTIME_DIR/level`. Removing it makes the script ask the monitor again on the next key.
+The script keeps the last brightness in a small file under `$XDG_RUNTIME_DIR/level`. Without it, the script asks the monitor on the next key.
 ```
 
 ```answer
@@ -68,7 +68,7 @@ wpctl get-volume @DEFAULT_AUDIO_SINK@
 Volume: 0.40 [MUTED]
 Super+0 again unmutes.
 ddcutil setvcp 10 50
-The script still has the number from before: it remembered it.
+For a minute the script still has the number from before.
 rm "$XDG_RUNTIME_DIR/level/brightness"
 Press Super+Shift+= once: the script reads 50 from the monitor, adds 5, and the pop-up shows 55%.
 ```
@@ -96,7 +96,7 @@ a: The levels move in steps of 5, and the pop-up pictures are drawn for each ste
 
 ## mistakes
 - Pressing the brightness keys and seeing nothing at once: the monitor takes a moment to answer. Wait before pressing again.
-- Changing brightness with the monitor's own buttons, then trusting the pop-up: the next key starts from the remembered value. Remove `$XDG_RUNTIME_DIR/level/brightness`, as in the exercise, or log in again.
+- Changing brightness with the monitor's own buttons, then trusting the pop-up: for a minute, the next key starts from the remembered value. After that, the script reads the monitor again.
 - Turning a song up past 100 % and hearing nothing louder: 100 % is the top on purpose. Turn up the speakers instead.
 - Running `ddcutil` and getting a "no monitor" answer: try `ddcutil detect`. If it lists none, check DDC/CI is on in the monitor's own menu.
 

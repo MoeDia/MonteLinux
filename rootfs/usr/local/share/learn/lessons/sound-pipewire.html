@@ -10,7 +10,7 @@
 <p>PipeWire runs as your own user service, started at login from <code>~/.config/service/pipewire</code>. If it crashes, runit starts it again. If sound ever stops everywhere, restart it:</p>
 <figure class="code"><figcaption>bash</figcaption><pre>SVDIR=~/.config/service sv restart pipewire</pre></figure>
 <p><code>wpctl</code> is the command-line tool. <code>wpctl status</code> lists the devices, sinks and sources; a <code>*</code> marks the default. <code>wpctl set-default</code> with an ID number from that list makes another sink the default. The volume keys, <code>Super+-</code>, <code>Super+=</code> and <code>Super+0</code>, use <code>wpctl</code> too.</p>
-<p>wiremix is the mixer: type <code>wiremix</code> in a terminal. Its tabs are playback, recording, output, input and configuration. <code>Tab</code> and <code>Shift+Tab</code> (or <code>L</code> and <code>H</code>) change tab. <code>j</code> and <code>k</code> move. <code>h</code> and <code>l</code> change the volume, <code>m</code> mutes, <code>d</code> makes the chosen device the default. <code>Enter</code> opens a list to send a program&#x27;s sound somewhere else. <code>?</code> shows help, <code>q</code> quits.</p>
+<p>wiremix is the mixer: press <code>Super+M</code>, or start Sound from the launcher. Its tabs are playback, recording, output, input and configuration. <code>Tab</code> and <code>Shift+Tab</code> (or <code>L</code> and <code>H</code>) change tab. <code>j</code> and <code>k</code> move. <code>h</code> and <code>l</code> change the volume, <code>m</code> mutes, <code>d</code> makes the chosen device the default. <code>Enter</code> opens a list to send a program&#x27;s sound somewhere else. <code>?</code> shows help, <code>q</code> quits.</p>
 <h2 id="example">example</h2>
 <p>See where sound goes now.</p>
 <figure class="code"><figcaption>bash</figcaption><pre>wpctl status</pre></figure>
@@ -31,7 +31,7 @@ Audio
 <details class="answer"><summary>show answer</summary><pre>With wpctl: run wpctl status, read the number of the HDMI sink (52 in the example), then
   wpctl set-default 52
 and run wpctl status again: the * is now in front of it.
-In wiremix: type wiremix, press Tab until the output tab, move to the HDMI device with j or k, press d.
+In wiremix: press Super+M, then Tab until the output tab, move to the HDMI device with j or k, press d.
 New sound now goes to the monitor. Press q to leave wiremix.</pre></details>
 <h2 id="quiz">quiz</h2>
 <div class="quiz"><p>Which command lists the sound devices and shows the default?</p><details><summary>show answer</summary><p>wpctl status</p></details></div>

@@ -24,14 +24,14 @@ img=$HOME/.cache/levels/osd-volume-50.png
 window foot          ".app_id == \"foot\""                     foot
 window firefox       ".app_id == \"firefox\""                  firefox --new-instance
 window thunar        ".app_id == \"thunar\""                   thunar
-window transmission  ".app_id == \"com.transmissionbt.transmission\"" transmission-gtk
+window localsend     ".app_id == \"localsend_app\""              "$HOME/.local/bin/localsend"
 window libreoffice   ".app_id == \"libreoffice-writer\" or .app_id == \"soffice\"" libreoffice --writer
 window zathura       ".app_id == \"org.pwmt.zathura\""         zathura
 window mpv           ".app_id == \"mpv\""                      mpv --idle --force-window
 window imv           ".app_id == \"imv\""                      imv "$img"
 window satty         ".app_id == \"com.gabm.satty\""           satty --filename "$img"
 window syncplay      ".app_id == \"syncplay\" or .window_properties.class == \"Syncplay\"" syncplay
-window bluetui       ".app_id == \"bluetui\""                  foot --app-id bluetui bluetui
+window bluetui       ".app_id == \"popup-bluetooth\""          "$HOME/.local/bin/popup" bluetooth bluetui --ascii
 window wiremix       ".app_id == \"wiremix\""                  foot --app-id wiremix wiremix
 window rmpc          ".app_id == \"rmpc\""                     foot --app-id rmpc rmpc
 window btop          ".app_id == \"btop\""                     foot --app-id btop btop

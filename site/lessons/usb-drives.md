@@ -35,6 +35,8 @@ To eject, use `udiskie-umount` with the folder:
 
 `lsblk` lists every disk and where it is mounted. Run it before and after, and you see the drive come and go.
 
+To move files between this PC and a phone, you need no stick. **LocalSend** sends them over your home network. Start it from the launcher and open LocalSend on the phone too. On the sending side, choose Send, pick the files, then the other device. On the receiving side, accept. Files sent to this PC land in `~/Downloads`. It receives only while its window is open.
+
 ## example
 Plug in a USB stick, look at it, and eject it.
 
@@ -96,6 +98,7 @@ a: Writes may still be going on; ejecting waits until they are done.
 ## mistakes
 - Pulling the stick out right after copying: the last writes can be lost and the files broken. Eject first, then pull.
 - Ejecting while a terminal or Thunar is still inside the drive's folder: the drive is busy and stays mounted. Leave the folder, then eject again.
+- Opening LocalSend on the phone only: each device finds the other only while LocalSend is open on both, on the same network.
 - Looking for the drive in `~` or `/mnt`: udiskie puts it under `/run/media/`. Read the notice, or run `lsblk`.
 
 ## next

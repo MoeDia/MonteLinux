@@ -20,7 +20,7 @@ every copy you made, newest first, kept by cliphist; Super+V opens it
 
 A small helper, cliphist, starts with the desktop and stores each copy as it happens: text and pictures alike. The history lives in a file in your home, so it survives a restart. It keeps the newest 750 copies.
 
-`Super+V` opens the history as a rofi list. Text shows as its first line; a picture shows as a small thumbnail. Type to narrow, move with `Up` and `Down`, and press `Enter`. The entry goes back on the clipboard and the list closes. Then paste as usual. `Esc` closes the list and changes nothing.
+`Super+V` opens the history as a rofi list. Text shows as its first line; a picture shows as a small thumbnail. Type to narrow, move with `Up` and `Down`, and press `Enter`. The entry goes back on the clipboard and the list closes. Then paste as usual. `Delete` forgets the chosen copy, and `Shift+Delete` forgets all of them. `Esc` closes the list and changes nothing.
 
 Copy and paste are `Ctrl+C` and `Ctrl+V` in most programs. In the terminal they are `Ctrl+Shift+C` and `Ctrl+Shift+V`, because `Ctrl+C` there stops the running program.
 
@@ -32,7 +32,7 @@ shrink photo.png webp         photo-small.webp, the same size limit
 shrink letter.pdf pdf-small   letter-small.pdf, lighter pictures inside
 ```
 
-`cliphist wipe` empties the whole history, for example after you copied a password by hand.
+Use `Delete` after you copied a password by hand, so it does not stay in the history.
 
 ## example
 Copy two words, then bring back the older one.
@@ -80,8 +80,8 @@ a: No. It goes back on the clipboard; then you paste it with Ctrl+V (Ctrl+Shift+
 ```
 
 ```quiz
-q: Which command empties the whole clipboard history?
-a: cliphist wipe
+q: In the history, which key forgets one copy, and which forgets all?
+a: Delete forgets one; Shift+Delete forgets all.
 ```
 
 ```quiz
@@ -93,7 +93,7 @@ a: letter-small.pdf, beside it; letter.pdf is left as it was.
 - Pressing `Ctrl+C` in the terminal to copy: it stops the program running there. Use `Ctrl+Shift+C`.
 - Expecting `Enter` in the history to paste: it only puts the copy back. Paste is the next key.
 - Selecting text in the terminal and expecting it in the history: a selection alone is not a copy. Press `Ctrl+Shift+C` after selecting.
-- Copying a password and forgetting it: it stays in the history across restarts. Run `cliphist wipe` afterwards.
+- Copying a password and forgetting it: it stays in the history across restarts. Press `Super+V`, choose it and press `Delete`.
 
 ## next
 Next, screenshots and screen recordings, which land on the clipboard and in your Pictures and Videos folders.

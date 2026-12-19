@@ -12,7 +12,7 @@ From the power button to the desktop, each step starts the next. Knowing the cha
 
 1. **The firmware** (UEFI) finds GRUB on the small EFI partition.
 2. **GRUB** waits 1 second, hidden. Hold `Shift`, or press `Esc` or `F4`, and its menu appears, black with a green chosen line. Otherwise it starts the kernel.
-3. **The kernel**, `linux6.18`, starts with the options `quiet loglevel=3 mitigations=off split_lock_detect=off nowatchdog nmi_watchdog=0 preempt=full`: few messages, the CPU's security slowdowns off for speed, no slowing of games that do split locks, no watchdog timers, and the kernel ready to pause any work for your input.
+3. **The kernel**, `linux6.18`, starts with the options `quiet loglevel=3 console=tty3 vt.global_cursor_default=0 mitigations=off split_lock_detect=off nowatchdog nmi_watchdog=0 preempt=full`: few messages, and those on screen 3, which you never see, no blinking cursor, the CPU's security slowdowns off for speed, no slowing of games that do split locks, no watchdog timers, and the kernel ready to pause any work for your input.
 4. **The initramfs**, made by dracut for this PC's hardware only, finds the disk and hands over.
 5. **runit, stage 1** (`/etc/runit/1`) runs the scripts in `/etc/runit/core-services` once: they load drivers, mount the disks and set the computer name. `ls /etc/runit/core-services` lists them. One of them, `90-cpu-performance.sh`, tells every Ryzen core to prefer speed over saving power; `95-trim.sh` tells the SSD which blocks are free, in the background.
 6. **runit, stage 2** starts every service linked in `/var/service`.

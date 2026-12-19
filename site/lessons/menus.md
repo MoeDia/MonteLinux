@@ -14,25 +14,25 @@ Four menus are worth knowing now:
 
 - **Power**, `Super+Shift+E`: Lock, Sleep, Restart, Power off. The first row is chosen when it opens, so `Enter` right away locks the screen.
 - **Keys**, `Super+/`, or Keys in the launcher: every key of the desktop, read from Sway's own settings. Type a word to narrow it. It only shows; `Enter` and `Esc` both close it.
-- **Timer**, Timer in the launcher: 5, 10, 25, 45 or 60 minutes, or the stopwatch. When the time is up, a notice tells you. Pick stopwatch once to start it and again to stop it; a notice shows the time it ran.
+- **Timer**, a click on the clock, or Timer in the launcher: 5, 10, 15, 30 or 60 minutes, or the stopwatch. What is left shows beside the clock with an hourglass. When the time is up, a notice tells you. While a timer runs, the menu's first row stops it. Pick stopwatch once to start it and again to stop it; a notice shows the time it ran.
 - **Screen sharing**: when a program, such as Firefox in a video call, asks to share your screen, a menu asks which screen. Pick it with `Enter`, or refuse with `Esc`.
 
 ```term notice
 a small box in the top-right corner that tells you something, then goes away by itself
 ```
 
-A row you type yourself also works. In the timer, type `7` and press `Enter` for a 7-minute timer. If your number also matches a row (like `2`, which matches `25`), press `Ctrl+Return` instead: it takes exactly what you typed.
+A row you type yourself also works. In the timer, type `7` and press `Enter` for a 7-minute timer. If your number also matches a row (like `3`, which matches `30`), press `Ctrl+Return` instead: it takes exactly what you typed.
 
 ## example
 Set a short timer:
 
 ```keys
 Super+D        the launcher
-tim  Enter     the timer menu: 5, 10, 25, 45, 60, stopwatch
+tim  Enter     the timer menu: 5, 10, 15, 30, 60, stopwatch
 Down  Enter    10 minutes are set; the menu closes
 ```
 ```output
-nothing more for now; after 10 minutes a notice reads "Time  10 minutes are up"
+an hourglass and 10:00, counting down, beside the clock; at the end a notice reads "10 min are up"
 ```
 
 ## exercise
@@ -53,7 +53,7 @@ a: Lock, the first row.
 ```
 ```quiz
 q: Where do you find the timer?
-a: In the launcher, as Timer.
+a: Click the clock, or start Timer from the launcher.
 ```
 ```quiz
 q: How do you stop the stopwatch?
@@ -62,7 +62,7 @@ a: Open Timer again and pick stopwatch; a notice shows how long it ran.
 
 ## mistakes
 - Pressing `Enter` in the power menu just to look: the screen locks. Use `Esc` to leave.
-- Typing `2` in the timer and pressing `Enter`: the row 25 matches, so you get 25 minutes. Use `Ctrl+Return` for exactly what you typed.
+- Typing `3` in the timer and pressing `Enter`: the row 30 matches, so you get 30 minutes. Use `Ctrl+Return` for exactly what you typed.
 - Choosing Restart or Power off with unsaved work: programs close without asking. Save first.
 
 ## next

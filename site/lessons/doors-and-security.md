@@ -48,16 +48,16 @@ tcp   LISTEN 0      5          127.0.0.1:6600      0.0.0.0:*    users:(("mpd",pi
 Your list will look something like this. Lines for system services show no program name unless you add `sudo` in front.
 
 ## exercise
-Open Transmission from the launcher, then run `ss -tulpn` again. Find its new lines and say who can reach them. Close Transmission and check that they are gone. Then run `sudo -l` and read which commands need no password.
+Open LocalSend from the launcher, then run `ss -tulpn` again. Find its new lines and say who can reach them. Close LocalSend and check that they are gone. Then run `sudo -l` and read which commands need no password.
 
 ```hint
-Look for the port number Transmission's Preferences show on its Network page.
+LocalSend waits on port 53317.
 ```
 
 ```answer
-With Transmission open, new lines appear on its peer port (51413 by default),
+With LocalSend open, new lines appear on port 53317,
 listening on 0.0.0.0 and [::]: other machines can reach them.
-After closing Transmission, those lines are gone.
+After closing LocalSend, those lines are gone.
 
 sudo -l
     (ALL : ALL) ALL
@@ -83,7 +83,7 @@ a: Protections against attacks where one program reads another's memory through 
 ## mistakes
 - Reading `0.0.0.0` as "nothing": it means every address. That door is open to the network.
 - Assuming a firewall is there because another PC had one: check with `xbps-query -l`.
-- Leaving Transmission open all day without need: its door stays open while it runs. Close it when the downloads are done.
+- Leaving LocalSend open all day without need: its door stays open while it runs. Close it when the files have arrived.
 
 ## next
 Next, put the whole system part together in one review.

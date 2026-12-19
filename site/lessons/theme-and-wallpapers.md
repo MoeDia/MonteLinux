@@ -19,14 +19,14 @@ GTK_THEME=Adwaita:dark      set at login in ~/.bash_profile: every GTK app is da
 ```
 
 ```term GTK
-the toolkit most desktop apps here are built with, such as Thunar and Transmission
+the toolkit most desktop apps here are built with, such as Thunar
 ```
 
 Icons come from a theme called Void, which the `icons` script builds in `~/.local/share/icons/Void`. Each app keeps its own icon. Folders and file types come from Papirus, with the folders in grey, since green is kept for "here". The `update` command runs the script again for you.
 
-The fonts are IBM Plex Sans for windows and menus, IBM Plex Mono for the bar, Fira Mono in the terminal, and IBM Plex Sans Arabic for Arabic. The pointer is Adwaita's black cursor, at size 24.
+The fonts are IBM Plex Sans for windows and menus, IBM Plex Mono for the bar, Fira Mono in the terminal, and IBM Plex Sans Arabic for Arabic. The pointer is Adwaita's black cursor, drawn at 16 pixels by the `pointer` script.
 
-The wallpaper is the picture behind your windows. `Super+Shift+W`, "Wallpapers" in the launcher, or the command `wallpaper` opens a strip of thumbnails. Pick one with the arrows and `Enter`. It is set at once, remembered, and set again at every login. The lock screen shows it too, dimmed.
+The wallpaper is the picture behind your windows. `Super+Shift+W`, "Wallpapers" in the launcher, or the command `wallpaper` opens a strip of thumbnails. Pick one with the arrows and `Enter`. It is set at once, remembered, and set again at every login. The lock screen shows it too.
 
 ```term wallpaper
 the picture behind your windows
