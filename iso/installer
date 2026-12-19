@@ -8,7 +8,7 @@ set -u
 SRC=/usr/share/installer         # rootfs/, home/, src/ and install/, placed by iso/build.sh
 LOG=/tmp/installer.log
 TMP=$(mktemp -d)
-MIRRORS="repo-default repo-fastly repo-fi repo-de"
+MIRRORS="repo-fastly repo-default repo-fi repo-de"   # the first is worldwide: it wins a near tie
 W=64                             # width of the text block
 
 # --- drawing --------------------------------------------------------------------
@@ -112,7 +112,7 @@ find_mirror() {   # in the background, while the questions are asked: the fastes
         speed=$(curl -fso /dev/null -m 4 -w '%{speed_download}' "$m/$file.x86_64.xbps")
         speed=${speed%.*}
         echo "mirror $m: $speed bytes/s"
-        [ "${speed:-0}" -le "$best" ] || { best=$speed; echo "$m" > "$TMP/mirror.new"; }
+        [ "${speed:-0}" -le $((best * 3 / 2)) ] || { best=$speed; echo "$m" > "$TMP/mirror.new"; }
     done
     [ ! -f "$TMP/mirror.new" ] || mv "$TMP/mirror.new" "$TMP/mirror"
     touch "$TMP/mirror.done"
@@ -235,9 +235,10 @@ download() {   # every package at once, 16 at a time, into the new system's cach
     wc -l < "$TMP/list" > "$TMP/count"
     awk '{s += $6} END {printf "%d\n", s}' "$TMP/list" > "$TMP/bytes"
     awk '{f = $4 "/" $1 "." $3 ".xbps"; printf "url = \"%s\"\nurl = \"%s.sig2\"\n", f, f}' "$TMP/list" > "$TMP/urls"
+    # HTTP/1.1 gives each download a connection of its own: 25 MB/s instead of 17 here
     # a connection that goes quiet for 15 s is dropped and tried again; what is already here is
     # kept. xbps checks every package's signature when it installs it
-    cd "$cache" && curl -fsS --parallel --parallel-max 16 --connect-timeout 15 --speed-limit 1000 --speed-time 15 \
+    cd "$cache" && curl -fsS --http1.1 --parallel --parallel-max 16 --connect-timeout 15 --speed-limit 1000 --speed-time 15 \
         --retry 5 --retry-all-errors --skip-existing --remove-on-error --remote-name-all -K "$TMP/urls"
 }
 
