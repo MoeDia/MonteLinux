@@ -180,8 +180,8 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Make it:** gtklock `-x` custom layout (.ui) for the label and entry, `-s` CSS for colours and size. Entry `invisible-char` 42 for `*`.
 
 ### 6.12 Wallpaper picker
-- **Box:** a pop-up, 722 wide, centred. Five 128 × 72 tiles. Every tile carries a 1 px square frame at offset 3; only the chosen tile's frame shows, in green. Gaps between frames 4, so tiles sit 12 apart; outer padding 16 to the frames (20 to the tiles). The caption, the work's name, is centred below in `muted`.
-- **Make it:** rofi, `listview { columns: 5; spacing: 4px; padding: 16px 16px 0 16px; }`, `element { padding: 3px; border: 1px; border-color: transparent; }`, `element selected.normal { border-color: @accent; }`. The chosen wallpaper is set with `swaybg`.
+- **Box:** a pop-up, 980 wide, centred. 4 × 3 pictures of 224 × 126, 16 apart and 16 from the frame. The chosen one has a 1 px green frame, 1 px off the picture. On top, centred: the title in `ink`, the painter in `muted`. No lines and no search field; it opens at the picture in use (owner, 19 Dec 2026).
+- **Make it:** `home/.config/rofi/wallpapers.rasi`, fed by the `wallpaper` script; the picture is set with `swaybg`.
 
 ### 6.13 Terminals and apps (foot)
 - **foot:** `font=Fira Mono:pixelsize=16`, `line-height=24px`, `pad=16x16 center`, `[colors] alpha=0.90`, palette from §2. All terminal text is 16, with no tracking and no second size.
@@ -195,12 +195,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
   - frames run through the middle of their cell row;
   - titles sit in the top border; text 12 from each frame;
   - selected panel frame `muted`.
-- **rmpc:**
-  - title row centred;
-  - tab row with a rule through the next row;
-  - sixel album art 200 × 200 (10 rows);
-  - queue rows on the cell grid;
-  - progress line on the last rows.
+- **rmpc:** no boxes and no rules (owner, 19 Dec 2026). On top the song, its line and the tabs, centred; below them the cover and the list; at the foot one thin line for the time, green for what has played. Rows `muted`, the playing one `ink`, the chosen one `accent`.
 - **bluetui:** see §6.8.
 - **pfetch:** Void's small logo, then os, kernel, uptime, pkgs and memory: names in accent, values in ink.
 
