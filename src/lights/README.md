@@ -11,6 +11,7 @@ It never writes a device's flash: before the service starts, each device shows i
 | Command | Does |
 |---|---|
 | `lights on` / `off` | the monitor came on / went off |
+| `lights soon` | the monitor goes off in 3 s: the cooler display stops now, the rest stays on |
 | `lights sleep` / `wake` | zzz's hooks |
 | `lights status` | what the service found: each device `ok`, `missing` or `failed`, and the temperature |
 | `lights daemon` | the service itself |
@@ -25,7 +26,8 @@ after locking, `power on` on a key press, and `power on` after unlocking). So th
 in the same commands, not by watching Sway:
 
 ```sh
-swayidle -w timeout 5 'swaymsg "output * power off"; lights off' \
+swayidle -w timeout 2 'lights soon' resume 'lights on' \
+            timeout 5 'swaymsg "output * power off"; lights off' \
             resume  'swaymsg "output * power on"; lights on' &
 ...
 swaymsg "output * power on" >/dev/null
@@ -38,7 +40,10 @@ reconfigured; it does not say a power change sends one. A watcher would also be 
 in the session that can die. Calling `lights` next to the `swaymsg` that turns the monitor
 off cannot miss.
 
-**Not yet wired:** `home/bin/.local/bin/lock` needs the lines above.
+**The cooler display has no instant off.** It goes dark 3 s after the last temperature, whatever it
+is sent (an off frame, silence, even a USB disconnect: timed on the PC, 19 Dec 2026). So `lights soon`
+stops it 3 s before the monitor goes off. A key in those 3 s brings the temperature back before it
+ever goes dark.
 
 ## Sleep
 

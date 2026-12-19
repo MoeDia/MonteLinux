@@ -54,7 +54,9 @@ static void test_disp(void)
     disp_frame(f, 5000);
     CHECK(f[3] == 9 && f[4] == 9 && f[5] == 9);
     disp_frame(f, -1);
-    CHECK(f[3] == DISP_BLANK && f[4] == DISP_BLANK && f[5] == DISP_BLANK && f[63] == 0);
+    CHECK(f[0] == 0x07);                                       /* off: nothing but the report's number */
+    for (int i = 1; i < DISP_LEN; i++)
+        CHECK(f[i] == 0);
 }
 
 static void test_temp(void)
@@ -78,6 +80,7 @@ static void test_temp(void)
 static void test_req(void)
 {
     CHECK(req_parse("on") == REQ_ON && req_parse("off") == REQ_OFF && req_parse("status") == REQ_STATUS);
+    CHECK(req_parse("soon") == REQ_SOON);
     CHECK(req_parse("sleep") == REQ_SLEEP && req_parse("wake") == REQ_WAKE);
     CHECK(req_parse("") == REQ_NONE && req_parse("daemon") == REQ_NONE && req_parse("onn") == REQ_NONE);
 }

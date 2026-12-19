@@ -4,7 +4,11 @@ set -eu
 choice=$(printf 'Lock\nSleep\nRestart\nPower off\n' | rofi -dmenu -theme ~/.config/rofi/menu.rasi) || exit 0
 case $choice in
     Lock) exec lock ;;
-    Sleep) lock & sleep 1; exec sudo -n zzz ;;   # wakes up locked; /etc/zzz.d turns the lights off and on
+    Sleep)   # wakes up locked; /etc/zzz.d turns the lights off and on, the cooler display needs 3 s
+        lock &
+        lights soon || true
+        sleep 3
+        exec sudo -n zzz ;;
     Restart) exec sudo -n reboot ;;
     "Power off") exec sudo -n poweroff ;;
 esac

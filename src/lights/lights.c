@@ -5,6 +5,7 @@
  *
  *   lights daemon        the service (/etc/sv/lights); owns every device
  *   lights on | off      the monitor came on / went off (lock's swayidle calls these)
+ *   lights soon          the monitor goes off in 3 s: the cooler display needs the head start
  *   lights sleep | wake  zzz's hooks (/etc/zzz.d/{suspend,resume}/10-lights)
  *   lights status        what the service has found and shows
  *
@@ -119,18 +120,17 @@ static void gpu_zone_packet(uint8_t p[GPU_LEN], uint8_t zone, const uint8_t rgb[
     gpu_packet(p, h, sizeof h);
 }
 
-/* Cooler display: 64-byte output report 07 ff ff, then three digits; 0a is a blank digit.
- * temp < 0 (off, or unknown) shows blanks. */
+/* Cooler display: 64-byte output report 07, ff ff (display on), then three digits 0-9.
+ * temp < 0 (off, or unknown): zeros after the 07. The display has no instant off: it keeps its
+ * last digits and goes dark 3 s after the last temperature, whatever it is sent. */
 #define DISP_LEN 64
-#define DISP_BLANK 0x0a
 static void disp_frame(uint8_t f[DISP_LEN], int temp)
 {
     memset(f, 0, DISP_LEN);
-    f[0] = 0x07; f[1] = 0xff; f[2] = 0xff;
-    if (temp < 0) {
-        f[3] = f[4] = f[5] = DISP_BLANK;
+    f[0] = 0x07;
+    if (temp < 0)
         return;
-    }
+    f[1] = f[2] = 0xff;
     if (temp > 999)
         temp = 999;
     f[3] = (uint8_t)(temp / 100);
@@ -162,10 +162,10 @@ static int temp_smooth(int *avg_x4, int t)
 }
 
 /* "on" / "off" / … to a request code */
-enum req { REQ_NONE, REQ_ON, REQ_OFF, REQ_SLEEP, REQ_WAKE, REQ_STATUS };
+enum req { REQ_NONE, REQ_ON, REQ_OFF, REQ_SOON, REQ_SLEEP, REQ_WAKE, REQ_STATUS };
 static enum req req_parse(const char *s)
 {
-    static const char *const words[] = {"", "on", "off", "sleep", "wake", "status"};
+    static const char *const words[] = {"", "on", "off", "soon", "sleep", "wake", "status"};
     for (int i = 1; i < (int)(sizeof words / sizeof words[0]); i++)
         if (!strcmp(s, words[i]))
             return (enum req)i;
@@ -379,7 +379,7 @@ static void lights_apply(const uint8_t rgb[3])
 /* ── the cooler display: its own thread, a frame every DISP_MS ────────────────────── */
 static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cv;           /* the word changed, or a frame went out */
-static bool disp_on;                /* the word: show the temperature, or blanks */
+static bool disp_on;                /* the word: show the temperature, or nothing */
 static unsigned disp_req, disp_done;/* a change asked for / the frame that answered it */
 static const char *disp_result = "missing";
 static int disp_temp = -1;
@@ -462,7 +462,7 @@ static void *display(void *unused)
         disp_done = req;
         pthread_cond_broadcast(&cv);
         if (stopping && !on)
-            break;                  /* the last frame was blanks */
+            break;                  /* the last frame turned it off */
         struct timespec until = after_ms(DISP_MS);
         while (disp_req == req && !stopping && pthread_cond_timedwait(&cv, &mu, &until) == 0)
             ;
@@ -486,11 +486,12 @@ static void display_set(bool on)
 
 /* ── the daemon ───────────────────────────────────────────────────────────────────── */
 static bool want_on = true, asleep;
+static bool soon;                   /* the monitor is about to go off: only the display stops */
 
 static void apply(void)
 {
     bool on = want_on && !asleep;
-    display_set(on);                /* first: its thread sends at once, the lights right after */
+    display_set(on && !soon);                /* first: its thread sends at once, the lights right after */
     lights_apply(on ? COLOUR : DARK);
 }
 
@@ -565,6 +566,8 @@ static int daemon_run(void)
                 msg[n] = 0;
                 msg[strcspn(msg, "\n")] = 0;
                 enum req r = req_parse(msg);
+                if (r != REQ_NONE && r != REQ_STATUS)
+                    soon = r == REQ_SOON;
                 if (r == REQ_ON || r == REQ_OFF)
                     want_on = r == REQ_ON;
                 if (r == REQ_SLEEP)
@@ -574,7 +577,9 @@ static int daemon_run(void)
                     for (int i = 0; i < DEV_DISPLAY; i++)
                         let_go(i);
                 }
-                if (r != REQ_NONE && r != REQ_STATUS)
+                if (r == REQ_SOON)
+                    display_set(false);
+                else if (r != REQ_NONE && r != REQ_STATUS)
                     apply();
                 int len = r == REQ_NONE ? snprintf(out, sizeof out, "error: unknown request\n") : report(out, sizeof out);
                 if (len > 0)
@@ -648,7 +653,7 @@ int main(int argc, char **argv)
         return daemon_run();
     if (argc == 2 && req_parse(argv[1]) != REQ_NONE)
         return client(argv[1]);
-    fprintf(stderr, "usage: lights on | off | status | sleep | wake | daemon\n");
+    fprintf(stderr, "usage: lights on | off | soon | status | sleep | wake | daemon\n");
     return 2;
 }
 #endif

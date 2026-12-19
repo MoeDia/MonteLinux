@@ -23,7 +23,7 @@ a program that waits in the background for requests; here, lights daemon is the 
 
 Other programs tell it what happened:
 
-- The lock script: 5 seconds after `Super+Escape`, the monitor goes off and the script runs `lights off`. A key or the mouse brings both back with `lights on`.
+- The lock script: 5 seconds after `Super+Escape`, the monitor goes off and the script runs `lights off`. The cooler display needs 3 seconds to go dark, so `lights soon` tells it at 2 seconds, and all of it goes dark together. A key or the mouse brings both back with `lights on`.
 - Sleep: from the power menu, `zzz` runs the hooks in `/etc/zzz.d`. One sends `lights sleep` before, another `lights wake` after.
 
 You can ask it yourself. `lights status` prints what it found. `check-lights` is a test for the real hardware: it turns everything on, then off, then on again, and prints PASS or FAIL for each device. It pauses so you can look.
