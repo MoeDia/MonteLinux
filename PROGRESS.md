@@ -26,6 +26,7 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
 | M9 | Reproducible ISO, full VM run, release | `make check` exits 0 | — |
 
 ## Next: the final round on the PC (from 19 Dec 2026)
+**Now:** the owner's list, `docs/pc-bugs.md`. Then the checklist, each check run by the session.
 The owner installed the release ISO on the PC and found a few bugs. The work moves to the PC.
 Done when: every box in `docs/pc-checklist.md` is ticked with proof, every reported bug is fixed
 and proven on the PC, nothing that checks ships (checklist § 15), `make check` exits 0, and the
