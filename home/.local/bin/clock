@@ -6,7 +6,7 @@ run=${XDG_RUNTIME_DIR:?}/timer pictures=${XDG_CACHE_HOME:-$HOME/.cache}/levels
 mkdir -p "$run"
 last=none
 while :; do
-    left= step=
+    left="" step=""
     if [[ -r $run/end ]] && read -r end whole < "$run/end" && (( s = end - EPOCHSECONDS, s > 0 )); then
         printf -v left '   %d:%02d' $((s / 60)) $((s % 60))
         step=$(((60 * s + whole - 1) / whole))

@@ -10,7 +10,7 @@ read -r y m d <<< "$now"
 this=$((y * 12 + 10#$m - 1))
 
 show() {
-    local month=$1 first day i k days='' name
+    local month=$1 first day mm dd i k days='' name
     echo "$month" > "$shown"
     y=$((month / 12)) m=$((month % 12 + 1))
     # noon, so a change to summer time never skips or repeats a day
@@ -20,10 +20,10 @@ show() {
     first=$((first - i * 86400))
     for ((i = 0; i < 42; i++)); do
         printf -v day '%(%Y %-m %-d)T' $((first + i * 86400))
-        set -- $day
-        if [ "$2" != "$m" ]; then k=out; elif [ "$month" = "$this" ] && [ "$3" = "$((10#$d))" ]; then k=today; else k=in; fi
+        read -r _ mm dd <<< "$day"
+        if [ "$mm" != "$m" ]; then k=out; elif [ "$month" = "$this" ] && [ "$dd" = "$((10#$d))" ]; then k=today; else k=in; fi
         case $((i % 7)) in 0) days+=',[' ;; *) days+=',' ;; esac
-        days+="{\"d\":$3,\"k\":\"$k\"}"
+        days+="{\"d\":$dd,\"k\":\"$k\"}"
         [ $((i % 7)) != 6 ] || days+=']'
     done
     eww update "month={\"name\":\"$name\",\"year\":$y,\"weeks\":[${days#,}]}"
