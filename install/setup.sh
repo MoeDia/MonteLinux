@@ -57,6 +57,7 @@ printf '%s:%s\n' "$user" "$pass" | chpasswd
 unset pass
 home=$(getent passwd "$user" | cut -d: -f6)
 cp -a "$src/home/." "$home/"
+chmod 700 "$home"   # private, as useradd made it; the copy took the folder's own mode
 chown -R "$user:$user" "$home"
 su - "$user" -c "sh '$src/install/user.sh'"
 
