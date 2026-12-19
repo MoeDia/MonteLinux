@@ -8,7 +8,7 @@ set -eu
 root=${1:?usage: postsetup ROOTFS}
 cache=$(mktemp -d)
 trap 'rm -rf "$cache"' EXIT
-XBPS_ARCH=x86_64 xbps-install -S -y -D -c "$cache" -R https://repo-default.voidlinux.org/current \
+XBPS_ARCH=x86_64 xbps-install -S -y -D -c "$cache" -R https://repo-fastly.voidlinux.org/current \
     linux-firmware-network >/dev/null
 tar --zstd -xf "$cache"/linux-firmware-network-[0-9]*.xbps -C "$root" ./usr/lib/firmware/rtl_nic
 rm -rf "$root"/usr/share/locale/* "$root"/usr/share/man "$root"/usr/share/info "$root"/usr/share/doc

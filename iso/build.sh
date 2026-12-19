@@ -45,6 +45,7 @@ cd "$work/void-mklive"
 # (iso/postsetup adds the wired Realtek files and drops translations and manuals).
 # shellcheck disable=SC2086  # $comp is two options on purpose
 ./mklive.sh -a x86_64 -T "Void Linux" -k us -l en_US.UTF-8 $comp -C "$cmdline" \
+    -r https://repo-fastly.voidlinux.org/current \
     -b base-minimal -v linux6.18 -g "linux-firmware-network linux-firmware-broadcom linux-firmware-amd linux-firmware-nvidia linux-firmware-intel sof-firmware alsa-firmware" \
     -x "$here/iso/postsetup" \
     -p "bash kmod eudev kbd ncurses iproute2 iputils ca-certificates dhcpcd curl e2fsprogs dosfstools grub-x86_64-efi efibootmgr" \
