@@ -34,9 +34,13 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
   media keys; sleep locks; DDC probe once; wallpaper thumbnails per file name; clipboard
   thumbnails; OCR cut by letters; bar scripts restart; clock and layout widths fixed; a Sway
   reload keeps the wallpaper; keys list monospace and in words; chess panel wraps.
-- Running: app test and screen audit on the synced install.
-- Then: final TEST + release ISO from the last commit, clean install, app test, audit, name
-  scan, first-start Firefox check (one tab), release to ~/Downloads, merge.
+- Final run (19 Dec 2026): release ISO from 981324f, 356 MB, sha256 5bd7b1d3…2eba0e, in
+  ~/Downloads/void-20261218.iso with its .sha256. Clean install: five home folders, empty
+  package cache, Firefox first start shows one tab (the site). Synced 981324f: app test 42/42,
+  screen audit 19/19, media play/pause/resume, brightness asked again after a minute. Name
+  scan of the ISO and the install: only upstream words (sensor, the Monterey keyboard driver).
+- Seen in the VM only: with uBlock and Proton Pass the site shows about 30 s later than in a
+  profile without them (uBlock holds pages until its lists load; emulated CPU). Check on the PC.
 
 ## Stress plan (each item: trigger on the test PC, screenshot or command output as proof)
 1. Bar: workspaces 1-9 all open (left chunk grows evenly, order 1..9), back to 3; long media
