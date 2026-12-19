@@ -5,17 +5,17 @@ set -eu
 thumbs=${XDG_RUNTIME_DIR:?}/clipboard
 mkdir -p "$thumbs"
 
-entries() {   # "id<tab>text", a picture as its kind and size with its thumbnail
+entries() {   # each entry's text, a picture as its kind and size with its thumbnail; the id rides along
     cliphist list | awk -F'\t' -v d="$thumbs" '
         $2 ~ /^\[\[ binary data .* (png|jpe?g|bmp|webp) / {
             f = d "/" $1 ".png"
             if (system("test -f \"" f "\"") != 0)
                 system("printf %s \"" $1 "\" | cliphist decode | magick - -thumbnail 128x64 png:\"" f "\"")
             n = split($2, w, " ")
-            printf "%s\tpicture, %s\0icon\x1f%s\n", $1, w[n - 1], f
+            printf "picture, %s\0icon\x1f%s\x1finfo\x1f%s\n", w[n - 1], f, $1
             next
         }
-        NF { print }'
+        NF { id = $1; sub(/^[^\t]*\t/, ""); printf "%s\0info\x1f%s\n", $0, id }'
 }
 prune() {   # thumbnails of pictures no longer in the history
     ids=$(cliphist list | cut -f1)
@@ -26,21 +26,17 @@ prune() {   # thumbnails of pictures no longer in the history
     done
 }
 
-prune
-row=0
-while :; do
-    code=0
-    pick=$(entries | rofi -dmenu -sync -i -display-columns 2 -selected-row "$row" -format 'i s' \
-        -kb-remove-char-forward Control+d -kb-delete-entry '' -kb-custom-1 Delete -kb-custom-2 Shift+Delete \
-        -mesg 'Enter copy   Delete forget   Shift+Delete forget all' \
-        -theme ~/.config/rofi/clipboard.rasi) || code=$?
-    row=${pick%% *} entry=${pick#* }
-    case $code in
-        0)  [ -n "$entry" ] || exit 0
-            printf '%s' "$entry" | cliphist decode | wl-copy; exit 0 ;;
-        10) [ -n "$entry" ] && printf '%s' "$entry" | cliphist delete
-            prune ;;
-        11) cliphist wipe; wl-copy --clear; prune; exit 0 ;;
-        *)  exit 0 ;;
-    esac
-done
+# rofi runs this script for its list and after each key, so the open window changes in place
+if [ -z "${ROFI_RETV:-}" ]; then
+    prune
+    exec rofi -show clipboard -modes "clipboard:$0" -i -kb-remove-char-forward Control+d -kb-delete-entry '' \
+        -kb-custom-1 Delete -kb-custom-2 Shift+Delete -theme ~/.config/rofi/clipboard.rasi
+fi
+case $ROFI_RETV in
+    0)  printf '\0use-hot-keys\037true\n\0no-custom\037true\n\0keep-selection\037true\n'
+        printf '\0message\037Enter copy   Delete forget   Shift+Delete forget all\n' ;;
+    1)  printf '%s' "$ROFI_INFO" | cliphist decode | wl-copy >/dev/null 2>&1; exit 0 ;;
+    10) [ -z "${ROFI_INFO:-}" ] || { printf '%s\t' "$ROFI_INFO" | cliphist delete; prune; } ;;
+    11) cliphist wipe; wl-copy --clear; prune; exit 0 ;;
+esac
+entries

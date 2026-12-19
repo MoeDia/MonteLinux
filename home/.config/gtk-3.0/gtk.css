@@ -6,6 +6,8 @@
 @define-color theme_text_color #cccccc;
 @define-color theme_selected_bg_color transparent;
 @define-color theme_selected_fg_color #62b086;
+@define-color theme_unfocused_selected_bg_color transparent;
+@define-color theme_unfocused_selected_fg_color #62b086;
 @define-color borders #333333;
 @define-color insensitive_fg_color #727272;
 
@@ -62,4 +64,9 @@ selection { background-color: #2a2a2a; color: #cccccc; }
 .thunar toolbar .path-bar button image { padding: 0; margin: 0; }
 .thunar .sidebar treeview { color: #8f8f8f; }
 .thunar .sidebar treeview:selected { color: #62b086; }
+/* Thunar tints a chosen file's icon with this colour while another window has the keys: white
+   leaves it as it is */
+.thunar .standard-view .view:active { background-color: #ffffff; }
+.thunar .sidebar { border-top: none; }   /* no line under the bar, none over the foot */
+.thunar .standard-view { border: none; }
 .thunar statusbar { margin: 0; padding: 0 12px; }

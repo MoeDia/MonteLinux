@@ -27,6 +27,5 @@ grub-mkconfig -o /boot/grub/grub.cfg 2>/dev/null
 /etc/kernel.d/post-install/60-quiet-boot
 ' sh "$here"
 swaymsg -q reload
-pkill -x eww || true
-eww daemon >/dev/null 2>&1
+swaymsg -q 'exec ~/.local/bin/session'
 echo applied

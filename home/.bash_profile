@@ -5,6 +5,8 @@ export PATH="$HOME/.local/bin:$PATH"
 export XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland
 # every GTK app dark, however it is started (directly, or by the session bus)
 export GTK_THEME=Adwaita:dark
+# and Qt apps (Syncplay) in the colours and font of the GTK ones
+export QT_QPA_PLATFORMTHEME=gtk3
 # games: keep up to 12 GB of compiled shaders (Mesa's default is 1 GB), so big games recompile less
 export MESA_SHADER_CACHE_MAX_SIZE=12G
 if [ -z "${WAYLAND_DISPLAY:-}" ] && [ "$(tty)" = /dev/tty1 ]; then

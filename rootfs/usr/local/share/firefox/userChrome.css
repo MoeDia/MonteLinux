@@ -17,6 +17,9 @@
     --arrowpanel-background: #000000 !important;
     --arrowpanel-color: #cccccc !important;
     --arrowpanel-border-color: #4a4a4a !important;
+    --panel-background-color: #000000 !important;
+    --panel-text-color: #cccccc !important;
+    --panel-border-color: #4a4a4a !important;
     --focus-outline-color: #62b086 !important;
     --color-accent-primary: #62b086 !important;
 
@@ -45,6 +48,20 @@
 toolbarspring, toolbarspacer, #vertical-spacer,
 .titlebar-buttonbox-container, .titlebar-spacer { display: none !important; }
 * { border-radius: 0 !important; }
-/* groups in menus are parted by space, not by a line */
+/* no line under the toolbar; groups in menus are parted by space */
+#navigator-toolbox, #nav-bar, #browser, #browser :is(box, hbox, vbox, stack, browser, tabbox, tabpanels, notificationbox) { border-top: none !important; border-bottom: none !important; }
+#browser, #browser * { --chrome-content-separator-color: transparent !important; }
+#tabbrowser-tabbox, #tabbrowser-tabpanels, #appcontent { outline: none !important; box-shadow: none !important; }
+/* find in page: the same black bar, a red frame when nothing matches */
+findbar { background: #000000 !important; color: #cccccc !important; }
+.findbar-textbox { background-color: #1a1a1a !important; color: #cccccc !important; border: 1px solid #4a4a4a !important; box-shadow: none !important; outline: none !important; }
+.findbar-textbox[status="notfound"] { border-color: #f58e84 !important; }
+.findbar-textbox::selection { background-color: #333333 !important; color: #cccccc !important; }
+.urlbar-input::selection { background-color: #333333 !important; color: #cccccc !important; }
+/* the address: its list on black, and chosen text on grey, not blue */
+.urlbar, #urlbar { --urlbar-background-color-focus: #000000 !important; --urlbar-background-border-open: 1px solid #4a4a4a !important;
+    --urlbarview-background-color-selected: #1a1a1a !important; --urlbarview-background-color-hover: #1a1a1a !important; }
+menupopup, panel { --panel-background-color: #000000 !important; --panel-text-color: #cccccc !important; --panel-border-color: #4a4a4a !important; }
+:is(menu, menuitem):is(:hover, [_moz-menuactive]):not([disabled]) { background-color: #1a1a1a !important; color: #62b086 !important; }
 menuseparator::before, toolbarseparator { border-color: transparent !important; }
 toolbarseparator { background-image: none !important; }

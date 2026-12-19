@@ -6,6 +6,11 @@ window, .background, headerbar, dialog, scrolledwindow, textview, textview > tex
 }
 headerbar { min-height: 40px; border: none; }
 separator { background-color: transparent; }
+paned > separator { background-color: #333333; background-image: none; }
+filechooser #pathbarbox, filechooser .pathbar, placessidebar { background-color: #000000; }
+filechooser #pathbarbox { border: none; padding: 8px; }
+columnview > header > button { border-color: transparent; }
+filechooser placessidebar button { min-height: 24px; min-width: 24px; padding: 0; border: none; }
 button { background-image: none; background-color: #000000; border: 1px solid #4a4a4a; color: #cccccc; min-height: 32px; padding: 0 16px; }
 button:hover, button:focus, button.default, button.suggested-action { border-color: #62b086; color: #62b086; background-color: #000000; }
 entry { background-color: #000000; border: 1px solid #4a4a4a; color: #cccccc; min-height: 32px; }

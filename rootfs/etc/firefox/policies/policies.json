@@ -129,6 +129,10 @@
         "Value": false,
         "Status": "default"
       },
+      "browser.ml.chat.menu": {
+        "Value": false,
+        "Status": "default"
+      },
       "browser.ml.chat.enabled": {
         "Value": false,
         "Status": "default"
