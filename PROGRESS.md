@@ -25,7 +25,14 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
 | M8 | Wallpapers: 200 links, credits, downloader, 1080p cache | download and cache test | — |
 | M9 | Reproducible ISO, full VM run, release | `make check` exits 0 | — |
 
-## Now (19 Dec 2026, hardening pass asked by the owner)
+## Next: the final round on the PC (from 19 Dec 2026)
+The owner installed the release ISO on the PC and found a few bugs. The work moves to the PC.
+Done when: every box in `docs/pc-checklist.md` is ticked with proof, every reported bug is fixed
+and proven on the PC, nothing that checks ships (checklist § 15), `make check` exits 0, and the
+final ISO is built on the PC and scanned by hand. Start with `CLAUDE.md` § Start here; the first
+step is the reminder to discuss updating (checklist § 13).
+
+## Done (19 Dec 2026, hardening pass asked by the owner)
 - Fixed and committed tonight (each proven on the test PC unless noted):
   home folders; Firefox welcome tab and restored blank tab; chess finish shown early; the day
   model (no skipping, splitting or doubling; reloads keep their place; Enter on answers);

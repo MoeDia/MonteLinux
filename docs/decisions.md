@@ -5,17 +5,17 @@ What the system is and why, as it stands. The design's measurements are in `desi
 ## Rules
 1. **Zero layout defects.** No alignment, spacing, layout or border problem ships. Every real screen is measured against `design/README.md` by script and fixed without asking.
 2. **Zero problems.** No warnings, errors, instability, build issues, unclean or slow code, or unreliable methods. It is a daily driver and must work 100 %.
-3. **Clean and unbranded.** The installed PC and the ISO read as if Void built them: no project name or outside name anywhere, no notes, no history; only what runs is installed. Code is clean, structured, precise and fast, with plain names checked against Void's packages. Before release the ISO and a test install are scanned from the Mac; no scan script exists in the repo or on the PC.
+3. **Clean and unbranded.** The installed PC and the ISO read as if Void built them: no project name or outside name anywhere, no notes, no history; only what runs is installed. Code is clean, structured, precise and fast, with plain names checked against Void's packages. Before release the ISO and the PC are scanned by hand (`pc-checklist.md` § 14); no scan script exists in the repo or on the PC. For the final round the repo is cloned onto the PC; after the final ISO it is removed, or the PC reinstalled (owner, 19 Dec 2026).
 4. **Survives updates.** Every setting lives where xbps never overwrites it: our own files under /etc and /usr/local, configuration files xbps keeps on update, and the user's home. No package-owned file is replaced. A full `xbps-install -Su` in the test VM must leave the system clean.
 5. **Stock apps only.** Upstream apps are never patched. Small scripts exist only for the features listed below.
 6. **Every tool is intentional and taught.** Each installed program has a reason here and a lesson on the learning site.
-7. **Real-PC parts** (GPU, 144 Hz, lights, cooler, Steam) come with a one-command test to run on the PC.
+7. **Nothing that checks ships** (owner, 19 Dec 2026: "0 checks involved"): no test or check program on the ISO or the PC. The real PC is checked by hand with [pc-checklist.md](pc-checklist.md); the repo's own test tools never reach the ISO.
 
 ## Hardware
 - **PC:** AMD Ryzen, MSI board, Gigabyte RX 9060 XT (16 GB), wired network.
 - **Monitor:** one LG, 1920 × 1080 at 144 Hz.
 - **Keyboard:** Redragon K617, 61 keys, no Print or media keys.
-- **Test machine:** an Apple M1 Mac (8 GB) running the ISO under QEMU.
+- **Test machine:** an Apple M1 Mac (8 GB) running the ISO under QEMU; from 19 Dec 2026 the PC itself, where the final ISO is built.
 
 ## Base
 - **Distro:** Void Linux, glibc. Packages from Void's official repositories only; no Flatpak. Exceptions, from their official releases: herdr (pinned by checksum) and Claude Code (its own installer).
