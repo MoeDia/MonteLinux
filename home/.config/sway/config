@@ -15,7 +15,7 @@ input type:keyboard {
     xkb_layout us,ara
     xkb_options grp:alt_shift_toggle
 }
-seat * xcursor_theme Adwaita 24
+seat * xcursor_theme Void 16
 
 # --- look: 1 px frames, 8 px gaps, one green (the focused window) ----------------
 default_border pixel 1
@@ -34,7 +34,8 @@ focus_follows_mouse yes
 
 # pop-up windows float, centred on the screen
 for_window [app_id="^popup$"] floating enable, border pixel 1, move absolute position center
-for_window [app_id="^bluetui$"] floating enable, resize set 560 296, move absolute position center
+# terminal programs in a pop-up (the popup script)
+for_window [app_id="^popup-"] floating enable, resize set 896 560, move absolute position center
 # games open on workspace 3
 assign [class="^steam_app_.*$"] workspace number 3
 
@@ -43,7 +44,7 @@ assign [class="^steam_app_.*$"] workspace number 3
 # one press is one action (--no-repeat), except the levels, which follow a held key
 bindsym --to-code --no-repeat $mod+Return exec $term
 bindsym --to-code --no-repeat $mod+d exec rofi -show drun -theme ~/.config/rofi/launcher.rasi
-bindsym --to-code --no-repeat $mod+c exec rofi -show calc -modi calc -no-show-match -no-sort -calc-command "echo -n '{result}' | wl-copy" -theme ~/.config/rofi/calc.rasi
+bindsym --to-code --no-repeat $mod+c exec rofi -show calc -modi calc -no-show-match -no-sort -no-history -hint-welcome "" -calc-command "echo -n '{result}' | wl-copy" -theme ~/.config/rofi/calc.rasi
 bindsym --to-code --no-repeat $mod+v exec $bin/clipboard
 bindsym --to-code --no-repeat $mod+s exec $bin/shot region
 bindsym --to-code --no-repeat $mod+Shift+s exec $bin/shot screen
@@ -51,7 +52,8 @@ bindsym --to-code --no-repeat $mod+r exec $bin/record toggle
 bindsym --to-code --no-repeat $mod+Escape exec $bin/lock
 bindsym --to-code --no-repeat $mod+Shift+e exec $bin/power
 bindsym --to-code --no-repeat $mod+slash exec $bin/keys
-bindsym --to-code --no-repeat $mod+Shift+b exec foot --app-id bluetui bluetui
+bindsym --to-code --no-repeat $mod+Shift+b exec $bin/popup bluetooth bluetui --ascii
+bindsym --to-code --no-repeat $mod+m exec $bin/popup sound wiremix
 bindsym --to-code --no-repeat $mod+Shift+w exec $bin/wallpaper
 bindsym --to-code $mod+minus exec $bin/level volume -5
 bindsym --to-code $mod+equal exec $bin/level volume +5
@@ -104,6 +106,10 @@ mode "resize" {
     bindsym --to-code $down resize grow height 10px
     bindsym --to-code $up resize shrink height 10px
     bindsym --to-code $right resize grow width 10px
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
     bindsym --to-code Return mode "default"
     bindsym --to-code Escape mode "default"
 }

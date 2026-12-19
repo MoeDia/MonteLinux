@@ -83,13 +83,13 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Media:** one mpv window reused; music and any MPRIS player controlled from the keys and the bar's play/pause sign.
 - **mpv:** any format, GPU decoding with automatic CPU fallback, the high-quality profile, display-resample for 144 Hz, a 1 GiB / 512 MiB in-memory cache so seeks inside it skip the disk, resume where stopped.
 - **Screen:** OCR of a region to the clipboard (tesseract, English and Arabic); a rofi picker for screen sharing.
-- **Everyday:** a timer and stopwatch; a calendar in the clock's tooltip.
+- **Everyday:** a timer and stopwatch, opened by a click on the clock, with what is left shown beside it; a calendar, opened by a click on the date (owner, 19 Dec 2026).
 - **Files:** shrink or convert a picture or PDF (`shrink FILE`); a drives notice with open and safe eject (udiskie).
 - **System:** a key-help sheet generated from the Sway config; a Bluetooth pop-up.
 - **Lights and cooler display:** the MSI Mystic Light board, the Redragon K617, the card's logo and the cooler display (USB 1a2c:4184).
   - Monitor on: every light steady Void green `#478061`, sent to the LEDs as 12, 64, 10, which the owner picked by eye on the real lights (19 Dec 2026); the cooler display shows the CPU temperature.
   - Monitor off or asleep: all of it off at the same moment. No transitions, no cycling.
-  - Locked: the monitor turns off 5 s after locking; a key wakes it and the lights with it; left alone, it goes off again after 5 s. The cooler display takes 3 s to go dark, so it is told 3 s early, and Sleep in the power menu waits 3 s.
+  - Locked: the monitor turns off 8 s after locking; a key wakes it and the lights with it; from then on it goes off after 30 s untouched, time enough for the password (owner, 19 Dec 2026). The cooler display takes 3 s to go dark, so it is told 3 s early, and Sleep in the power menu waits 3 s.
 - **Wallpapers (owner, 18 Dec 2026):** 94 dark, apocalyptic old-master works (public domain or CC0), cut to 1920 × 1080, kept in the repo (`home/Pictures/Wallpapers`, named after their titles, no metadata) and installed into `~/Pictures/Wallpapers`; the PC never downloads them. The picker keeps only thumbnails, and a deleted picture leaves nothing behind. Nothing names a painter or a source (owner, 19 Dec 2026).
 
 ## Keys (Super, plus Sway's defaults)
@@ -99,7 +99,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Sound:** Super+- / Super+= volume, Super+0 mute, Super+[ ] \ music.
 - **Brightness:** Super+Shift+- / Super+Shift+= (they replace Sway's scratchpad key).
 - **Focus:** the window under the pointer has the focus (owner, 18 Dec 2026).
-- **Bluetooth:** Super+Shift+B.
+- **Bluetooth:** Super+Shift+B. **Sound mixer:** Super+M. The same key closes them, and so does Super+Shift+Q.
 - **Wallpapers:** Super+Shift+W (owner, 18 Dec 2026).
 - **Wallpapers and learning:** from the launcher.
 
@@ -112,10 +112,10 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Red means live or wrong:** recording, critical notices (owner, 17 Dec 2026), typos, a failed command.
 - **Shapes (owner, 18 Dec 2026):** square corners everywhere, nothing rounded: the bar, marks, the level pop-up, the lock field, menus, notices, windows, GTK apps, Firefox and the site. Pop-ups centred on the screen. No grey box behind a chosen item; its text turns accent green instead (owner, 17 Dec 2026).
 - **Spacing:** an 8 px grid; windows 8 px apart and 8 px from the edges and from the bar, whose ends line up with the windows' frames. Everything opaque pitch black except the terminal, which is 90 % solid so the wallpaper shows through, dimmed (owner, 18 Dec 2026).
-- **Fonts:** IBM Plex Sans for the interface, IBM Plex Mono for the bar, Fira Mono for terminals, IBM Plex Sans Arabic for Arabic. Packaged fonts only.
-- **Cursor (18 Dec 2026):** Adwaita's black cursor, the only cursor theme Void packages; it suits the pitch-black ground, and a recoloured one would need a build pipeline and files no package provides.
+- **Fonts:** IBM Plex Sans for the interface, IBM Plex Mono for the bar, Fira Mono for terminals and notices, IBM Plex Sans Arabic for Arabic. Packaged fonts only.
+- **Cursor (owner, 19 Dec 2026):** Adwaita's black cursor at 16 px. Its smallest is 24, so the `pointer` script draws the smaller one from it, beside the icon theme.
 - **Icons:** each app's own icon; folders and file types from Papirus, folders grey.
-- **Lock screen:** the wallpaper dimmed, a square password field and nothing else (no quote: owner, 18 Dec 2026); a wrong password just clears the box.
+- **Lock screen:** the desktop's wallpaper as it is (owner, 19 Dec 2026), a square password field and nothing else (no quote: owner, 18 Dec 2026); a wrong password just clears the box.
 - **Launcher:** an empty field, no words (owner, 18 Dec 2026).
 
 ## Learning site

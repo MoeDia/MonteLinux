@@ -1,22 +1,46 @@
 #!/bin/sh
-# Clipboard history in rofi; pictures show as thumbnails, made once and kept while the picture
-# is in the history.
+# Clipboard history in rofi: Enter copies an entry back, Delete forgets it, Shift+Delete forgets
+# all of them. Pictures show as thumbnails, made once and kept while the picture is in the history.
 set -eu
 thumbs=${XDG_RUNTIME_DIR:?}/clipboard
 mkdir -p "$thumbs"
-list=$(cliphist list)
-for f in "$thumbs"/*.png; do
-    [ -e "$f" ] || continue
-    id=${f##*/}
-    printf '%s\n' "$list" | cut -f1 | grep -qxF "${id%.png}" || rm -f "$f"
+
+entries() {   # "id<tab>text", a picture as its kind and size with its thumbnail
+    cliphist list | awk -F'\t' -v d="$thumbs" '
+        $2 ~ /^\[\[ binary data .* (png|jpe?g|bmp|webp) / {
+            f = d "/" $1 ".png"
+            if (system("test -f \"" f "\"") != 0)
+                system("printf %s \"" $1 "\" | cliphist decode | magick - -thumbnail 128x64 png:\"" f "\"")
+            n = split($2, w, " ")
+            printf "%s\tpicture, %s\0icon\x1f%s\n", $1, w[n - 1], f
+            next
+        }
+        NF { print }'
+}
+prune() {   # thumbnails of pictures no longer in the history
+    ids=$(cliphist list | cut -f1)
+    for f in "$thumbs"/*.png; do
+        [ -e "$f" ] || continue
+        id=${f##*/}
+        printf '%s\n' "$ids" | grep -qxF "${id%.png}" || rm -f "$f"
+    done
+}
+
+prune
+row=0
+while :; do
+    code=0
+    pick=$(entries | rofi -dmenu -i -display-columns 2 -selected-row "$row" -format 'i s' \
+        -kb-remove-char-forward Control+d -kb-delete-entry '' -kb-custom-1 Delete -kb-custom-2 Shift+Delete \
+        -mesg 'Enter copy   Delete forget   Shift+Delete forget all' \
+        -theme ~/.config/rofi/clipboard.rasi) || code=$?
+    row=${pick%% *} entry=${pick#* }
+    case $code in
+        0)  [ -n "$entry" ] || exit 0
+            printf '%s' "$entry" | cliphist decode | wl-copy; exit 0 ;;
+        10) [ -n "$entry" ] && printf '%s' "$entry" | cliphist delete
+            prune ;;
+        11) cliphist wipe; wl-copy --clear; prune; exit 0 ;;
+        *)  exit 0 ;;
+    esac
 done
-pick=$(printf '%s\n' "$list" | awk -F'\t' -v d="$thumbs" '
-    $2 ~ /^\[\[ binary data .* (png|jpe?g|bmp|webp) / {
-        f = d "/" $1 ".png"
-        if (system("test -f \"" f "\"") != 0)
-            system("printf %s \"" $1 "\" | cliphist decode | magick - -thumbnail 256x256 png:\"" f "\"")
-        printf "%s\t \0icon\x1f%s\n", $1, f
-        next
-    }
-    NF { print }' | rofi -dmenu -display-columns 2 -theme ~/.config/rofi/clipboard.rasi) || exit 0
-printf '%s' "$pick" | cliphist decode | wl-copy

@@ -2,8 +2,7 @@
 # Volume and monitor brightness: change them and show the level pop-up.
 #   level volume +5|-5|mute
 #   level brightness +5|-5
-# Volume goes through PipeWire (wpctl). Brightness goes to the monitor over DDC/CI
-# (ddcutil) and is cached, so a key press never waits for the monitor's first answer.
+# Volume goes through PipeWire (wpctl), brightness to the monitor over DDC/CI (ddcutil).
 # Pictures come from render-levels, in ~/.cache/levels.
 set -eu
 what=${1:-} act=${2:-}
@@ -17,6 +16,23 @@ run=${XDG_RUNTIME_DIR:?}/level
 mkdir -p "$run"
 
 nearest5() { echo $(( ($1 + 2) / 5 * 5 )); }
+
+# The pop-up is one window whose picture changes; it closes 1.2 s after the last press.
+# Nothing here may keep a lock: eww and the timer outlive this script.
+popup() {
+    picture=$pics/osd-$1-$(nearest5 "$2").png
+    [ -f "$picture" ] || return 0   # pictures not drawn yet
+    exec 8>"$run/popup.lock"
+    flock 8
+    pkill -F "$run/closing" 2>/dev/null || true
+    {
+        eww update "picture=$picture"
+        eww active-windows | grep -q '^level:' || eww open level
+    } >/dev/null 2>&1 8>&- 9>&-
+    sh -c 'sleep 1.2; exec eww close level' >/dev/null 2>&1 8>&- 9>&- &
+    echo $! > "$run/closing"
+    exec 8>&-
+}
 
 if [ "$what" = volume ]; then
     case $act in
@@ -32,32 +48,31 @@ if [ "$what" = volume ]; then
     [ -n "${reading:-}" ] || { echo "level: no audio output found" >&2; exit 1; }
     # shellcheck disable=SC2086  # split into words on purpose
     set -- $reading
-    level=$(awk -v v="$2" 'BEGIN { print int(v * 100 + 0.5) }')
-    state=lit; [ "${3:-}" = "[MUTED]" ] && state=muted
-else
-    # one change at a time: the cache and the monitor stay in step on fast key repeats
-    exec 9>"$run/brightness.lock"
-    flock 9
-    # read once; an empty answer (no DDC/CI, or a monitor still waking) is asked again after a minute
-    if [ ! -e "$run/brightness" ] || [ -n "$(find "$run/brightness" -empty -mmin +1)" ]; then
-        ddcutil --brief getvcp 10 2>/dev/null | awk '{ print $4 }' > "$run/brightness.new"
-        mv "$run/brightness.new" "$run/brightness"
-    fi
-    level=$(cat "$run/brightness")
-    [ -n "$level" ] || exit 0   # the monitor gave no reading: nothing to change or show
-    case $act in
-        +5|-5)
-            level=$((level + ${act%5}5))
-            [ "$level" -gt 100 ] && level=100
-            [ "$level" -lt 0 ] && level=0
-            echo "$level" > "$run/brightness"
-            ddcutil --noverify setvcp 10 "$level" >/dev/null ;;
-    esac
-    state=lit
+    icon=volume; [ "${3:-}" = "[MUTED]" ] && icon=muted
+    popup $icon "$(awk -v v="$2" 'BEGIN { print int(v * 100 + 0.5) }')"
+    exit 0
 fi
-level=$(nearest5 "$level")
 
-icon=$what; [ "$state" = muted ] && icon=muted
-[ -f "$pics/osd-$icon-$level.png" ] || exit 0   # pictures not drawn yet
-# the first call also starts the eww daemon, which keeps these outputs: eww has its own log
-eww open level --arg "picture=$pics/osd-$icon-$level.png" --duration 1s >/dev/null 2>&1
+# brightness: every press moves the wanted level at once; one copy of this script at a time
+# sends the newest one to the monitor, so a held key never queues up behind slow answers
+exec 9>"$run/brightness.lock"
+flock 9
+if [ -z "$(find "$run/brightness" -mmin -1 2>/dev/null)" ]; then   # its own buttons may have changed it
+    ddcutil --brief getvcp 10 2>/dev/null | awk '{ print $4 }' > "$run/brightness"
+fi
+level=$(cat "$run/brightness")
+[ -n "$level" ] || exit 0   # the monitor gave no reading: nothing to change or show
+level=$((level + ${act%5}5))
+[ "$level" -gt 100 ] && level=100
+[ "$level" -lt 0 ] && level=0
+echo "$level" > "$run/brightness"
+exec 9>&-
+popup brightness "$level"
+sent=
+while wanted=$(cat "$run/brightness"); [ "$wanted" != "$sent" ]; do
+    exec 7>"$run/monitor.lock"
+    flock -n 7 || exit 0   # another copy is sending and will see this level
+    ddcutil --noverify setvcp 10 "$wanted" >/dev/null 2>&1 || true
+    sent=$wanted
+    exec 7>&-
+done

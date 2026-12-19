@@ -25,3 +25,6 @@ Each rule comes from a correction by the owner or an incident; the newest are la
 - **udev ignores a group that does not exist when it reads its rules.** A service that creates the group runs `udevadm control --reload` before it triggers.
 - **An LED is not a screen.** A screen's colour numbers sent straight to LEDs look blue; a light's colour is matched by eye on the real device.
 - **A device's answer is not its effect.** The cooler display took every "off" and showed 99, then went dark 3 s late; what a device does is seen on the device, and timed there.
+- **A background program inherits every open lock.** The level pop-up's program kept brightness's lock for good, so the second press waited for ever; locks are closed (`9>&-`) for anything that outlives the script.
+- **A sign comes from a named font.** ⏸ fell to a colour emoji font and ▶ to another, so they differed in size and place.
+- **Tests run in a sealed desktop, never on the owner's screen.** A test menu took their typing and a test's `pkill` stopped their wallpaper.

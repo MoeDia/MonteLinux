@@ -29,7 +29,7 @@ cache() {
     names=$(pictures | while IFS= read -r f; do
         t=$(thumb "$f")
         # a picture that cannot be read gets no thumbnail and stops nothing
-        [ "$t" -nt "$f" ] || magick "$f" -resize 128x72^ -gravity center -extent 128x72 "$t" 2>/dev/null ||
+        [ "$t" -nt "$f" ] || magick "$f" -resize 448x252^ -gravity center -extent 448x252 "$t" 2>/dev/null ||
             { rm -f "$t"; continue; }
         echo "${t##*/}"
     done)

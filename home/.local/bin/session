@@ -25,6 +25,9 @@ stop fnott
 pkill -f "^wl-paste --watch cliphist" 2>/dev/null || true
 wl-paste --watch cliphist store >/dev/null &
 start udiskie --no-tray --notify
+# the level pop-up and the calendar
+stop eww
+eww daemon >/dev/null 2>&1 || true
 wallpaper restore
 
 # Firefox's square corners: each profile reads chrome/userChrome.css (Firefox 147+ may keep

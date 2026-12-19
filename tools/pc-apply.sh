@@ -6,7 +6,12 @@
 # A change to the session script, a service or the kernel options shows after a restart.
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
-cp -a "$here/home/." ~/
+# yours stay: the git name and email, and the pictures in ~/Pictures
+name=$(git config --global user.name || true)
+email=$(git config --global user.email || true)
+for f in "$here"/home/.[!.]*; do cp -a "$f" ~/; done
+[ -z "$name" ] || git config --global user.name "$name"
+[ -z "$email" ] || git config --global user.email "$email"
 ~/.local/bin/render-levels
 ~/.local/bin/icons
 # the same steps as install/setup.sh, for the files that already exist
@@ -21,4 +26,6 @@ sv restart lights >/dev/null
 grub-mkconfig -o /boot/grub/grub.cfg 2>/dev/null
 ' sh "$here"
 swaymsg -q reload
+pkill -x eww || true
+eww daemon >/dev/null 2>&1
 echo applied

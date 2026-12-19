@@ -1,14 +1,35 @@
 #!/bin/sh
-# Timer: pick minutes (or type a number); a notice when it ends. Stopwatch: start/stop.
+# Timer: pick or type minutes; what is left shows beside the clock and a notice comes at the end.
+# Stopwatch: start and stop. Opened by the launcher or a click on the clock.
+#   ~run/end   when the timer ends (seconds since 1970): the clock script reads it
 set -eu
-run=${XDG_RUNTIME_DIR:?}/timer; mkdir -p "$run"
-choice=$(printf '5\n10\n25\n45\n60\nstopwatch\n' | rofi -dmenu -theme ~/.config/rofi/menu.rasi -theme-str 'listview { lines: 6; }') || exit 0
+run=${XDG_RUNTIME_DIR:?}/timer
+mkdir -p "$run"
+left=0
+[ -s "$run/end" ] && left=$(( $(cat "$run/end") - $(date +%s) ))
+
+menu() {
+    [ "$left" -gt 0 ] && printf 'stop the timer\n'
+    printf '%s minutes\n' 5 10 15 30 60
+    if [ -f "$run/stopwatch" ]; then echo 'stop the stopwatch'; else echo 'stopwatch'; fi
+}
+stop() { pkill -F "$run/waiting" 2>/dev/null || true; rm -f "$run/end" "$run/waiting"; }
+
+choice=$(menu | rofi -dmenu -i -theme ~/.config/rofi/timer.rasi) || exit 0
 case $choice in
-    stopwatch)
-        if [ -f "$run/stopwatch" ]; then
-            s=$(( $(date +%s) - $(cat "$run/stopwatch") )); rm -f "$run/stopwatch"
-            notify-send "Stopwatch" "$((s/60)) min $((s%60)) s"
-        else date +%s > "$run/stopwatch"; notify-send "Stopwatch started"; fi ;;
-    *[!0-9]*|'') exit 0 ;;
-    *) ( sleep $((choice * 60)) && notify-send "Time" "$choice minutes are up" ) & ;;
+    'stop the timer') stop ;;
+    'stop the stopwatch')
+        s=$(( $(date +%s) - $(cat "$run/stopwatch") )); rm -f "$run/stopwatch"
+        notify-send Stopwatch "$((s / 60)) min $((s % 60)) s" ;;
+    stopwatch) date +%s > "$run/stopwatch"; notify-send Stopwatch started ;;
+    *)  minutes=${choice%% *}
+        case $minutes in ''|*[!0-9]*|0*|?????*) exit 0 ;; esac   # 1 to 9999
+        stop
+        end=$(( $(date +%s) + minutes * 60 ))
+        # by the clock, not by one long sleep: time the PC spends asleep counts too
+        sh -c 'while [ "$(date +%s)" -lt "$1" ]; do sleep 1; done
+               rm -f "$2/end" "$2/waiting"
+               notify-send -u critical Timer "$3 min are up"' timer "$end" "$run" "$minutes" >/dev/null 2>&1 &
+        echo $! > "$run/waiting"
+        echo "$end" > "$run/end" ;;
 esac

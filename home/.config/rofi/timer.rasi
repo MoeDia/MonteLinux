@@ -1,0 +1,8 @@
+/* the timer: hangs under the clock, 8 px below the bar like the windows; type any number of minutes */
+@import "base.rasi"
+* { font: "IBM Plex Mono 10"; }
+window { location: north; anchor: north; y-offset: 8px; width: 240px; }
+inputbar { children: [ entry ]; }
+entry { placeholder: "minutes"; }
+listview { lines: 7; dynamic: true; fixed-height: false; }
+element { children: [ element-text ]; }

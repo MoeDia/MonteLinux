@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Neovim
+Comment=Edit text files
+Exec=foot nvim %F
+Icon=nvim
+Keywords=text;editor;
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/markdown;

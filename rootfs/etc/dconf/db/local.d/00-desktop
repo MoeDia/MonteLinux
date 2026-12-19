@@ -5,3 +5,5 @@ color-scheme='prefer-dark'
 icon-theme='Void'
 font-name='IBM Plex Sans 10'
 enable-animations=false
+cursor-theme='Void'
+cursor-size=16

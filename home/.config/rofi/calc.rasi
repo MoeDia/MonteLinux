@@ -1,6 +1,7 @@
+/* the calculator: type, read the answer, Enter copies it. The answer is rofi-calc's message line. */
 @import "base.rasi"
-window { width: 240px; }
-entry { placeholder: ""; horizontal-align: 0.5; font: "IBM Plex Mono 10.5"; }
-listview { lines: 1; padding: 0; }
-element { children: [ element-text ]; padding: 0; }
-element-text { horizontal-align: 0.5; font: "IBM Plex Mono 18"; text-color: @ink; }
+* { font: "IBM Plex Mono 10.5"; }
+window { width: 420px; }
+mainbox { children: [ inputbar, message ]; }
+message { padding: 12px; }
+textbox { text-color: @accent; }

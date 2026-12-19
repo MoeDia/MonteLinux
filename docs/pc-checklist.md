@@ -205,7 +205,6 @@ Nothing that checks or tests may ship. The repo's own test tools stay in the rep
 - [ ] `src/lights/test.c` and the Makefile's `test` targets: keep them out of the ISO (`.gitattributes`
       `export-ignore`, since `iso/build.sh` uses `git archive`), or remove them with `make check`'s lights line.
 - [ ] The lights README and `lights.c`'s comment that mention them.
-- [ ] `tools/pc-apply.sh` overwrites `~/.gitconfig` and the git name and email in it: keep them. Until then do not run it.
 - [ ] The lesson `site/lessons/lights-and-cooler.md`: drop `check-lights` and keep `lights status`
       (it reports, it does not test; confirm with the owner). Then `make site`.
 - [ ] `iso/build.sh`'s TEST mode (a serial console for the Mac's VM): remove it; the VM is gone.

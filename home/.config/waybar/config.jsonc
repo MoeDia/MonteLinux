@@ -8,7 +8,7 @@
     "margin-right": 8,
     "spacing": 0,
     "fixed-center": true,
-    "modules-left":   ["sway/workspaces"],
+    "modules-left":   ["sway/workspaces", "sway/mode"],
     "modules-center": ["custom/clock"],
     "modules-right":  ["custom/media", "custom/recording", "custom/user", "clock#date", "custom/layout"],
 
@@ -28,8 +28,10 @@
         "exec": "~/.local/bin/clock",
         "return-type": "json",
         "restart-interval": 1,
+        "on-click": "~/.local/bin/timer",
         "tooltip": false
     },
+    "sway/mode": { "format": "{}", "tooltip": false },
     "custom/recording": {
         "exec": "~/.local/bin/record status",
         "return-type": "json",
@@ -46,16 +48,12 @@
     "clock#date": {
         "interval": 60,
         "format": "{:%a %d/%m}",
-        "tooltip-format": "<tt>{calendar}</tt>",
-        "calendar": {
-            "mode": "month",
-            "format": { "today": "<span color='#62b086' font_weight='500'>{}</span>" }
-        }
+        "tooltip": false,
+        "on-click": "eww open --toggle calendar"
     },
     "custom/layout": {
         "exec": "~/.local/bin/layout",
         "return-type": "json",
-        "align": 1,
         "restart-interval": 1,
         "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
     }

@@ -5,7 +5,7 @@ For the walk, the session runs each check on the screen, slowly, one by one, and
 what they saw.
 
 ## Installing and updating
-- [ ] 1. Install LocalSend.
+- [ ] 1. LocalSend, on this PC and in what the project installs, so every install from the ISO has it.
 - [ ] 2. Faster package downloads during the install.
 - [ ] 3. The ISO's installer gets a simple, friendly interface, less intimidating (the owner named the look to aim for in chat).
 - [ ] 4. LibreOffice: only the Word, Excel and PowerPoint equivalents.
@@ -45,7 +45,7 @@ what they saw.
 ## Apps and keys
 - [ ] 29. Neovim: no glitches, such as the small artifact when a command starts.
 - [ ] 30. Transmission goes; a lighter, faster terminal torrent app comes.
-- [ ] 31. Torrents: copying or pasting a magnet link starts the download, very easily.
+- [ ] 31. Torrents (rTorrent, chosen by the owner): grab a magnet link, drop it in and pick which files to download, all quickly.
 - [ ] 32. Thunar: a double click on a picture opens it.
 - [ ] 33. Thunar: the top bar redesigned, aligned.
 - [ ] 34. Thunar: USB drives mount by themselves; its pop-ups look right.

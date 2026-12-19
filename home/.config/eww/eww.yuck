@@ -1,9 +1,20 @@
-; The level pop-up: one of the pictures render-levels draws (frame, icon and line),
-; shown over everything, never taking focus. level opens it with the picture to show.
-(defwindow level [picture]
+; The level pop-up: one of the pictures render-levels draws (frame, icon and line), shown over
+; everything, never taking focus. level opens it, changes its picture and closes it.
+(defvar picture "")
+(defwindow level
   :monitor 0
   :geometry (geometry :anchor "bottom center" :y "246px" :width "240px" :height "48px")
   :stacking "overlay"
   :exclusive false
   :focusable false
   (image :path picture))
+
+; The calendar: a click on the bar's date opens it, another closes it. Its frame sits on the
+; windows' frames: 8 px below the bar, 8 px from the right edge.
+(defwindow calendar
+  :monitor 0
+  :geometry (geometry :anchor "top right" :x "8px" :y "8px" :width "280px")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  (box :class "calendar" (calendar :show-details false)))

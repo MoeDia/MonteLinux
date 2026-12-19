@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sound
+Comment=Volume of each program, outputs and microphones
+Exec=sh -c "exec ~/.local/bin/popup sound wiremix"
+Icon=multimedia-volume-control
+Keywords=wiremix;audio;mixer;volume;microphone;
+Categories=AudioVideo;Audio;

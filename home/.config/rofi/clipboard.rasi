@@ -1,6 +1,10 @@
+/* the clipboard: one line per entry, pictures as thumbnails on the right, the keys below */
 @import "base.rasi"
-window { width: 300px; }
-inputbar { enabled: false; }
-mainbox { children: [ listview ]; }
-listview { lines: 4; fixed-height: false; }
-element-icon { size: 64px; }
+* { font: "IBM Plex Mono 10"; }
+window { width: 640px; }
+mainbox { children: [ inputbar, listview, message ]; }
+listview { lines: 8; }
+element { children: [ element-text, element-icon ]; padding: 4px 12px; }
+element-icon { size: 32px; }
+message { border: 1px 0 0 0; border-color: @line; padding: 10px 12px; }
+textbox { text-color: @faint; }

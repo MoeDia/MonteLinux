@@ -1,7 +1,13 @@
 #!/bin/bash
-# Waybar: the time as "9:41:07 PM", the seconds in Void green. Wakes at the start of each
-# second, so the seconds never drift.
+# Waybar: the time as "9:41:07 PM", the seconds in Void green; while a timer runs, an hourglass
+# and what is left beside it (its low line height keeps the text on its row). Wakes at the start of each second, so the seconds never drift, and
+# starts no other program.
+end=${XDG_RUNTIME_DIR:?}/timer/end
 while :; do
-    printf '{"text":"%(%-I:%M:)T<span foreground=\\"#62b086\\">%(%S)T</span>%( %p)T"}\n' -1 -1 -1
+    left=
+    if [[ -r $end ]] && read -r t < "$end" && (( s = t - EPOCHSECONDS, s > 0 )); then
+        printf -v left '   <span font_family=\\"Noto Sans Symbols 2\\" size=\\"9000\\" line_height=\\"0.5\\" foreground=\\"#62b086\\">⏳︎</span> %d:%02d' $((s / 60)) $((s % 60))
+    fi
+    printf '{"text":"%(%-I:%M:)T<span foreground=\\"#62b086\\">%(%S)T</span>%( %p)T%s"}\n' -1 -1 -1 "$left"
     sleep "0.$(printf '%06d' $((999999 - 10#${EPOCHREALTIME#*.})))"
 done

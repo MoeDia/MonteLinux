@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Make the smaller pointer: Adwaita's, at 16 px, in ~/.local/share/icons/Void.
+
+Adwaita's smallest is 24. Each picture here is its 96 px drawing scaled down, so it stays sharp;
+the names that only point at another cursor stay links. Re-run after an update of Adwaita.
+"""
+import os
+import pathlib
+import struct
+import subprocess
+import sys
+
+SIZE, FROM = 16, 96
+SRC = pathlib.Path("/usr/share/icons/Adwaita/cursors")
+OUT = pathlib.Path(os.environ.get("XDG_DATA_HOME", pathlib.Path.home() / ".local/share")) / "icons/Void/cursors"
+IMAGE = 0xFFFD0002
+
+
+def frames(data: bytes):
+    """The FROM-sized pictures of an Xcursor file: (width, height, hot x, hot y, delay, pixels)."""
+    count = struct.unpack_from("<I", data, 12)[0]
+    for i in range(count):
+        kind, size, at = struct.unpack_from("<3I", data, 16 + 12 * i)
+        if kind == IMAGE and size == FROM:
+            w, h, x, y, delay = struct.unpack_from("<5I", data, at + 16)
+            yield w, h, x, y, delay, data[at + 36:at + 36 + 4 * w * h]
+
+
+def shrink(w: int, h: int, pixels: bytes) -> tuple[int, int, bytes]:
+    """Scaled down, averaging every pixel. Xcursor colours are already multiplied by their alpha."""
+    nw, nh = max(1, round(w * SIZE / FROM)), max(1, round(h * SIZE / FROM))
+    out = bytearray()
+    for ny in range(nh):
+        ys = range(ny * h // nh, max(ny * h // nh + 1, (ny + 1) * h // nh))
+        for nx in range(nw):
+            xs = range(nx * w // nw, max(nx * w // nw + 1, (nx + 1) * w // nw))
+            total = [0, 0, 0, 0]
+            for y in ys:
+                for x in xs:
+                    at = 4 * (y * w + x)
+                    for c in range(4):
+                        total[c] += pixels[at + c]
+            n = len(ys) * len(xs)
+            out += bytes((t + n // 2) // n for t in total)
+    return nw, nh, bytes(out)
+
+
+def build(data: bytes) -> bytes:
+    chunks = []
+    for w, h, x, y, delay, pixels in frames(data):
+        nw, nh, small = shrink(w, h, pixels)
+        hot = min(nw - 1, x * nw // w), min(nh - 1, y * nh // h)
+        chunks.append(struct.pack("<9I", 36, IMAGE, SIZE, 1, nw, nh, *hot, delay) + small)
+    head = struct.pack("<4s3I", b"Xcur", 16, 0x10000, len(chunks))
+    at, toc = 16 + 12 * len(chunks), b""
+    for c in chunks:
+        toc += struct.pack("<3I", IMAGE, SIZE, at)
+        at += len(c)
+    return head + toc + b"".join(chunks)
+
+
+def main() -> int:
+    if not SRC.is_dir():
+        sys.exit("pointer: Adwaita's cursors are not installed")
+    subprocess.run(["rm", "-rf", str(OUT)], check=True)
+    OUT.mkdir(parents=True)
+    for f in sorted(SRC.iterdir()):
+        if f.is_symlink():
+            (OUT / f.name).symlink_to(os.readlink(f))
+        else:
+            (OUT / f.name).write_bytes(build(f.read_bytes()))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

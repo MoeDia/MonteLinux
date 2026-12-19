@@ -1,36 +1,34 @@
 #!/bin/sh
-# Media keys and the bar's play/pause sign. mpd (mpc) comes first, then any MPRIS
-# player (playerctl: Firefox, mpv).
+# Media keys and the bar's play/pause sign, for mpd (mpc) and any MPRIS player (playerctl:
+# Firefox, mpv). They act on what plays now, else on what played last.
 #   media toggle|next|previous   control the active player
 #   media status                 for Waybar: ⏸ while playing, ▶ while paused, hidden otherwise
 set -eu
 
 mpd_state() { mpc status '%state%' 2>/dev/null || true; }
 
-active() {   # the player the keys act on: one that plays (mpd first), else a paused one, else any
-    m=$(mpd_state)
-    [ "$m" = playing ] && { echo mpd; return; }
-    paused=
-    for p in $(playerctl -l 2>/dev/null); do
-        case $(playerctl -p "$p" status 2>/dev/null) in
-            Playing) echo "$p"; return ;;
-            Paused) paused=${paused:-$p} ;;
-        esac
-    done
-    if [ "$m" = paused ]; then echo mpd
-    elif [ -n "$paused" ]; then echo "$paused"
-    elif [ -n "$m" ]; then echo mpd   # stopped: play starts it
-    else playerctl -l 2>/dev/null | head -n 1
-    fi
-}
+last=${XDG_RUNTIME_DIR:?}/media.last   # the player that played most recently
 
-state() {   # playing, paused or nothing
-    a=$(active)
-    case $a in
+status_of() {   # playing, paused, stopped or nothing
+    case $1 in
         "") ;;
         mpd) mpd_state ;;
-        *) playerctl -p "$a" status 2>/dev/null | tr '[:upper:]' '[:lower:]' || true ;;
+        *) playerctl -p "$1" status 2>/dev/null | tr '[:upper:]' '[:lower:]' || true ;;
     esac
+}
+
+active() {   # the player the keys act on: one that plays now, else the one that played last
+    recent=$(cat "$last" 2>/dev/null || true)
+    paused=
+    for p in "$recent" mpd $(playerctl -l 2>/dev/null); do
+        case $(status_of "$p") in
+            playing) [ "$p" = "$recent" ] || echo "$p" > "$last"; echo "$p"; return ;;
+            paused) paused=${paused:-$p} ;;
+        esac
+    done
+    if [ -n "$paused" ]; then echo "$paused"
+    elif [ -n "$(mpd_state)" ]; then echo mpd   # stopped: play starts it
+    fi
 }
 
 events() {   # one line per player change, from mpd and from every MPRIS player
@@ -48,10 +46,12 @@ case ${1:-} in
             *) [ "$1" = toggle ] && set -- play-pause; playerctl -p "$a" "$1" ;;
         esac ;;
     status)
+        # both signs from one font, so they share their size, centre and row
+        sign() { printf '{"text":"<span font_family=\\"Noto Sans Symbols 2\\">%s</span>","class":"%s"}\n' "$1" "$2"; }
         show() {
-            case $(state) in
-                playing) printf '{"text":"⏸","class":"playing"}\n' ;;
-                paused)  printf '{"text":"▶","class":"paused"}\n' ;;
+            case $(status_of "$(active)") in
+                playing) sign ⏸ playing ;;
+                paused)  sign ▶ paused ;;
                 *)       printf '{"text":""}\n' ;;
             esac
         }

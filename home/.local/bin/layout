@@ -6,7 +6,7 @@
 set -eu
 show() {   # $1: active layout index (0 English, 1 Arabic)
     if [ "$1" = 1 ]; then
-        printf '{"text":"<span font_family=\\"IBM Plex Sans Arabic\\" size=\\"7488\\" rise=\\"3072\\">ع</span>"}\n'
+        printf '{"text":"<span font_family=\\"IBM Plex Sans Arabic\\" size=\\"7488\\" rise=\\"3072\\">ع</span>","class":"ar"}\n'
     else
         printf '{"text":"EN"}\n'
     fi
