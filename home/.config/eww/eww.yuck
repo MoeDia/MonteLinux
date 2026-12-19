@@ -21,7 +21,7 @@
   :geometry (geometry :anchor "top right" :x "8px" :y "8px" :width "286px")
   :stacking "overlay"
   :exclusive false
-  :focusable false
+  :focusable true
   (box :class "calendar" :orientation "v" :space-evenly false
     (box :class "head" :space-evenly false
       (press :class "step" :width 36 :do -1 :text "<")
@@ -45,7 +45,7 @@
   :geometry (geometry :anchor "top right" :x "8px" :y "8px" :width "280px")
   :stacking "overlay"
   :exclusive false
-  :focusable false
+  :focusable true
   (box :class "drives" :orientation "v" :space-evenly false :spacing 16
     (for drive in drives
       (box :orientation "v" :space-evenly false

@@ -138,7 +138,7 @@ Each subsection: what it looks like, its measurements, then the stock app and ke
 - **Field:** 40 tall (39 + a 1 px `line` rule). Empty, no placeholder (owner, 18 Dec 2026); the caret a 1 px accent line at the left edge.
 - **List:** padding 8 top and bottom, 12 at the sides. Rows 32; Papirus icon 18 px with a 12 gap. The chosen row is accent green, with no background.
 - **Measured:** field 11/12 (odd ±1); list 16/17.
-- **Make it:** `rofi -show drun`, rasi theme: `window { width: 280px; border: 1px; border-color: #4a4a4a; border-radius: 0; background-color: #000000; location: center; }`, `entry { cursor-width: 1px; }`, `element { padding: 0 12px; spacing: 12px; }`, `element-icon { size: 18px; }`, `listview { lines: 5; padding: 8px 0; }`.
+- **Make it:** `rofi -show drun`, rasi theme: `window { width: 280px; border: 1px; border-color: #62b086; border-radius: 0; background-color: #000000; location: center; }`, `entry { cursor-width: 1px; }`, `element { padding: 0 12px; spacing: 12px; }`, `element-icon { size: 18px; }`, `listview { lines: 5; padding: 8px 0; }`.
 
 ### 6.5 Calculator
 - **Box:** 240 × 106. Centred field; result 24 px Plex Mono with `AED` in 13.

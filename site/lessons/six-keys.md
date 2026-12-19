@@ -27,7 +27,7 @@ Six chords open most of what you need on the first day:
 a box where you type a few letters of a program's name to start it
 ```
 
-Some chords open a window. A window stays until you close it with `Super+Shift+Q`. Others open a menu over everything for a moment. `Esc` closes a menu.
+Some chords open a window. A window stays until you close it with `Super+Shift+Q`. Others open a menu over everything for a moment. `Esc` closes a menu, and so does the chord that opened it or `Super+Shift+Q`. Its frame is green while it is in front, and the windows behind go grey.
 
 ```term menu
 a short list over the windows; arrows or letters pick a row, Enter does it, Esc closes it

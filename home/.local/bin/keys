@@ -5,8 +5,8 @@ set -eu
 # each command in plain words: no "exec", no paths or options
 grep -E '^\s*bindsym' "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config" |
     sed -E 's/^\s*bindsym (--[a-z-]+ )*//; s/\$mod/Super/g; s/\$left/H/; s/\$right/L/; s/\$up/K/; s/\$down/J/' |
-    sed -E 's/ exec / /; s/\$bin\///; s/\$term/terminal/; s/rofi -show drun.*/launcher/; s/rofi -show calc.*/calculator/;
+    sed -E 's/ exec / /; s/\$bin\///; s/\$term/terminal/; s/front menu ([a-z]+) .*/\1/; s/front close/close the window/;
             s/popup ([a-z]+) .*/\1/; s/ number / /; s/move container to/move window to/;
             s/mode "resize"/resize mode/; s/(Return|Escape) mode "default"/\1 leave resize mode/' |
     awk '{k=$1; $1=""; sub(/^ /,""); printf "%-20s %s\n", k, $0}' |
-    rofi -dmenu -sync -i -theme ~/.config/rofi/keys.rasi >/dev/null || true
+    "$HOME/.local/bin/front" menu keys -dmenu -sync -i -theme ~/.config/rofi/keys.rasi >/dev/null || true

@@ -26,10 +26,10 @@ what they saw.
 ## The bar
 - [ ] 14. A click on the clock opens the timer.
 - [ ] 15. The calendar opens on a click on the date, not on hover.
-- [ ] 16. The play and pause sign stays centred and does not move.
+- [x] 16. No play sign in the bar at all; the shortcut stays (owner, walkthrough).
 - [ ] 17. The media button controls the right source (it drove a closed YouTube video whose tab was still open).
 - [x] 18. ع is centred in the layout sign when switching.
-- [ ] 19. The red recording sign is centred and aligned.
+- [x] 19. The red recording sign is centred and aligned.
 
 ## Pop-ups and menus
 - [ ] 20. Timer: a small pop-up with presets (10, 15 minutes and so on) and a custom time; what is left shows by the clock with a small hourglass.
@@ -82,3 +82,7 @@ what they saw.
 - [ ] 51. The timer's menu closes on a second click, and one click picks a row in every menu.
 - [ ] 52. The timer shows a circle that empties, not an hourglass.
 - [ ] 53. The calendar's month and year are centred between their arrows; clicks beside the letters count.
+- [ ] 54. The timer's circle is Void green; the clock stands in the middle of its box.
+- [ ] 55. Quick clicks on the calendar never send the year to 0.
+- [ ] 56. Every pop-up is the active window: green frame, grey windows behind, and the close key means it (it closed the window behind).
+- [ ] 57. A YouTube video left paused on another page does not start again from the key.

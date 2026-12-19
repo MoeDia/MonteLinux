@@ -67,9 +67,8 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 - [ ] Workspaces: open windows on 4, 5, 7 and 9. The left chunk grows evenly in order (1 2 3 4 5 7 9),
       the active one green. Close them: back to 1 2 3. The middle and right chunks never move.
 - [ ] Clock: 12-hour with seconds. It never shifts sideways when the time changes width (watch 9:59:59 → 10:00:00).
-- [ ] Date: `Sat 19/12`. Hover it: a calendar appears.
+- [ ] Date: `Sat 19/12`. Click it: the calendar opens; click again: it closes.
 - [ ] User name, then the date, then EN or ع. Switching layouts moves nothing else.
-- [ ] Media sign: ⏸ while music plays, ▶ when paused, gone when stopped. A click toggles.
 - [ ] Recording sign: red ■ with the time while recording.
 - [ ] Windows: thin borders, 8 px gaps, the focused border green; no animation.
 - [ ] The terminal shows the wallpaper through, dimmed; everything else is opaque black.
@@ -116,7 +115,7 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 - [ ] **foot**: colours, Fira Mono, copy and paste, the prompt.
 - [ ] **Firefox**: the first page time after starting (`learn`): ____ s (the VM showed ~40 s). uBlock blocks ads
       (try a news site). Proton Pass is there and signs in. `about:policies` shows the policies active.
-      Square corners. A YouTube video plays smoothly at 1080p60 with sound; ⏸/▶ keys control it.
+      Square corners. A YouTube video plays smoothly at 1080p60 with sound; Super+\ pauses and plays it.
 - [ ] Screen sharing: on a video-call test page, share the screen; a picker appears and the share works.
 - [ ] **Neovim**: opens fast; plugins present (`:Lazy` shows no errors); `:checkhealth` has no ERROR.
       Language help works in a .py, .rs, .lua, .sh and .c file (hover, errors shown).

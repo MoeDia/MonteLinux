@@ -13,6 +13,7 @@ import subprocess
 import sys
 
 INK, FAINT, STRONG, GROUND, ACCENT = "#cccccc", "#727272", "#4a4a4a", "#000000", "#62b086"
+VOID = "#478061"   # a filled shape in the accent looks lighter than its letters
 HOME = pathlib.Path.home()
 ICONS = pathlib.Path(os.environ.get("XDG_DATA_HOME", HOME / ".local/share")) / "levels"
 OUT = pathlib.Path(os.environ.get("XDG_CACHE_HOME", HOME / ".cache")) / "levels"
@@ -58,13 +59,13 @@ def popup(level: int, name: str) -> str:
 
 
 def circle(step: int) -> str:
-    """What is left of the timer, 60 to 1: a green disc that empties clockwise from the top."""
+    """What is left of the timer, 60 to 1: a disc in the green of Void's logo that empties clockwise from the top."""
     turn = 2 * math.pi * (60 - step) / 60
     x, y = 7 + 6 * math.sin(turn), 7 - 6 * math.cos(turn)
     disc = ('<circle cx="7" cy="7" r="6"' if step == 60 else
-            f'<path d="M7 7 L{x:.3f} {y:.3f} A6 6 0 {int(step > 30)} 1 7 1 Z"') + f' fill="{ACCENT}"/>'
+            f'<path d="M7 7 L{x:.3f} {y:.3f} A6 6 0 {int(step > 30)} 1 7 1 Z"') + f' fill="{VOID}"/>'
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14">'
-            f'{disc}<circle cx="7" cy="7" r="6" fill="none" stroke="{ACCENT}" stroke-width="1"/></svg>')
+            f'{disc}<circle cx="7" cy="7" r="6" fill="none" stroke="{VOID}" stroke-width="1"/></svg>')
 
 
 def main() -> int:

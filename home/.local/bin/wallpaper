@@ -72,7 +72,7 @@ pick)
     [ -n "$files" ] || exit 0
     # it opens on the picture in use
     now=$(printf '%s\n' "$files" | grep -nxF "$(cat "$state" 2>/dev/null || true)" | cut -d: -f1)
-    choice=$(printf '%s\n' "$files" | rows | rofi -dmenu -sync -markup-rows -show-icons -format i \
+    choice=$(printf '%s\n' "$files" | rows | "$HOME/.local/bin/front" menu wallpapers -dmenu -sync -markup-rows -show-icons -format i \
         -selected-row $((${now:-1} - 1)) -theme ~/.config/rofi/wallpapers.rasi) || exit 0
     set_wall "$(printf '%s\n' "$files" | sed -n "$((choice + 1))p")" ;;
 *) echo "usage: wallpaper [pick|restore|cache]" >&2; exit 2 ;;

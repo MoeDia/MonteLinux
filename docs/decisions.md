@@ -81,7 +81,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Not wanted:** night light, do-not-disturb, chat apps, weather, quick settings, a downloads tracker, notes, a theme switch.
 
 ## Features (small scripts)
-- **Media:** one mpv window reused; music and any MPRIS player controlled from the keys and the bar's play/pause sign.
+- **Media:** one mpv window reused; music and any MPRIS player controlled from the keys; no sign in the bar (owner, 19 Dec 2026). A YouTube video left paused on a page you have gone away from stays paused.
 - **mpv:** any format, GPU decoding with automatic CPU fallback, the high-quality profile, display-resample for 144 Hz, a 1 GiB / 512 MiB in-memory cache so seeks inside it skip the disk, resume where stopped.
 - **Screen:** OCR of a region to the clipboard (tesseract, English and Arabic); a rofi picker for screen sharing.
 - **Everyday:** a timer and stopwatch, opened by a click on the clock, with what is left shown beside it and a circle that empties; a calendar, opened by a click on the date, its month and year each centred between their arrows. The same click closes either (owner, 19 Dec 2026).
@@ -120,6 +120,8 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Lock screen:** the desktop's wallpaper as it is (owner, 19 Dec 2026), a square password field and nothing else (no quote: owner, 18 Dec 2026); a wrong password just clears the box.
 - **Launcher:** an empty field, no words (owner, 18 Dec 2026).
 - **The bar's three boxes** have the green frame of a window in use (owner, 19 Dec 2026). Every spot of a box answers a click.
+- **A pop-up is the active window** while it is open (owner, 19 Dec 2026): its frame is green, the windows behind go grey, and Esc, the close key and the key or click that opened it close it (`front`). One at a time.
+- **The timer's circle** is in the green of Void's logo: a filled shape in the accent looks lighter than its letters (owner, 19 Dec 2026).
 - **The mouse in menus:** the row under it is the chosen one, and one click takes it (owner, 19 Dec 2026).
 - **No lines inside menus, panels or app bars** (owner, 19 Dec 2026): space parts things; a line is only a frame.
 - **Questions ("Save Document?"):** framed like a window, the question, then buttons 8 px apart, the default one green (owner, 19 Dec 2026).

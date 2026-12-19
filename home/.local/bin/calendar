@@ -4,7 +4,8 @@
 #   calendar MONTHS    go that many months on, or back (-1, 12)
 #   calendar today     back to this month
 set -eu
-shown=${XDG_RUNTIME_DIR:?}/calendar   # the month on show, as months since the year 0
+exec 7>"${XDG_RUNTIME_DIR:?}/calendar.lock"; flock 7   # quick clicks take turns
+shown=$XDG_RUNTIME_DIR/calendar   # the month on show, as months since the year 0
 printf -v now '%(%Y %m %d)T' -1
 read -r y m d <<< "$now"
 this=$((y * 12 + 10#$m - 1))
@@ -30,10 +31,9 @@ show() {
 }
 
 case ${1:-} in
-    '') if eww active-windows | grep -q '^calendar:'; then eww close calendar; exit; fi
-        ! eww active-windows | grep -q '^drives:' || eww close drives
-        show "$this"
-        eww open calendar ;;
+    # closing: no jump back to this month on the way out
+    '') eww active-windows | grep -q '^calendar:' || show "$this"
+        exec "$HOME/.local/bin/front" panel calendar 7>&- ;;
     today) show "$this" ;;
     *) show $(($(cat "$shown") + $1)) ;;
 esac

@@ -1,63 +1,45 @@
 #!/bin/sh
-# Media keys and the bar's play/pause sign, for mpd (mpc) and any MPRIS player (playerctl:
-# Firefox, mpv). They act on what plays now, else on what played last.
-#   media toggle|next|previous   control the active player
-#   media status                 for Waybar: ⏸ while playing, ▶ while paused, hidden otherwise
+# Media keys, for mpd (mpc) and any MPRIS player (playerctl: Firefox, mpv). They act on what
+# plays now, else on what they paused last, else on another paused player.
+#   media toggle|next|previous
 set -eu
+last=${XDG_RUNTIME_DIR:?}/media.last   # what the key paused: the player and its page
 
-mpd_state() { mpc status '%state%' 2>/dev/null || true; }
-
-last=${XDG_RUNTIME_DIR:?}/media.last   # the player that played most recently
-
-status_of() {   # playing, paused, stopped or nothing
+page() { playerctl -p "$1" metadata xesam:url 2>/dev/null || true; }
+status_of() {
     case $1 in
-        "") ;;
-        mpd) mpd_state ;;
+        mpd) mpc status '%state%' 2>/dev/null || true ;;
         *) playerctl -p "$1" status 2>/dev/null | tr '[:upper:]' '[:lower:]' || true ;;
     esac
 }
-
-active() {   # the player the keys act on: one that plays now, else the one that played last
-    recent=$(cat "$last" 2>/dev/null || true)
-    paused=
-    for p in "$recent" mpd $(playerctl -l 2>/dev/null); do
-        case $(status_of "$p") in
-            playing) [ "$p" = "$recent" ] || echo "$p" > "$last"; echo "$p"; return ;;
-            paused) paused=${paused:-$p} ;;
-        esac
-    done
-    if [ -n "$paused" ]; then echo "$paused"
-    elif [ -n "$(mpd_state)" ]; then echo mpd   # stopped: play starts it
-    fi
+# YouTube keeps a paused video alive, out of sight, after you leave its page: that one is over,
+# unless the key itself paused it there (its small player stays in sight)
+gone() {
+    url=$(page "$1")
+    [ "$1 $url" != "$(cat "$last" 2>/dev/null)" ] || return 1
+    case $url in
+        *//www.youtube.com/watch*|*//www.youtube.com/shorts/*|*//www.youtube.com/live/*) return 1 ;;
+        *//www.youtube.com/*) return 0 ;;
+        *) return 1 ;;
+    esac
 }
 
-events() {   # one line per player change, from mpd and from every MPRIS player
-    while :; do mpc idleloop player 2>/dev/null || sleep 2; done &
-    playerctl --all-players --follow status 2>/dev/null &
-    wait
-}
+action=${1:-}
+case $action in toggle|next|previous) ;; *) echo "usage: media toggle|next|previous" >&2; exit 2 ;; esac
+read -r recent _ < "$last" 2>/dev/null || recent=
+player='' state=''
+for p in $recent $(playerctl -l 2>/dev/null) mpd; do
+    case $(status_of "$p") in
+        playing) player=$p state=playing; break ;;
+        paused) [ -n "$player" ] || gone "$p" || player=$p ;;
+    esac
+done
+[ -n "$player" ] || { [ -n "$(status_of mpd)" ] && player=mpd; } || exit 0   # stopped: play starts it
 
-case ${1:-} in
-    toggle|next|previous)
-        a=$(active)
-        case $a in
-            "") ;;
-            mpd) cmd=$1; [ "$cmd" = previous ] && cmd=prev; mpc -q "$cmd" ;;
-            *) [ "$1" = toggle ] && set -- play-pause; playerctl -p "$a" "$1" ;;
-        esac ;;
-    status)
-        # both signs from one font, so they share their size, centre and row
-        sign() { printf '{"text":"<span font_family=\\"Noto Sans Symbols 2\\">%s</span>","class":"%s"}\n' "$1" "$2"; }
-        show() {
-            case $(status_of "$(active)") in
-                playing) sign ⏸ playing ;;
-                paused)  sign ▶ paused ;;
-                *)       printf '{"text":""}\n' ;;
-            esac
-        }
-        # Waybar runs this in its own process group: stop the watchers with it
-        trap 'trap - TERM; kill 0' TERM INT
-        show
-        events | while read -r _; do show; done ;;
-    *) echo "usage: media toggle|next|previous|status" >&2; exit 2 ;;
+if [ "$action$state" = toggleplaying ]; then echo "$player $(page "$player")" > "$last"; fi
+case $player$action in
+    mpdprevious) mpc -q prev ;;
+    mpd*) mpc -q "$action" ;;
+    *toggle) playerctl -p "$player" play-pause ;;
+    *) playerctl -p "$player" "$action" ;;
 esac

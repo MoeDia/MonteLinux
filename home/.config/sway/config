@@ -50,8 +50,8 @@ assign [class="^steam_app_.*$"] workspace number 3
 # every key works the same on the Arabic layout (--to-code: bound by its place on the keyboard);
 # one press is one action (--no-repeat), except the levels, which follow a held key
 bindsym --to-code --no-repeat $mod+Return exec $term
-bindsym --to-code --no-repeat $mod+d exec rofi -show drun -theme ~/.config/rofi/launcher.rasi
-bindsym --to-code --no-repeat $mod+c exec rofi -show calc -modi calc -no-show-match -no-sort -no-history -hint-welcome "" -calc-command "echo -n '{result}' | wl-copy" -theme ~/.config/rofi/calc.rasi
+bindsym --to-code --no-repeat $mod+d exec $bin/front menu launcher -show drun -theme ~/.config/rofi/launcher.rasi
+bindsym --to-code --no-repeat $mod+c exec $bin/front menu calculator -show calc -modi calc -no-show-match -no-sort -no-history -hint-welcome "" -calc-command "echo -n '{result}' | wl-copy" -theme ~/.config/rofi/calc.rasi
 bindsym --to-code --no-repeat $mod+v exec $bin/clipboard
 bindsym --to-code --no-repeat $mod+s exec $bin/shot region
 bindsym --to-code --no-repeat $mod+Shift+s exec $bin/shot screen
@@ -74,7 +74,7 @@ bindsym --to-code $mod+bracketright exec $bin/media next
 bindsym --to-code --no-repeat $mod+backslash exec $bin/media toggle
 
 # --- windows (Sway defaults) -------------------------------------------------------
-bindsym --to-code --no-repeat $mod+Shift+q kill
+bindsym --to-code --no-repeat $mod+Shift+q exec $bin/front close
 floating_modifier $mod normal
 bindsym --to-code --no-repeat $mod+Shift+c reload
 bindsym --to-code $mod+$left focus left

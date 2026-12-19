@@ -5,8 +5,6 @@
 set -eu
 run=${XDG_RUNTIME_DIR:?}/timer
 mkdir -p "$run"
-# a second click on the clock closes the menu
-if pkill -F "$run/menu" -x rofi 2>/dev/null; then exit 0; fi
 left=0
 [ -s "$run/end" ] && left=$(( $(cut -d' ' -f1 "$run/end") - $(date +%s) ))
 
@@ -17,7 +15,7 @@ menu() {
 }
 stop() { pkill -F "$run/waiting" 2>/dev/null || true; rm -f "$run/end" "$run/waiting"; }
 
-choice=$(menu | rofi -pid "$run/menu" -dmenu -sync -i -theme ~/.config/rofi/timer.rasi) || exit 0
+choice=$(menu | "$HOME/.local/bin/front" menu timer -dmenu -sync -i -theme ~/.config/rofi/timer.rasi) || exit 0
 case $choice in
     'stop the timer') stop ;;
     'stop the stopwatch')

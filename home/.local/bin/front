@@ -1,0 +1,53 @@
+#!/bin/sh
+# The pop-up in front is the active window: its frame is green and the windows behind it go grey,
+# and Escape and the close key mean it. The key or click that opened it closes it again.
+#   front menu NAME ROFI-OPTIONS...   a menu; opening another one replaces it
+#   front panel calendar|drives       open or close a panel under the bar
+#   front close [PANEL]               close what is in front, else the window; or only that panel
+set -eu
+run=${XDG_RUNTIME_DIR:?}/front
+
+#                              border  background text    indicator child_border, as in Sway's config
+behind() { swaymsg -q 'client.focused #333333 #000000 #8f8f8f #333333 #333333'; }
+active() { swaymsg -q 'client.focused #62b086 #000000 #cccccc #62b086 #62b086'; }
+close_menu() { pkill -x -F "$XDG_RUNTIME_DIR/rofi.pid" rofi 2>/dev/null; }
+open_panel() { eww active-windows </dev/null | sed -nE 's/^(calendar|drives):.*/\1/p'; }
+close_panel() {
+    eww close "$1"
+    swaymsg -q 'unbindsym Escape'
+    active
+}
+
+case ${1:-} in
+menu)
+    name=$2; shift 2
+    panel=$(open_panel); [ -z "$panel" ] || close_panel "$panel"
+    # a menu holds this lock while it is open
+    exec 9>"$run.lock"
+    if ! flock -n 9; then
+        was=$(cat "$run")
+        close_menu || true
+        [ "$was" != "$name" ] || exit 1
+        flock 9
+    fi
+    echo "$name" > "$run"
+    trap active EXIT
+    behind
+    rofi "$@" 9>&- ;;
+panel)
+    exec 8>"$run.panel"; flock 8   # quick clicks take turns
+    close_menu || true
+    panel=$(open_panel); [ -z "$panel" ] || close_panel "$panel"
+    [ "$panel" != "$2" ] || exit 0
+    eww open "$2" 8>&-
+    behind
+    swaymsg -q "bindsym Escape exec $HOME/.local/bin/front close" ;;
+close)
+    if [ -n "${2:-}" ]; then
+        [ "$(open_panel)" != "$2" ] || close_panel "$2"
+    elif ! close_menu; then
+        panel=$(open_panel)
+        if [ -n "$panel" ]; then close_panel "$panel"; else swaymsg -q kill; fi
+    fi ;;
+*) echo "usage: front menu NAME ROFI-OPTIONS..., front panel NAME, or front close [PANEL]" >&2; exit 2 ;;
+esac

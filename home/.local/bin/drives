@@ -24,7 +24,7 @@ show() {
     [ "$now" != "${last:-}" ] || return 0
     last=$now
     eww update "drives=$now" >/dev/null 2>&1 || true
-    [ "$now" != '[]' ] || eww close drives >/dev/null 2>&1 || true
+    [ "$now" != '[]' ] || "$HOME/.local/bin/front" close drives
     jq -c '{text: (if length == 0 then "" elif length == 1 then .[0].name[:16] else "\(length) drives" end)}' <<< "$now"
 }
 one() { list | jq -r --arg d "$1" ".[] | select(.disk == \$d) | .$2"; }
@@ -38,11 +38,10 @@ status)
         show
     done ;;
 panel)
-    ! eww active-windows | grep -q "^calendar:" || eww close calendar
     eww update "drives=$(list)"
-    eww open --toggle drives ;;
+    exec "$HOME/.local/bin/front" panel drives ;;
 open)
-    eww close drives >/dev/null 2>&1 || true
+    "$HOME/.local/bin/front" close drives
     folder=$(one "$2" folder)
     if [ -z "$folder" ]; then
         part=$(lsblk -nrbo NAME,SIZE,FSTYPE "/dev/$2" | awk '$3 && $2 > most { most = $2; name = $1 } END { print name }')

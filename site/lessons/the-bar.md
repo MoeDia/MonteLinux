@@ -20,7 +20,6 @@ The middle box: the time, 12-hour, the seconds in green. Click it for the timer;
 
 The right box:
 
-- A play or pause sign, only while music or a video is playing or paused. `⏸` means it is playing; click it to pause. `▶` means it is paused.
 - A red square and a running time, only while the screen is being recorded.
 - Your user name, in green.
 - The date, as a short weekday and day/month, like `Wed 16/12`. Click it and a month calendar appears, today in green; click again and it goes.

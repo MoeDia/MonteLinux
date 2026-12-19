@@ -29,7 +29,7 @@ prune() {   # thumbnails of pictures no longer in the history
 # rofi runs this script for its list and after each key, so the open window changes in place
 if [ -z "${ROFI_RETV:-}" ]; then
     prune
-    exec rofi -show clipboard -modes "clipboard:$0" -i -kb-remove-char-forward Control+d -kb-delete-entry '' \
+    exec "$HOME/.local/bin/front" menu clipboard -show clipboard -modes "clipboard:$0" -i -kb-remove-char-forward Control+d -kb-delete-entry '' \
         -kb-custom-1 Delete -kb-custom-2 Shift+Delete -theme ~/.config/rofi/clipboard.rasi
 fi
 case $ROFI_RETV in

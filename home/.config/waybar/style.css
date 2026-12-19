@@ -32,16 +32,15 @@ window#waybar { background: transparent; color: @ink; }
 
 /* the 24 px between groups are halved into their own 12 px sides, so a click beside the letters
    counts too: every spot of a box belongs to the nearest group */
-#custom-media, #custom-recording, #custom-drives, #custom-user, #clock.date, #custom-layout {
+#custom-recording, #custom-drives, #custom-user, #clock.date, #custom-layout {
     padding: 0 12px;
     margin: 0;
     color: @ink;
 }
-/* both signs share one width, so nothing moves between them */
-#custom-media { min-width: 16px; margin: 3px 0 -3px 0; }   /* 3 px lower, on the text's middle row */
 /* as wide as "10:00:00 AM", so the chunk keeps its edges when the hour gains a digit */
 #custom-clock { padding: 0 16px; margin: 0; min-width: 88px; color: @ink; }
 #image.timer { padding: 0 16px 0 0; margin: 0 0 0 -8px; }
+#image.timer.empty { padding: 0; margin: 0; }
 #custom-user { color: @accent; }   /* who is here */
 /* as wide as EN whichever layout shows, so the chunk keeps its edge; ع sits in its middle */
 #custom-layout { min-width: 16px; }
@@ -64,11 +63,10 @@ window#waybar { background: transparent; color: @ink; }
 #workspaces button.urgent { color: @red; }
 #workspaces button:hover { color: @accent; }
 
-/* green where it is live or under the pointer: the playing sign, and labels that answer a click */
-#custom-media.playing { color: @accent; }
+/* green under the pointer: labels that answer a click */
 /* a resize under way (Super+Shift+R) */
 #mode { color: @accent; margin: 0 8px 0 16px; }
-#custom-media:hover, #custom-drives:hover, #clock.date:hover, #custom-layout:hover { color: @accent; }
+#custom-drives:hover, #clock.date:hover, #custom-layout:hover { color: @accent; }
 #custom-recording { color: @red; }
 tooltip { background: @ground; border: 1px solid @strong; border-radius: 0; }
 tooltip label { color: @ink; font-family: "IBM Plex Mono"; }

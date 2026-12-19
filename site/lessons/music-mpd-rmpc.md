@@ -22,7 +22,7 @@ mpd runs as your own user service, started at login from `~/.config/service/mpd`
 
 rmpc opens from the launcher as **Music**, or in a terminal: type `rmpc`. Its keys are set in `~/.config/rmpc/config.ron`. The tabs are numbered: `1` Queue, `2` Folders, `3` Artists, `4` Album artists, `5` Albums, `6` Playlists, `7` Search. `Tab` goes to the next tab. `j` and `k` move, `l` and `h` go into a folder and back out. `a` adds the chosen item to the queue, `Enter` in the queue plays it. `p` pauses and plays, `>` next song, `<` previous, `f` and `b` seek, `.` and `,` change the volume. `z` repeat, `x` random. In the queue, `d` removes a song and `D` empties it. `?` shows every key; `q` quits rmpc.
 
-You do not need rmpc open to control music. `Super+\` plays and pauses, `Super+]` goes to the next song, `Super+[` to the previous one. These keys go to mpd when it is playing or paused, and to other players otherwise. The bar shows ⏸ while music plays and ▶ while it is paused; click it to toggle.
+You do not need rmpc open to control music. `Super+\` plays and pauses, `Super+]` goes to the next song, `Super+[` to the previous one. These keys go to whatever is playing: mpd, a video in mpv, or a page in Firefox. When nothing plays, `Super+\` goes on with what you paused last.
 
 `mpc` is the same control in one line, for the terminal.
 
