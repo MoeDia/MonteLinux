@@ -5,10 +5,12 @@
 # No file owned by a package is replaced: package updates never undo this.
 set -eu
 src=$(cd "$(dirname "$0")/.." && pwd)
+part() { echo ":: $*"; }   # the installer's progress bar counts these
 IFS= read -r user
 IFS= read -r host
 IFS= read -r pass
 
+part 'language'
 # --- locale, time, name ---------------------------------------------------------
 echo "$host" > /etc/hostname
 ln -sf /usr/share/zoneinfo/Asia/Dubai /etc/localtime
@@ -17,6 +19,7 @@ printf 'LANG=en_US.UTF-8\n' > /etc/locale.conf
 sed -i 's/^#\(en_US.UTF-8 UTF-8\)/\1/' /etc/default/libc-locales
 xbps-reconfigure -f glibc-locales
 
+part 'system files'
 # --- system files -------------------------------------------------------------
 # copied as root, never keeping the source files' owner: everything lands owned by root
 cp -dR --preserve=mode,timestamps "$src/rootfs/." /
@@ -34,6 +37,7 @@ ln -sf /usr/share/examples/pipewire/20-pipewire-pulse.conf /etc/pipewire/pipewir
 ln -sf /usr/share/alsa/alsa.conf.d/50-pipewire.conf /etc/alsa/conf.d/
 ln -sf /usr/share/alsa/alsa.conf.d/99-pipewire-default.conf /etc/alsa/conf.d/
 
+part 'lights'
 # the lights and cooler display
 make -C "$src/src/lights" install PREFIX=/usr/local
 make -C "$src/src/lights" clean
@@ -43,6 +47,7 @@ for sv in dbus seatd turnstiled socklog-unix nanoklogd dhcpcd chronyd bluetoothd
     ln -sf "/etc/sv/$sv" /etc/runit/runsvdir/default/
 done
 
+part 'account'
 # --- the user -----------------------------------------------------------------
 skel=$(mktemp -d)   # empty: every dotfile comes from home/
 useradd -m -k "$skel" -s /bin/bash "$user"
@@ -55,6 +60,7 @@ cp -a "$src/home/." "$home/"
 chown -R "$user:$user" "$home"
 su - "$user" -c "sh '$src/install/user.sh'"
 
+part 'start-up'
 # --- boot ---------------------------------------------------------------------
 theme=/boot/grub/themes/void
 for f in IBMPlexSans-Regular:14 IBMPlexSans-Medium:14 IBMPlexMono-Regular:11; do
@@ -64,18 +70,21 @@ done
 # /etc/default/grub is a configuration file: xbps keeps local edits on update
 sed -i -e '/^GRUB_TIMEOUT=/d' -e '/^GRUB_TIMEOUT_STYLE=/d' -e '/^GRUB_THEME=/d' \
        -e '/^GRUB_GFXMODE=/d' -e '/^GRUB_CMDLINE_LINUX_DEFAULT=/d' /etc/default/grub
+# console=tty3: every start-up and shut-down message goes to screen 3 (Ctrl+Alt+F3), so the
+# screen you see stays black until the desktop
 cat >> /etc/default/grub <<EOF
 GRUB_TIMEOUT=1
 GRUB_TIMEOUT_STYLE=hidden
 GRUB_GFXMODE=1920x1080,auto
 GRUB_THEME=$theme/theme.txt
-GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3 mitigations=off split_lock_detect=off nowatchdog nmi_watchdog=0 preempt=full"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3 console=tty3 vt.global_cursor_default=0 mitigations=off split_lock_detect=off nowatchdog nmi_watchdog=0 preempt=full"
 EOF
 # first at the fallback path every UEFI firmware tries, then as a named boot entry, which some
 # firmware refuses (a full boot list); the PC starts either way
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable --recheck
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=void --recheck ||
     echo "no boot entry saved; the PC starts from the fallback path"
+part 'last settings'
 xbps-reconfigure -fa
 # reconfiguring runit-void links its default logins again: screen 1 is the desktop's autologin,
 # screen 2 stays as a spare console, screens 3-6 are not needed

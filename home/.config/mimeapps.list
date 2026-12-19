@@ -42,3 +42,5 @@ application/x-shellscript=org.neovim.nvim.desktop
 application/xml=org.neovim.nvim.desktop
 application/yaml=org.neovim.nvim.desktop
 application/javascript=org.neovim.nvim.desktop
+x-scheme-handler/magnet=torrent-add.desktop
+application/x-bittorrent=torrent-add.desktop

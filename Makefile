@@ -13,7 +13,7 @@ check:
 	shellcheck -x $(SCRIPTS)
 	shellcheck -s bash home/.bashrc home/.bash_profile
 	shellcheck -s sh rootfs/etc/runit/core-services/90-cpu-performance.sh rootfs/etc/runit/core-services/95-trim.sh
-	python3 -c 'import py_compile, sys; [py_compile.compile(f, doraise=True) for f in sys.argv[1:]]' home/.local/bin/render-levels home/.local/bin/play tools/audit-shots.py tools/build-site.py tools/vmctl.py
+	python3 -c 'import py_compile, sys; [py_compile.compile(f, doraise=True) for f in sys.argv[1:]]' home/.local/bin/render-levels home/.local/bin/play home/.local/bin/pointer home/.local/bin/torrent tools/audit-shots.py tools/build-site.py tools/vmctl.py
 	node tools/test-chess.js
 	python3 tools/build-site.py --check
 	@if [ "$$(uname)" = Linux ]; then $(MAKE) -C src/lights test; else echo "lights: skipped (Linux only)"; fi

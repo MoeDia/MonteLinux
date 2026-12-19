@@ -1,0 +1,4 @@
+#!/bin/sh
+# The installer on the live system's first screen. A shell opened from it ends back in it.
+export TERM=linux PATH=/usr/bin:/usr/sbin:/bin:/sbin
+exec setsid sh -c 'exec /usr/local/bin/installer </dev/tty1 >/dev/tty1 2>&1'

@@ -1,0 +1,4 @@
+#!/bin/sh
+# After 50-grub writes the boot menu: take out its "Loading Linux ..." lines, the white text
+# that flashed before the desktop.
+[ ! -f /boot/grub/grub.cfg ] || sed -i "/^[[:space:]]*echo[[:space:]]*'Loading /d" /boot/grub/grub.cfg

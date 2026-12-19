@@ -100,6 +100,7 @@ Thunar
 tumbler
 gvfs
 rtorrent
+dtach
 # only the word processor, spreadsheet and slides, with their GTK look
 libreoffice-writer
 libreoffice-calc
@@ -117,8 +118,10 @@ wiremix
 bluetui
 syncplay
 qt6-wayland
-# LocalSend's tray library (the app itself: upstream.sh)
+# LocalSend's tray libraries (the app itself: upstream.sh)
 libayatana-appindicator
+libayatana-indicator
+ayatana-ido
 steam
 lazygit
 

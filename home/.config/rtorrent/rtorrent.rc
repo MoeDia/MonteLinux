@@ -1,0 +1,18 @@
+# rTorrent: downloads land in ~/Downloads and carry on where they stopped after a restart.
+# The torrent script talks to it through the private socket on the last line.
+directory.default.set = (cat, (system.env, HOME), "/Downloads")
+session.path.set = (cat, (system.env, HOME), "/.local/state/rtorrent/")
+
+# finding people: any free port in this range, and without a tracker (magnet links need that)
+network.listen.port.range.set = 50000-50999
+network.listen.port.random.set = yes
+dht.mode.set = auto
+dht.add_node = dht.transmissionbt.com:6881
+dht.add_node = router.bittorrent.com:6881
+protocol.pex.set = yes
+protocol.encryption.set = handshake_allow,stream_allow
+throttle.max_uploads.set = 50
+throttle.min_peers.normal.set = 40
+throttle.max_peers.normal.set = 120
+
+network.scgi.open_local = (cat, (system.env, XDG_RUNTIME_DIR), "/torrent/rpc")

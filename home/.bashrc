@@ -18,6 +18,8 @@ _prompt() {
 }
 PROMPT_COMMAND="_prompt; $PROMPT_COMMAND"
 
+# the plain text screens (Ctrl+Alt+F2) start with no cursor, since start-up shows none
+[ "$TERM" != linux ] || setterm --cursor on
 export EDITOR=nvim VISUAL=nvim PAGER=less MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
 export FZF_DEFAULT_OPTS="--height 40% --layout reverse --border none --info inline --prompt '❯ ' --pointer ' ' --marker ' '

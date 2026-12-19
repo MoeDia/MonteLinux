@@ -21,18 +21,21 @@ rm -rf "$inc"; mkdir -p "$inc/usr/share/installer" "$inc/usr/local/bin"
 # only the files that get installed (the paintings among them, in home/Pictures/Wallpapers)
 git -C "$here" archive --format=tar HEAD rootfs home src install | tar -x -C "$inc/usr/share/installer"
 install -m 755 "$here/iso/installer" "$inc/usr/local/bin/installer"
-install -Dm 644 "$here/iso/issue" "$inc/etc/issue"   # the live login text
+# the installer starts by itself on the first screen; screens 2 to 6 keep a login (root, voidlinux)
+install -Dm 755 "$here/iso/installer-service" "$inc/etc/sv/installer/run"
+mkdir -p "$inc/etc/runit/runsvdir/default" "$inc/etc/sv/agetty-tty1"
+ln -s /etc/sv/installer "$inc/etc/runit/runsvdir/default/installer"
+touch "$inc/etc/sv/agetty-tty1/down"
 
 # Test builds (TEST=1) compress quickly and add a root console on the serial port,
 # which tools/vmctl.py drives in the test VM. The release uses xz and no serial console.
 if [ "${TEST:-0}" = 1 ]; then
     comp="-s lzo -i lz4"
     cmdline="console=tty0 console=ttyS0,115200"
-    mkdir -p "$inc/etc/runit/runsvdir/default"
     ln -s /etc/sv/agetty-ttyS0 "$inc/etc/runit/runsvdir/default/agetty-ttyS0"
 else
     comp="-s xz -i xz"
-    cmdline=""
+    cmdline="quiet loglevel=3 console=tty3 vt.global_cursor_default=0"
 fi
 
 cd "$work/void-mklive"

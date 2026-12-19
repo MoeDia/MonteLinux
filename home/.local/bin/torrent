@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Torrents: rTorrent does the downloading, this adds links, picks files and copies links.
+
+  torrent                 the list: add the link you copied, pick files, copy a link, remove
+  torrent add [LINK|FILE] add a magnet link or a .torrent file (none: the link you copied)
+  torrent window          rTorrent itself, in a pop-up
+
+A link's files are shown first and nothing downloads until you pick. rTorrent runs behind
+dtach, so closing its window does not stop a download."""
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+import xmlrpc.client
+from pathlib import Path
+from urllib.parse import parse_qs, quote, unquote, urlsplit
+
+RUN = Path(os.environ["XDG_RUNTIME_DIR"]) / "torrent"
+RPC, TERM = RUN / "rpc", RUN / "term"
+BIN = Path(__file__).resolve().parent
+THEME = Path.home() / ".config/rofi/torrents.rasi"
+# on arrival every file of a real torrent is switched off; a magnet's own small
+# description download (is_meta) must stay on
+HOLD = ('branch=d.is_meta=,,"f.multicall=,f.priority.set=0"', "d.custom.set=picked,0")
+
+
+def call(method, *args):
+    """One question to rTorrent over its socket (SCGI)."""
+    body = xmlrpc.client.dumps(args, method).encode()
+    head = f"CONTENT_LENGTH\0{len(body)}\0SCGI\0001\0".encode()
+    with socket.socket(socket.AF_UNIX) as s:
+        s.settimeout(10)
+        s.connect(str(RPC))
+        s.sendall(str(len(head)).encode() + b":" + head + b"," + body)
+        answer = b"".join(iter(lambda: s.recv(65536), b""))
+    return xmlrpc.client.loads(answer.split(b"\r\n\r\n", 1)[1])[0][0]
+
+
+def running():
+    try:
+        call("system.pid")
+        return True
+    except OSError:
+        return False
+
+
+def start():
+    if running():
+        return
+    RUN.mkdir(mode=0o700, exist_ok=True)
+    (Path.home() / ".local/state/rtorrent").mkdir(parents=True, exist_ok=True)
+    (Path.home() / "Downloads").mkdir(exist_ok=True)
+    for old in (RPC, TERM):
+        old.unlink(missing_ok=True)
+    subprocess.Popen(["dtach", "-n", TERM, "-z", "rtorrent"], start_new_session=True,
+                     env={**os.environ, "TERM": "foot"})
+    for _ in range(50):
+        if running():
+            return
+        time.sleep(0.1)
+    sys.exit("rTorrent did not start")
+
+
+def notice(text, body=""):
+    subprocess.run(["notify-send", "-a", "torrent", text, body], check=False)
+
+
+def copied():
+    """The magnet link in what was copied last, wherever it stands in the text; or ''."""
+    out = subprocess.run(["wl-paste", "-n", "-t", "text"], capture_output=True, check=False).stdout
+    text = out.decode(errors="replace").replace("&amp;", "&")
+    found = re.search(r"magnet:\?[^\s\"'<>]*xt=urn:btih:[^\s\"'<>]+", text, re.I)
+    if found:
+        return found[0]
+    bare = re.fullmatch(r"\s*([0-9a-fA-F]{40})\s*", text)   # only the torrent's number
+    return f"magnet:?xt=urn:btih:{bare[1]}" if bare else ""
+
+
+def name_of(link):
+    return parse_qs(urlsplit(link).query).get("dn", [""])[0] or "a magnet link"
+
+
+def size(n):
+    for unit in ("B", "KB", "MB", "GB"):
+        if n < 1000 or unit == "GB":
+            return f"{n:.0f} {unit}" if unit in "BKB" or n >= 100 else f"{n:.1f} {unit}"
+        n /= 1000
+
+
+def magnet(h):
+    """A torrent's own magnet link: its number, its name and where its people are found."""
+    trackers = [u for (u, on) in call("t.multicall", h, "", "t.url=", "t.is_enabled=")
+                if on and not u.startswith("dht:")]
+    return (f"magnet:?xt=urn:btih:{h}&dn={quote(call('d.name', h))}"
+            + "".join(f"&tr={quote(u, safe='')}" for u in trackers))
+
+
+def add(what):
+    """Hand a link or file to rTorrent; return the torrent's number."""
+    start()
+    before = set(call("download_list", ""))
+    if what.startswith("magnet:"):
+        m = re.search(r"btih:([0-9a-fA-F]{40})", what)
+        wanted = m[1].upper() if m else ""
+        if wanted in before:
+            return wanted
+        call("load.start", "", what, *HOLD)
+    else:
+        data = Path(what).read_bytes()
+        call("load.raw", "", xmlrpc.client.Binary(data), *HOLD)
+        wanted = ""
+    for _ in range(50):
+        new = set(call("download_list", "")) - before
+        if new:
+            return wanted or new.pop()
+        time.sleep(0.1)
+    sys.exit("already in the list, or not a torrent")
+
+
+def placeholders(h, unwanted):
+    """rTorrent makes an empty file for every name when it starts. Clear those of files not
+    picked, with their empty folders."""
+    top = Path(call("d.directory", h))
+    for path in unwanted:
+        f = top / path
+        if f.is_file() and not f.stat().st_blocks:
+            f.unlink()
+            for folder in f.parents:
+                if not folder.is_relative_to(top) or any(folder.iterdir()):
+                    break
+                folder.rmdir()
+
+
+def settle(h):
+    """Swap a torrent for a stopped, fresh copy; what is already downloaded is found again.
+    Before the first pick, so nothing reaches the disk (a magnet's torrent starts by itself);
+    before a later pick, because rTorrent stalls when files are added to a running one."""
+    call("d.save_full_session", h)
+    time.sleep(0.2)
+    data = (Path(call("session.path")) / f"{h}.torrent").read_bytes()
+    forget(h)
+    call("load.raw", "", xmlrpc.client.Binary(data), *HOLD)
+    while h not in call("download_list", ""):
+        time.sleep(0.05)
+
+
+def forget(h):
+    """Take a torrent off the list before anything of it was wanted."""
+    paths = [] if call("d.is_meta", h) else [f[0] for f in call("f.multicall", h, "", "f.path=")]
+    call("d.stop", h)
+    call("d.close", h)
+    placeholders(h, paths)
+    call("d.erase", h)
+
+
+def pick(h, name=""):
+    """In a terminal: wait for the file list, show it, start only what is ticked."""
+    def title(name):
+        print(f"\033[H\033[2J\n  \033[32m{name}\033[0m\n", flush=True)
+
+    title(name or call("d.name", h))
+    try:
+        t0 = time.time()
+        while True:
+            try:
+                if not call("d.is_meta", h):
+                    break
+                print(f"\r\033[K  finding its files… {int(time.time() - t0)} s, "
+                      f"{call('d.peers_connected', h)} people   (Ctrl+C gives up)", end="", flush=True)
+            except xmlrpc.client.Fault:
+                pass   # the description is being swapped for the torrent itself
+            time.sleep(0.3)
+    except KeyboardInterrupt:
+        forget(h)
+        return
+    first = call("d.custom", h, "picked") != "1"
+    if first and call("d.is_open", h):
+        settle(h)
+    title(call("d.name", h))
+    files = call("f.multicall", h, "", "f.path=", "f.size_bytes=", "f.priority=")
+    rows = [f"{i}\t{size(n):>8}  {path}" for i, (path, n, _) in enumerate(files)]
+    on = [i + 1 for i, f in enumerate(files) if first or f[2]]
+    ticks = "+".join(f"pos({i})+select" for i in on) + "+first"
+    done = subprocess.run(
+        ["fzf", "--multi", "--sync", "--reverse", "--no-sort", "--cycle", "--border=none",
+         "--delimiter=\t", "--with-nth=2", "--marker=■ ", "--pointer=>", "--info=inline-right",
+         "--color=bw,marker:green,pointer:green,fg+:green,prompt:green,header:bright-black",
+         "--prompt=find: ", "--bind", f"start:{ticks}",
+         "--bind", "space:toggle+down,ctrl-a:toggle-all",
+         "--bind", 'enter:transform:[ "$FZF_SELECT_COUNT" -gt 0 ] && echo accept || echo bell',
+         "--header", "Space tick   Ctrl+A all or none   Enter download   Esc "
+         + ("cancel" if first else "back")],
+        input="\n".join(rows), text=True, stdout=subprocess.PIPE, check=False)
+    if done.returncode:
+        if first:
+            forget(h)
+        return
+    if not first:
+        settle(h)
+    chosen = {int(line.split("\t")[0]) for line in done.stdout.splitlines()}
+    paths = {True: [], False: []}
+    for i, (path, *_) in enumerate(files):
+        paths[i in chosen].append(path)
+        call("f.priority.set", f"{h}:f{i}", int(i in chosen))
+    call("d.update_priorities", h)
+    call("d.custom.set", h, "picked", "1")
+    call("d.start", h)
+    call("d.tracker_announce", h)
+    time.sleep(1)
+    placeholders(h, paths[False])
+    call("d.save_full_session", h)
+    total = sum(files[i][1] for i in chosen)
+    notice("Downloading", f"{call('d.name', h)}: {len(chosen)} of {len(files)} files, {size(total)}")
+
+
+def window(*command):
+    subprocess.run(["swaymsg", "-q", '[app_id="^popup-torrent$"] kill'], stderr=subprocess.DEVNULL, check=False)
+    subprocess.Popen(["foot", "--app-id", "popup-torrent", "--title", "torrent", *command],
+                     start_new_session=True)
+
+
+def new(what):
+    """Add from the desktop: the files show in a pop-up."""
+    if not what:
+        notice("No magnet link copied", "Copy one first: right-click it, Copy Link.")
+        return
+    window(BIN / "torrent", "pick", what)
+
+
+def menu():
+    start()
+    row = 0
+    while True:
+        link = copied()
+        items = call("d.multicall2", "", "main", "d.hash=", "d.name=", "d.is_active=",
+                     "d.down.rate=", "d.up.rate=", "d.completed_chunks=", "d.wanted_chunks=",
+                     "d.custom=picked")
+        if any(item[0] in link.upper() for item in items):
+            link = ""   # it is in the list already
+        rows = [f"+     {name_of(link)}"] if link else []
+        for (_, name, active, down, up, have, left, picked) in items:
+            part = 100 * have // max(have + left, 1)
+            if picked != "1":
+                state = "choose its files"
+            elif not left:
+                state = f"done, sharing {size(up)}/s" if active else "done"
+            elif not active:
+                state = "paused"
+            else:
+                state = f"{size(down)}/s"
+            rows.append(f"{part:3d}%  {name[:52]:<52}  {state}")
+        hint = ("Enter pick files   Alt+C copy its link   Alt+P pause   Alt+O folder\n"
+                "Delete remove, files stay   Alt+W rTorrent")
+        if not rows:
+            hint = "Nothing here yet. Copy a magnet link, then press Super+Shift+T.\nAlt+W rTorrent"
+        r = subprocess.run(["rofi", "-dmenu", "-i", "-format", "i", "-selected-row", str(row), "-mesg", hint,
+                            "-kb-remove-char-forward", "Control+d", "-kb-delete-entry", "",
+                            "-kb-custom-1", "Alt+c", "-kb-custom-2", "Alt+p", "-kb-custom-3", "Alt+o",
+                            "-kb-custom-4", "Delete", "-kb-custom-5", "Alt+w", "-theme", str(THEME)],
+                           input="\n".join(rows), text=True, stdout=subprocess.PIPE, check=False)
+        if r.returncode == 14:
+            return show()
+        at = r.stdout.strip()
+        if r.returncode == 1 or not at.isdigit():
+            return None
+        row = int(at)
+        i = row - bool(link)
+        if i < 0:
+            if r.returncode == 0:
+                return new(link)
+            continue
+        h, name, active = items[i][:3]
+        if r.returncode == 0:
+            return window(BIN / "torrent", "pick", h)
+        if r.returncode == 10:
+            subprocess.run(["wl-copy", magnet(h)], check=False)
+            return notice("Magnet link copied", name)
+        if r.returncode == 11:
+            call("d.stop" if active else "d.start", h)
+            time.sleep(0.3)
+        elif r.returncode == 12:
+            return subprocess.Popen(["thunar", call("d.directory", h)], start_new_session=True) and None
+        elif r.returncode == 13:
+            call("d.erase", h)
+
+
+def show():
+    start()
+    subprocess.run([BIN / "popup", "torrent", "dtach", "-a", TERM, "-z", "-r", "winch"], check=False)
+
+
+def main():
+    verb, *rest = sys.argv[1:] or ["menu"]
+    what = rest[0] if rest else ""
+    if what.startswith("file://"):
+        what = unquote(urlsplit(what).path)
+    if verb == "menu":
+        menu()
+    elif verb == "window":
+        show()
+    elif verb == "add":
+        new(what or copied())
+    elif verb == "pick":
+        if re.fullmatch(r"[0-9A-F]{40}", what):
+            pick(what)
+        else:
+            pick(add(what), name_of(what) if what.startswith("magnet:") else "")
+    else:
+        sys.exit(__doc__)
+
+
+main()

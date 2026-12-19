@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Torrents
+Comment=Pick the files of a magnet link or a torrent file
+Exec=sh -c 'exec ~/.local/bin/torrent add "$1"' sh %u
+Icon=downloader-arrow
+NoDisplay=true
+MimeType=x-scheme-handler/magnet;application/x-bittorrent;

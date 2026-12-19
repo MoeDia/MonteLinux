@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Torrents
+Comment=Downloads, magnet links and which files to take
+Exec=sh -c "exec ~/.local/bin/torrent"
+Icon=downloader-arrow
+Keywords=rtorrent;magnet;download;
+Categories=Network;

@@ -1,128 +1,325 @@
-#!/bin/sh
-# installer: asks for a name, a computer name, a password and a disk, then installs.
-# UEFI only. The chosen disk is erased. Packages come from Void's official, signed repo.
-set -eu
+#!/bin/bash
+# The installer: a few questions, one per screen, then it installs by itself. It starts on
+# its own on the live system's first screen. UEFI only. Nothing is changed before the last
+# question; then the chosen disk is erased. Packages come from Void's official, signed
+# repositories, from the mirror that is fastest here.
+set -u
 
-REPO=https://repo-default.voidlinux.org/current
 SRC=/usr/share/installer         # rootfs/, home/, src/ and install/, placed by iso/build.sh
 LOG=/tmp/installer.log
+TMP=$(mktemp -d)
+MIRRORS="repo-default repo-fastly repo-fi repo-de"
+W=64                             # width of the text block
 
-say()  { printf '\n  %s\n' "$*"; }
-die()  { printf '\n  stopped: %s\n  details: %s\n\n' "$1" "$LOG"; exit 1; }
-ask()  { printf '  %s ' "$1"; IFS= read -r REPLY; }   # IFS=: spaces in a password are kept
-retry() { for _ in 1 2 3; do "$@" && return; sleep 5; done; return 1; }
+# --- drawing --------------------------------------------------------------------
+white=$'\e[0m' grey=$'\e[90m' green=$'\e[32m' red=$'\e[31m'
+setup_screen() {
+    setfont -d Lat2-Terminus16 2>/dev/null || true     # large letters
+    # this PC's colours: black, red, green, text, grey
+    printf '\e]P0000000\e]P1f58e84\e]P262b086\e]P7cccccc\e]P8727272\e[0m\e[?25l'
+    stty -echo
+    read -r rows cols < <(stty size)
+    [ "${cols:-0}" -gt 0 ] || { rows=25 cols=80; }
+    x=$(((cols - W) / 2 + 1)); [ "$x" -gt 0 ] || x=1
+    top=$((rows / 2 - 9)); [ "$top" -gt 0 ] || top=1
+}
+at() { printf '\e[%d;%dH\e[K%s%s' "$((top + $1))" "$x" "$2" "$white"; }   # line text
+page() {   # title, then lines of explanation
+    printf '\e[2J'
+    at 0 "$green█ █ █▀█ █ █▀▄"
+    at 1 "$green▀▄▀ █▄█ █ █▄▀"
+    at 4 "$1"
+    local i=5; shift
+    for line in "$@"; do at "$i" "$grey$line"; i=$((i + 1)); done
+}
+hint() { at 17 "$grey$1"; }
+wrong() { at 12 "$red$1"; }
+key() {   # one key press into $K: up, down, enter, esc, back, or the character
+    local rest
+    IFS= read -rsn1 K || exit 1
+    case $K in
+        "") K=enter ;;
+        $'\x7f'|$'\b') K=back ;;
+        $'\e') rest=; IFS= read -rsn2 -t 0.05 rest
+               case $rest in "[A") K=up ;; "[B") K=down ;; "") K=esc ;; *) K=other ;; esac ;;
+    esac
+}
+field() {   # start-value [hidden]: a text box; the answer in $REPLY; false on Esc
+    local v=$1 shown
+    while :; do
+        shown=$v; [ -z "${2:-}" ] || shown=${v//?/*}
+        at 9 "$green> $white$shown$green█"
+        key
+        case $K in
+            enter) REPLY=$v; return 0 ;;
+            esc) return 1 ;;
+            back) v=${v%?} ;;
+            up|down|other) ;;
+            *) [ "${#v}" -ge 60 ] || v+=$K ;;
+        esac
+    done
+}
+choose() {   # start items...: a list; the chosen number in $REPLY; false on Esc. -1 starts with none
+    local n=$1 i; shift
+    while :; do
+        i=0
+        for item in "$@"; do
+            if [ "$i" = "$n" ]; then at "$((9 + i))" "$green> $item"; else at "$((9 + i))" "  $grey$item"; fi
+            i=$((i + 1))
+        done
+        key
+        case $K in
+            up) [ "$n" -gt 0 ] || n=$#; n=$((n - 1)) ;;
+            down) n=$(((n + 1) % $#)) ;;
+            enter) [ "$n" -lt 0 ] || { REPLY=$n; return 0; } ;;
+            esc) return 1 ;;
+        esac
+    done
+}
+leave() { stty echo; printf '\e[?25h'; rm -rf "$TMP"; }
+stop() {   # what went wrong, in plain words
+    [ -z "${painter:-}" ] || { kill "$painter"; wait "$painter"; } 2>/dev/null
+    page "${red}It stopped: $1" "${2:-}" "" "Details: $LOG"
+    while :; do
+        choose 0 "Try again" "Open a command line" "Restart the PC" || REPLY=0
+        case $REPLY in
+            0) leave; exec "$0" ;;
+            1) printf '\e[2J\e[H'; stty echo; printf '\e[?25h'; bash -l; setup_screen; stop "$1" "${2:-}" ;;
+            2) reboot; sleep 60 ;;
+        esac
+    done
+}
 
-[ "$(id -u)" -eq 0 ] || die "run as root"
-[ -d /sys/firmware/efi ] || die "this PC did not start in UEFI mode (Secure Boot off, UEFI on)"
-# Ctrl-C at the password must not leave typing invisible
-trap 'stty echo' EXIT
-trap 'exit 1' INT
-# The live image starts no network service: ask the router for an address, then reach the repo.
-ip route | grep -q '^default' || dhcpcd -w -t 30 -q >>"$LOG" 2>&1 || true
-# a PC whose clock battery died would fail every certificate check: take the time from the repo
-now=$(curl -skI -m 10 "$REPO/" 2>>"$LOG" | sed -n 's/^[Dd]ate: //p' | tr -d '\r')
-[ -z "$now" ] || date -s "$now" >>"$LOG" 2>&1 || true
-online=no
-for _ in 1 2 3 4 5 6 7 8 9 10; do
-    if curl -fsS -m 10 -o /dev/null "$REPO/" >>"$LOG" 2>&1; then online=yes; break; fi
-    sleep 2
-done
-[ "$online" = yes ] || die "no network: plug in the ethernet cable"
-
-clear
-say "Void Linux"
-
-# name: lower-case letters, digits, - and _; starts with a letter; not a system account or group
-while :; do
-    ask "your name (lower case):"; user=$REPLY
-    if printf '%s' "$user" | grep -Eq '^[a-z][a-z0-9_-]{0,30}$'; then
-        getent passwd "$user" >/dev/null || getent group "$user" >/dev/null || break
-        say "that name belongs to the system; choose another"
-    else
-        say "use lower-case letters and digits, starting with a letter"
-    fi
-done
-
-# computer name (how the router and other devices see this PC): RFC 1123 hostname label
-while :; do
-    ask "computer name:"; host=$REPLY
-    printf '%s' "$host" | grep -Eq '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$' && break
-    say "use lower-case letters, digits and -, not at the start or end"
-done
-
-while :; do
-    stty -echo; ask "password:"; p1=$REPLY; printf '\n'; ask "again:"; p2=$REPLY; stty echo; printf '\n'
-    [ -n "$p1" ] && [ "$p1" = "$p2" ] && break
-    say "the two did not match (or were empty); again"
-done
-
-# disks: internal, not removable, not the live medium; no default
-live=$(findmnt -no SOURCE /run/initramfs/live 2>/dev/null | sed 's/[0-9]*$//; s/p$//') || live=""
-say "disks:"
-disks() {   # internal disks as "NAME SIZE MODEL"; -P keeps empty columns in place
+# --- before the questions -------------------------------------------------------
+find_mirror() {   # in the background, while the questions are asked: the fastest mirror
+    local m best=0 speed file
+    for _ in 1 2 3; do
+        ip route | grep -q '^default' || dhcpcd -w -t 30 -q || true
+        # a PC whose clock battery died would fail every certificate check: take the time from the mirror
+        m=$(curl -skI -m 10 https://repo-fastly.voidlinux.org/ | sed -n 's/^[Dd]ate: //p' | tr -d '\r')
+        [ -z "$m" ] || { date -s "$m"; break; }
+        sleep 3
+    done
+    for m in $MIRRORS; do
+        m=https://$m.voidlinux.org/current
+        file=$(XBPS_ARCH=x86_64 xbps-query -i -M -R --repository="$m" -p pkgver linux-firmware-network) || continue
+        speed=$(curl -so /dev/null -m 4 -w '%{speed_download}' "$m/$file.noarch.xbps")
+        [ "${speed%.*}" -gt 0 ] 2>/dev/null ||
+            speed=$(curl -so /dev/null -m 4 -w '%{speed_download}' "$m/$file.x86_64.xbps")
+        speed=${speed%.*}
+        echo "mirror $m: $speed bytes/s"
+        [ "${speed:-0}" -le "$best" ] || { best=$speed; echo "$m" > "$TMP/mirror.new"; }
+    done
+    [ ! -f "$TMP/mirror.new" ] || mv "$TMP/mirror.new" "$TMP/mirror"
+    touch "$TMP/mirror.done"
+}
+disks() {   # internal disks as "NAME SIZE MODEL"; not removable, not the live medium
+    local live
+    live=$(findmnt -no SOURCE /run/initramfs/live 2>/dev/null | sed 's/[0-9]*$//; s/p$//')
     lsblk -dpnP -o NAME,TYPE,RM,TRAN,SIZE,MODEL | awk -F'"' -v live="$live" \
         '$4=="disk" && $6=="0" && $8!="usb" && $2!=live {printf "%s %s %s\n",$2,$10,$12}'
 }
-disks | awk '{n=$1; s=$2; $1=$2=""; sub(/^ +/,""); printf "    %-14s %8s  %s\n",n,s,$0}'
-while :; do
-    ask "type the disk to ERASE (e.g. /dev/nvme0n1):"; disk=$REPLY
-    disks | awk -v d="$disk" '$1==d {ok=1} END {exit !ok}' && break
-    say "not an internal disk from the list"
+
+# --- the questions --------------------------------------------------------------
+user='' host='' p1='' disk=''
+ask_start() {
+    page "Welcome." "Five short questions, then it installs by itself." \
+        "Nothing on this PC changes until the last one."
+    hint "Enter start"
+    while key; [ "$K" != enter ]; do :; done
+}
+ask_user() {
+    page "What is your name?" "Your account on this PC. Lower-case letters and digits."
+    hint "Enter next   Esc back"
+    while :; do
+        field "$user" || return 1
+        user=$REPLY
+        if ! [[ $user =~ ^[a-z][a-z0-9_-]{0,30}$ ]]; then
+            wrong "Use lower-case letters and digits, starting with a letter."
+        elif getent passwd "$user" >/dev/null || getent group "$user" >/dev/null; then
+            wrong "That name belongs to the system. Choose another."
+        else return 0; fi
+    done
+}
+ask_host() {
+    page "What is this PC called?" "How your router and other devices see it, such as desk or study."
+    hint "Enter next   Esc back"
+    while :; do
+        field "$host" || return 1
+        host=$REPLY
+        ! [[ $host =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$ ]] || return 0
+        wrong "Use lower-case letters, digits and -, not at the start or end."
+    done
+}
+ask_password() {
+    while :; do
+        page "Choose a password." "It unlocks the screen and allows changes to the system."
+        hint "Enter next   Esc back"
+        [ -z "${again:-}" ] || wrong "The two were not the same. Once more."
+        again=
+        while field "" hidden || return 1; [ -z "$REPLY" ]; do wrong "The password cannot be empty."; done
+        p1=$REPLY
+        page "The same password again." "To be sure there is no typing mistake."
+        hint "Enter next   Esc back"
+        field "" hidden || continue
+        [ "$REPLY" != "$p1" ] || return 0
+        again=1
+    done
+}
+ask_disk() {
+    local list
+    mapfile -t list < <(disks)
+    [ "${#list[@]}" -gt 0 ] || stop "there is no disk to install on." "Only disks inside the PC count, not USB drives."
+    page "Which disk?" "Everything on the disk you choose will be erased." "You confirm it on the next screen."
+    hint "Up and Down choose   Enter next   Esc back"
+    choose -1 "${list[@]}" || return 1
+    disk=${list[$REPLY]}
+}
+ask_sure() {
+    page "Ready." "Account    $white$user" "PC name    $white$host" "Disk       $white$disk"
+    at 8 "${red}Everything on that disk will be erased. This cannot be undone."
+    hint "Up and Down choose   Enter confirm"
+    # one line lower than other lists, under the warning; the safe answer is the first one
+    top=$((top + 1))
+    choose 0 "Go back and change something" "Erase the disk and install" || REPLY=0
+    top=$((top - 1))
+    [ "$REPLY" = 1 ]
+}
+
+# --- installing -----------------------------------------------------------------
+STEPS=("Preparing the disk" "Downloading" "Installing programs" "Setting up your system")
+paint() {   # in the background: ticks, a bar for the step at work, and the time
+    local s now=0 t part i begun=$SECONDS bar
+    page "Installing." "This takes a few minutes. You can leave it alone."
+    while :; do
+        s=$(cat "$TMP/step") part=0
+        case $s in
+            1) now=$(du -sb /mnt/var/cache/xbps 2>/dev/null | cut -f1) t=$(cat "$TMP/bytes" 2>/dev/null) ;;
+            2) now=$(grep -c ': installed successfully\.$' "$LOG") t=$(cat "$TMP/count") ;;
+            3) now=$(grep -c '^::' "$LOG") t=$(cat "$TMP/parts") ;;
+            *) now=0 t=1 ;;
+        esac
+        [ "${t:-0}" -le 0 ] || part=$((100 * ${now:-0} / t))
+        [ "$part" -le 100 ] || part=100
+        for i in 0 1 2 3; do
+            if [ "$i" -lt "$s" ]; then at $((9 + i)) "$green■ $white${STEPS[i]}"
+            elif [ "$i" = "$s" ]; then
+                at $((9 + i)) "$(printf '%s> %-26s %3d%%' "$green" "${STEPS[i]}" "$part")"
+            else at $((9 + i)) "  $grey${STEPS[i]}"; fi
+        done
+        printf -v bar '%*s' $((W * part / 100)) ''; bar=${bar// /█}
+        printf -v i '%*s' $((W - W * part / 100)) ''; i=${i// /─}
+        at 14 "$green$bar$grey$i"
+        t=$((SECONDS - begun)); at 17 "$grey$(printf '%d:%02d' $((t / 60)) $((t % 60)))"
+        sleep 0.5
+    done
+}
+step() { echo "$1" > "$TMP/step"; printf '== %s\n' "${STEPS[$1]}"; }
+retry() { for _ in 1 2 3; do "$@" && return; sleep 5; done; return 1; }
+
+download() {   # every package at once, 16 at a time, into the new system's cache
+    local m=$1 cache=/mnt/var/cache/xbps; shift
+    mkdir -p "$cache"
+    xbps-install -n -y -r /mnt -R "$m" -R "$m/nonfree" -R "$m/multilib" -R "$m/multilib/nonfree" "$@" > "$TMP/list"
+    wc -l < "$TMP/list" > "$TMP/count"
+    awk '{s += $6} END {printf "%d\n", s}' "$TMP/list" > "$TMP/bytes"
+    awk '{f = $4 "/" $1 "." $3 ".xbps"; printf "url = \"%s\"\nurl = \"%s.sig2\"\n", f, f}' "$TMP/list" > "$TMP/urls"
+    # xbps checks every package's signature when it installs it, and fetches any that is missing
+    (cd "$cache" && curl -fsS --parallel --parallel-max 16 --retry 5 --remote-name-all -K "$TMP/urls") || true
+}
+
+install_all() {   # $user $host $p1 $disk; any failure ends it
+    set -e
+    local part m pkgs repos uuid_root uuid_efi
+    part=$disk; case $disk in *nvme*|*mmcblk*) part=${disk}p ;; esac
+    step 0
+    umount -R /mnt 2>/dev/null || true   # a stopped earlier try may still hold the disk
+    wipefs -af "$disk"
+    # 512 MiB EFI + the rest ext4
+    printf 'label: gpt\n,512M,U\n,,L\n' | sfdisk -q -W always "$disk"
+    udevadm settle
+    mkfs.vfat -F32 -n EFI "${part}1"
+    mkfs.ext4 -qF -L void "${part}2"
+    mount "${part}2" /mnt
+    mkdir -p /mnt/boot/efi /mnt/var/db/xbps/keys /mnt/etc/xbps.d
+    mount "${part}1" /mnt/boot/efi
+    cp /var/db/xbps/keys/* /mnt/var/db/xbps/keys/
+    # the kernel hold must be in place before the first package lands
+    cp "$SRC/rootfs/etc/xbps.d/"*.conf /mnt/etc/xbps.d/
+
+    step 1
+    m=$(cat "$TMP/mirror")
+    # the installed system keeps using the mirror that was fastest here
+    echo "repository=$m" > /mnt/etc/xbps.d/00-repository-main.conf
+    echo "repository=$m/nonfree" > /mnt/etc/xbps.d/10-repository-nonfree.conf
+    echo "repository=$m/multilib" > /mnt/etc/xbps.d/10-repository-multilib.conf
+    echo "repository=$m/multilib/nonfree" > /mnt/etc/xbps.d/10-repository-multilib-nonfree.conf
+    export XBPS_ARCH=x86_64
+    pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/install/packages.txt" | tr '\n' ' ')
+    repos=$(tr ' ' '\n' <<< "$pkgs" | grep '^void-repo-' | tr '\n' ' ')
+    retry xbps-install -S -y -r /mnt -R "$m" -R "$m/nonfree" -R "$m/multilib" -R "$m/multilib/nonfree"
+    # shellcheck disable=SC2086  # word lists on purpose, here and below
+    retry download "$m" base-system linux6.18 linux-base $pkgs
+
+    step 2
+    # shellcheck disable=SC2086
+    retry xbps-install -y -r /mnt -R "$m" base-system linux6.18 linux-base $repos
+    for d in dev proc sys sys/firmware/efi/efivars; do mount --rbind "/$d" "/mnt/$d"; done
+    cp /etc/resolv.conf /mnt/etc/
+    # shellcheck disable=SC2086
+    retry chroot /mnt xbps-install -Sy $pkgs
+
+    step 3
+    cp -a "$SRC" /mnt/tmp/setup
+    cat "$SRC/install/setup.sh" "$SRC/install/user.sh" | grep -c '^part ' > "$TMP/parts"
+    uuid_root=$(blkid -s UUID -o value "${part}2")
+    uuid_efi=$(blkid -s UUID -o value "${part}1")
+    [ -n "$uuid_root" ] || exit 1   # an empty ID would write an fstab that cannot boot
+    [ -n "$uuid_efi" ] || exit 1
+    # /tmp lives in memory: faster, and no SSD writes for throwaway files
+    printf 'UUID=%s / ext4 defaults,noatime 0 1\nUUID=%s /boot/efi vfat defaults,umask=0077 0 2\ntmpfs /tmp tmpfs defaults,nosuid,nodev,mode=1777 0 0\n' \
+        "$uuid_root" "$uuid_efi" > /mnt/etc/fstab
+    printf '%s\n%s\n%s\n' "$user" "$host" "$p1" | chroot /mnt /tmp/setup/install/setup.sh
+    rm -rf /mnt/tmp/setup
+    umount -R /mnt
+}
+
+# --- start ----------------------------------------------------------------------
+setup_screen
+trap leave EXIT
+trap '' INT                      # Ctrl+C does nothing: Esc goes back, and nothing half-done is left
+[ "$(id -u)" -eq 0 ] || stop "it needs to run as root."
+[ -d /sys/firmware/efi ] || stop "this PC did not start in UEFI mode." \
+    "In the PC's firmware settings, turn Secure Boot off and UEFI on."
+: > "$LOG"
+find_mirror >>"$LOG" 2>&1 &
+
+ask_start
+questions=(ask_user ask_host ask_password ask_disk ask_sure)
+q=0
+while [ "$q" -lt "${#questions[@]}" ]; do
+    if "${questions[q]}"; then q=$((q + 1))
+    elif [ "${questions[q]}" = ask_sure ]; then q=0
+    elif [ "$q" -gt 0 ]; then q=$((q - 1)); fi
 done
-ask "everything on $disk will be erased. type its name again to confirm:"
-[ "$REPLY" = "$disk" ] || die "not confirmed; nothing was changed"
+disk=${disk%% *}
 
-exec 3>&1 >"$LOG" 2>&1
-step() { printf '  %s\n' "$*" >&3; printf '== %s\n' "$*"; }
-trap 'printf "\n  stopped: something failed. details: %s\n\n" "$LOG" >&3' EXIT
-say "installing. this takes a while." >&3
-case $disk in *nvme*|*mmcblk*) part=${disk}p ;; *) part=$disk ;; esac
+if [ ! -e "$TMP/mirror.done" ]; then
+    page "One moment." "Looking for the fastest download server."
+    while [ ! -e "$TMP/mirror.done" ]; do sleep 0.2; done
+fi
+[ -s "$TMP/mirror" ] || stop "there is no internet." "Plug in the network cable, wait a moment, then try again."
 
-# partitions: 512 MiB EFI + the rest ext4
-step "1/4 preparing the disk"
-umount -R /mnt 2>/dev/null || true   # a stopped earlier try may still hold the disk
-wipefs -af "$disk"
-printf 'label: gpt\n,512M,U\n,,L\n' | sfdisk -q -W always "$disk"
-udevadm settle
-mkfs.vfat -F32 -n EFI "${part}1"
-mkfs.ext4 -qF -L void "${part}2"
-mount "${part}2" /mnt
-mkdir -p /mnt/boot/efi /mnt/var/db/xbps/keys
-mount "${part}1" /mnt/boot/efi
-cp /var/db/xbps/keys/* /mnt/var/db/xbps/keys/
-# the kernel hold must be in place before the first package lands
-mkdir -p /mnt/etc/xbps.d
-cp "$SRC/rootfs/etc/xbps.d/"*.conf /mnt/etc/xbps.d/
+echo 0 > "$TMP/step"
+paint & painter=$!
+# in the background: bash ignores "stop at the first failure" inside a tested command
+install_all >>"$LOG" 2>&1 &
+wait $! || stop "the installation failed." "The disk is only partly written. Trying again starts it over."
+kill "$painter"; wait "$painter" 2>/dev/null
+p1=
 
-step "2/4 downloading and installing programs"
-pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/install/packages.txt")
-repos=$(printf '%s\n' "$pkgs" | grep '^void-repo-' | tr '\n' ' ')
-# shellcheck disable=SC2086  # word lists on purpose
-# a dropped connection is tried again; packages already downloaded are kept
-retry env XBPS_ARCH=x86_64 xbps-install -Sy -r /mnt -R "$REPO" base-system linux6.18 linux-base $repos
-for d in dev proc sys sys/firmware/efi/efivars; do mount --rbind "/$d" "/mnt/$d"; done
-cp /etc/resolv.conf /mnt/etc/
-# shellcheck disable=SC2086
-retry chroot /mnt xbps-install -Sy $pkgs
-
-step "3/4 setting up the system"
-cp -a "$SRC" /mnt/tmp/setup
-uuid_root=$(blkid -s UUID -o value "${part}2")
-uuid_efi=$(blkid -s UUID -o value "${part}1")
-[ -n "$uuid_root" ] || exit 1   # an empty ID would write an fstab that cannot boot
-[ -n "$uuid_efi" ] || exit 1
-# /tmp lives in memory: faster, and no SSD writes for throwaway files
-printf 'UUID=%s / ext4 defaults,noatime 0 1\nUUID=%s /boot/efi vfat defaults,umask=0077 0 2\ntmpfs /tmp tmpfs defaults,nosuid,nodev,mode=1777 0 0\n' \
-    "$uuid_root" "$uuid_efi" > /mnt/etc/fstab
-
-printf '%s\n%s\n%s\n' "$user" "$host" "$p1" | chroot /mnt /tmp/setup/install/setup.sh
-unset p1 p2
-rm -rf /mnt/tmp/setup
-
-step "4/4 finishing"
-umount -R /mnt
-trap - EXIT
-exec >&3 2>&1
-say "done. remove the USB stick and press Enter to restart."
-read -r _
+page "Done." "Take the USB stick out, then press Enter to restart."
+hint "Enter restart"
+while key; [ "$K" != enter ]; do :; done
 reboot
+sleep 60
