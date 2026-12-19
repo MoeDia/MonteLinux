@@ -5,7 +5,8 @@
 #   learning site   lessons parse and the committed site is up to date
 #   lights          unit tests (Linux only: they need the kernel's headers)
 SHELL := /bin/sh
-SCRIPTS := $(shell git ls-files | while read -r f; do [ -f "$$f" ] && [ ! -L "$$f" ] && head -1 "$$f" | grep -qE '^\#!.*(sh|bash)' && echo "$$f"; done)
+HASH := \#
+SCRIPTS := $(shell git ls-files | while read -r f; do [ -f "$$f" ] && [ ! -L "$$f" ] && head -1 "$$f" | grep -qE '^$(HASH)!.*(sh|bash)' && echo "$$f"; done)
 
 .PHONY: check site
 check:
