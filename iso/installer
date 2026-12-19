@@ -97,7 +97,7 @@ stop() {   # what went wrong, in plain words
 
 # --- before the questions -------------------------------------------------------
 find_mirror() {   # in the background, while the questions are asked: the fastest mirror
-    local m best=0 speed file
+    local m
     for _ in 1 2 3; do
         ip route | grep -q '^default' || dhcpcd -w -t 30 -q || true
         # a PC whose clock battery died would fail every certificate check: take the time from the mirror
@@ -105,17 +105,20 @@ find_mirror() {   # in the background, while the questions are asked: the fastes
         [ -z "$m" ] || { date -s "$m"; break; }
         sleep 3
     done
+    rank_mirrors
+    touch "$TMP/mirror.done"
+}
+rank_mirrors() {   # the fastest mirror and its speed, from four seconds of the largest package, the kernel
+    local m best=0 speed file
     for m in $MIRRORS; do
         m=https://$m.voidlinux.org/current
-        # four seconds of the largest package, the kernel
         file=$(XBPS_ARCH=x86_64 timeout 20 xbps-query -i -M -R --repository="$m" -p pkgver linux6.18) || continue
-        speed=$(curl -fso /dev/null -m 4 -w '%{speed_download}' "$m/$file.x86_64.xbps")
+        speed=$(curl -fso /dev/null -m 4 -w '%{speed_download}' "$m/$file.x86_64.xbps") || true   # out of time is the plan
         speed=${speed%.*}
         echo "mirror $m: $speed bytes/s"
-        [ "${speed:-0}" -le $((best * 3 / 2)) ] || { best=$speed; echo "$m" > "$TMP/mirror.new"; }
+        [ "${speed:-0}" -le $((best * 3 / 2)) ] || { best=$speed; echo "$m $speed" > "$TMP/mirror.new"; }
     done
     [ ! -f "$TMP/mirror.new" ] || mv "$TMP/mirror.new" "$TMP/mirror"
-    touch "$TMP/mirror.done"
 }
 disks() {   # internal disks as "NAME SIZE MODEL"; not removable, not the live medium
     local live
@@ -228,19 +231,50 @@ paint() {   # in the background: ticks, a bar for the step at work, and the time
 step() { echo "$1" > "$TMP/step"; printf '== %s\n' "${STEPS[$1]}"; }
 retry() { for _ in 1 2 3; do "$@" && return; sleep 5; done; return 1; }
 
-download() {   # every package at once, 16 at a time, into the new system's cache
-    local m=$1 cache=/mnt/var/cache/xbps; shift
+download() {   # PACKAGES: all of them into the new system's cache; the mirror that served them ends in $m
+    local try speed
+    for try in 1 2 3 4 5 6; do
+        [ "$try" = 1 ] || rank_mirrors
+        read -r m speed < "$TMP/mirror"
+        # a mirror can be fast when measured and slow later: leave it when it falls to a fifth.
+        # The last try takes what comes
+        [ "$try" -lt 6 ] || speed=0
+        echo "try $try from $m"
+        if fetch "$((speed / 5))" "$@"; then return; fi
+    done
+    return 1
+}
+fetch() {   # LEAST-SPEED PACKAGES: from $m, 16 at a time; fails when it runs slower for 20 s
+    local least=$1 cache=/mnt/var/cache/xbps file size curl last now; shift
     mkdir -p "$cache"
-    xbps-install -n -y -r /mnt -R "$m" -R "$m/nonfree" -R "$m/multilib" -R "$m/multilib/nonfree" "$@" > "$TMP/list"
+    # xbps itself waits for ever on a dead connection: a time limit on what it fetches
+    timeout 60 xbps-install -S -y -r /mnt -R "$m" -R "$m/nonfree" -R "$m/multilib" -R "$m/multilib/nonfree" || return
+    xbps-install -n -y -r /mnt -R "$m" -R "$m/nonfree" -R "$m/multilib" -R "$m/multilib/nonfree" "$@" > "$TMP/list" || return
     wc -l < "$TMP/list" > "$TMP/count"
     awk '{s += $6} END {printf "%d\n", s}' "$TMP/list" > "$TMP/bytes"
     awk '{f = $4 "/" $1 "." $3 ".xbps"; printf "url = \"%s\"\nurl = \"%s.sig2\"\n", f, f}' "$TMP/list" > "$TMP/urls"
+    # what an earlier try got whole is kept; the rest goes (a signature is always 512 bytes)
+    awk '{print $1 "." $3 ".xbps", $6}' "$TMP/list" | while read -r file size; do
+        [ "$(stat -c %s "$cache/$file" 2>/dev/null || echo "$size")" = "$size" ] || rm "$cache/$file"
+    done
+    find "$cache" -name '*.sig2' ! -size 512c -delete
     # HTTP/1.1 gives each download a connection of its own: 25 MB/s instead of 17 here
-    # a connection that goes quiet for 15 s is dropped and tried again; what is already here is
-    # kept. xbps checks every package's signature when it installs it
-    # (in brackets: staying in that folder would keep the disk busy at the end)
-    (cd "$cache" && curl -fsS --http1.1 --parallel --parallel-max 16 --connect-timeout 15 --speed-limit 1000 --speed-time 15 \
-        --retry 5 --retry-all-errors --skip-existing --remove-on-error --remote-name-all -K "$TMP/urls")
+    # a connection that goes quiet for 15 s is dropped and tried again. xbps checks every
+    # package's signature when it installs it
+    curl -fsS --http1.1 --parallel --parallel-max 16 --connect-timeout 15 --speed-limit 1000 --speed-time 15 \
+        --retry 5 --retry-all-errors --skip-existing --remove-on-error --remote-name-all --output-dir "$cache" -K "$TMP/urls" &
+    curl=$! last=$(du -sb "$cache" | cut -f1)
+    while for _ in {1..20}; do kill -0 "$curl" 2>/dev/null || break 2; sleep 1; done; do
+        now=$(du -sb "$cache" | cut -f1)
+        # the kill fails when the download has just ended: then it was not slow
+        if [ $(((now - last) / 20)) -lt "$least" ] && kill "$curl" 2>/dev/null; then
+            echo "slow: $(((now - last) / 20)) bytes/s, $least is the least"
+            wait "$curl" || true
+            return 1
+        fi
+        last=$now
+    done
+    wait "$curl"
 }
 
 install_all() {   # $user $host $p1 $disk; any failure ends it
@@ -263,19 +297,16 @@ install_all() {   # $user $host $p1 $disk; any failure ends it
     cp "$SRC/rootfs/etc/xbps.d/"*.conf /mnt/etc/xbps.d/
 
     step 1
-    m=$(cat "$TMP/mirror")
+    export XBPS_ARCH=x86_64
+    pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/install/packages.txt" | tr '\n' ' ')
+    repos=$(tr ' ' '\n' <<< "$pkgs" | grep '^void-repo-' | tr '\n' ' ')
+    # shellcheck disable=SC2086  # word lists on purpose, here and below
+    download base-system linux6.18 linux-base $pkgs
     # the installed system keeps using the mirror that was fastest here
     echo "repository=$m" > /mnt/etc/xbps.d/00-repository-main.conf
     echo "repository=$m/nonfree" > /mnt/etc/xbps.d/10-repository-nonfree.conf
     echo "repository=$m/multilib" > /mnt/etc/xbps.d/10-repository-multilib.conf
     echo "repository=$m/multilib/nonfree" > /mnt/etc/xbps.d/10-repository-multilib-nonfree.conf
-    export XBPS_ARCH=x86_64
-    pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/install/packages.txt" | tr '\n' ' ')
-    repos=$(tr ' ' '\n' <<< "$pkgs" | grep '^void-repo-' | tr '\n' ' ')
-    # xbps itself waits for ever on a dead connection: a time limit on what it fetches
-    retry timeout 60 xbps-install -S -y -r /mnt -R "$m" -R "$m/nonfree" -R "$m/multilib" -R "$m/multilib/nonfree"
-    # shellcheck disable=SC2086  # word lists on purpose, here and below
-    retry download "$m" base-system linux6.18 linux-base $pkgs
 
     step 2
     # shellcheck disable=SC2086
