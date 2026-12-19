@@ -18,13 +18,13 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 
 ## 1. The install itself (from memory, or on the final ISO)
 - [ ] The USB stick boots on UEFI. The live screen asks only: name, computer name, password
-      twice, the disk typed twice.
+      twice, the disk, then a last page that starts on "Go back".
 - [ ] A wrong or taken name is refused. Mismatched passwords are asked again.
 - [ ] The install ends with "press Enter to restart"; the PC starts from the disk.
 - [ ] The firmware's boot menu (F11 on MSI boards) lists the entry "void".
 
 ## 2. Starting up
-- [ ] No GRUB menu and no text on the way: straight to the desktop, logged in.
+- [ ] No GRUB menu and no text on the way: black, then the lock screen. The desktop and the bar never show before the password.
 - [ ] Hold Esc (or Shift) while the PC starts: GRUB shows in black, grey and green, square, with IBM Plex text.
 - [ ] Time from power button to the bar showing (write it down): ____ s.
 - [ ] Ctrl+Alt+F2 shows a plain login; Ctrl+Alt+F1 returns to the desktop. F3 to F6 show nothing.
