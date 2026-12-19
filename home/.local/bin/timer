@@ -15,7 +15,7 @@ menu() {
 }
 stop() { pkill -F "$run/waiting" 2>/dev/null || true; rm -f "$run/end" "$run/waiting"; }
 
-choice=$(menu | rofi -dmenu -i -theme ~/.config/rofi/timer.rasi) || exit 0
+choice=$(menu | rofi -dmenu -sync -i -theme ~/.config/rofi/timer.rasi) || exit 0
 case $choice in
     'stop the timer') stop ;;
     'stop the stopwatch')

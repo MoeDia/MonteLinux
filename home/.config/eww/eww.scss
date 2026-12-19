@@ -19,3 +19,17 @@ calendar.button:hover { color: #62b086; }
 calendar.highlight { color: #8f8f8f; }          // the weekday names
 calendar:indeterminate { color: #4a4a4a; }      // days of the months either side
 calendar:selected { color: #62b086; font-weight: 600; }
+
+.drives {
+    background-color: #000000;
+    border: 1px solid #4a4a4a;
+    padding: 16px;
+    font-family: "IBM Plex Mono";
+    font-size: 13px;
+    color: #cccccc;
+}
+.drives .room { color: #8f8f8f; margin-top: 4px; }
+.drives .buttons { margin-top: 12px; }
+.drives button { border: 1px solid #4a4a4a; min-height: 30px; }
+.drives button:hover { border-color: #62b086; color: #62b086; }
+.drives button:disabled { color: #727272; }

@@ -1,0 +1,67 @@
+#!/bin/bash
+# USB drives: a sign in the bar while one is plugged in, and a small panel with Open and Eject.
+#   drives status         for the bar: one line for each change, and the panel's list to eww
+#   drives panel          open or close the panel
+#   drives open DISK      its folder in Thunar
+#   drives eject DISK     finish every write, unmount it and switch it off
+set -eu
+
+list() {   # each USB drive that holds something: its disk, name, room and folder
+    lsblk -Jb -o NAME,LABEL,SIZE,MOUNTPOINT,FSAVAIL,TRAN,MODEL,FSTYPE | jq -c '
+        def size: if . >= 1e12 then "\(. / 1e11 | round / 10) TB" elif . >= 1e9 then "\(. / 1e8 | round / 10) GB"
+                  else "\(. / 1e6 | round) MB" end;
+        [.blockdevices[] | select(.tran == "usb" and .size > 0)
+            | . as $disk
+            | ([.children[]?, $disk] | map(select(.fstype)) | max_by(.size)) as $main
+            | { disk: $disk.name,
+                name: ($main.label // $disk.model // "USB drive" | gsub("^ +| +$"; "")),
+                room: (if $main.mountpoint then "\($main.fsavail | tonumber | size) free of \($main.size | size)"
+                       else $disk.size | size end),
+                folder: ($main.mountpoint // "") }]'
+}
+show() {
+    now=$(list)
+    [ "$now" != "${last:-}" ] || return 0
+    last=$now
+    eww update "drives=$now" >/dev/null 2>&1 || true
+    [ "$now" != '[]' ] || eww close drives >/dev/null 2>&1 || true
+    jq -c '{text: (if length == 0 then "" elif length == 1 then .[0].name[:16] else "\(length) drives" end)}' <<< "$now"
+}
+one() { list | jq -r --arg d "$1" ".[] | select(.disk == \$d) | .$2"; }
+
+case ${1:-} in
+status)
+    show
+    # udisks tells of every drive that comes, mounts or goes; its messages come in bursts
+    udisksctl monitor | while read -r _; do
+        while read -r -t 0.2 _; do :; done
+        show
+    done ;;
+panel)
+    eww close calendar >/dev/null 2>&1 || true
+    eww update "drives=$(list)"
+    eww open --toggle drives ;;
+open)
+    eww close drives >/dev/null 2>&1 || true
+    folder=$(one "$2" folder)
+    if [ -z "$folder" ]; then
+        part=$(lsblk -nrbo NAME,SIZE,FSTYPE "/dev/$2" | awk '$3 && $2 > most { most = $2; name = $1 } END { print name }')
+        udisksctl mount --no-user-interaction -b "/dev/$part" >/dev/null
+        folder=$(one "$2" folder)
+    fi
+    exec thunar "$folder" ;;
+eject)
+    name=$(one "$2" name)
+    eww update "ejecting=$2"
+    failed=
+    for part in $(lsblk -nro NAME,MOUNTPOINT "/dev/$2" | awk '$2 { print $1 }'); do
+        udisksctl unmount --no-user-interaction -b "/dev/$part" >/dev/null 2>&1 || failed=1
+    done
+    if [ -z "$failed" ] && udisksctl power-off --no-user-interaction -b "/dev/$2" >/dev/null 2>&1; then
+        notify-send "$name" "You can pull it out now."
+    else
+        notify-send -u critical "$name is still in use" "Close the files and windows that use it, then eject it again."
+    fi
+    eww update ejecting= ;;
+*) echo "usage: drives status|panel, or drives open|eject DISK" >&2; exit 2 ;;
+esac

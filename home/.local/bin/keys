@@ -9,4 +9,4 @@ grep -E '^\s*bindsym' "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config" |
             s/popup ([a-z]+) .*/\1/; s/ number / /; s/move container to/move window to/;
             s/mode "resize"/resize mode/; s/(Return|Escape) mode "default"/\1 leave resize mode/' |
     awk '{k=$1; $1=""; sub(/^ /,""); printf "%-20s %s\n", k, $0}' |
-    rofi -dmenu -i -theme ~/.config/rofi/keys.rasi >/dev/null || true
+    rofi -dmenu -sync -i -theme ~/.config/rofi/keys.rasi >/dev/null || true

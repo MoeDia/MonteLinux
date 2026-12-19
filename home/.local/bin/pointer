@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Make the smaller pointer: Adwaita's, at 16 px, in ~/.local/share/icons/Void.
+"""Make the smaller pointer: Adwaita's, at 16 px. The icons script runs this.
+
+  pointer FOLDER
 
 Adwaita's smallest is 24. Each picture here is its 96 px drawing scaled down, so it stays sharp;
 the names that only point at another cursor stay links. Re-run after an update of Adwaita.
@@ -12,7 +14,7 @@ import sys
 
 SIZE, FROM = 16, 96
 SRC = pathlib.Path("/usr/share/icons/Adwaita/cursors")
-OUT = pathlib.Path(os.environ.get("XDG_DATA_HOME", pathlib.Path.home() / ".local/share")) / "icons/Void/cursors"
+OUT = pathlib.Path(sys.argv[1])
 IMAGE = 0xFFFD0002
 
 

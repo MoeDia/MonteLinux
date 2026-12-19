@@ -18,3 +18,23 @@
   :exclusive false
   :focusable false
   (box :class "calendar" (calendar :show-details false)))
+
+; The USB drives: a click on their sign in the bar opens this where the calendar opens. The
+; drives script fills the list and closes it when the last drive has gone.
+(defvar drives "[]")
+(defvar ejecting "")
+(defwindow drives
+  :monitor 0
+  :geometry (geometry :anchor "top right" :x "8px" :y "8px" :width "280px")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  (box :class "drives" :orientation "v" :space-evenly false :spacing 16
+    (for drive in drives
+      (box :orientation "v" :space-evenly false
+        (label :class "name" :halign "start" :limit-width 30 :text {drive.name})
+        (label :class "room" :halign "start" :text {drive.room})
+        (box :class "buttons" :spacing 8
+          (button :onclick "~/.local/bin/drives open ${drive.disk} &" "Open")
+          (button :onclick "~/.local/bin/drives eject ${drive.disk} &" :active {ejecting != drive.disk}
+            {ejecting == drive.disk ? "Ejecting" : "Eject"}))))))

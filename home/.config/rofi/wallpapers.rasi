@@ -1,12 +1,12 @@
-/* the wallpapers: 4 x 3 tiles of 224 x 126, 16 px apart and from the frame; the chosen one's title below */
+/* the wallpapers: the chosen one's title and painter on top, then 4 x 3 tiles of 224 x 126, 16 px
+   apart and from the frame. No entry, so typing searches nothing */
 @import "base.rasi"
 window { width: 980px; }
-inputbar { padding: 10px 16px; }
-mainbox { children: [ inputbar, listview, textbox-current-entry ]; }
+mainbox { children: [ textbox-current-entry, listview ]; }
+textbox-current-entry { padding: 16px 16px 0 16px; horizontal-align: 0.5; text-color: @ink; }
 listview { columns: 4; lines: 3; padding: 15px; spacing: 12px; flow: horizontal; }
 /* a 1 px frame, 1 px off the picture, shown only on the chosen one. rofi keeps a square for an
    icon, 224 x 224: -48 above and below leaves the picture's own 224 x 126, and its margin */
 element { children: [ element-icon ]; padding: -48px 1px; border: 1px; border-color: transparent; }
-element-icon { size: 224px; squared: false; horizontal-align: 0.5; }
+element-icon { size: 224px; horizontal-align: 0.5; }
 element selected.normal { border-color: @accent; }
-textbox-current-entry { border: 1px 0 0 0; border-color: @line; padding: 10px 16px; horizontal-align: 0.5; text-color: @ink; }

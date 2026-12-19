@@ -1,4 +1,4 @@
-// rmpc (from rmpc 0.11's example config): void theme, sixel album art in foot.
+// rmpc: void theme, sixel album art in foot.
 #![enable(implicit_some)]
 #![enable(unwrap_newtypes)]
 #![enable(unwrap_variant_newtypes)]
@@ -29,8 +29,8 @@
         method: Sixel,
         max_size_px: (width: 1200, height: 1200),
         disabled_protocols: ["http://", "https://"],
-        vertical_align: Center,
-        horizontal_align: Center,
+        vertical_align: Top,
+        horizontal_align: Left,
     ),
     keybinds: (
         global: {
@@ -59,9 +59,9 @@
             "<S-Tab>":    PreviousTab,
             "gT":         PreviousTab,
             "1":          SwitchToTab("Queue"),
-            "2":          SwitchToTab("Directories"),
+            "2":          SwitchToTab("Folders"),
             "3":          SwitchToTab("Artists"),
-            "4":          SwitchToTab("Album Artists"),
+            "4":          SwitchToTab("Album artists"),
             "5":          SwitchToTab("Albums"),
             "6":          SwitchToTab("Playlists"),
             "7":          SwitchToTab("Search"),
@@ -150,133 +150,39 @@
                 direction: Horizontal,
                 panes: [
                     (
-                        size: "35%",
+                        size: "32%",
                         pane: Split(
                             direction: Vertical,
                             panes: [
-                                (
-                                    size: "100%",
-                                    borders: "LEFT | RIGHT | TOP",
-                                    border_symbols: Plain,
-                                    pane: Pane(AlbumArt)
-                                ),
-                                (
-                                    size: "7",
-                                    borders: "ALL",
-                                    border_symbols: Inherited(parent: Plain, top_left: "├", top_right: "┤",),
-                                    border_title: [(kind: Text(" Lyrics "))],
-                                    border_title_alignment: Right,
-                                    pane: Pane(Lyrics)
-                                ),
+                                (size: "100%", pane: Pane(AlbumArt)),
+                                (size: "5", pane: Pane(Lyrics)),
                             ],
                         ),
-                    ), 
+                    ),
+                    (size: "3", pane: Pane(Empty())),
                     (
-                        size: "65%",
+                        size: "68%",
                         pane: Split(
                             direction: Vertical,
                             panes: [
-                                (
-                                    size: "3",
-                                    borders: "ALL",
-                                    border_symbols: Inherited(parent: Plain, bottom_left: "├", bottom_right: "┤",),
-                                    pane: Split(
-                                        direction: Horizontal,
-                                        panes: [
-                                            (
-                                                size: "1",
-                                                pane: Pane(Empty())
-                                            ),
-                                            (
-                                                size: "100%",
-                                                pane: Pane(QueueHeader())
-                                            ),
-                                        ]
-                                    )
-                                ),
-                                (
-                                    size: "100%",
-                                    borders: "LEFT | RIGHT | BOTTOM",
-                                    border_symbols: Plain,
-                                    pane: Split(
-                                        direction: Horizontal,
-                                        panes: [
-                                            (
-                                                size: "1",
-                                                pane: Pane(Empty())
-                                            ),
-                                            (
-                                                size: "100%",
-                                                pane: Pane(Queue)
-                                            ),
-                                        ]
-                                    )
-                                ),
+                                (size: "1", pane: Pane(QueueHeader())),
+                                (size: "1", pane: Pane(Empty())),
+                                // one column in from the right, like its header, so every column lines up
+                                (size: "100%", pane: Split(direction: Horizontal, panes: [
+                                    (size: "100%", pane: Pane(Queue)),
+                                    (size: "1", pane: Pane(Empty())),
+                                ])),
                             ],
-                        )
+                        ),
                     ),
                 ],
             ),
         ),
-        (
-            name: "Directories",
-            borders: "ALL",
-            border_symbols: Plain,
-            pane: Split(
-                size: "100%",
-                direction: Vertical,
-                panes: [(pane: Pane(Directories), size: "100%", borders: "ALL", border_symbols: Plain)],
-            )
-        ),
-        (
-            name: "Artists",
-            borders: "ALL",
-            border_symbols: Plain,
-            pane: Split(
-                size: "100%",
-                direction: Vertical,
-                panes: [(pane: Pane(Artists), size: "100%", borders: "ALL", border_symbols: Plain)],
-            )
-        ),
-        (
-            name: "Album Artists",
-            borders: "ALL",
-            border_symbols: Plain,
-            pane: Split(
-                size: "100%",
-                direction: Vertical,
-                panes: [(pane: Pane(AlbumArtists), size: "100%", borders: "ALL", border_symbols: Plain)],
-            )
-        ),
-        (
-            name: "Albums",
-            borders: "ALL",
-            border_symbols: Plain,
-            pane: Split(
-                size: "100%",
-                direction: Vertical,
-                panes: [(pane: Pane(Albums), size: "100%", borders: "ALL", border_symbols: Plain)],
-            )
-        ),
-        (
-            name: "Playlists",
-            borders: "ALL",
-            border_symbols: Plain,
-            pane: Split(
-                size: "100%",
-                direction: Vertical,
-                panes: [(pane: Pane(Playlists), size: "100%", borders: "ALL", border_symbols: Plain)],
-            )
-        ),
-        (
-            name: "Search",
-            borders: "ALL",
-            border_symbols: Plain,
-            pane: Split(
-                size: "100%",
-                direction: Vertical,
-                panes: [(pane: Pane(Search), size: "100%", borders: "ALL", border_symbols: Plain)],
-            )
-        ),
+        (name: "Folders", pane: Pane(Directories)),
+        (name: "Artists", pane: Pane(Artists)),
+        (name: "Album artists", pane: Pane(AlbumArtists)),
+        (name: "Albums", pane: Pane(Albums)),
+        (name: "Playlists", pane: Pane(Playlists)),
+        (name: "Search", pane: Pane(Search)),
     ],
 )

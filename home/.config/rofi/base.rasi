@@ -17,9 +17,8 @@ window {
 mainbox { children: [ inputbar, listview ]; }
 inputbar {
     children: [ entry ];
-    border: 0 0 1px 0;  border-color: @line;
-    /* 10 + a 19 px line + 10 = 39, plus the 1 px rule: the 40 px field */
-    padding: 10px 12px;
+    /* no line under the field: 14 + a 19 px line + 3, then the list's own 8 */
+    padding: 14px 12px 3px 12px;
 }
 entry {
     expand: true;  vertical-align: 0.5;  text-color: @ink;

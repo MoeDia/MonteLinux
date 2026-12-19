@@ -13,14 +13,16 @@
 window, .background, headerbar, toolbar, statusbar, .sidebar, treeview, iconview, viewport,
 scrolledwindow, notebook, notebook > header, .view, menubar { background-color: #000000; background-image: none; }
 * { border-radius: 0; }
-headerbar, toolbar { border-bottom: 1px solid #333333; min-height: 39px; padding: 0 12px; }
+/* no line across a window or a menu: space parts them */
+headerbar, toolbar { border: none; min-height: 40px; padding: 0 12px; }
+menu separator, .menu separator, popover separator { background-color: transparent; border-color: transparent; }
 .sidebar, placessidebar { border-right: 1px solid #333333; }
 placessidebar row { min-height: 32px; padding: 0 12px; color: #8f8f8f; }
 placessidebar row:selected, treeview:selected, iconview:selected, row:selected,
 flowboxchild:selected, .view:selected {
     background-color: transparent; color: #62b086; font-weight: 500;
 }
-statusbar { min-height: 32px; border-top: 1px solid #333333; color: #727272; }
+statusbar { min-height: 32px; border: none; color: #727272; }
 entry { background-color: #000000; border: 1px solid #4a4a4a; color: #cccccc; caret-color: #62b086; min-height: 32px; }
 entry:focus { border-color: #62b086; }
 button { background-image: none; background-color: #000000; border: 1px solid #4a4a4a; color: #cccccc; }
@@ -34,7 +36,14 @@ scrollbar { background-color: transparent; border: none; }
 
 /* dialogs: black pages, and selected text on grey, not blue */
 notebook > stack, dialog, messagedialog, messagedialog .titlebar { background-color: #000000; background-image: none; }
-messagedialog .titlebar { border: none; border-bottom: 1px solid #333333; min-height: 32px; color: #8f8f8f; }
+/* a question ("Save Document?"): the question, one line on it, and buttons 8 px apart, 16 px in from
+   the frame. Its title bar only repeats the question, so it takes no room */
+messagedialog .titlebar, messagedialog .titlebar * { border: none; min-height: 0; padding: 0; margin: 0; font-size: 0; color: transparent; }
+messagedialog .dialog-vbox { padding: 16px 12px 12px 12px; }
+messagedialog .dialog-action-box { padding: 16px 0 0 0; }
+messagedialog .dialog-action-area, messagedialog .dialog-action-area.linked { margin: 0; border: none; }
+messagedialog .dialog-action-area button { margin: 0 4px 4px 4px; padding: 0 16px; min-height: 32px; border: 1px solid #4a4a4a; }
+messagedialog .dialog-action-area button.default, messagedialog .dialog-action-area button:focus, messagedialog .dialog-action-area button:hover { border-color: #62b086; color: #62b086; }
 notebook > header tab { color: #8f8f8f; border: none; }
 notebook > header tab:checked { color: #62b086; }
 dialog .dialog-action-area { margin: 8px; }

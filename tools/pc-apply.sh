@@ -24,6 +24,7 @@ make -s -C "$1/src/lights" install PREFIX=/usr/local
 make -s -C "$1/src/lights" clean
 sv restart lights >/dev/null
 grub-mkconfig -o /boot/grub/grub.cfg 2>/dev/null
+/etc/kernel.d/post-install/60-quiet-boot
 ' sh "$here"
 swaymsg -q reload
 pkill -x eww || true

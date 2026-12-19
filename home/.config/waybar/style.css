@@ -30,7 +30,7 @@ window#waybar { background: transparent; color: @ink; }
 .modules-left { padding: 0 8px; }   /* the workspace buttons bring their own 8 px */
 
 /* each group on the right ends with 24 px before the next; the layout is always last */
-#custom-media, #custom-recording, #custom-user, #clock.date, #custom-layout {
+#custom-media, #custom-recording, #custom-drives, #custom-user, #clock.date, #custom-layout {
     padding: 0;
     margin: 0 24px 0 0;
     color: @ink;
@@ -65,7 +65,7 @@ window#waybar { background: transparent; color: @ink; }
 #custom-media.playing { color: @accent; }
 /* a resize under way (Super+Shift+R) */
 #mode { color: @accent; margin: 0 8px 0 16px; }
-#custom-media:hover, #custom-layout:hover { color: @accent; }
+#custom-media:hover, #custom-drives:hover, #custom-layout:hover { color: @accent; }
 #custom-recording { color: @red; }
 tooltip { background: @ground; border: 1px solid @strong; border-radius: 0; }
 tooltip label { color: @ink; font-family: "IBM Plex Mono"; }

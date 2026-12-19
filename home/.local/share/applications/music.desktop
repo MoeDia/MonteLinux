@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Music
+Comment=The songs in ~/Music
+Exec=foot --title Music rmpc
+Icon=multimedia-audio-player
+Keywords=rmpc;mpd;songs;player;
+Categories=AudioVideo;Audio;

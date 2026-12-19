@@ -13,7 +13,7 @@
     --toolbar-field-focus-color: #cccccc !important;
     --tab-selected-bgcolor: #1a1a1a !important;
     --tab-selected-textcolor: #cccccc !important;
-    --chrome-content-separator-color: #333333 !important;
+    --chrome-content-separator-color: transparent !important;
     --arrowpanel-background: #000000 !important;
     --arrowpanel-color: #cccccc !important;
     --arrowpanel-border-color: #4a4a4a !important;
@@ -45,3 +45,6 @@
 toolbarspring, toolbarspacer, #vertical-spacer,
 .titlebar-buttonbox-container, .titlebar-spacer { display: none !important; }
 * { border-radius: 0 !important; }
+/* groups in menus are parted by space, not by a line */
+menuseparator::before, toolbarseparator { border-color: transparent !important; }
+toolbarseparator { background-image: none !important; }

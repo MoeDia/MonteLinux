@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # Build the Void icon theme in ~/.local/share/icons/Void: apps keep their own icons
 # (hicolor); folders (grey), file types and the icons of the launcher entries in
 # ~/.local/share/applications come from Papirus-Dark; system symbols from Adwaita. Only links, no copies, and
@@ -6,9 +6,10 @@
 # an update to pick up new folder icons. The smaller pointer (the pointer script) lands in it too.
 set -eu
 src=/usr/share/icons/Papirus-Dark
-# the launcher entries of ours (learn, wallpapers, timer, keys, read-text, sound, torrents)
-entries="accessories-dictionary preferences-desktop-wallpaper alarm-timer preferences-desktop-keyboard-shortcuts gimagereader multimedia-volume-control downloader-arrow"
-dst=${XDG_DATA_HOME:-$HOME/.local/share}/icons/Void
+# the launcher entries of ours (learn, wallpapers, timer, keys, read-text, sound, music, torrents)
+entries="accessories-dictionary preferences-desktop-wallpaper alarm-timer preferences-desktop-keyboard-shortcuts gimagereader multimedia-volume-control multimedia-audio-player downloader-arrow"
+theme=${XDG_DATA_HOME:-$HOME/.local/share}/icons/Void
+dst=$theme.new   # built aside, then swapped in, so no icon is ever missing on the screen
 [ -d "$src" ] || { echo "icons: Papirus-Dark is not installed" >&2; exit 1; }
 rm -rf "$dst"
 mkdir -p "$dst"
@@ -48,4 +49,33 @@ done
     done
 } > "$dst/index.theme"
 gtk-update-icon-cache -qf "$dst" 2>/dev/null || true
-"$HOME/.local/bin/pointer"
+"$HOME/.local/bin/pointer" "$dst/cursors"
+rm -rf "$theme.old"
+[ ! -d "$theme" ] || mv "$theme" "$theme.old"
+mv "$dst" "$theme"
+rm -rf "$theme.old"
+
+# The launcher's own set: every app's icon already drawn at the launcher's 18 px, so a menu opens
+# with its icons in place. An app added later shows its own icon until this runs again.
+theme=${theme%/*}/Launcher
+dst=$theme.new
+rm -rf "$dst"
+mkdir -p "$dst/18x18/apps"
+printf '[Icon Theme]\nName=Launcher\nInherits=Void,hicolor,Adwaita\nDirectories=18x18/apps\n\n[18x18/apps]\nSize=18\nType=Fixed\n' > "$dst/index.theme"
+grep -hs '^Icon=' /usr/share/applications/*.desktop "${theme%/icons/*}"/applications/*.desktop | cut -d= -f2 | sort -u |
+    while IFS= read -r name; do
+        # its drawing if it has one, else its largest picture
+        for f in "${theme%/*}/Void/64x64/apps/$name.svg" "/usr/share/icons/hicolor/scalable/apps/$name.svg" \
+                 /usr/share/icons/hicolor/{512x512,256x256,192x192,128x128,96x96,64x64,48x48,32x32}/apps/"$name.png" \
+                 "${theme%/*}/hicolor/256x256/apps/$name.png" "${theme%/*}/hicolor/128x128/apps/$name.png" \
+                 "/usr/share/pixmaps/$name.svg" "/usr/share/pixmaps/$name.png"; do
+            [ -f "$f" ] || continue
+            magick -background none -density 288 "$f" -resize 18x18 -gravity center -extent 18x18 "PNG32:$dst/18x18/apps/$name.png" 2>/dev/null ||
+                rm -f "$dst/18x18/apps/$name.png"
+            break
+        done
+    done
+rm -rf "$theme.old"
+[ ! -d "$theme" ] || mv "$theme" "$theme.old"
+mv "$dst" "$theme"
+rm -rf "$theme.old"

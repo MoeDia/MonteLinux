@@ -1,6 +1,6 @@
 configuration {
     show-icons: true;
-    icon-theme: "Void";
+    icon-theme: "Launcher";
     drun-display-format: "{name}";
     disable-history: false;
 }

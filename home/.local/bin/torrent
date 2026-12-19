@@ -25,6 +25,10 @@ THEME = Path.home() / ".config/rofi/torrents.rasi"
 # description download (is_meta) must stay on
 HOLD = ('branch=d.is_meta=,,"f.multicall=,f.priority.set=0"', "d.custom.set=picked,0")
 
+# a link that names no meeting place is slow to find its people (over a minute); asked here, it
+# takes a second or two
+MEET = "udp://tracker.opentrackr.org:1337/announce"
+
 
 def call(method, *args):
     """One question to rTorrent over its socket (SCGI)."""
@@ -106,6 +110,8 @@ def add(what):
         wanted = m[1].upper() if m else ""
         if wanted in before:
             return wanted
+        if "&tr=" not in what:
+            what += f"&tr={quote(MEET, safe='')}"
         call("load.start", "", what, *HOLD)
     else:
         data = Path(what).read_bytes()
@@ -184,7 +190,7 @@ def pick(h, name=""):
     on = [i + 1 for i, f in enumerate(files) if first or f[2]]
     ticks = "+".join(f"pos({i})+select" for i in on) + "+first"
     done = subprocess.run(
-        ["fzf", "--multi", "--sync", "--reverse", "--no-sort", "--cycle", "--border=none",
+        ["fzf", "--multi", "--sync", "--reverse", "--no-sort", "--cycle", "--border=none", "--no-separator",
          "--delimiter=\t", "--with-nth=2", "--marker=■ ", "--pointer=>", "--info=inline-right",
          "--color=bw,marker:green,pointer:green,fg+:green,prompt:green,header:bright-black",
          "--prompt=find: ", "--bind", f"start:{ticks}",
@@ -255,7 +261,7 @@ def menu():
                 "Delete remove, files stay   Alt+W rTorrent")
         if not rows:
             hint = "Nothing here yet. Copy a magnet link, then press Super+Shift+T.\nAlt+W rTorrent"
-        r = subprocess.run(["rofi", "-dmenu", "-i", "-format", "i", "-selected-row", str(row), "-mesg", hint,
+        r = subprocess.run(["rofi", "-dmenu", "-sync", "-i", "-format", "i", "-selected-row", str(row), "-mesg", hint,
                             "-kb-remove-char-forward", "Control+d", "-kb-delete-entry", "",
                             "-kb-custom-1", "Alt+c", "-kb-custom-2", "Alt+p", "-kb-custom-3", "Alt+o",
                             "-kb-custom-4", "Delete", "-kb-custom-5", "Alt+w", "-theme", str(THEME)],

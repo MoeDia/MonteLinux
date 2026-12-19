@@ -30,7 +30,7 @@ prune
 row=0
 while :; do
     code=0
-    pick=$(entries | rofi -dmenu -i -display-columns 2 -selected-row "$row" -format 'i s' \
+    pick=$(entries | rofi -dmenu -sync -i -display-columns 2 -selected-row "$row" -format 'i s' \
         -kb-remove-char-forward Control+d -kb-delete-entry '' -kb-custom-1 Delete -kb-custom-2 Shift+Delete \
         -mesg 'Enter copy   Delete forget   Shift+Delete forget all' \
         -theme ~/.config/rofi/clipboard.rasi) || code=$?

@@ -3,8 +3,8 @@
 * { font: "IBM Plex Mono 10"; }
 window { width: 640px; }
 mainbox { children: [ inputbar, listview, message ]; }
-listview { lines: 8; }
+listview { lines: 8; fixed-height: false; dynamic: true; }
 element { children: [ element-text, element-icon ]; padding: 4px 12px; }
 element-icon { size: 32px; }
-message { border: 1px 0 0 0; border-color: @line; padding: 10px 12px; }
+message { padding: 4px 12px 12px 12px; }
 textbox { text-color: @faint; }

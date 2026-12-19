@@ -10,7 +10,7 @@
     "fixed-center": true,
     "modules-left":   ["sway/workspaces", "sway/mode"],
     "modules-center": ["custom/clock"],
-    "modules-right":  ["custom/media", "custom/recording", "custom/user", "clock#date", "custom/layout"],
+    "modules-right":  ["custom/media", "custom/recording", "custom/drives", "custom/user", "clock#date", "custom/layout"],
 
     "custom/media": {
         "exec": "~/.local/bin/media status",
@@ -39,6 +39,14 @@
         "signal": 10,
         "hide-empty-text": true
     },
+    "custom/drives": {
+        "exec": "~/.local/bin/drives status",
+        "return-type": "json",
+        "on-click": "~/.local/bin/drives panel",
+        "hide-empty-text": true,
+        "restart-interval": 1,
+        "tooltip": false
+    },
     "sway/workspaces": {
         "persistent-workspaces": { "1": [], "2": [], "3": [] },
         "disable-scroll": true,
@@ -49,7 +57,7 @@
         "interval": 60,
         "format": "{:%a %d/%m}",
         "tooltip": false,
-        "on-click": "eww open --toggle calendar"
+        "on-click": "eww close drives; eww open --toggle calendar"
     },
     "custom/layout": {
         "exec": "~/.local/bin/layout",

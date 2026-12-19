@@ -1,0 +1,20 @@
+/* GTK 4 (questions from Steam and the like): black, square, 1 px lines, green where you are;
+   the same look as gtk-3.0/gtk.css */
+* { border-radius: 0; box-shadow: none; text-shadow: none; outline-color: #62b086; }
+window, .background, headerbar, dialog, scrolledwindow, textview, textview > text, list, listview, columnview, popover > contents {
+    background-color: #000000; background-image: none; color: #cccccc;
+}
+headerbar { min-height: 40px; border: none; }
+separator { background-color: transparent; }
+button { background-image: none; background-color: #000000; border: 1px solid #4a4a4a; color: #cccccc; min-height: 32px; padding: 0 16px; }
+button:hover, button:focus, button.default, button.suggested-action { border-color: #62b086; color: #62b086; background-color: #000000; }
+entry { background-color: #000000; border: 1px solid #4a4a4a; color: #cccccc; min-height: 32px; }
+entry:focus-within { border-color: #62b086; }
+popover > contents { border: 1px solid #4a4a4a; }
+row:selected, listview > row:selected, columnview row:selected { background-color: transparent; color: #62b086; }
+progressbar > trough { background-color: #333333; min-height: 4px; }
+progressbar > trough > progress { background-color: #62b086; background-image: none; border: none; min-height: 4px; }
+/* a question: 16 px in from the frame, buttons 8 px apart; no big title */
+.messagedialog .heading-bin { min-height: 0; padding: 0; margin: 0; font-size: 0; }
+.messagedialog .message-area { padding: 24px 16px 8px 16px; border-spacing: 8px; }
+.messagedialog .response-area { padding: 16px; border-spacing: 8px; }

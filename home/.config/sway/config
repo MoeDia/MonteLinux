@@ -32,6 +32,8 @@ font pango:IBM Plex Sans 11
 # the window under the pointer has the focus
 focus_follows_mouse yes
 
+# a dialog that asks to draw its own frame ("Save Document?") gets the same one as every window
+for_window [app_id=".*"] border pixel 1
 # pop-up windows float, centred on the screen
 for_window [app_id="^popup$"] floating enable, border pixel 1, move absolute position center
 # terminal programs in a pop-up (the popup script)
@@ -124,5 +126,6 @@ bar swaybar_command waybar
 # programs started by the session bus (portals) and the user services need this display
 exec dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway GTK_THEME
 exec turnstile-update-runit-env WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway GTK_THEME
+exec $bin/lock start || swaymsg exit
 exec $bin/session
 include /etc/sway/config.d/*
