@@ -2,31 +2,24 @@
 #   lock          lock now
 #   lock start    lock as Sway starts, then start the desktop behind the lock (the session
 #                 script); if the screen cannot be locked, the desktop closes again
-# Lock the screen with gtklock. The monitor and the lights go off 8 s after locking and come
-# back on a key or the mouse; from then on it takes 30 s untouched, time enough for the password.
+# Lock the screen with gtklock. After 8 s without a key or the mouse the monitor and the lights
+# go off; either one brings them back.
 # The cooler display goes dark 3 s after its last temperature, so it is told 3 s early.
 set -eu
 # a second press while locked does nothing
 exec 9>"${XDG_RUNTIME_DIR:?}/lock"
 flock -n 9 || exit 0
 if [ "${1:-}" = start ]; then
-    first=30   # you have just switched the PC on: time to sit down and type
     set -- -L "env -u XDG_CONFIG_HOME $HOME/.local/bin/session"
 else
-    first=8
     set --
 fi
 
-watch() {   # one swayidle until the first wake-up, then one with the longer time
-    for after in $first 30; do
-        swayidle -w timeout $((after - 3)) 'lights soon >/dev/null' resume 'lights on >/dev/null' \
-                    timeout "$after" 'swaymsg -q "output * power off"; lights off >/dev/null' \
-                    resume 'swaymsg -q "output * power on"; lights on >/dev/null; [ '"$after"' = 30 ] || pkill -x swayidle'
-    done
-}
-watch 9>&- &
+swayidle -w timeout 5 'lights soon >/dev/null' resume 'lights on >/dev/null' \
+            timeout 8 'swaymsg -q "output * power off"; lights off >/dev/null' \
+            resume 'swaymsg -q "output * power on"; lights on >/dev/null' 9>&- &
 idle=$!
-trap 'kill "$idle" 2>/dev/null || true; pkill -x swayidle || true; swaymsg -q "output * power on"; lights on >/dev/null || true' EXIT
+trap 'kill "$idle" 2>/dev/null || true; swaymsg -q "output * power on"; lights on >/dev/null || true' EXIT
 
 cfg=${XDG_CONFIG_HOME:-$HOME/.config}/gtklock
 set -- "$@" -s "$cfg/style.css" -x "$cfg/layout.ui"

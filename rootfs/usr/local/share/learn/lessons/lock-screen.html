@@ -5,9 +5,9 @@
 <main><article><p class="label">linux and this system · 9 min</p><h1>Locking the screen</h1><h2 id="idea">idea</h2>
 <p>The PC starts locked. Later, <code>Super+Escape</code> locks the screen, and Lock in the power menu does the same. Your programs keep running behind it; only the desktop is hidden until you type your password.</p>
 <p class="term"><dfn>lock screen</dfn> the screen that hides your desktop until your password is typed</p>
-<p>The lock program is gtklock. It shows your wallpaper and a plain square-cornered password box. It shows no clock, no name and no list of keys, so a passer-by learns nothing from it. Type your password and press <code>Enter</code>. A wrong password just clears the box: try again.</p>
+<p>The lock program is gtklock. It shows your wallpaper and a plain square-cornered password box. It shows no clock, no name and no list of keys, so a passer-by learns nothing from it. Type your password and press <code>Enter</code>. A wrong password just clears the box: try again, as often as you need.</p>
 <p class="term"><dfn>gtklock</dfn> the program that draws the lock screen and checks your password</p>
-<p>The key runs a small script, <code>~/.local/bin/lock</code>. Before it starts gtklock, it starts swayidle, a helper that watches for idle time. Eight seconds after you lock, the monitor turns off, and the PC&#x27;s lights with it. A key or a mouse move turns them back on. From then on they wait 30 seconds without a key or the mouse before they go off again, so you have time to type. When you unlock, the monitor and lights come on and the helper stops.</p>
+<p>The key runs a small script, <code>~/.local/bin/lock</code>. Before it starts gtklock, it starts swayidle, a helper that watches for idle time. Eight seconds after you lock, the monitor turns off, and the PC&#x27;s lights with it. A key or a mouse move turns them back on. Each key starts the eight seconds again, so the screen stays on while you type. When you unlock, the monitor and lights come on and the helper stops.</p>
 <p class="term"><dfn>swayidle</dfn> a helper that runs a command after a set time with no key or mouse, and another when you come back</p>
 <p>Once you are in, nothing on this PC locks or blanks the screen by itself. If you walk away without pressing <code>Super+Escape</code>, the desktop stays on and open. Locking is always your choice.</p>
 <h2 id="example">example</h2>
@@ -22,8 +22,8 @@ the right one: the lock closes</pre></figure>
 Super+Escape. Type a wrong password and press Enter: the box clears, the lock stays.
 Type the right password and press Enter: the desktop returns, and &quot;hello&quot; is still at the prompt, because locking closes nothing.
 Then, in the terminal (Ctrl+U clears the word first):
-grep -n &#x27;for after&#x27; ~/.local/bin/lock
-The line reads &quot;for after in $first 30&quot;. first is 8: 8 seconds after locking, then 30 seconds once you have woken it. (When the PC has just started, first is 30 too.)</pre></details>
+grep -n &#x27;timeout&#x27; ~/.local/bin/lock
+The lines read &quot;timeout 5&quot; and &quot;timeout 8&quot;: at 5 seconds the cooler display is told, because it is slow to go dark, and at 8 the monitor and every light go off.</pre></details>
 <h2 id="quiz">quiz</h2>
 <div class="quiz"><p>Which key locks the screen?</p><details><summary>show answer</summary><p>Super+Escape</p></details></div>
 <div class="quiz"><p>Does the screen ever lock by itself on this PC?</p><details><summary>show answer</summary><p>Only when the PC starts. After that it locks when you press Super+Escape or choose Lock in the power menu.</p></details></div>

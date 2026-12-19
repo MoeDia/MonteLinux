@@ -14,13 +14,13 @@ The PC starts locked. Later, `Super+Escape` locks the screen, and Lock in the po
 the screen that hides your desktop until your password is typed
 ```
 
-The lock program is gtklock. It shows your wallpaper and a plain square-cornered password box. It shows no clock, no name and no list of keys, so a passer-by learns nothing from it. Type your password and press `Enter`. A wrong password just clears the box: try again.
+The lock program is gtklock. It shows your wallpaper and a plain square-cornered password box. It shows no clock, no name and no list of keys, so a passer-by learns nothing from it. Type your password and press `Enter`. A wrong password just clears the box: try again, as often as you need.
 
 ```term gtklock
 the program that draws the lock screen and checks your password
 ```
 
-The key runs a small script, `~/.local/bin/lock`. Before it starts gtklock, it starts swayidle, a helper that watches for idle time. Eight seconds after you lock, the monitor turns off, and the PC's lights with it. A key or a mouse move turns them back on. From then on they wait 30 seconds without a key or the mouse before they go off again, so you have time to type. When you unlock, the monitor and lights come on and the helper stops.
+The key runs a small script, `~/.local/bin/lock`. Before it starts gtklock, it starts swayidle, a helper that watches for idle time. Eight seconds after you lock, the monitor turns off, and the PC's lights with it. A key or a mouse move turns them back on. Each key starts the eight seconds again, so the screen stays on while you type. When you unlock, the monitor and lights come on and the helper stops.
 
 ```term swayidle
 a helper that runs a command after a set time with no key or mouse, and another when you come back
@@ -55,8 +55,8 @@ Super+Return, type: hello (no Enter).
 Super+Escape. Type a wrong password and press Enter: the box clears, the lock stays.
 Type the right password and press Enter: the desktop returns, and "hello" is still at the prompt, because locking closes nothing.
 Then, in the terminal (Ctrl+U clears the word first):
-grep -n 'for after' ~/.local/bin/lock
-The line reads "for after in $first 30". first is 8: 8 seconds after locking, then 30 seconds once you have woken it. (When the PC has just started, first is 30 too.)
+grep -n 'timeout' ~/.local/bin/lock
+The lines read "timeout 5" and "timeout 8": at 5 seconds the cooler display is told, because it is slow to go dark, and at 8 the monitor and every light go off.
 ```
 
 ## quiz

@@ -92,7 +92,7 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 | Super+S | pick a region → satty opens; saved in ~/Pictures/Screenshots and copied | [ ] | [ ] |
 | Super+Shift+S | whole screen saved and copied | [ ] | [ ] |
 | Super+R | recording on (red sign); again: off, saved in ~/Videos/Recordings and copied | [ ] | [ ] |
-| Super+Escape | lock; the monitor goes off after 5 s | [ ] | [ ] |
+| Super+Escape | lock; the monitor goes off after 8 s | [ ] | [ ] |
 | Super+Shift+E | power menu: Lock, Sleep, Restart, Power off | [ ] | [ ] |
 | Super+Shift+B | Bluetooth pop-up (bluetui), centred | [ ] | [ ] |
 | Super+Shift+W | wallpaper picker: opens at the picture in use, title and painter on top, no lines, no search | [ ] | [ ] |
@@ -147,9 +147,9 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 - [x] Monitor on: the board, the keyboard and the card's logo are steady green; the cooler display shows the CPU temperature.
 - [x] `lights status`: every device `ok`, and the temperature.
 - [ ] `check-lights` (its last use: it is removed in § 15): PASS for each device and the temperature.
-- [x] Lock (Super+Escape): after 5 s the monitor, every light and the cooler display go dark together.
-- [ ] A key brings all of it back, with the temperature; left alone, off again after 5 s.
-- [ ] Lock, wait about 4 s, move the mouse before the monitor goes off: the cooler stays lit and nothing flickers.
+- [x] Lock (Super+Escape): after 8 s the monitor, every light and the cooler display go dark together.
+- [ ] A key brings all of it back, with the temperature; left alone, off again after 8 s.
+- [ ] Lock, wait about 6 s, move the mouse before the monitor goes off: the cooler stays lit and nothing flickers.
 - [ ] Sleep and wake: everything dark while asleep, back on after.
 - [ ] After a restart and after a power off: the lights come back by themselves, green, and the cooler shows the temperature.
 - [ ] On the final ISO's first start: the lights work without a restart (the first install's did not).
@@ -173,7 +173,7 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 - [ ] Back and Forward never let you skip or repeat a part.
 
 ## 12. Lock, sleep, restart, power off; staying power
-- [ ] Lock: the wallpaper dimmed, one square field, green stars. A wrong password clears the box; the right one unlocks.
+- [ ] Lock: the wallpaper as it is, one square field, green stars. A wrong password clears the box; the right one unlocks.
 - [ ] Caps Lock on while typing the password: note what happens (decision in § 17).
 - [ ] Sleep (power menu): the PC sleeps; any key wakes it to the lock screen; network, sound, the bar's clock,
       Bluetooth and the lights all come back.

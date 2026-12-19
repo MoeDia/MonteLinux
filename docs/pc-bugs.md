@@ -9,11 +9,11 @@ what they saw.
 - [ ] 2. Faster package downloads during the install.
 - [ ] 3. The ISO's installer gets a simple, friendly interface, less intimidating (the owner named the look to aim for in chat).
 - [ ] 4. LibreOffice: only the Word, Excel and PowerPoint equivalents.
-- [ ] 5. Boot fully silent and hidden: white text flashes briefly on the way.
+- [x] 5. Boot fully silent and hidden: white text flashes briefly on the way.
 
 ## Lock screen
-- [ ] 6. The lock screen shows the same picture as the desktop.
-- [ ] 7. After waking it, more time before the monitor goes off, so it never does while the password is typed.
+- [x] 6. The lock screen shows the same picture as the desktop.
+- [ ] 7. After waking it, the monitor never goes off while the password is typed: 8 s from the last key (owner, walkthrough).
 - [ ] 8. After locking, about 8 s before everything goes off (5 now).
 
 ## The look
@@ -53,7 +53,7 @@ what they saw.
 - [ ] 36. Text files (.md, .txt and so on) open in Neovim.
 
 ## Added on 19 Dec 2026, evening
-- [ ] 37. The PC starts at the lock screen, never at an open desktop.
+- [x] 37. The PC starts at the lock screen, never at an open desktop.
 - [ ] 38. The bar shows each USB drive, with a proper Eject.
 - [ ] 39. Questions such as "Save Document?" have a frame and a clean design.
 - [ ] 40. The launcher, the calculator, and every menu: no horizontal lines.
@@ -74,3 +74,7 @@ what they saw.
   - the installer stayed with a download server that had turned slow (10 minutes for 1 %);
   - a fresh install: LibreOffice opened with a white welcome box, LocalSend was pink, the home folder was readable by every account.
   - Enter in the screenshot editor did nothing; now it copies and closes, as the lesson says.
+
+## From the walkthrough (19 Dec 2026)
+- [ ] 48. Awake again behind the lock, everything goes off after the same 8 s.
+- [ ] 49. A wrong password is refused at once (2 s before).
