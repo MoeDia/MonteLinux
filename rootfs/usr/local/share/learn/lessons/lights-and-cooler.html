@@ -3,7 +3,7 @@
 <title>The lights follow the monitor</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
 <main><article><p class="label">linux and this system · 12 min</p><h1>The lights follow the monitor</h1><h2 id="idea">idea</h2>
-<p>The lights in this PC are one steady Void green, <code>#478061</code>, at half brightness: the motherboard&#x27;s lights, the keyboard, and the logo on the graphics card. The small display on the CPU cooler shows the CPU temperature. You never set any of it. It follows one rule:</p>
+<p>The lights in this PC are one steady Void green, the colour of <code>#478061</code> on a screen: the motherboard&#x27;s lights, the keyboard, and the logo on the graphics card. The small display on the CPU cooler shows the CPU temperature. You never set any of it. It follows one rule:</p>
 <ul><li>the monitor is on: everything is lit, the cooler shows the temperature;</li><li>the monitor is off, or the PC sleeps: everything is off, at the same moment.</li></ul>
 <p>There are no fades and no colour cycles.</p>
 <p>One program does this, <code>lights</code>. It runs as a system service, <code>/etc/sv/lights</code>, started at boot like any other. Its run file does a little setup as root, then starts the program as a user of its own, <code>_lights</code>, which may touch only the four lighting devices and nothing else. It can never read your key presses.</p>

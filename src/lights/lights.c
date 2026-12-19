@@ -1,5 +1,5 @@
 /*
- * lights: every light in the PC steady Void green #478061 at 50 %, and the cooler's display
+ * lights: every light in the PC steady Void green, and the cooler's display
  * showing the CPU temperature, while the monitor is on; all of it off while the monitor is off
  * or the PC sleeps. No fades, no animation, no cycling.
  *
@@ -47,9 +47,10 @@
 #define CARD_ZONE_MS 125            /* the card's controller takes about 8 writes a second */
 #define SCAN_MS 2000                /* missing devices looked for this often */
 
-/* Void green #478061 at 50 % */
-static const uint8_t COLOUR[3] = {0x47, 0x80, 0x61};
-#define LEVEL_PCT 50
+/* Void green #478061 as LEDs show it: a screen's numbers sent to an LED look blue, so these
+ * were matched by eye on the fans, the keyboard and the card */
+static const uint8_t COLOUR[3] = {12, 64, 10};
+static const uint8_t DARK[3] = {0, 0, 0};
 
 /* ── the one device table ─────────────────────────────────────────────────────────── */
 enum { DEV_MSI, DEV_K617, DEV_GPU, DEV_DISPLAY, NDEV };
@@ -68,15 +69,6 @@ static const struct device_id {
 };
 
 /* ── pure parts (unit-tested in test.c) ───────────────────────────────────────────── */
-
-/* a colour at a level in %, rounded half up */
-static void scale(const uint8_t in[3], unsigned pct, uint8_t out[3])
-{
-    if (pct > 100)
-        pct = 100;
-    for (int i = 0; i < 3; i++)
-        out[i] = (uint8_t)(((unsigned)in[i] * pct + 50u) / 100u);
-}
 
 static bool lit(const uint8_t rgb[3]) { return rgb[0] || rgb[1] || rgb[2]; }
 
@@ -497,12 +489,9 @@ static bool want_on = true, asleep;
 
 static void apply(void)
 {
-    uint8_t rgb[3] = {0, 0, 0};
     bool on = want_on && !asleep;
-    if (on)
-        scale(COLOUR, LEVEL_PCT, rgb);
     display_set(on);                /* first: its thread sends at once, the lights right after */
-    lights_apply(rgb);
+    lights_apply(on ? COLOUR : DARK);
 }
 
 static int report(char *out, size_t n)
@@ -616,8 +605,7 @@ static int daemon_run(void)
         }
     }
     /* stopped (shutdown, sv down): everything off */
-    uint8_t off[3] = {0, 0, 0};
-    lights_apply(off);
+    lights_apply(DARK);
     pthread_mutex_lock(&mu);
     disp_on = false;
     disp_req++;

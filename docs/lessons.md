@@ -19,3 +19,8 @@ Each rule comes from a correction by the owner or an incident; the newest are la
 - **Text that changes width gets a fixed width** (the clock as wide as 10:00:00 AM, the layout as wide as EN), so a chunk's edges never move.
 - **One owner per screen layer.** Sway's own background covered the wallpaper after a reload; only the wallpaper script draws the background now.
 - **A shortcut that hides focus must give it back.** An opened answer kept focus and swallowed the Enter meant for finish.
+
+## Found on the PC (19 Dec 2026)
+- **In a udev rule every ATTRS must match the same parent device.** The USB ids sit on one parent and the interface number on another, so the lights' rules never matched; the interface's `modalias` holds both.
+- **udev ignores a group that does not exist when it reads its rules.** A service that creates the group runs `udevadm control --reload` before it triggers.
+- **An LED is not a screen.** A screen's colour numbers sent straight to LEDs look blue; a light's colour is matched by eye on the real device.

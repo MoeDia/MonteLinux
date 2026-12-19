@@ -8,7 +8,9 @@ getent group _lights >/dev/null || groupadd -r _lights
 getent passwd _lights >/dev/null ||
     useradd -r -g _lights -d /var/empty -s /bin/false -c "lights" _lights
 modprobe -q i2c-dev
-# re-apply the udev rules to device nodes created before the group existed
+# on the first start udev read the rules before the group existed and ignored it: read them
+# again, then apply them to the device nodes already there
+udevadm control --reload
 udevadm trigger --subsystem-match=hidraw --subsystem-match=i2c-dev --action=change
 udevadm settle --timeout=5
 install -d -m 2750 -o _lights -g wheel /run/lights

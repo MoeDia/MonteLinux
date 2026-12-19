@@ -1,7 +1,7 @@
 # lights
 
 Every light in the PC (MSI Mystic Light board, Redragon K617, Gigabyte RX 9060 XT logo) steady
-Void green `#478061` at 50 %, and the cooler display (USB 1a2c:4184) showing the CPU temperature,
+Void green (`#478061`, sent as 12, 64, 10 so LEDs show it green, not blue), and the cooler display (USB 1a2c:4184) showing the CPU temperature,
 while the monitor is on. Monitor off or asleep: all of it off, at the same moment. No fades.
 
 It never writes a device's flash: before the service starts, each device shows its own stored effect.

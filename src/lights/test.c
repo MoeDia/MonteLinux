@@ -5,19 +5,6 @@
 static int fails, runs;
 #define CHECK(cond) do { runs++; if (!(cond)) { fails++; fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond); } } while (0)
 
-static void test_scale(void)
-{
-    uint8_t out[3];
-    scale(COLOUR, LEVEL_PCT, out);
-    CHECK(out[0] == 36 && out[1] == 64 && out[2] == 49);       /* #478061 at 50 %, rounded half up */
-    scale(COLOUR, 100, out);
-    CHECK(out[0] == 0x47 && out[1] == 0x80 && out[2] == 0x61);
-    scale(COLOUR, 0, out);
-    CHECK(!lit(out));
-    scale(COLOUR, 250, out);                                   /* clamped to 100 % */
-    CHECK(out[0] == 0x47);
-}
-
 static void test_msi(void)
 {
     uint8_t p[MSI_LEN], rgb[3] = {122, 58, 16}, off[3] = {0, 0, 0};
@@ -99,7 +86,6 @@ int main(void)
 {
     (void)client;           /* the entry points: built, not run, here */
     (void)daemon_run;
-    test_scale();
     test_msi();
     test_k617();
     test_gpu();

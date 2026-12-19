@@ -8,7 +8,7 @@ needs: [services-runit, lock-screen]
 ---
 
 ## idea
-The lights in this PC are one steady Void green, `#478061`, at half brightness: the motherboard's lights, the keyboard, and the logo on the graphics card. The small display on the CPU cooler shows the CPU temperature. You never set any of it. It follows one rule:
+The lights in this PC are one steady Void green, the colour of `#478061` on a screen: the motherboard's lights, the keyboard, and the logo on the graphics card. The small display on the CPU cooler shows the CPU temperature. You never set any of it. It follows one rule:
 
 - the monitor is on: everything is lit, the cooler shows the temperature;
 - the monitor is off, or the PC sleeps: everything is off, at the same moment.
