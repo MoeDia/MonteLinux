@@ -6,15 +6,15 @@ session fixes it, proves it on this screen, then you tick it.
 Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your password.
 
 ## 0. Before the first session on the PC
-- [ ] Network cable in; `ping -c 3 voidlinux.org` answers.
-- [ ] Your git name and email: `git config --global user.name "…"` and `git config --global user.email "…"`
+- [x] Network cable in; `ping -c 3 voidlinux.org` answers.
+- [x] Your git name and email: `git config --global user.name "…"` and `git config --global user.email "…"`
       (GitHub's private "noreply" address from github.com/settings/emails keeps your real one out).
-- [ ] A key for GitHub: `ssh-keygen -t ed25519`, then `cat ~/.ssh/id_ed25519.pub`. Paste it at
+- [x] A key for GitHub: `ssh-keygen -t ed25519`, then `cat ~/.ssh/id_ed25519.pub`. Paste it at
       github.com/settings/ssh/new (in Firefox). `ssh -T git@github.com` greets you by your user name.
-- [ ] `mkdir -p ~/repos && git clone <this repo's SSH address from GitHub> ~/repos/ma && cd ~/repos/ma`.
-- [ ] `claude` starts and you log in.
-- [ ] `sudo xbps-install -S shellcheck`, then `make check` ends with "make check: all passed".
-- [ ] Start Claude Code in `~/repos/ma`. It reads `CLAUDE.md` and reminds you about updates.
+- [x] `mkdir -p ~/repos && git clone <this repo's SSH address from GitHub> ~/repos/ma && cd ~/repos/ma`.
+- [x] `claude` starts and you log in.
+- [x] `sudo xbps-install -S shellcheck`, then `make check` ends with "make check: all passed".
+- [x] Start Claude Code in `~/repos/ma`. It reads `CLAUDE.md` and reminds you about updates.
 
 ## 1. The install itself (from memory, or on the final ISO)
 - [ ] The USB stick boots on UEFI. The live screen asks only: name, computer name, password
@@ -28,16 +28,16 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 - [ ] Hold Esc (or Shift) while the PC starts: GRUB shows in black, grey and green, square, with IBM Plex text.
 - [ ] Time from power button to the bar showing (write it down): ____ s.
 - [ ] Ctrl+Alt+F2 shows a plain login; Ctrl+Alt+F1 returns to the desktop. F3 to F6 show nothing.
-- [ ] `cat /proc/cmdline` contains `quiet loglevel=3 mitigations=off split_lock_detect=off nowatchdog nmi_watchdog=0 preempt=full`.
-- [ ] `uname -r` starts with `6.18`.
+- [x] `cat /proc/cmdline` contains `quiet loglevel=3 mitigations=off split_lock_detect=off nowatchdog nmi_watchdog=0 preempt=full`.
+- [x] `uname -r` starts with `6.18`.
 
 ## 3. Hardware and drivers
-- [ ] Screen: `swaymsg -t get_outputs | grep -i current` shows 1920x1080 at about 144 Hz.
+- [x] Screen: `swaymsg -t get_outputs | grep -i current` shows 1920x1080 at about 144 Hz.
 - [ ] Movement looks 144 Hz smooth (drag a window; scroll in Firefox).
 - [ ] Graphics: `sudo dmesg | grep -i amdgpu | grep -iE 'error|fail'` prints nothing.
 - [ ] Firefox → `about:support` → Graphics shows WebRender (hardware), not "Software".
 - [ ] Video decoding on the card: play a 1080p or 4K file in mpv, press `i`: the stats name `vaapi` as the decoder.
-- [ ] CPU: `cat /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference` prints `performance`.
+- [x] CPU: `cat /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference` prints `performance`.
 - [ ] Microcode: `sudo dmesg | grep -i microcode` shows it loaded.
 - [ ] CPU temperature: `cat /sys/class/hwmon/hwmon*/temp1_input` (one shows the CPU in thousandths of °C).
 - [ ] Network: `ip -br addr` shows the cable's address; it comes back after unplugging and replugging.
@@ -46,20 +46,20 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 - [ ] Mouse: pointer, scroll, the window under the pointer gets the focus.
 
 ## 4. System health
-- [ ] `ls /var/service` lists exactly: agetty-autologin-tty1, agetty-tty2, bluetoothd, chronyd,
+- [x] `ls /var/service` lists exactly: agetty-autologin-tty1, agetty-tty2, bluetoothd, chronyd,
       dbus, dhcpcd, lights, nanoklogd, seatd, socklog-unix, turnstiled, udevd.
 - [ ] `sudo sv status /var/service/*`: all `run`, and their uptimes match the time since start (no restarts).
-- [ ] Your own services: `sv status ~/.config/service/*`: dbus, mpd, pipewire, turnstile-ready all `run`.
+- [x] Your own services: `sv status ~/.config/service/*`: dbus, mpd, pipewire, turnstile-ready all `run`.
 - [ ] Errors since start: `sudo dmesg --level=err,warn` (write down any line) and
       `sudo grep -iE 'error|fail' /var/log/socklog/everything/current | tail -30`.
 - [ ] Sway, the bar and the apps leave no errors: `grep -iE 'error|warn' ~/.local/state/sway.log`.
-- [ ] Time is right and synced: `chronyc tracking` shows "Leap status : Normal"; the clock is Dubai time.
-- [ ] `findmnt /tmp` shows tmpfs.
-- [ ] `sysctl vm.max_map_count vm.dirty_bytes vm.dirty_background_bytes` prints 1048576, 268435456, 67108864.
-- [ ] `echo $MESA_SHADER_CACHE_MAX_SIZE` prints 12G.
+- [x] Time is right and synced: `chronyc tracking` shows "Leap status : Normal"; the clock is Dubai time.
+- [x] `findmnt /tmp` shows tmpfs.
+- [x] `sysctl vm.max_map_count vm.dirty_bytes vm.dirty_background_bytes` prints 1048576, 268435456, 67108864.
+- [x] `echo $MESA_SHADER_CACHE_MAX_SIZE` prints 12G.
 - [ ] Packages are consistent: `sudo xbps-pkgdb -a` prints nothing; `xbps-query -O` lists no orphans.
 - [ ] At rest with nothing open: `free -h` used memory ____; `btop` shows the CPU near 0 %.
-- [ ] Nothing listens to the outside: `ss -tlnp` shows only 127.0.0.1 addresses (mpd 6600; 8417 once the site is open).
+- [x] Nothing listens to the outside: `ss -tlnp` shows only 127.0.0.1 addresses (mpd 6600; 8417 once the site is open).
 
 ## 5. How the desktop looks
 - [ ] The bar: three chunks along the top (workspaces, the clock, the rest), framed like windows.
@@ -144,13 +144,15 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
       PostgreSQL stays off until a lesson starts it.
 
 ## 8. Lights and the cooler display
-- [ ] Monitor on: the board, the keyboard and the card's logo are steady green; the cooler display shows the CPU temperature.
-- [ ] `lights status`: every device `ok`, and the temperature.
+- [x] Monitor on: the board, the keyboard and the card's logo are steady green; the cooler display shows the CPU temperature.
+- [x] `lights status`: every device `ok`, and the temperature.
 - [ ] `check-lights` (its last use: it is removed in § 15): PASS for each device and the temperature.
-- [ ] Lock (Super+Escape): after 5 s the monitor and every light go off together. A key brings both back; left alone,
-      off again after 5 s.
-- [ ] Sleep and wake: lights off while asleep, back on after.
-- [ ] After a restart and after a power off: the lights come back by themselves.
+- [x] Lock (Super+Escape): after 5 s the monitor, every light and the cooler display go dark together.
+- [ ] A key brings all of it back, with the temperature; left alone, off again after 5 s.
+- [ ] Lock, wait about 4 s, move the mouse before the monitor goes off: the cooler stays lit and nothing flickers.
+- [ ] Sleep and wake: everything dark while asleep, back on after.
+- [ ] After a restart and after a power off: the lights come back by themselves, green, and the cooler shows the temperature.
+- [ ] On the final ISO's first start: the lights work without a restart (the first install's did not).
 
 ## 9. Sound and Bluetooth
 - [ ] Sound from the speakers or headphones; the right output is the default (`wiremix`).
@@ -180,17 +182,14 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 - [ ] A long day of normal use: no freeze, no crash, no app that has to be restarted; `free -h` at the end ____.
 - [ ] A long game session: no stutter, temperatures sane.
 
-## 13. Updates — discuss first (the session reminds you)
-Questions to settle together before changing anything:
-- How often to update, and the one command for it (`sudo xbps-install -Su`).
-- The kernel stays on 6.18 (`linux` is ignored). When to move series (6.18 is supported to about Dec 2028).
-- After a kernel update: the initramfs and GRUB rebuild by themselves; check the PC still starts.
-- Firefox updates through xbps, not its own updater; the extensions update themselves.
-- Claude Code updates itself; herdr is pinned by checksum. How to update each.
-- Neovim's plugins are pinned (`lazy-lock.json`). Update them or keep them.
-- Config files xbps keeps on update: look for `find /etc -name '*.new-*'` after each update. What to do with them.
-- Firmware and microcode arrive as packages. Does the board's BIOS need updating?
-- A test: one full `sudo xbps-install -Su` now, then a restart and §§ 2, 4 and 5 again.
+## 13. Updates (agreed 19 Dec 2026)
+Once a month: close the apps, type `update`, answer `y`, restart, look around. It cleans up after itself
+(`decisions.md`, Updates). Neovim's plugins and herdr stay pinned; the BIOS is left alone.
+- [x] The settings files this PC changes get no `.new-*` copies (seen with a dummy package).
+- [ ] The first real `update`, done together after the bugs: it finishes without errors.
+- [ ] After it: `xbps-query -O` and `find /etc -name '*.new-*'` print nothing, `/var/cache/xbps` is empty, and
+      `vkpurge list` shows nothing while the old kernel still runs.
+- [ ] Restart, then §§ 2, 4, 5 and 8 again.
 
 ## 14. Clean and private
 - [ ] The scan, typed by hand (no script, and its words are never written in the repo: you give them).
@@ -206,6 +205,7 @@ Nothing that checks or tests may ship. The repo's own test tools stay in the rep
 - [ ] `src/lights/test.c` and the Makefile's `test` targets: keep them out of the ISO (`.gitattributes`
       `export-ignore`, since `iso/build.sh` uses `git archive`), or remove them with `make check`'s lights line.
 - [ ] The lights README and `lights.c`'s comment that mention them.
+- [ ] `tools/pc-apply.sh` overwrites `~/.gitconfig` and the git name and email in it: keep them. Until then do not run it.
 - [ ] The lesson `site/lessons/lights-and-cooler.md`: drop `check-lights` and keep `lights status`
       (it reports, it does not test; confirm with the owner). Then `make site`.
 - [ ] `iso/build.sh`'s TEST mode (a serial console for the Mac's VM): remove it; the VM is gone.
