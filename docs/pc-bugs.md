@@ -51,3 +51,23 @@ what they saw.
 - [ ] 34. Thunar: USB drives mount by themselves; its pop-ups look right.
 - [ ] 35. Super+Shift+R works.
 - [ ] 36. Text files (.md, .txt and so on) open in Neovim.
+
+## Added on 19 Dec 2026, evening
+- [ ] 37. The PC starts at the lock screen, never at an open desktop.
+- [ ] 38. The bar shows each USB drive, with a proper Eject.
+- [ ] 39. Questions such as "Save Document?" have a frame and a clean design.
+- [ ] 40. The launcher, the calculator, and every menu: no horizontal lines.
+- [ ] 41. The music player fits the theme.
+- [ ] 42. Wallpaper picker: no lines, title and painter on top, opens at the picture in use, no search.
+- [ ] 43. Nothing flickers, pops in late or jumps.
+- [ ] 44. Smooth scrolling, at the screen's 144 Hz.
+- [ ] 45. A wide hunt for bugs nobody reported. Found and fixed:
+  - the screen fell from 144 to 120 Hz at every reload of Sway;
+  - every restart of the bar left its helper programs running;
+  - the menus drew first and filled in after; the clipboard closed and reopened at each delete;
+  - the bar showed for 40 ms before the lock at start;
+  - a file chosen in Thunar turned black on blue when another window had the keys;
+  - Firefox's right-click menu, address list and find bar were grey; its scrolling jumped;
+  - Syncplay was white; LibreOffice flashed its logo for one frame;
+  - reopening a torrent's file list cancelled the torrent; its list used under half its window;
+  - Arabic was blank in the terminal and in an ill-matched font in notices.

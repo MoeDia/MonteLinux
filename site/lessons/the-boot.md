@@ -16,9 +16,9 @@ From the power button to the desktop, each step starts the next. Knowing the cha
 4. **The initramfs**, made by dracut for this PC's hardware only, finds the disk and hands over.
 5. **runit, stage 1** (`/etc/runit/1`) runs the scripts in `/etc/runit/core-services` once: they load drivers, mount the disks and set the computer name. `ls /etc/runit/core-services` lists them. One of them, `90-cpu-performance.sh`, tells every Ryzen core to prefer speed over saving power; `95-trim.sh` tells the SSD which blocks are free, in the background.
 6. **runit, stage 2** starts every service linked in `/var/service`.
-7. **agetty-autologin-tty1** logs you in on the first console, with no password.
+7. **agetty-autologin-tty1** logs you in on the first console, with no password: the lock screen asks for it at the end.
 8. **bash** reads `~/.bash_profile`, which starts Sway on tty1. Sway's messages go to `~/.local/state/sway.log`.
-9. **Sway** reads `~/.config/sway/config`: it starts Waybar and `~/.local/bin/session`, which sets the screen to 144 Hz and starts the clipboard history, udiskie and the wallpaper.
+9. **Sway** reads `~/.config/sway/config`: it sets the screen to 144 Hz and runs `~/.local/bin/lock start`. Once the lock covers the screen, `~/.local/bin/session` starts the rest behind it: the bar, the clipboard history, udiskie and the wallpaper. If the screen cannot be locked, the desktop closes again.
 
 ```term kernel
 the core of the system: it runs programs and talks to the hardware

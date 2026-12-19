@@ -28,3 +28,9 @@ Each rule comes from a correction by the owner or an incident; the newest are la
 - **A background program inherits every open lock.** The level pop-up's program kept brightness's lock for good, so the second press waited for ever; locks are closed (`9>&-`) for anything that outlives the script.
 - **A sign comes from a named font.** ⏸ fell to a colour emoji font and ▶ to another, so they differed in size and place.
 - **Tests run in a sealed desktop, never on the owner's screen.** A test menu took their typing and a test's `pkill` stopped their wallpaper.
+- **A setting given to Sway while it runs is lost at its next reload.** The 144 Hz mode was set by a script at start, so each reload fell back to 120 Hz; it now stands in Sway's config.
+- **"Nothing flickers" is measured, frame by frame.** Each surface is recorded while it opens and the frames compared: everything must arrive in one change. Waiting for the whole list (`-sync`), icons drawn at their size beforehand, and updating a window in place instead of reopening it removed every late step.
+- **What must never be seen is never started first.** The bar drew for 40 ms before the lock; now the lock starts the rest.
+- **A program that starts helpers must also end them.** Waybar ends its scripts on SIGINT and SIGUSR2, not on SIGTERM.
+- **Look at each window without the keys too.** Thunar's chosen file was right with the focus and black without it.
+- **Each program reads its own font syntax.** A fallback list that foot understands gave the notices a letter size of 0; fallbacks belong in `/etc/fonts/local.conf`, for every program at once.

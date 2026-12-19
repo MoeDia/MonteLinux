@@ -9,7 +9,7 @@
 <p class="term"><dfn>sleep</dfn> the PC nearly off, its work held in memory, back in seconds</p>
 <p>Restart and Power off end the session. They close every program at once and do not ask you to save first. Save your work before you choose them.</p>
 <p>The menu is a small script, <code>~/.local/bin/power</code>. Sleep, Restart and Power off are system jobs that normally need your password. One file, <code>/etc/sudoers.d/20-power</code>, allows exactly three commands without a password for your group: <code>zzz</code> (sleep), <code>reboot</code> and <code>poweroff</code>. Nothing else is allowed that way.</p>
-<p>There is a fifth way out, with no row: <code>swaymsg exit</code> in a terminal ends Sway. You land on the text screen, tty1. On this PC tty1 logs you in by itself, and your login starts Sway again, so a fresh desktop appears a moment later. It is a quick way to restart the session without restarting the PC.</p>
+<p>There is a fifth way out, with no row: <code>swaymsg exit</code> in a terminal ends Sway. You land on the text screen, tty1. On this PC tty1 logs you in by itself, and your login starts Sway again, so a fresh desktop appears a moment later, behind the lock screen. It is a quick way to restart the session without restarting the PC.</p>
 <p>A last key is not a way out at all. <code>Super+Shift+C</code> reloads the Sway config: Sway reads its settings again and keeps every window open.</p>
 <h2 id="example">example</h2>
 <p>Open the power menu, look, and leave without doing anything.</p>
@@ -28,13 +28,13 @@ Power off</pre></figure>
 <details class="hint"><summary>show hint</summary><pre>The fifth way has no row in the menu. It is a command for Sway.</pre></details>
 <details class="answer"><summary>show answer</summary><pre>In a terminal (Super+Return), type:
 swaymsg exit
-The windows close and the text screen shows for a moment. Auto-login on tty1 logs you in, and the login starts Sway again: the bar and an empty workspace 1 come back. Firefox and the terminal are gone; open them again if you need them.</pre></details>
+The windows close and the text screen shows for a moment. Auto-login on tty1 logs you in, and the login starts Sway again, locked. Type your password: the bar and an empty workspace 1 come back. Firefox and the terminal are gone; open them again if you need them.</pre></details>
 <h2 id="quiz">quiz</h2>
 <div class="quiz"><p>Which two rows of the power menu keep your open windows?</p><details><summary>show answer</summary><p>Lock and Sleep.</p></details></div>
 <div class="quiz"><p>Which file lets the menu sleep, restart and power off without your password?</p><details><summary>show answer</summary><p>/etc/sudoers.d/20-power</p></details></div>
 <div class="quiz"><p>What does Super+Shift+C do to your open windows?</p><details><summary>show answer</summary><p>Nothing: it only reloads the Sway config, and every window stays.</p></details></div>
 <h2 id="mistakes">mistakes</h2>
-<ul><li>Choosing Restart or Power off with unsaved work: everything closes at once, with no question. Save first.</li><li>Holding the power button to turn the PC off: that cuts it like pulling the plug. Use Power off in the menu.</li><li>Typing <code>swaymsg exit</code> and expecting a login screen: there is none. Auto-login starts the desktop again straight away.</li><li>Expecting the rule to cover other commands, like <code>sudo xbps-install</code>: it names only <code>zzz</code>, <code>reboot</code> and <code>poweroff</code>. Everything else through <code>sudo</code> still asks for your password.</li></ul>
+<ul><li>Choosing Restart or Power off with unsaved work: everything closes at once, with no question. Save first.</li><li>Holding the power button to turn the PC off: that cuts it like pulling the plug. Use Power off in the menu.</li><li>Typing <code>swaymsg exit</code> and expecting to pick a user: auto-login starts your own desktop again, and the lock screen asks for your password.</li><li>Expecting the rule to cover other commands, like <code>sudo xbps-install</code>: it names only <code>zzz</code>, <code>reboot</code> and <code>poweroff</code>. Everything else through <code>sudo</code> still asks for your password.</li></ul>
 <h2 id="next">next</h2>
 <p>Next, Lock up close: what the lock screen shows, and what happens to the monitor while you are away.</p><button class="finish" data-id="power-and-session" data-after="menus-all-together"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>

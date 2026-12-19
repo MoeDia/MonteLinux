@@ -21,8 +21,8 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Distro:** Void Linux, glibc. Packages from Void's official repositories only; no Flatpak. Exceptions, from their official releases: herdr and LocalSend (both pinned by checksum; LocalSend: owner, 19 Dec 2026) and Claude Code (its own installer).
 - **Updates:** by hand, once a month, with `update`, then a restart (owner, 19 Dec 2026). It updates everything and leaves nothing behind: orphans, downloads and kernels older than the running one go, and the settings files this PC changes get no `.new-*` copies (`/etc/xbps.d/20-keep.conf`). The kernel that was running stays as a spare until a later update. No snapshots, no backups in the system.
 - **Installer:** an ISO built with Void's `void-mklive`. It opens by itself from the USB: large letters, one centred question at a time (owner, 19 Dec 2026). It asks for a user name, a computer name (no suggestion), a password and the disk (no default; chosen with the arrows, then a last page that starts on "Go back"). It measures Void's mirrors, keeps the fastest for the PC, and downloads 16 packages at once. UEFI only; the disk is wiped. Timezone Asia/Dubai. The ISO is minimal (owner, 18 Dec 2026): a live system that only runs the installer over a wired network, with no firmware but the wired Realtek files; every package, firmware included, is downloaded fresh during the install.
-- **Login:** auto-login on tty1, no disk encryption.
-- **Boot:** silent: no text and no cursor between the firmware's logo and the desktop (owner, 19 Dec 2026); the kernel writes to screen 3. GRUB stays hidden unless a key is held, and when shown matches the palette.
+- **Login:** the PC starts locked (owner, 19 Dec 2026). tty1 logs in by itself, Sway locks at once, and the bar and everything else start behind the lock; if the screen cannot be locked, Sway closes. No disk encryption: the lock guards the desktop, not the disk.
+- **Boot:** silent: no text and no cursor between the firmware's logo and the lock screen (owner, 19 Dec 2026); the kernel writes to screen 3. GRUB stays hidden unless a key is held, and when shown matches the palette.
 - **Session:** seatd for the seat; turnstile for `XDG_RUNTIME_DIR` and Void's per-user runit services (`~/.config/service`): the session bus, PipeWire and mpd start at login, restart if they crash, and stop at logout. Sway starts straight from the login shell.
 - **Real-time audio:** the user is in `_pipewire`, whose limits Void's PipeWire ships (rtprio 95); no RTKit.
 - **Drivers:** AMD per Void's AMD page (firmware with CPU microcode, mesa, radeon Vulkan, `mesa-vaapi`); the 32-bit stack and Proton's open-file limit per the steam package's README.voidlinux. Codecs through ffmpeg.
@@ -46,7 +46,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Files on the PC:** plain files. `rootfs/` is copied to `/`, `home/` into the user's home; the installer keeps nothing else.
 
 ## Desktop
-- **Windows:** Sway, thin borders, 8 px gaps, no animation. Workspaces 1–3 always shown; games open on 3.
+- **Windows:** Sway, thin borders, 8 px gaps, no animation; nothing appears in two steps, flashes or jumps (owner, 19 Dec 2026). The screen's rate stands in Sway's config, so a reload keeps 144 Hz. Scrolling is smooth where the app can do it: Firefox and Neovim; the terminal, Thunar, Zathura and LibreOffice move by lines (owner, 19 Dec 2026). Workspaces 1–3 always shown; games open on 3.
 - **Keyboard layouts:** US and Arabic, Alt+Shift.
 - **Apps:**
 
@@ -67,7 +67,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 | Screenshots / recording | grim + slurp + satty / wf-recorder |
 | Clipboard | cliphist, in rofi with thumbnails |
 | Network / Bluetooth | dhcpcd / bluetui |
-| Torrents | rTorrent behind dtach, driven by the `torrent` script: magnet in, files picked, magnet out (owner, 19 Dec 2026) |
+| Torrents | rTorrent behind dtach, driven by the `torrent` script: magnet in, files picked, magnet out (owner, 19 Dec 2026); a link that names no tracker is given a public one, so its files show in seconds |
 | Phone and PC files | LocalSend (owner, 19 Dec 2026) |
 | Office | LibreOffice Writer, Calc and Impress only (owner, 19 Dec 2026) + zathura |
 | Level pop-up | eww, showing pre-drawn pictures (18 Dec 2026) |
@@ -85,13 +85,13 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **mpv:** any format, GPU decoding with automatic CPU fallback, the high-quality profile, display-resample for 144 Hz, a 1 GiB / 512 MiB in-memory cache so seeks inside it skip the disk, resume where stopped.
 - **Screen:** OCR of a region to the clipboard (tesseract, English and Arabic); a rofi picker for screen sharing.
 - **Everyday:** a timer and stopwatch, opened by a click on the clock, with what is left shown beside it; a calendar, opened by a click on the date (owner, 19 Dec 2026).
-- **Files:** shrink or convert a picture or PDF (`shrink FILE`); a drives notice with open and safe eject (udiskie).
+- **Files:** shrink or convert a picture or PDF (`shrink FILE`); USB drives mount by themselves (udiskie) and show by name in the bar; a click gives room left, Open and Eject (owner, 19 Dec 2026).
 - **System:** a key-help sheet generated from the Sway config; a Bluetooth pop-up.
 - **Lights and cooler display:** the MSI Mystic Light board, the Redragon K617, the card's logo and the cooler display (USB 1a2c:4184).
   - Monitor on: every light steady Void green `#478061`, sent to the LEDs as 12, 64, 10, which the owner picked by eye on the real lights (19 Dec 2026); the cooler display shows the CPU temperature.
   - Monitor off or asleep: all of it off at the same moment. No transitions, no cycling.
   - Locked: the monitor turns off 8 s after locking; a key wakes it and the lights with it; from then on it goes off after 30 s untouched, time enough for the password (owner, 19 Dec 2026). The cooler display takes 3 s to go dark, so it is told 3 s early, and Sleep in the power menu waits 3 s.
-- **Wallpapers (owner, 18 Dec 2026):** 94 dark, apocalyptic old-master works (public domain or CC0), cut to 1920 × 1080, kept in the repo (`home/Pictures/Wallpapers`, named after their titles, no metadata) and installed into `~/Pictures/Wallpapers`; the PC never downloads them. The picker keeps only thumbnails, and a deleted picture leaves nothing behind. Nothing names a painter or a source (owner, 19 Dec 2026).
+- **Wallpapers (owner, 18 Dec 2026):** 94 dark, apocalyptic old-master works (public domain or CC0), cut to 1920 × 1080, kept in the repo (`home/Pictures/Wallpapers`, named after their titles, no metadata) and installed into `~/Pictures/Wallpapers`; the PC never downloads them. The picker keeps only thumbnails, and a deleted picture leaves nothing behind. The picker opens at the picture in use and shows its title and painter on top, from `~/.local/share/wallpapers.tsv`; it has no search (owner, 19 Dec 2026). Nothing names a source.
 
 ## Keys (Super, plus Sway's defaults)
 - **Apps:** Super+D apps, Super+C calculator, Super+V clipboard, Super+/ key help.
@@ -119,6 +119,10 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **Icons:** each app's own icon; folders and file types from Papirus, folders grey.
 - **Lock screen:** the desktop's wallpaper as it is (owner, 19 Dec 2026), a square password field and nothing else (no quote: owner, 18 Dec 2026); a wrong password just clears the box.
 - **Launcher:** an empty field, no words (owner, 18 Dec 2026).
+- **No lines inside menus, panels or app bars** (owner, 19 Dec 2026): space parts things; a line is only a frame.
+- **Questions ("Save Document?"):** framed like a window, the question, then buttons 8 px apart, the default one green (owner, 19 Dec 2026).
+- **Music:** rmpc in the desktop's look: no boxes, the title in the middle, one thin green line for the time (owner, 19 Dec 2026).
+- **Qt apps** (Syncplay) take the GTK colours and font (`QT_QPA_PLATFORMTHEME=gtk3`).
 
 ## Learning site
 - **Form:** one offline static website, opened in Firefox from the launcher ("learn"), in the desktop's look. It is served on 127.0.0.1 only, started on first use, because Firefox runs Web Workers (the chess engine) only for http pages (18 Dec 2026).

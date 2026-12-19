@@ -95,7 +95,7 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 | Super+Escape | lock; the monitor goes off after 5 s | [ ] | [ ] |
 | Super+Shift+E | power menu: Lock, Sleep, Restart, Power off | [ ] | [ ] |
 | Super+Shift+B | Bluetooth pop-up (bluetui), centred | [ ] | [ ] |
-| Super+Shift+W | wallpaper picker with thumbnails | [ ] | [ ] |
+| Super+Shift+W | wallpaper picker: opens at the picture in use, title and painter on top, no lines, no search | [ ] | [ ] |
 | Super+- / Super+= / Super+0 | volume down / up (stops at 0 and 100) / mute; pop-up each time | [ ] | [ ] |
 | Super+Shift+- / Super+Shift+= | brightness down / up; pop-up | [ ] | [ ] |
 | Super+[ / Super+] / Super+\ | previous / next / play-pause (mpd, else Firefox or mpv) | [ ] | [ ] |

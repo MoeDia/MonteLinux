@@ -10,6 +10,7 @@ needs: [nvim-never-stuck]
 Your editor is one small Lua file: `~/.config/nvim/init.lua`, about 65 lines. Read it top to bottom, like a short story in five parts.
 
 - **The leader.** `vim.g.mapleader = " "` makes Space the leader. It comes first, because every key that names the leader reads it at the moment it is made.
+- **Smooth scrolling.** The `mini.animate` part makes a jump glide line by line, for a tenth of a second, so your eye can follow where the text went.
 - **Options.** `local o = vim.o`, then one line per setting: `o.number`, `o.relativenumber`, `o.scrolloff = 6`, `o.undofile`, `o.clipboard = "unnamedplus"` and so on.
 - **lazy.nvim.** A few lines fetch the plugin manager if it is missing. The first start needs the internet once; after that, plugins are kept in `~/.local/share/nvim/lazy`, and their exact versions are written to `~/.config/nvim/lazy-lock.json`.
 - **Plugins.** `require("lazy").setup({ ... })` lists them: fzf-lua (a finder, with its three keys), treesitter (colours code by its grammar), gitsigns (git marks in the left column), lspconfig, mini.nvim (pairs, surround, the status line), blink.cmp (completion) and conform (tidies a file on save).

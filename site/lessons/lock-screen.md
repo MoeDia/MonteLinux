@@ -8,7 +8,7 @@ needs: [power-and-session]
 ---
 
 ## idea
-`Super+Escape` locks the screen. Lock in the power menu does the same. Your programs keep running behind it; only the desktop is hidden until you type your password.
+The PC starts locked. Later, `Super+Escape` locks the screen, and Lock in the power menu does the same. Your programs keep running behind it; only the desktop is hidden until you type your password.
 
 ```term lock screen
 the screen that hides your desktop until your password is typed
@@ -26,7 +26,7 @@ The key runs a small script, `~/.local/bin/lock`. Before it starts gtklock, it s
 a helper that runs a command after a set time with no key or mouse, and another when you come back
 ```
 
-Nothing on this PC locks or blanks the screen by itself. If you walk away without pressing `Super+Escape`, the desktop stays on and open. Locking is always your choice.
+Once you are in, nothing on this PC locks or blanks the screen by itself. If you walk away without pressing `Super+Escape`, the desktop stays on and open. Locking is always your choice.
 
 ## example
 Lock, watch the monitor go dark, and come back.
@@ -56,7 +56,7 @@ Super+Escape. Type a wrong password and press Enter: the box clears, the lock st
 Type the right password and press Enter: the desktop returns, and "hello" is still at the prompt, because locking closes nothing.
 Then, in the terminal (Ctrl+U clears the word first):
 grep -n 'for after' ~/.local/bin/lock
-The line reads "for after in 8 30": 8 seconds after locking, then 30 seconds once you have woken it.
+The line reads "for after in $first 30". first is 8: 8 seconds after locking, then 30 seconds once you have woken it. (When the PC has just started, first is 30 too.)
 ```
 
 ## quiz
@@ -67,7 +67,7 @@ a: Super+Escape
 
 ```quiz
 q: Does the screen ever lock by itself on this PC?
-a: No. It locks only when you press Super+Escape or choose Lock in the power menu.
+a: Only when the PC starts. After that it locks when you press Super+Escape or choose Lock in the power menu.
 ```
 
 ```quiz
@@ -76,6 +76,7 @@ a: The monitor and the PC's lights turn off; a key or the mouse turns them back 
 ```
 
 ## mistakes
+- Trusting the lock to protect the disk: it guards the running desktop. Someone who takes the PC, or starts it from a USB stick, can read the files, because the disk is not encrypted.
 - Thinking a dark monitor means the PC is off or asleep: it is only the monitor, behind the lock. Press a key.
 - Typing the password with Caps Lock on: it is wrong, and the lock does not warn you. Check Caps Lock and type again.
 - Walking away without locking because "it will lock soon": it never will. Press `Super+Escape` before you leave.

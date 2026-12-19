@@ -24,7 +24,7 @@ Restart and Power off end the session. They close every program at once and do n
 
 The menu is a small script, `~/.local/bin/power`. Sleep, Restart and Power off are system jobs that normally need your password. One file, `/etc/sudoers.d/20-power`, allows exactly three commands without a password for your group: `zzz` (sleep), `reboot` and `poweroff`. Nothing else is allowed that way.
 
-There is a fifth way out, with no row: `swaymsg exit` in a terminal ends Sway. You land on the text screen, tty1. On this PC tty1 logs you in by itself, and your login starts Sway again, so a fresh desktop appears a moment later. It is a quick way to restart the session without restarting the PC.
+There is a fifth way out, with no row: `swaymsg exit` in a terminal ends Sway. You land on the text screen, tty1. On this PC tty1 logs you in by itself, and your login starts Sway again, so a fresh desktop appears a moment later, behind the lock screen. It is a quick way to restart the session without restarting the PC.
 
 A last key is not a way out at all. `Super+Shift+C` reloads the Sway config: Sway reads its settings again and keeps every window open.
 
@@ -64,7 +64,7 @@ The fifth way has no row in the menu. It is a command for Sway.
 ```answer
 In a terminal (Super+Return), type:
 swaymsg exit
-The windows close and the text screen shows for a moment. Auto-login on tty1 logs you in, and the login starts Sway again: the bar and an empty workspace 1 come back. Firefox and the terminal are gone; open them again if you need them.
+The windows close and the text screen shows for a moment. Auto-login on tty1 logs you in, and the login starts Sway again, locked. Type your password: the bar and an empty workspace 1 come back. Firefox and the terminal are gone; open them again if you need them.
 ```
 
 ## quiz
@@ -86,7 +86,7 @@ a: Nothing: it only reloads the Sway config, and every window stays.
 ## mistakes
 - Choosing Restart or Power off with unsaved work: everything closes at once, with no question. Save first.
 - Holding the power button to turn the PC off: that cuts it like pulling the plug. Use Power off in the menu.
-- Typing `swaymsg exit` and expecting a login screen: there is none. Auto-login starts the desktop again straight away.
+- Typing `swaymsg exit` and expecting to pick a user: auto-login starts your own desktop again, and the lock screen asks for your password.
 - Expecting the rule to cover other commands, like `sudo xbps-install`: it names only `zzz`, `reboot` and `poweroff`. Everything else through `sudo` still asks for your password.
 
 ## next

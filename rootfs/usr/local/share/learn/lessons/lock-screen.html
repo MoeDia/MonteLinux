@@ -3,13 +3,13 @@
 <title>Locking the screen</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body data-root="../">
 <main><article><p class="label">linux and this system · 9 min</p><h1>Locking the screen</h1><h2 id="idea">idea</h2>
-<p><code>Super+Escape</code> locks the screen. Lock in the power menu does the same. Your programs keep running behind it; only the desktop is hidden until you type your password.</p>
+<p>The PC starts locked. Later, <code>Super+Escape</code> locks the screen, and Lock in the power menu does the same. Your programs keep running behind it; only the desktop is hidden until you type your password.</p>
 <p class="term"><dfn>lock screen</dfn> the screen that hides your desktop until your password is typed</p>
 <p>The lock program is gtklock. It shows your wallpaper and a plain square-cornered password box. It shows no clock, no name and no list of keys, so a passer-by learns nothing from it. Type your password and press <code>Enter</code>. A wrong password just clears the box: try again.</p>
 <p class="term"><dfn>gtklock</dfn> the program that draws the lock screen and checks your password</p>
 <p>The key runs a small script, <code>~/.local/bin/lock</code>. Before it starts gtklock, it starts swayidle, a helper that watches for idle time. Eight seconds after you lock, the monitor turns off, and the PC&#x27;s lights with it. A key or a mouse move turns them back on. From then on they wait 30 seconds without a key or the mouse before they go off again, so you have time to type. When you unlock, the monitor and lights come on and the helper stops.</p>
 <p class="term"><dfn>swayidle</dfn> a helper that runs a command after a set time with no key or mouse, and another when you come back</p>
-<p>Nothing on this PC locks or blanks the screen by itself. If you walk away without pressing <code>Super+Escape</code>, the desktop stays on and open. Locking is always your choice.</p>
+<p>Once you are in, nothing on this PC locks or blanks the screen by itself. If you walk away without pressing <code>Super+Escape</code>, the desktop stays on and open. Locking is always your choice.</p>
 <h2 id="example">example</h2>
 <p>Lock, watch the monitor go dark, and come back.</p>
 <table class="keys"><tr><td><kbd>Super+Escape</kbd></td><td>the lock screen: your wallpaper and the password box</td></tr><tr><td><kbd>(wait 8 s)</kbd></td><td>the monitor turns off, and the lights with it</td></tr><tr><td><kbd>Shift</kbd></td><td>the monitor and lights come back; the lock is still there</td></tr><tr><td><kbd>(your password)</kbd></td><td>a mark appears in the box for each character</td></tr><tr><td><kbd>Enter</kbd></td><td>the desktop is back, every window as you left it</td></tr></table>
@@ -23,13 +23,13 @@ Super+Escape. Type a wrong password and press Enter: the box clears, the lock st
 Type the right password and press Enter: the desktop returns, and &quot;hello&quot; is still at the prompt, because locking closes nothing.
 Then, in the terminal (Ctrl+U clears the word first):
 grep -n &#x27;for after&#x27; ~/.local/bin/lock
-The line reads &quot;for after in 8 30&quot;: 8 seconds after locking, then 30 seconds once you have woken it.</pre></details>
+The line reads &quot;for after in $first 30&quot;. first is 8: 8 seconds after locking, then 30 seconds once you have woken it. (When the PC has just started, first is 30 too.)</pre></details>
 <h2 id="quiz">quiz</h2>
 <div class="quiz"><p>Which key locks the screen?</p><details><summary>show answer</summary><p>Super+Escape</p></details></div>
-<div class="quiz"><p>Does the screen ever lock by itself on this PC?</p><details><summary>show answer</summary><p>No. It locks only when you press Super+Escape or choose Lock in the power menu.</p></details></div>
+<div class="quiz"><p>Does the screen ever lock by itself on this PC?</p><details><summary>show answer</summary><p>Only when the PC starts. After that it locks when you press Super+Escape or choose Lock in the power menu.</p></details></div>
 <div class="quiz"><p>What happens eight seconds after you lock the screen?</p><details><summary>show answer</summary><p>The monitor and the PC&#x27;s lights turn off; a key or the mouse turns them back on.</p></details></div>
 <h2 id="mistakes">mistakes</h2>
-<ul><li>Thinking a dark monitor means the PC is off or asleep: it is only the monitor, behind the lock. Press a key.</li><li>Typing the password with Caps Lock on: it is wrong, and the lock does not warn you. Check Caps Lock and type again.</li><li>Walking away without locking because &quot;it will lock soon&quot;: it never will. Press <code>Super+Escape</code> before you leave.</li><li>Pressing <code>Super+Escape</code> again while locked: nothing happens; one lock is enough.</li></ul>
+<ul><li>Trusting the lock to protect the disk: it guards the running desktop. Someone who takes the PC, or starts it from a USB stick, can read the files, because the disk is not encrypted.</li><li>Thinking a dark monitor means the PC is off or asleep: it is only the monitor, behind the lock. Press a key.</li><li>Typing the password with Caps Lock on: it is wrong, and the lock does not warn you. Check Caps Lock and type again.</li><li>Walking away without locking because &quot;it will lock soon&quot;: it never will. Press <code>Super+Escape</code> before you leave.</li><li>Pressing <code>Super+Escape</code> again while locked: nothing happens; one lock is enough.</li></ul>
 <h2 id="next">next</h2>
 <p>Next, notices: the small boxes that appear at the top right, and how to answer one that asks you something.</p><button class="finish" data-id="lock-screen" data-after="power-and-session"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>

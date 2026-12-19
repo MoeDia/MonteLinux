@@ -8,7 +8,7 @@ needs: [six-keys]
 ---
 
 ## idea
-A notice is a small box at the top right of the screen. A program sends it to tell you something: a timer ended, a drive was plugged in, a download finished. On this PC the program that draws them is fnott.
+A notice is a small box at the top right of the screen. A program sends it to tell you something: a timer ended, a drive is safe to pull out, a download finished. On this PC the program that draws them is fnott.
 
 ```term notice
 a short message a program shows at the top right of the screen for a few seconds

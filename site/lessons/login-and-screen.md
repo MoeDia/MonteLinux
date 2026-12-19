@@ -8,13 +8,13 @@ needs: [how-to-use-this-course]
 ---
 
 ## idea
-One person uses this PC. So when you press the power button, nothing asks for your name or password. The PC starts quietly, logs you in by itself, and the desktop appears.
+One person uses this PC. So when you press the power button, nothing asks for your name. The PC starts quietly, logs you in by itself, and shows the lock screen: your wallpaper and a password box. Type your password, press `Enter`, and the desktop is there, already loaded behind it.
 
 ```term auto-login
-the PC logs in your user by itself at start, with no password asked
+the PC starts your user's desktop by itself; here it stays behind the lock screen until your password is typed
 ```
 
-Your password still matters. You type it in two places: on the lock screen, and when a command asks for the right to change the system. Keep it to yourself.
+Your password still matters. You type it in two places: on the lock screen, at every start too, and when a command asks for the right to change the system. Keep it to yourself.
 
 The desktop is plain on purpose. There is a wallpaper, the windows you open, and the bar along the top of the screen. There is no start button, no tray of small icons, and no title bars on windows. You reach things by keys, and the bar tells you what is going on.
 
@@ -56,7 +56,7 @@ After the first Alt+Shift, ع turns bright and EN goes faint, and the letters yo
 ## quiz
 ```quiz
 q: Does this PC ask for your password when it starts?
-a: No. It logs you in by itself.
+a: Yes, on the lock screen. It never asks for your name.
 ```
 ```quiz
 q: Name the two places where you do type your password.

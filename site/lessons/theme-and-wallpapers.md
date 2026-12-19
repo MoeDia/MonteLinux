@@ -26,13 +26,13 @@ Icons come from a theme called Void, which the `icons` script builds in `~/.loca
 
 The fonts are IBM Plex Sans for windows and menus, IBM Plex Mono for the bar, Fira Mono in the terminal, and IBM Plex Sans Arabic for Arabic. The pointer is Adwaita's black cursor, drawn at 16 pixels by the `pointer` script.
 
-The wallpaper is the picture behind your windows. `Super+Shift+W`, "Wallpapers" in the launcher, or the command `wallpaper` opens a strip of thumbnails. Pick one with the arrows and `Enter`. It is set at once, remembered, and set again at every login. The lock screen shows it too.
+The wallpaper is the picture behind your windows. `Super+Shift+W`, "Wallpapers" in the launcher, or the command `wallpaper` opens rows of small pictures, starting at the one in use. The title and the painter stand on top. Pick one with the arrows and `Enter`. It is set at once, remembered, and set again at every login. The lock screen shows it too.
 
 ```term wallpaper
 the picture behind your windows
 ```
 
-The picker shows every `.jpg`, `.png` or `.webp` in `~/Pictures/Wallpapers`. 94 dark old paintings come with this PC, already sized to the screen, each named after its title. Add your own picture to the folder and it is in the strip the next time you open it. Delete one and the next time the picker opens, or at your next login, its thumbnail in `~/.cache/wallpapers` goes too; if it was the one set, it is forgotten.
+The picker shows every `.jpg`, `.png` or `.webp` in `~/Pictures/Wallpapers`. 94 dark old paintings come with this PC, already sized to the screen, each named after its title; their painters are listed in `~/.local/share/wallpapers.tsv`. Add your own picture to the folder and it is there the next time you open the picker, under its file name. Delete one and the next time the picker opens, or at your next login, its thumbnail in `~/.cache/wallpapers` goes too; if it was the one set, it is forgotten.
 
 ## example
 Add a picture of your own and set it.
