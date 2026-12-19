@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Thunar: no menu bar (F10 shows it); folders shown as icons -->
+<!-- Thunar: no menu bar (F10 shows it); the bar holds only back, forward, up, the folder's path
+     and search; folders shown as icons; pictures and films show what is in them -->
 <channel name="thunar" version="1.0">
   <property name="last-menubar-visible" type="bool" value="false"/>
+  <property name="last-toolbar-items" type="string" value="menu:0,back:1,forward:1,open-parent:1,open-home:0,new-tab:0,new-window:0,toggle-split-view:0,undo:0,redo:0,zoom-out:0,zoom-in:0,zoom-reset:0,view-as-icons:0,view-as-detailed-list:0,view-as-compact-list:0,view-switcher:0,location-bar:1,reload:0,search:1"/>
+  <property name="misc-small-toolbar-icons" type="bool" value="true"/>
+  <property name="misc-symbolic-icons-in-toolbar" type="bool" value="true"/>
+  <property name="misc-symbolic-icons-in-sidepane" type="bool" value="true"/>
+  <property name="shortcuts-icon-size" type="string" value="THUNAR_ICON_SIZE_16"/>
+  <property name="last-location-bar" type="string" value="ThunarLocationButtons"/>
   <property name="last-view" type="string" value="ThunarIconView"/>
 </channel>

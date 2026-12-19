@@ -68,6 +68,7 @@ xdg-desktop-portal
 xdg-desktop-portal-wlr
 xdg-desktop-portal-gtk
 xdg-user-dirs
+polkit
 udiskie
 jq
 libnotify
@@ -83,6 +84,11 @@ ImageMagick
 # fonts and look
 font-ibm-plex-ttf
 font-fira-otf
+noto-fonts-emoji
+# the widths of Word's and Excel's own fonts, so their files keep their layout
+font-crosextra-carlito-ttf
+font-crosextra-caladea-ttf
+liberation-fonts-ttf
 papirus-icon-theme
 adwaita-icon-theme
 
@@ -90,9 +96,16 @@ adwaita-icon-theme
 firefox
 neovim
 Thunar
+# small pictures of photos and films in the file manager
+tumbler
 gvfs
-transmission-gtk
-libreoffice
+rtorrent
+# only the word processor, spreadsheet and slides, with their GTK look
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-gnome
+libreoffice-i18n-en-US
 zathura
 zathura-pdf-mupdf
 mpv
@@ -104,6 +117,8 @@ wiremix
 bluetui
 syncplay
 qt6-wayland
+# LocalSend's tray library (the app itself: upstream.sh)
+libayatana-appindicator
 steam
 lazygit
 

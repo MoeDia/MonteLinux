@@ -42,5 +42,6 @@
 #tracking-protection-icon-container, #tracking-protection-icon-box, #identity-box, #identity-permission-box,
 #trust-icon-container, #identity-icon-box, #urlbar-searchmode-switcher,
 #reader-mode-button, #picture-in-picture-button, #translations-button,
+toolbarspring, toolbarspacer, #vertical-spacer,
 .titlebar-buttonbox-container, .titlebar-spacer { display: none !important; }
 * { border-radius: 0 !important; }

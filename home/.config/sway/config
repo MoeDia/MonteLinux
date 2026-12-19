@@ -36,6 +36,8 @@ focus_follows_mouse yes
 for_window [app_id="^popup$"] floating enable, border pixel 1, move absolute position center
 # terminal programs in a pop-up (the popup script)
 for_window [app_id="^popup-"] floating enable, resize set 896 560, move absolute position center
+# Thunar's dialogs (rename, properties, copying) float at their own size; its main windows tile
+for_window [app_id="^thunar$" title="^(Rename|New |Create |Attention|Confirm|Properties|File Operation|Error|Warning|Open With|Preferences|File Manager Preferences)|( - Properties|- Properties)$"] floating enable, move position center
 # games open on workspace 3
 assign [class="^steam_app_.*$"] workspace number 3
 

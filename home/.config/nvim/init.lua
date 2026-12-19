@@ -47,7 +47,9 @@ require("lazy").setup({
     end },
   { "saghen/blink.cmp", version = "1.*", opts = {
       keymap = { preset = "default" },
-      completion = { menu = { border = "single" }, documentation = { window = { border = "single" } } },
+      -- words only (this PC's fonts have no icon glyphs), and no scrollbar over the frame
+      completion = { menu = { border = "single", scrollbar = false,
+        draw = { columns = { { "label", "label_description", gap = 1 } } } }, documentation = { window = { border = "single" } } },
       appearance = { use_nvim_cmp_as_default = false },
     } },
   { "stevearc/conform.nvim", opts = { format_on_save = { timeout_ms = 1000, lsp_format = "fallback" } } },

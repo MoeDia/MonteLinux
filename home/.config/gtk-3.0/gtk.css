@@ -1,4 +1,4 @@
-/* GTK 3 (Thunar, Transmission, file dialogs), layered over Adwaita-dark (settings.ini); opaque ground, 1 px frames, no shadows, no rounding,
+/* GTK 3 (Thunar, file dialogs), layered over Adwaita-dark (settings.ini); opaque ground, 1 px frames, no shadows, no rounding,
    the chosen item green (500) with no box. */
 @define-color theme_bg_color #000000;
 @define-color theme_base_color #000000;
@@ -31,3 +31,26 @@ menu, .menu, .context-menu, popover, tooltip {
 menuitem:hover, modelbutton:hover { background-color: transparent; color: #62b086; font-weight: 500; }
 scrollbar slider { background-color: #4a4a4a; min-width: 4px; min-height: 4px; }
 scrollbar { background-color: transparent; border: none; }
+
+/* dialogs: black pages, and selected text on grey, not blue */
+notebook > stack, dialog, messagedialog, messagedialog .titlebar { background-color: #000000; background-image: none; }
+messagedialog .titlebar { border: none; border-bottom: 1px solid #333333; min-height: 32px; color: #8f8f8f; }
+notebook > header tab { color: #8f8f8f; border: none; }
+notebook > header tab:checked { color: #62b086; }
+dialog .dialog-action-area { margin: 8px; }
+selection { background-color: #2a2a2a; color: #cccccc; }
+
+/* Thunar's bar, like Firefox's: plain grey signs, green under the pointer, and one flat
+   path; only the folder you are in is bright */
+.thunar toolbar { min-height: 40px; padding: 0 8px; }
+.thunar toolbar button { border: none; background-color: transparent; color: #8f8f8f; min-height: 28px; min-width: 28px; padding: 0 2px; margin: 0; }
+.thunar toolbar button:hover, .thunar toolbar button:focus { color: #62b086; }
+.thunar toolbar button:disabled { color: #4a4a4a; }
+.thunar toolbar .path-bar { background-color: #1a1a1a; margin: 0 6px; }
+.thunar toolbar .path-bar button { padding: 0 8px; }
+.thunar toolbar .path-bar button:checked { color: #cccccc; }
+.thunar toolbar entry { background-color: #1a1a1a; border: none; min-height: 28px; margin: 0 6px; }
+.thunar toolbar .path-bar button image { padding: 0; margin: 0; }
+.thunar .sidebar treeview { color: #8f8f8f; }
+.thunar .sidebar treeview:selected { color: #62b086; }
+.thunar statusbar { margin: 0; padding: 0 12px; }

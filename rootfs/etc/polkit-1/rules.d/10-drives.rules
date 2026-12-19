@@ -1,0 +1,16 @@
+// The person at this PC (group wheel) mounts, ejects and switches off USB drives without a
+// password. polkit asks by default, because no login manager tells it who sits at the PC.
+polkit.addRule(function (action, subject) {
+    var allowed = [
+        "org.freedesktop.udisks2.filesystem-mount",
+        "org.freedesktop.udisks2.filesystem-mount-other-seat",
+        "org.freedesktop.udisks2.encrypted-unlock",
+        "org.freedesktop.udisks2.encrypted-unlock-other-seat",
+        "org.freedesktop.udisks2.eject-media",
+        "org.freedesktop.udisks2.eject-media-other-seat",
+        "org.freedesktop.udisks2.power-off-drive",
+        "org.freedesktop.udisks2.power-off-drive-other-seat"
+    ];
+    if (allowed.indexOf(action.id) !== -1 && subject.isInGroup("wheel"))
+        return polkit.Result.YES;
+});
