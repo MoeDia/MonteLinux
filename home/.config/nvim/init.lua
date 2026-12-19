@@ -44,6 +44,13 @@ require("lazy").setup({
       require("mini.pairs").setup()
       require("mini.surround").setup()
       require("mini.statusline").setup({ use_icons = false })
+      -- smooth scrolling, and nothing else moves: a jump glides line by line for 0.12 s at most,
+      -- at the screen's 144 steps a second; a held key is never made to wait
+      local animate = require("mini.animate")
+      local off = { enable = false }
+      animate.setup({ cursor = off, resize = off, open = off, close = off,
+        scroll = { timing = function(_, n) return math.min(120 / n, 7) end,
+          subscroll = animate.gen_subscroll.equal({ max_output_steps = 17 }) } })
     end },
   { "saghen/blink.cmp", version = "1.*", opts = {
       keymap = { preset = "default" },

@@ -1,6 +1,7 @@
 #!/bin/sh
 #   lock          lock now
-#   lock start    lock as the desktop starts; if that cannot be done, the desktop closes again
+#   lock start    lock as Sway starts, then start the desktop behind the lock (the session
+#                 script); if the screen cannot be locked, the desktop closes again
 # Lock the screen with gtklock. The monitor and the lights go off 8 s after locking and come
 # back on a key or the mouse; from then on it takes 30 s untouched, time enough for the password.
 # The cooler display goes dark 3 s after its last temperature, so it is told 3 s early.
@@ -8,8 +9,13 @@ set -eu
 # a second press while locked does nothing
 exec 9>"${XDG_RUNTIME_DIR:?}/lock"
 flock -n 9 || exit 0
-first=8
-[ "${1:-}" != start ] || first=30   # you have just switched the PC on: time to sit down and type
+if [ "${1:-}" = start ]; then
+    first=30   # you have just switched the PC on: time to sit down and type
+    set -- -L "env -u XDG_CONFIG_HOME $HOME/.local/bin/session"
+else
+    first=8
+    set --
+fi
 
 watch() {   # one swayidle until the first wake-up, then one with the longer time
     for after in $first 30; do
@@ -23,13 +29,13 @@ idle=$!
 trap 'kill "$idle" 2>/dev/null || true; pkill -x swayidle || true; swaymsg "output * power on" >/dev/null; lights on || true' EXIT
 
 cfg=${XDG_CONFIG_HOME:-$HOME/.config}/gtklock
-set -- -s "$cfg/style.css" -x "$cfg/layout.ui"
+set -- "$@" -s "$cfg/style.css" -x "$cfg/layout.ui"
 wall=$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper" 2>/dev/null || true)
 [ -f "$wall" ] && set -- "$@" -b "$wall"
 # gtk.css paints every window black and outranks this one's style: gtklock does not read it
 # if it ever stops by itself, Sway keeps the screen locked and another copy takes over
 for _ in 1 2 3; do
-    ! XDG_CONFIG_HOME=$cfg gtklock "$@" || exit 0
+    ! XDG_CONFIG_HOME=$cfg gtklock "$@" 9>&- || exit 0
     sleep 1
 done
 exit 1

@@ -46,12 +46,17 @@ open)
     folder=$(one "$2" folder)
     if [ -z "$folder" ]; then
         part=$(lsblk -nrbo NAME,SIZE,FSTYPE "/dev/$2" | awk '$3 && $2 > most { most = $2; name = $1 } END { print name }')
-        udisksctl mount --no-user-interaction -b "/dev/$part" >/dev/null
+        if ! udisksctl mount --no-user-interaction -b "/dev/$part" >/dev/null 2>&1; then
+            notify-send -u critical "This drive cannot be opened" "It is empty, damaged, or of a kind this PC does not read."
+            exit 1
+        fi
         folder=$(one "$2" folder)
     fi
     exec thunar "$folder" ;;
 eject)
     name=$(one "$2" name)
+    [ -n "$name" ] || exit 0   # already pulled out
+    trap 'eww update ejecting=' EXIT
     eww update "ejecting=$2"
     failed=
     for part in $(lsblk -nro NAME,MOUNTPOINT "/dev/$2" | awk '$2 { print $1 }'); do
@@ -61,7 +66,6 @@ eject)
         notify-send "$name" "You can pull it out now."
     else
         notify-send -u critical "$name is still in use" "Close the files and windows that use it, then eject it again."
-    fi
-    eww update ejecting= ;;
+    fi ;;
 *) echo "usage: drives status|panel, or drives open|eject DISK" >&2; exit 2 ;;
 esac

@@ -8,6 +8,9 @@ set $right l
 set $bin ~/.local/bin
 
 # --- output, input -------------------------------------------------------------
+# Sway takes the fastest rate the screen offers at this size (144 Hz on this PC's). It stands
+# here, not in a script, so a reload keeps it.
+output * mode 1920x1080@144Hz
 # the wallpaper script alone draws the background (black until a picture is chosen), so a
 # reload never covers it
 swaybg_command -
@@ -122,10 +125,11 @@ mode "resize" {
 bindsym --to-code --no-repeat $mod+Shift+r mode "resize"
 
 # --- session -----------------------------------------------------------------------
-bar swaybar_command waybar
 # programs started by the session bus (portals) and the user services need this display
 exec dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway GTK_THEME
 exec turnstile-update-runit-env WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway GTK_THEME
+# the lock screen first; the bar and everything else start behind it (the session script)
 exec $bin/lock start || swaymsg exit
-exec $bin/session
+# a reload of Sway reloads the bar too
+exec_always pkill -USR2 -x waybar
 include /etc/sway/config.d/*
