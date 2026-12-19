@@ -25,21 +25,21 @@ Walden 1854
 not here</pre></figure>
 <h2 id="exercise">exercise</h2>
 <p>First, guess. Does <code>python3 -c &#x27;d = {&quot;a&quot;: 1}; d[&quot;a&quot;] = 2; print(d)&#x27;</code> print one pair or two? Run it.</p>
-<p>Then write <code>ages.py</code> in <code>~/code/python</code>. Make a dictionary <code>ages</code> with Ada, 11, and Moe, 30. On the next line, add Ken, 7, by assigning. Print Ada&#x27;s age by key. Loop over <code>ages.items()</code> and print each as <code>Ada is 11</code>, with an f-string. Last, print <code>ages.get(&quot;Nobody&quot;, 0)</code>. Run it.</p>
+<p>Then write <code>ages.py</code> in <code>~/code/python</code>. Make a dictionary <code>ages</code> with Ada, 11, and Sam, 30. On the next line, add Ken, 7, by assigning. Print Ada&#x27;s age by key. Loop over <code>ages.items()</code> and print each as <code>Ada is 11</code>, with an f-string. Last, print <code>ages.get(&quot;Nobody&quot;, 0)</code>. Run it.</p>
 <p>Then add <code>print(ages[&quot;Nobody&quot;])</code> as the last line and run it again. Read the last line of the error: which word names the problem? Remove the line.</p>
-<details class="hint"><summary>show hint</summary><pre>ages = {&quot;Ada&quot;: 11, &quot;Moe&quot;: 30}, then ages[&quot;Ken&quot;] = 7. The loop: for name, age in ages.items():</pre></details>
+<details class="hint"><summary>show hint</summary><pre>ages = {&quot;Ada&quot;: 11, &quot;Sam&quot;: 30}, then ages[&quot;Ken&quot;] = 7. The loop: for name, age in ages.items():</pre></details>
 <details class="answer"><summary>show answer</summary><pre>The first command prints one pair, {&#x27;a&#x27;: 2}: the new value replaced the old.
 
 ages.py:
 
-ages = {&quot;Ada&quot;: 11, &quot;Moe&quot;: 30}
+ages = {&quot;Ada&quot;: 11, &quot;Sam&quot;: 30}
 ages[&quot;Ken&quot;] = 7
 print(ages[&quot;Ada&quot;])
 for name, age in ages.items():
     print(f&quot;{name} is {age}&quot;)
 print(ages.get(&quot;Nobody&quot;, 0))
 
-It prints 11, Ada is 11, Moe is 30, Ken is 7, then 0.
+It prints 11, Ada is 11, Sam is 30, Ken is 7, then 0.
 
 The extra line ends in KeyError: &#x27;Nobody&#x27;, the key that is missing.</pre></details>
 <h2 id="quiz">quiz</h2>

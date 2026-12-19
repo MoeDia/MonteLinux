@@ -18,11 +18,8 @@ git -C "$work/void-mklive" checkout -q "$MKLIVE_SHA"
 
 inc="$work/include"
 rm -rf "$inc"; mkdir -p "$inc/usr/share/installer" "$inc/usr/local/bin"
-# only the files that get installed
+# only the files that get installed (the paintings among them, in home/Pictures/Wallpapers)
 git -C "$here" archive --format=tar HEAD rootfs home src install | tar -x -C "$inc/usr/share/installer"
-# the wallpapers, ready in the user's ~/Pictures/Wallpapers (downloaded once, kept between builds)
-"$here/iso/wallpapers" "$here/home/.local/share/wallpapers/list.tsv" "$work/wallpapers" \
-    "$inc/usr/share/installer/home/Pictures/Wallpapers"
 install -m 755 "$here/iso/installer" "$inc/usr/local/bin/installer"
 install -Dm 644 "$here/iso/issue" "$inc/etc/issue"   # the live login text
 

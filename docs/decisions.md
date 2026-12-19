@@ -5,7 +5,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 ## Rules
 1. **Zero layout defects.** No alignment, spacing, layout or border problem ships. Every real screen is measured against `design/README.md` by script and fixed without asking.
 2. **Zero problems.** No warnings, errors, instability, build issues, unclean or slow code, or unreliable methods. It is a daily driver and must work 100 %.
-3. **Clean and unbranded.** The installed PC and the ISO read as if Void built them: no project name or outside name anywhere, no notes, no history; only what runs is installed. Code is clean, structured, precise and fast, with plain names checked against Void's packages. Before release the ISO and the PC are scanned by hand (`pc-checklist.md` § 14); no scan script exists in the repo or on the PC. For the final round the repo is cloned onto the PC; after the final ISO it is removed, or the PC reinstalled (owner, 19 Dec 2026).
+3. **Clean and unrelated (owner, 19 Dec 2026).** The repo, the ISO and the PC relate to no outside project, person or entity: no other distribution, desktop or project, none of the owner's other work, no personal names, no sources or credits. Allowed: the programs the system runs, Void itself, and public names that are an intentional part of a lesson. Code is clean, structured, precise and fast, with plain names checked against Void's packages. The ISO and the PC are scanned by hand before release (`pc-checklist.md` § 14); no scan script exists, and its words are never written down here. At the very end the working files go (`CLAUDE.md`, `PROGRESS.md`, `docs/` and the test tools; the list confirmed with the owner then) and git history is flattened into one commit by a neutral author.
 4. **Survives updates.** Every setting lives where xbps never overwrites it: our own files under /etc and /usr/local, configuration files xbps keeps on update, and the user's home. No package-owned file is replaced. A full `xbps-install -Su` in the test VM must leave the system clean.
 5. **Stock apps only.** Upstream apps are never patched. Small scripts exist only for the features listed below.
 6. **Every tool is intentional and taught.** Each installed program has a reason here and a lesson on the learning site.
@@ -32,16 +32,16 @@ What the system is and why, as it stands. The design's measurements are in `desi
   - the Ryzen's amd-pstate energy preference set to `performance` at boot (Void's `/etc/rc.local`);
   - a host-only initramfs (dracut), so boot loads only this PC's drivers, packed with lz4, which unpacks fastest;
   - the kernel's watchdog timers off (`nowatchdog nmi_watchdog=0`), for fewer interrupts (owner, 18 Dec 2026);
-  - games: `split_lock_detect=off`, so the kernel does not slow games that do split locks, and `vm.max_map_count = 1048576` (`/etc/sysctl.d/10-games.conf`), as Fedora, Arch and SteamOS set (owner, 18 Dec 2026);
+  - games: `split_lock_detect=off`, so the kernel does not slow games that do split locks, and `vm.max_map_count = 1048576` (`/etc/sysctl.d/10-games.conf`) (owner, 18 Dec 2026);
   - the SSD trimmed at every start, in the background (`/etc/runit/core-services/95-trim.sh`; owner, 18 Dec 2026);
   - full kernel preemption (`preempt=full`) for quicker response to input, audio and games, at about 1-2 % of heavy throughput (owner, 18 Dec 2026);
   - `/tmp` in memory (tmpfs), emptied at every restart (owner, 18 Dec 2026);
-  - games: Mesa keeps up to 12 GB of compiled shaders (`MESA_SHADER_CACHE_MAX_SIZE=12G`, set at login), and file data is written out early in small amounts (`vm.dirty_bytes` 256 MB, `vm.dirty_background_bytes` 64 MB, Omarchy's values), so installs never stall the desktop (owner, 18 Dec 2026; [research](research/cachyos-omarchy-performance.md));
+  - games: Mesa keeps up to 12 GB of compiled shaders (`MESA_SHADER_CACHE_MAX_SIZE=12G`, set at login), and file data is written out early in small amounts (`vm.dirty_bytes` 256 MB, `vm.dirty_background_bytes` 64 MB), so installs never stall the desktop (owner, 18 Dec 2026);
   - NTSYNC for Proton is built into Void's 6.18 kernel already; sched-ext would need the non-LTS 7.3 kernel and was declined (18 Dec 2026).
   - glibc, not musl: Steam and its 32-bit libraries exist only for glibc (checked against Void's repositories, 18 Dec 2026).
   - only the services that are needed run (runit); nothing else starts. Screen 1 is the desktop's autologin, screen 2 a spare console; Void's logins on screens 3-6 are removed (18 Dec 2026).
 - **Logs:** Void's socklog (`socklog-unix`, `nanoklogd`), so problems can be read back in `/var/log/socklog/`.
-- **Not used:** zram, gamemode.
+- **Not used:** zram.
 - **Secure Boot:** off on this PC (owner, 18 Dec 2026), so nothing is signed; GRUB and the kernel boot as Void ships them.
 - **Files on the PC:** plain files. `rootfs/` is copied to `/`, `home/` into the user's home; the installer keeps nothing else.
 
@@ -69,10 +69,10 @@ What the system is and why, as it stands. The design's measurements are in `desi
 | Network / Bluetooth | dhcpcd / bluetui |
 | Torrents | Transmission (GTK) |
 | Office | LibreOffice + zathura |
-| Level pop-up | eww, showing pre-drawn pictures (avizo replaced: it did not draw reliably, 18 Dec 2026) |
+| Level pop-up | eww, showing pre-drawn pictures (18 Dec 2026) |
 | Wallpaper | swaybg, picked in rofi |
 | Brightness | ddcutil over DDC/CI, from user space |
-| Terminal tools | fzf, zoxide, eza, bat, ripgrep, fd, delta, lazygit (`lg`), btop, pfetch (owner, 18 Dec 2026: replaces fastfetch) |
+| Terminal tools | fzf, zoxide, eza, bat, ripgrep, fd, delta, lazygit (`lg`), btop, pfetch (owner, 18 Dec 2026) |
 
 - **Clock:** 12-hour with seconds; the date as a short weekday and dd/mm (`Wed 16/12 9:41:07 PM`).
 - **Folders:** standard names. Screenshots go to `~/Pictures/Screenshots`, recordings to `~/Videos/Recordings`; both are also copied to the clipboard.
@@ -90,7 +90,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
   - Monitor on: every light steady Void green `#478061` at 50 %; the cooler display shows the CPU temperature.
   - Monitor off or asleep: all of it off at the same moment. No transitions, no cycling.
   - Locked: the monitor turns off 5 s after locking; a key wakes it and the lights with it; left alone, it goes off again after 5 s.
-- **Wallpapers (owner, 18 Dec 2026):** 94 dark, apocalyptic old-master works (public domain or CC0), downloaded once when the ISO is built (`iso/wallpapers`), cut to 1920 × 1080 and installed into `~/Pictures/Wallpapers`; the PC never downloads them. The picker keeps only thumbnails, and a deleted picture leaves nothing behind. No image files in the repo.
+- **Wallpapers (owner, 18 Dec 2026):** 94 dark, apocalyptic old-master works (public domain or CC0), cut to 1920 × 1080, kept in the repo (`home/Pictures/Wallpapers`, named after their titles, no metadata) and installed into `~/Pictures/Wallpapers`; the PC never downloads them. The picker keeps only thumbnails, and a deleted picture leaves nothing behind. Nothing names a painter or a source (owner, 19 Dec 2026).
 
 ## Keys (Super, plus Sway's defaults)
 - **Apps:** Super+D apps, Super+C calculator, Super+V clipboard, Super+/ key help.

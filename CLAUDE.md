@@ -17,14 +17,19 @@ rules learned from corrections; `PROGRESS.md` holds where the work stands.
 4. **Remove every checking mechanism from what ships** (owner, 19 Dec 2026: "0 checks
    involved"). Do this last, because `check-lights` helps with checklist § 8. See § 15.
 5. **Build the final ISO on this PC** (below). Then follow checklist § 16.
+6. **The very end:** the repo keeps only what builds the ISO and the system. This file, the
+   progress file, `docs/` and the test tools go (confirm the list with the owner), and history
+   is flattened into one commit by a neutral author, with no Co-Authored-By line (checklist § 16).
 
 ## Non-negotiables (owner)
 - Zero layout, alignment or border defects. Zero warnings, errors or instability. Clean,
   structured, precise and fast code.
-- **Nothing on the ISO or the installed PC ties it to this work or any outside project.** Not
-  in code, file names, themes, users, host names or comments. No project or distribution
-  names (the scan words are in checklist § 14), no personal names, no planning docs, no
-  history. It must read as if Void built it. Plain names, checked against Void's packages.
+- **Nothing in the repo, the ISO or the PC relates to any outside project, person or entity**
+  (owner, 19 Dec 2026): no other distribution, desktop or project, none of the owner's other
+  work, no personal names, no sources or credits, not even in comments, file names or commit
+  messages. Allowed: the programs the system runs, Void itself, and public names that are an
+  intentional part of a lesson. It must read as if Void built it. Plain names, checked against
+  Void's packages. The scan words come from the owner and are never written in the repo.
 - Nothing that checks or tests ships. The name scan is never a script, not even in the repo:
   it is typed by hand. The repo's own test tools (`make check`, `tools/`) stay in the repo.
 - Stock apps only, never patched. Small scripts only for the features in `decisions.md`.
@@ -41,9 +46,9 @@ rules learned from corrections; `PROGRESS.md` holds where the work stands.
   first. Check a helper agent's work against `decisions.md` before showing it.
 - **Every option offered states what you give up**, not only its strengths. Ask with question
   cards, with the recommended option first.
-- Commit subjects say what the product now does, in plain English; the body says why. End with
-  the Co-Authored-By line the session gives. Commit and push to `design` after every step
-  that passes its check.
+- Commit subjects say what the product now does, in plain English; the body says why. No
+  Co-Authored-By or any other attribution line (owner, 19 Dec 2026). Commit and push to
+  `design` after every step that passes its check.
 - Ask before spending money, permanently deleting real data, or messaging people. You have a
   standing yes for sudo, installs, push and merge.
 - Keep rule files under 150 lines.
@@ -65,8 +70,8 @@ rules learned from corrections; `PROGRESS.md` holds where the work stands.
 1. Once: `sudo xbps-install -S squashfs-tools xorriso mtools`. If void-mklive asks for more,
    install what it names. Remove these after the final ISO (checklist § 16).
 2. Commit everything first: `iso/build.sh` refuses uncommitted work.
-3. `sudo sh iso/build.sh ~/void.iso`. The work folder is `/var/tmp/iso`. The first build
-   downloads the 94 paintings from Wikimedia once, so it needs the network.
+3. `sudo sh iso/build.sh ~/void.iso`. The work folder is `/var/tmp/iso`. It needs the
+   network (void-mklive and the packages).
    - If git refuses the repo under sudo ("dubious ownership"), run
      `sudo git config --global --add safe.directory "$PWD"`.
 4. A failed build can leave `/proc`, `/sys` and `/dev` mounted under `/var/tmp/iso`. Run

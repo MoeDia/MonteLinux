@@ -15,7 +15,7 @@ Then, on the real PC: `check-lights`, plus the GPU, 144 Hz and Steam checks.
 | # | Milestone | Check | State |
 |---|---|---|---|
 | M0 | Tools: QEMU, the verified Void live ISO, a Void build VM | `xbps-query` works in the VM | done |
-| M1 | Every program, its reason and its lesson (`docs/tools-and-lessons.md`) | no program without a lesson | done |
+| M1 | Every program, its reason and its lesson | no program without a lesson | done |
 | M2 | Base install: ISO, installer, services, sound, auto-login into Sway | VM install boots to Sway, clean logs | done; final clean install pending |
 | M3 | Desktop: Sway, Waybar, rofi, fnott, gtklock, eww, foot, fonts, GTK, cursor, icons, wallpaper | screenshots pass the measurements | — |
 | M4 | Apps: Firefox, Neovim, herdr, Claude Code, terminal tools, mpd/rmpc, Thunar, Transmission, LibreOffice, zathura, mpv/imv, screenshots and recording, cliphist, bluetui, Steam, ddcutil | a start-and-do test per app | — |
@@ -45,7 +45,7 @@ step is the reminder to discuss updating (checklist § 13).
   ~/Downloads/void-20261218.iso with its .sha256. Clean install: five home folders, empty
   package cache, Firefox first start shows one tab (the site). Synced 981324f: app test 42/42,
   screen audit 19/19, media play/pause/resume, brightness asked again after a minute. Name
-  scan of the ISO and the install: only upstream words (sensor, the Monterey keyboard driver).
+  scan of the ISO and the install: only upstream words (inside "sensor", and a kernel keyboard driver's name).
 - Seen in the VM only: with uBlock and Proton Pass the site shows about 30 s later than in a
   profile without them (uBlock holds pages until its lists load; emulated CPU). Check on the PC.
 

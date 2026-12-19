@@ -52,7 +52,7 @@ print("name")
 print(name)
 ```
 
-Then write a small program. Press Super+Enter: a terminal opens. Type `mkdir -p ~/code/python && cd ~/code/python` and press Enter. Type `nvim vars.py` and press Enter, then press `i` to type. Give a variable called `name` the value `"Ada"` and print it. Below, give `name` the value `"Moe"` and print it again. Press Esc, type `:wq` and press Enter. Run it with `python3 vars.py`.
+Then write a small program. Press Super+Enter: a terminal opens. Type `mkdir -p ~/code/python && cd ~/code/python` and press Enter. Type `nvim vars.py` and press Enter, then press `i` to type. Give a variable called `name` the value `"Ada"` and print it. Below, give `name` the value `"Sam"` and print it again. Press Esc, type `:wq` and press Enter. Run it with `python3 vars.py`.
 
 ```hint
 Four lines: give a value, print, give a new value, print.
@@ -64,10 +64,10 @@ vars.py:
 
 name = "Ada"
 print(name)
-name = "Moe"
+name = "Sam"
 print(name)
 
-python3 vars.py prints Ada, then Moe.
+python3 vars.py prints Ada, then Sam.
 ```
 
 ## quiz

@@ -48,12 +48,12 @@ not here
 ## exercise
 First, guess. Does `python3 -c 'd = {"a": 1}; d["a"] = 2; print(d)'` print one pair or two? Run it.
 
-Then write `ages.py` in `~/code/python`. Make a dictionary `ages` with Ada, 11, and Moe, 30. On the next line, add Ken, 7, by assigning. Print Ada's age by key. Loop over `ages.items()` and print each as `Ada is 11`, with an f-string. Last, print `ages.get("Nobody", 0)`. Run it.
+Then write `ages.py` in `~/code/python`. Make a dictionary `ages` with Ada, 11, and Sam, 30. On the next line, add Ken, 7, by assigning. Print Ada's age by key. Loop over `ages.items()` and print each as `Ada is 11`, with an f-string. Last, print `ages.get("Nobody", 0)`. Run it.
 
 Then add `print(ages["Nobody"])` as the last line and run it again. Read the last line of the error: which word names the problem? Remove the line.
 
 ```hint
-ages = {"Ada": 11, "Moe": 30}, then ages["Ken"] = 7. The loop: for name, age in ages.items():
+ages = {"Ada": 11, "Sam": 30}, then ages["Ken"] = 7. The loop: for name, age in ages.items():
 ```
 
 ```answer
@@ -61,14 +61,14 @@ The first command prints one pair, {'a': 2}: the new value replaced the old.
 
 ages.py:
 
-ages = {"Ada": 11, "Moe": 30}
+ages = {"Ada": 11, "Sam": 30}
 ages["Ken"] = 7
 print(ages["Ada"])
 for name, age in ages.items():
     print(f"{name} is {age}")
 print(ages.get("Nobody", 0))
 
-It prints 11, Ada is 11, Moe is 30, Ken is 7, then 0.
+It prints 11, Ada is 11, Sam is 30, Ken is 7, then 0.
 
 The extra line ends in KeyError: 'Nobody', the key that is missing.
 ```

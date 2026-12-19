@@ -4,12 +4,11 @@
 #   wallpaper restore  set the remembered one (session start)
 #   wallpaper cache    make thumbnails for new pictures, drop what deleted ones left behind
 # swaybg fills the screen from the picture itself, so the only copies are the thumbnails in
-# ~/.cache/wallpapers. Titles come from ~/.local/share/wallpapers/list.tsv.
+# ~/.cache/wallpapers. A picture's title is its file name, without dashes.
 set -eu
 src=$(xdg-user-dir PICTURES)/Wallpapers
 thumbs=${XDG_CACHE_HOME:-$HOME/.cache}/wallpapers
 state=${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper
-list=${XDG_DATA_HOME:-$HOME/.local/share}/wallpapers/list.tsv
 mkdir -p "$src" "$thumbs" "${state%/*}"
 
 background() {   # the picture $1, or black without one
@@ -43,9 +42,7 @@ cache() {
     if [ -n "$w" ] && [ ! -f "$w" ]; then rm -f "$state"; fi
 }
 
-title() {     # the listed work's name for a file (its name without the extension), or that name
-    awk -F'\t' -v k="$1" 'NR > 1 && $1 == k { print $2; found = 1 } END { if (!found) print k }' "$list" 2>/dev/null || echo "$1"
-}
+title() { printf '%s\n' "$1" | tr '-' ' '; }   # the-deluge-1 → the deluge 1
 
 case ${1:-pick} in
 restore)

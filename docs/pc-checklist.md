@@ -10,7 +10,7 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 - [ ] Your git name and email: `git config --global user.name "…"` and `git config --global user.email "…"`.
 - [ ] A key for GitHub: `ssh-keygen -t ed25519`, then `cat ~/.ssh/id_ed25519.pub`. Paste it at
       github.com/settings/ssh/new (in Firefox).
-- [ ] `mkdir -p ~/repos && git clone git@github.com:MoeDia/ma.git ~/repos/ma && cd ~/repos/ma`.
+- [ ] `mkdir -p ~/repos && git clone <this repo's SSH address from GitHub> ~/repos/ma && cd ~/repos/ma`.
 - [ ] `claude` starts and you log in.
 - [ ] `sudo xbps-install -S ShellCheck`, then `make check` ends with "make check: all passed".
 - [ ] Start Claude Code in `~/repos/ma`. It reads `CLAUDE.md` and reminds you about updates.
@@ -192,10 +192,10 @@ Questions to settle together before changing anything:
 - A test: one full `sudo xbps-install -Su` now, then a restart and §§ 2, 4 and 5 again.
 
 ## 14. Clean and private
-- [ ] The scan, typed by hand (no script): it prints nothing of ours.
-      `sudo grep -rIilE 'monte|omarchy|cachyos|kawa|moedia|enso|noren|eldoush|fluvia4ai|lichess' /etc /usr/local /boot ~/.config ~/.local/bin ~/.bashrc ~/.bash_profile ~/.gitconfig --exclude-dir=mozilla`
-      and with `-w` for `fk|dune|fedora|ma`. Known harmless: "sensor" in /etc/services and the kernel's
-      Monterey keyboard driver.
+- [ ] The scan, typed by hand (no script, and its words are never written in the repo: you give them).
+      `sudo grep -rIilE 'WORD|WORD|…' /etc /usr/local /boot ~/.config ~/.local/bin ~/.bashrc ~/.bash_profile ~/.gitconfig --exclude-dir=mozilla`,
+      then again with `-w` for the short words. It must print nothing of ours; a word that only
+      appears inside an upstream word (such as a driver's name) is upstream's, not ours.
 - [ ] Your home has only what you made, the five folders and the dotfiles; no stray files.
 - [ ] `ls /usr/local/bin /usr/local/share` shows only the system's own programs and data.
 
@@ -221,7 +221,12 @@ Nothing that checks or tests may ship. The repo's own test tools stay in the rep
       (b) **Keep this install**: remove `~/repos/ma`, `/var/tmp/iso`, `~/.claude/projects`, and the build
       tools (`sudo xbps-remove -R squashfs-tools xorriso mtools ShellCheck`). It keeps your files, but this PC
       was set up from the earlier ISO plus fixes, not from the final one.
-- [ ] Then decide about the GitHub repo `MoeDia/ma` (public now), `~/repos/MonteLinux` and the VMs on the Mac.
+- [ ] Then decide about the GitHub repo (public now), the old working folder and the test VMs on the Mac.
+- [ ] **The very last step (owner, 19 Dec 2026):** the repo keeps only what builds the ISO and the system.
+      Remove the working files (`CLAUDE.md`, `PROGRESS.md`, `docs/` with this checklist, and the test tools;
+      confirm the list first). Flatten git history into one commit by a neutral author, with no
+      Co-Authored-By line, and replace GitHub's copy. Then delete the old-history backups on the Mac
+      (`~/repos/ma-before-rewrite.bundle`) once you say so.
 
 ## 17. Open decisions (each stays as it is unless you say otherwise)
 - A Caps Lock warning on the lock screen (off now).
