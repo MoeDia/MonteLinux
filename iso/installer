@@ -108,7 +108,7 @@ find_mirror() {   # in the background, while the questions are asked: the fastes
     for m in $MIRRORS; do
         m=https://$m.voidlinux.org/current
         # four seconds of the largest package, the kernel
-        file=$(XBPS_ARCH=x86_64 xbps-query -i -M -R --repository="$m" -p pkgver linux6.18) || continue
+        file=$(XBPS_ARCH=x86_64 timeout 20 xbps-query -i -M -R --repository="$m" -p pkgver linux6.18) || continue
         speed=$(curl -fso /dev/null -m 4 -w '%{speed_download}' "$m/$file.x86_64.xbps")
         speed=${speed%.*}
         echo "mirror $m: $speed bytes/s"
@@ -235,8 +235,10 @@ download() {   # every package at once, 16 at a time, into the new system's cach
     wc -l < "$TMP/list" > "$TMP/count"
     awk '{s += $6} END {printf "%d\n", s}' "$TMP/list" > "$TMP/bytes"
     awk '{f = $4 "/" $1 "." $3 ".xbps"; printf "url = \"%s\"\nurl = \"%s.sig2\"\n", f, f}' "$TMP/list" > "$TMP/urls"
-    # xbps checks every package's signature when it installs it, and fetches any that is missing
-    (cd "$cache" && curl -fsS --parallel --parallel-max 16 --retry 5 --remote-name-all -K "$TMP/urls") || true
+    # a connection that goes quiet for 15 s is dropped and tried again; what is already here is
+    # kept. xbps checks every package's signature when it installs it
+    cd "$cache" && curl -fsS --parallel --parallel-max 16 --connect-timeout 15 --speed-limit 1000 --speed-time 15 \
+        --retry 5 --retry-all-errors --skip-existing --remove-on-error --remote-name-all -K "$TMP/urls"
 }
 
 install_all() {   # $user $host $p1 $disk; any failure ends it
@@ -268,7 +270,8 @@ install_all() {   # $user $host $p1 $disk; any failure ends it
     export XBPS_ARCH=x86_64
     pkgs=$(grep -vE '^[[:space:]]*(#|$)' "$SRC/install/packages.txt" | tr '\n' ' ')
     repos=$(tr ' ' '\n' <<< "$pkgs" | grep '^void-repo-' | tr '\n' ' ')
-    retry xbps-install -S -y -r /mnt -R "$m" -R "$m/nonfree" -R "$m/multilib" -R "$m/multilib/nonfree"
+    # xbps itself waits for ever on a dead connection: a time limit on what it fetches
+    retry timeout 60 xbps-install -S -y -r /mnt -R "$m" -R "$m/nonfree" -R "$m/multilib" -R "$m/multilib/nonfree"
     # shellcheck disable=SC2086  # word lists on purpose, here and below
     retry download "$m" base-system linux6.18 linux-base $pkgs
 
@@ -277,8 +280,9 @@ install_all() {   # $user $host $p1 $disk; any failure ends it
     retry xbps-install -y -r /mnt -R "$m" base-system linux6.18 linux-base $repos
     for d in dev proc sys sys/firmware/efi/efivars; do mount --rbind "/$d" "/mnt/$d"; done
     cp /etc/resolv.conf /mnt/etc/
+    retry timeout 60 chroot /mnt xbps-install -S
     # shellcheck disable=SC2086
-    retry chroot /mnt xbps-install -Sy $pkgs
+    retry chroot /mnt xbps-install -y $pkgs
 
     step 3
     cp -a "$SRC" /mnt/tmp/setup
