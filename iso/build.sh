@@ -39,6 +39,8 @@ else
 fi
 
 cd "$work/void-mklive"
+# the USB goes straight to the installer; Esc at power-on still shows the menu of other ways to start
+sed -i 's/^timeout=.*/timeout=1/; s/^timeout_style=.*/timeout_style=hidden/' grub/grub_void.cfg.pre
 # A light live system: it only runs the installer, which downloads the PC's system (with all
 # its firmware) from the repository. So: Void's minimal base, the held kernel and the tools the
 # installer calls; none of the firmware packages the kernel's linux-base would bring

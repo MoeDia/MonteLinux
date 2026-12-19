@@ -13,18 +13,22 @@ W=64                             # width of the text block
 
 # --- drawing --------------------------------------------------------------------
 white=$'\e[0m' grey=$'\e[90m' green=$'\e[32m' red=$'\e[31m'
-setup_screen() {
-    setfont -d Lat2-Terminus16 2>/dev/null || true     # large letters
-    # this PC's colours: black, red, green, text, grey
-    printf '\e]P0000000\e]P1f58e84\e]P262b086\e]P7cccccc\e]P8727272\e[0m\e[?25l'
-    stty -echo
+measure() {   # large letters in the middle, again whenever the screen has changed its size
     read -r rows cols < <(stty size)
+    [ "${cols:-0}" -lt 160 ] || { setfont -d Lat2-Terminus16; read -r rows cols < <(stty size); } 2>/dev/null
     [ "${cols:-0}" -gt 0 ] || { rows=25 cols=80; }
     x=$(((cols - W) / 2 + 1)); [ "$x" -gt 0 ] || x=1
     top=$((rows / 2 - 9)); [ "$top" -gt 0 ] || top=1
 }
+setup_screen() {
+    udevadm settle -t 10                 # the graphics driver sets the real size of the screen
+    # this PC's colours: black, red, green, text, grey
+    printf '\e]P0000000\e]P1f58e84\e]P262b086\e]P7cccccc\e]P8727272\e[0m\e[?25l'
+    stty -echo
+}
 at() { printf '\e[%d;%dH\e[K%s%s' "$((top + $1))" "$x" "$2" "$white"; }   # line text
 page() {   # title, then lines of explanation
+    measure
     printf '\e[2J'
     at 0 "$green█ █ █▀█ █ █▀▄"
     at 1 "$green▀▄▀ █▄█ █ █▄▀"
