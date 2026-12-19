@@ -8,7 +8,7 @@
 <p class="term"><dfn>function</dfn> a small named piece of shell code, also set in ~/.bashrc, that runs inside the shell</p>
 <p class="term"><dfn>builtin</dfn> a command bash does itself, with no program file, such as pwd or echo</p>
 <p class="term"><dfn>PATH</dfn> the list of folders bash searches, from left to right, for a program with the typed name</p>
-<p>First come aliases. On this PC <code>ls</code> becomes <code>eza --group-directories-first</code>, <code>cat</code> becomes <code>bat --paging=never</code>, <code>top</code> becomes <code>btop</code>, <code>lg</code> becomes <code>lazygit</code>, and <code>vi</code> and <code>vim</code> become <code>nvim</code>. Then functions: <code>update</code> is one, and runs <code>sudo xbps-install -Su</code> and then refreshes the icons. Then builtins. Last, bash reads <code>PATH</code> and looks in each folder for a file with that name. The first match wins.</p>
+<p>First come aliases. On this PC <code>ls</code> becomes <code>eza --group-directories-first</code>, <code>cat</code> becomes <code>bat --paging=never</code>, <code>top</code> becomes <code>btop</code>, <code>lg</code> becomes <code>lazygit</code>, and <code>vi</code> and <code>vim</code> become <code>nvim</code>. Then functions: <code>update</code> is one, and it updates the system, cleans up and refreshes the icons. Then builtins. Last, bash reads <code>PATH</code> and looks in each folder for a file with that name. The first match wins.</p>
 <p>Your <code>PATH</code> starts with <code>~/.local/bin</code>, your own scripts: <code>shot</code>, <code>record</code>, <code>level</code>, <code>power</code> and the rest that your keys call. The system folders such as <code>/usr/bin</code> come after. So a script of yours named like a system program would win; pick new names.</p>
 <p class="term"><dfn>process</dfn> a program while it runs; it gets a number, its PID, and the PID of the process that started it</p>
 <p>A program on the disk is only a file. When bash runs it, the system loads it into memory as a process. bash waits until it ends, reads its exit code, and draws the prompt again.</p>
@@ -27,7 +27,7 @@ shot is /home/you/.local/bin/shot
 <p>Find out what <code>update</code> is and what it runs, without running it. Then print your <code>PATH</code> and say which folder comes first. Last, list your home once with the alias and once with the plain <code>ls</code>, and say what differs.</p>
 <details class="hint"><summary>show hint</summary><pre>type prints the whole body of a function. echo prints a variable when you put $ in front of its name.</pre></details>
 <details class="answer"><summary>show answer</summary><pre>type update        update is a function, followed by its body:
-                   sudo xbps-install -Su &amp;&amp; icons
+                   sudo, xbps-install and the cleaning up, then icons
 echo $PATH         /home/you/.local/bin first, then the system folders, joined by :
 ls                 eza: folders first, in colour
 command ls         the plain ls: names in alphabetical order, no colour, folders mixed in</pre></details>

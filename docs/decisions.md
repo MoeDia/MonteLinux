@@ -19,7 +19,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 
 ## Base
 - **Distro:** Void Linux, glibc. Packages from Void's official repositories only; no Flatpak. Exceptions, from their official releases: herdr (pinned by checksum) and Claude Code (its own installer).
-- **Updates:** by hand (`xbps-install -Su`). No snapshots, no backups in the system.
+- **Updates:** by hand, once a month, with `update`, then a restart (owner, 19 Dec 2026). It updates everything and leaves nothing behind: orphans, downloads and kernels older than the running one go, and the settings files this PC changes get no `.new-*` copies (`/etc/xbps.d/20-keep.conf`). The kernel that was running stays as a spare until a later update. No snapshots, no backups in the system.
 - **Installer:** an ISO built with Void's `void-mklive`. It asks for a user name, a computer name (no suggestion), a password and the disk (no default; typed twice). UEFI only; the disk is wiped. Timezone Asia/Dubai. The ISO is minimal (owner, 18 Dec 2026): a live system that only runs the installer over a wired network, with no firmware but the wired Realtek files; every package, firmware included, is downloaded fresh during the install.
 - **Login:** auto-login on tty1, no disk encryption.
 - **Boot:** quiet. GRUB stays hidden unless a key is held, and when shown matches the palette.

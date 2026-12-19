@@ -26,7 +26,7 @@ a command bash does itself, with no program file, such as pwd or echo
 the list of folders bash searches, from left to right, for a program with the typed name
 ```
 
-First come aliases. On this PC `ls` becomes `eza --group-directories-first`, `cat` becomes `bat --paging=never`, `top` becomes `btop`, `lg` becomes `lazygit`, and `vi` and `vim` become `nvim`. Then functions: `update` is one, and runs `sudo xbps-install -Su` and then refreshes the icons. Then builtins. Last, bash reads `PATH` and looks in each folder for a file with that name. The first match wins.
+First come aliases. On this PC `ls` becomes `eza --group-directories-first`, `cat` becomes `bat --paging=never`, `top` becomes `btop`, `lg` becomes `lazygit`, and `vi` and `vim` become `nvim`. Then functions: `update` is one, and it updates the system, cleans up and refreshes the icons. Then builtins. Last, bash reads `PATH` and looks in each folder for a file with that name. The first match wins.
 
 Your `PATH` starts with `~/.local/bin`, your own scripts: `shot`, `record`, `level`, `power` and the rest that your keys call. The system folders such as `/usr/bin` come after. So a script of yours named like a system program would win; pick new names.
 
@@ -63,7 +63,7 @@ type prints the whole body of a function. echo prints a variable when you put $ 
 
 ```answer
 type update        update is a function, followed by its body:
-                   sudo xbps-install -Su && icons
+                   sudo, xbps-install and the cleaning up, then icons
 echo $PATH         /home/you/.local/bin first, then the system folders, joined by :
 ls                 eza: folders first, in colour
 command ls         the plain ls: names in alphabetical order, no colour, folders mixed in

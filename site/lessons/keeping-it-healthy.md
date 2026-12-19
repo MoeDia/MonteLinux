@@ -14,9 +14,9 @@ This PC needs little care, but it needs some, and only when you choose. A short 
 the same short list of checks, done in the same order each time
 ```
 
-1. **Update.** `update`, run a second time if xbps updated itself. Restart if a kernel came.
-2. **Old kernels.** Each kernel update leaves the one before on the disk. `vkpurge list` shows the old ones; `man vkpurge` shows how to remove them. Always keep the one `uname -r` names.
-3. **Leftover packages.** `sudo xbps-remove -o` removes packages that were pulled in for something you have since removed. `sudo xbps-remove -O` empties old downloads from the package cache. Both list what they will do and ask first.
+1. **Update.** `update`, then restart.
+2. **Old kernels.** A kernel update leaves the one before on the disk as a spare, and a later `update` removes it. `vkpurge list` shows the old ones.
+3. **Leftover packages.** `update` also removes packages that were pulled in for something you have since removed, and the downloads. `xbps-query -O` lists such packages, and is quiet when there are none.
 4. **Services.** `sudo sv status /var/service/*`. Every line should start with `run:` and show a large number of seconds. A small, changing number means a service keeps crashing.
 5. **Logs.** The `socklog` services keep the system's messages in `/var/log/socklog/`, one folder per kind. Your user is in the `socklog` group, so you can read them. `svlogtail` shows the latest; `less /var/log/socklog/everything/current` lets you scroll. Look for the words `error` and `fail`.
 6. **Space.** `df -h /` shows how full the disk is. `du -sh ~/* | sort -h` shows which folder in your home grew.
@@ -44,15 +44,15 @@ Filesystem      Size  Used Avail Use% Mounted on
 `Avail` is the space left. Look again when `Use%` passes 80.
 
 ## exercise
-Run steps 3 to 7 of the routine. For step 3, read what each command would remove, then answer `n` unless you are sure. In the logs, find the most recent line that contains `error`.
+Run steps 2 to 7 of the routine. In the logs, find the most recent line that contains `error`.
 
 ```hint
 grep -i error /var/log/socklog/everything/current | tail -n 1
 ```
 
 ```answer
-sudo xbps-remove -o          # lists orphans and asks; n to leave them
-sudo xbps-remove -O          # lists old cached packages and asks
+vkpurge list                 # the spare kernel, or nothing
+xbps-query -O                # quiet: no leftover packages
 sudo sv status /var/service/*
 grep -i error /var/log/socklog/everything/current | tail -n 1
 df -h /
@@ -63,7 +63,7 @@ sudo xbps-pkgdb -a           # quiet: every package checks out
 ## quiz
 ```quiz
 q: Which command removes packages nothing needs any more?
-a: sudo xbps-remove -o
+a: update does it after every update; by hand it is sudo xbps-remove -o.
 ```
 
 ```quiz
@@ -77,8 +77,8 @@ a: In folders under /var/log/socklog/, for example /var/log/socklog/everything/c
 ```
 
 ## mistakes
-- Answering `Y` to `xbps-remove -o` without reading: a program you use may be on the list. Read it, answer `n`, and mark the one you want with `sudo xbps-pkgdb -m manual NAME`.
-- Removing kernels with vkpurge before reading `man vkpurge`: check `uname -r` first and keep that kernel.
+- Relying on a program that came only as part of another: once nothing needs it, `update` removes it. Keep it with `sudo xbps-pkgdb -m manual NAME`.
+- Removing the spare kernel by hand right after an update: it is the way back if the new one fails. Restart first; `update` removes it later.
 - Reading the logs only after something breaks: a quick look in the routine shows the first warnings.
 
 ## next

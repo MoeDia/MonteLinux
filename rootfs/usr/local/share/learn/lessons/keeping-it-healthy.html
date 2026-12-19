@@ -5,7 +5,7 @@
 <main><article><p class="label">linux and this system · 14 min</p><h1>A short routine keeps it healthy</h1><h2 id="idea">idea</h2>
 <p>This PC needs little care, but it needs some, and only when you choose. A short routine, once every few weeks, catches problems while they are small.</p>
 <p class="term"><dfn>routine</dfn> the same short list of checks, done in the same order each time</p>
-<ol><li><strong>Update.</strong> <code>update</code>, run a second time if xbps updated itself. Restart if a kernel came.</li><li><strong>Old kernels.</strong> Each kernel update leaves the one before on the disk. <code>vkpurge list</code> shows the old ones; <code>man vkpurge</code> shows how to remove them. Always keep the one <code>uname -r</code> names.</li><li><strong>Leftover packages.</strong> <code>sudo xbps-remove -o</code> removes packages that were pulled in for something you have since removed. <code>sudo xbps-remove -O</code> empties old downloads from the package cache. Both list what they will do and ask first.</li><li><strong>Services.</strong> <code>sudo sv status /var/service/*</code>. Every line should start with <code>run:</code> and show a large number of seconds. A small, changing number means a service keeps crashing.</li><li><strong>Logs.</strong> The <code>socklog</code> services keep the system&#x27;s messages in <code>/var/log/socklog/</code>, one folder per kind. Your user is in the <code>socklog</code> group, so you can read them. <code>svlogtail</code> shows the latest; <code>less /var/log/socklog/everything/current</code> lets you scroll. Look for the words <code>error</code> and <code>fail</code>.</li><li><strong>Space.</strong> <code>df -h /</code> shows how full the disk is. <code>du -sh ~/* | sort -h</code> shows which folder in your home grew.</li><li><strong>Package check.</strong> <code>sudo xbps-pkgdb -a</code> checks every installed package: files present and unchanged, dependencies met. It reports what it finds wrong; a quiet run is a good sign.</li></ol>
+<ol><li><strong>Update.</strong> <code>update</code>, then restart.</li><li><strong>Old kernels.</strong> A kernel update leaves the one before on the disk as a spare, and a later <code>update</code> removes it. <code>vkpurge list</code> shows the old ones.</li><li><strong>Leftover packages.</strong> <code>update</code> also removes packages that were pulled in for something you have since removed, and the downloads. <code>xbps-query -O</code> lists such packages, and is quiet when there are none.</li><li><strong>Services.</strong> <code>sudo sv status /var/service/*</code>. Every line should start with <code>run:</code> and show a large number of seconds. A small, changing number means a service keeps crashing.</li><li><strong>Logs.</strong> The <code>socklog</code> services keep the system&#x27;s messages in <code>/var/log/socklog/</code>, one folder per kind. Your user is in the <code>socklog</code> group, so you can read them. <code>svlogtail</code> shows the latest; <code>less /var/log/socklog/everything/current</code> lets you scroll. Look for the words <code>error</code> and <code>fail</code>.</li><li><strong>Space.</strong> <code>df -h /</code> shows how full the disk is. <code>du -sh ~/* | sort -h</code> shows which folder in your home grew.</li><li><strong>Package check.</strong> <code>sudo xbps-pkgdb -a</code> checks every installed package: files present and unchanged, dependencies met. It reports what it finds wrong; a quiet run is a good sign.</li></ol>
 <p class="term"><dfn>orphan</dfn> a package installed only as a dependency of another, which nothing needs any more</p>
 <p class="term"><dfn>cache</dfn> a folder of downloaded packages that xbps keeps after installing them</p>
 <h2 id="example">example</h2>
@@ -15,21 +15,21 @@
 /dev/nvme0n1p2  915G   38G  831G   5% /</pre></figure>
 <p><code>Avail</code> is the space left. Look again when <code>Use%</code> passes 80.</p>
 <h2 id="exercise">exercise</h2>
-<p>Run steps 3 to 7 of the routine. For step 3, read what each command would remove, then answer <code>n</code> unless you are sure. In the logs, find the most recent line that contains <code>error</code>.</p>
+<p>Run steps 2 to 7 of the routine. In the logs, find the most recent line that contains <code>error</code>.</p>
 <details class="hint"><summary>show hint</summary><pre>grep -i error /var/log/socklog/everything/current | tail -n 1</pre></details>
-<details class="answer"><summary>show answer</summary><pre>sudo xbps-remove -o          # lists orphans and asks; n to leave them
-sudo xbps-remove -O          # lists old cached packages and asks
+<details class="answer"><summary>show answer</summary><pre>vkpurge list                 # the spare kernel, or nothing
+xbps-query -O                # quiet: no leftover packages
 sudo sv status /var/service/*
 grep -i error /var/log/socklog/everything/current | tail -n 1
 df -h /
 du -sh ~/* | sort -h         # the biggest folders last
 sudo xbps-pkgdb -a           # quiet: every package checks out</pre></details>
 <h2 id="quiz">quiz</h2>
-<div class="quiz"><p>Which command removes packages nothing needs any more?</p><details><summary>show answer</summary><p>sudo xbps-remove -o</p></details></div>
+<div class="quiz"><p>Which command removes packages nothing needs any more?</p><details><summary>show answer</summary><p>update does it after every update; by hand it is sudo xbps-remove -o.</p></details></div>
 <div class="quiz"><p>In sv status, what does a small number of seconds that keeps changing mean?</p><details><summary>show answer</summary><p>The service keeps stopping and runit keeps restarting it: look at its logs.</p></details></div>
 <div class="quiz"><p>Where does socklog keep the system&#x27;s messages?</p><details><summary>show answer</summary><p>In folders under /var/log/socklog/, for example /var/log/socklog/everything/current.</p></details></div>
 <h2 id="mistakes">mistakes</h2>
-<ul><li>Answering <code>Y</code> to <code>xbps-remove -o</code> without reading: a program you use may be on the list. Read it, answer <code>n</code>, and mark the one you want with <code>sudo xbps-pkgdb -m manual NAME</code>.</li><li>Removing kernels with vkpurge before reading <code>man vkpurge</code>: check <code>uname -r</code> first and keep that kernel.</li><li>Reading the logs only after something breaks: a quick look in the routine shows the first warnings.</li></ul>
+<ul><li>Relying on a program that came only as part of another: once nothing needs it, <code>update</code> removes it. Keep it with <code>sudo xbps-pkgdb -m manual NAME</code>.</li><li>Removing the spare kernel by hand right after an update: it is the way back if the new one fails. Restart first; <code>update</code> removes it later.</li><li>Reading the logs only after something breaks: a quick look in the routine shows the first warnings.</li></ul>
 <h2 id="next">next</h2>
 <p>Next, see which doors this PC has open to the network, and who may use <code>sudo</code>.</p><button class="finish" data-id="keeping-it-healthy" data-after="how-it-was-installed"><kbd>enter</kbd>finish</button></article></main>
 <script src="../assets/app.js"></script>

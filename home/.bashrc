@@ -34,7 +34,18 @@ command -v zoxide >/dev/null && eval "$(zoxide init bash --cmd cd)"
 alias ls='eza --group-directories-first' ll='eza -l --git --group-directories-first' \
       la='eza -la --git --group-directories-first' tree='eza --tree --level 2' \
       cat='bat -pp' lg=lazygit top=btop vim=nvim vi=nvim g=git
-update() { sudo xbps-install -Su && icons; }   # updates only when you ask
+# updates only when you ask, and leaves nothing behind: unneeded packages, kernels older than
+# the running one and the downloads go; a new default beside a file you changed is named
+update() {
+    sudo sh -ec '
+        xbps-install -Syu xbps
+        xbps-install -u
+        xbps-remove -oy
+        vkpurge rm all
+        rm -rf /var/cache/xbps/*
+        find /etc -name "*.new-*" -printf "new default, yours was kept: %p\n"
+    ' && icons
+}
 
 # shellcheck source=/dev/null
 if [ -f ~/.bashrc.local ]; then . ~/.bashrc.local; fi

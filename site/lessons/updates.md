@@ -18,15 +18,15 @@ one program's files, with its name and version, as Void builds and signs them
 a server that holds Void's packages and an index of what is in them
 ```
 
-Type `update` in a terminal. It is a small function in your `~/.bashrc`: it runs `sudo xbps-install -Su`, then `icons`, which rebuilds the folder icons in case Papirus changed. `-S` fetches the newest index from the repository, `-u` updates every installed package. xbps lists what will change and asks `[Y/n]` before it touches anything.
+Type `update` in a terminal. It is a small function in your `~/.bashrc`. It updates xbps itself, then every installed package: xbps lists what will change and asks `[Y/n]` before it touches anything. Then it cleans up after itself: packages nothing needs any more, kernels older than the running one, and the downloaded files all go. Last, `icons` rebuilds the folder icons in case Papirus changed. Restart when it is done.
 
 Three things to know.
 
-First, xbps updates itself in a transaction of its own. If a new xbps is out, that is all the first run does. Run `update` once more for the rest.
+First, xbps updates itself in a transaction of its own, so `update` starts with `xbps-install -Syu xbps` and does the rest after it. `-S` fetches the newest index from the repository, `-u` updates.
 
-Second, the kernel is held on the 6.18 long-term series. The file `/etc/xbps.d/10-kernel.conf` tells xbps to ignore the `linux` and `linux-headers` packages, which would otherwise jump to the next series. The installed kernel package, `linux6.18`, still gets its fixes: 6.18.1, 6.18.2 and so on. After a kernel update, restart, because the old kernel keeps running until you do.
+Second, the kernel is held on the 6.18 long-term series. The file `/etc/xbps.d/10-kernel.conf` tells xbps to ignore the `linux` and `linux-headers` packages, which would otherwise jump to the next series. The installed kernel package, `linux6.18`, still gets its fixes: 6.18.1, 6.18.2 and so on. After a kernel update, restart, because the old kernel keeps running until you do. The kernel you were running stays on the disk until a later update, as a spare.
 
-Third, settings files you edited in `/etc` are kept. When a package brings a new version of such a file, xbps leaves yours alone and puts the new one beside it, named like `file.new-<version>`; files you never touched are simply replaced. `man xbps.d`, under `keepconf`, shows how to keep even those.
+Third, settings files you edited in `/etc` are kept. When a package brings a new version of such a file, xbps leaves yours alone and puts the new one beside it, named like `file.new-<version>`; files you never touched are simply replaced. The files this PC changes from the start are listed in `/etc/xbps.d/20-keep.conf`, so no copies appear beside those. If you change another one, `update` names the new copy when it appears: compare the two, then remove the copy.
 
 ## example
 Ask what an update would do, without doing it. `-n` is a dry run.
@@ -61,8 +61,8 @@ If they differ, restart. If the dry run lists linux6.18, run update, then restar
 
 ## quiz
 ```quiz
-q: You ran update and it only updated xbps. What now?
-a: Run update again: xbps updates itself in a transaction of its own, and the second run does the rest.
+q: Why does update run xbps-install twice?
+a: xbps updates itself in a transaction of its own; the second run updates everything else.
 ```
 
 ```quiz
@@ -77,7 +77,7 @@ a: No. It runs after a restart; uname -r shows the running one.
 
 ## mistakes
 - Answering `Y` without reading the list: you miss a kernel update or a large download. Read the lines, then answer.
-- Stopping after the first run when it only updated xbps: the rest stays old. Run `update` a second time.
+- Turning the PC off while `update` runs: a package can be left half installed. Let it finish, then restart.
 - Removing `/etc/xbps.d/10-kernel.conf` to "get everything": the next update can pull a new kernel series. Leave the file, or read the kernel page at https://docs.voidlinux.org/config/kernel.html first.
 
 ## next
