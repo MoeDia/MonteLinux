@@ -4,14 +4,7 @@
 # four device nodes it needs and nothing else. Wheel members may send it on/off through the
 # socket in /run/lights.
 exec 2>&1
-getent group _lights >/dev/null || groupadd -r _lights
-getent passwd _lights >/dev/null ||
-    useradd -r -g _lights -d /var/empty -s /bin/false -c "lights" _lights
 modprobe -q i2c-dev
-# on the first start udev read the rules before the group existed and ignored it: read them
-# again, then apply them to the device nodes already there
-udevadm control --reload
-udevadm trigger --subsystem-match=hidraw --subsystem-match=i2c-dev --action=change
 udevadm settle --timeout=5
 install -d -m 2750 -o _lights -g wheel /run/lights
 exec chpst -u _lights:_lights /usr/local/bin/lights daemon

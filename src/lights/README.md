@@ -54,8 +54,8 @@ everything anyway.
 
 ## Service and permissions
 
-`/etc/sv/lights/run` runs as root only to create the `_lights` user, load `i2c-dev`,
-re-apply udev and make `/run/lights` (mode 2750, group wheel). It then starts the daemon
+`/etc/sv/lights/run` runs as root only to load `i2c-dev`,
+wait for udev and make `/run/lights` (mode 2750, group wheel). It then starts the daemon
 as `_lights` with `chpst`; the daemon also sets no-new-privileges.
 `/etc/udev/rules.d/60-lights.rules` gives `_lights` the four device nodes and nothing
 else (the K617's key interface stays root's). Wheel members can talk to the socket.

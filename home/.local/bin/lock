@@ -19,14 +19,14 @@ fi
 
 watch() {   # one swayidle until the first wake-up, then one with the longer time
     for after in $first 30; do
-        swayidle -w timeout $((after - 3)) 'lights soon' resume 'lights on' \
-                    timeout "$after" 'swaymsg "output * power off"; lights off' \
-                    resume 'swaymsg "output * power on"; lights on; [ '"$after"' = 30 ] || pkill -x swayidle'
+        swayidle -w timeout $((after - 3)) 'lights soon >/dev/null' resume 'lights on >/dev/null' \
+                    timeout "$after" 'swaymsg -q "output * power off"; lights off >/dev/null' \
+                    resume 'swaymsg -q "output * power on"; lights on >/dev/null; [ '"$after"' = 30 ] || pkill -x swayidle'
     done
 }
 watch 9>&- &
 idle=$!
-trap 'kill "$idle" 2>/dev/null || true; pkill -x swayidle || true; swaymsg "output * power on" >/dev/null; lights on || true' EXIT
+trap 'kill "$idle" 2>/dev/null || true; pkill -x swayidle || true; swaymsg -q "output * power on"; lights on >/dev/null || true' EXIT
 
 cfg=${XDG_CONFIG_HOME:-$HOME/.config}/gtklock
 set -- "$@" -s "$cfg/style.css" -x "$cfg/layout.ui"

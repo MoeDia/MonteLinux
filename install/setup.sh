@@ -86,6 +86,8 @@ grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable --recheck
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=void --recheck ||
     echo "no boot entry saved; the PC starts from the fallback path"
 part 'last settings'
+# the lights program's own user, before the boot image is built: udev names its group in there
+useradd -r -U -d /var/empty -s /bin/false -c lights _lights
 xbps-reconfigure -fa
 # reconfiguring runit-void links its default logins again: screen 1 is the desktop's autologin,
 # screen 2 stays as a spare console, screens 3-6 are not needed

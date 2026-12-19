@@ -22,7 +22,7 @@ Each rule comes from a correction by the owner or an incident; the newest are la
 
 ## Found on the PC (19 Dec 2026)
 - **In a udev rule every ATTRS must match the same parent device.** The USB ids sit on one parent and the interface number on another, so the lights' rules never matched; the interface's `modalias` holds both.
-- **udev ignores a group that does not exist when it reads its rules.** A service that creates the group runs `udevadm control --reload` before it triggers.
+- **udev ignores a group that does not exist when it reads its rules.** The group is made at install, before the boot image, which carries the group list too (`/etc/dracut.conf.d/10-hostonly.conf`).
 - **An LED is not a screen.** A screen's colour numbers sent straight to LEDs look blue; a light's colour is matched by eye on the real device.
 - **A device's answer is not its effect.** The cooler display took every "off" and showed 99, then went dark 3 s late; what a device does is seen on the device, and timed there.
 - **A background program inherits every open lock.** The level pop-up's program kept brightness's lock for good, so the second press waited for ever; locks are closed (`9>&-`) for anything that outlives the script.
