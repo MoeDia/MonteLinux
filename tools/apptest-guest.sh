@@ -10,8 +10,9 @@ window() {   # name, criteria, command...: start it, wait up to 60 s for its win
     n=$1 c=$2; shift 2
     swaymsg -q exec "$*"
     for _ in $(seq 60); do
-        if swaymsg -t get_tree | jq -e "[.. | objects | select($c)] | length > 0" >/dev/null; then
-            echo "PASS $n"; swaymsg -q kill; sleep 1; return   # the new window has focus
+        id=$(swaymsg -t get_tree | jq -r "[.. | objects | select($c)][0].id // empty")
+        if [ -n "$id" ]; then
+            echo "PASS $n"; swaymsg -q "[con_id=$id] kill"; sleep 1; return
         fi
         sleep 1
     done
@@ -21,10 +22,10 @@ tool() {     # name, command: must exit 0
     if sh -c "$2" >/dev/null 2>&1; then echo "PASS $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi
 }
 img=$HOME/.cache/levels/osd-volume-50.png
-window foot          ".app_id == \"foot\""                     foot
+window foot          ".app_id == \"foot-test\""                foot --app-id foot-test
 window firefox       ".app_id == \"firefox\""                  firefox --new-instance
 window thunar        ".app_id == \"thunar\""                   thunar
-window localsend     ".app_id == \"localsend_app\""              "$HOME/.local/bin/localsend"
+window localsend     ".app_id == \"org.localsend.localsend_app\""             "$HOME/.local/bin/localsend"
 window libreoffice   ".app_id == \"libreoffice-writer\" or .app_id == \"soffice\"" libreoffice --writer
 window zathura       ".app_id == \"org.pwmt.zathura\""         zathura
 window mpv           ".app_id == \"mpv\""                      mpv --idle --force-window

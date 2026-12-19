@@ -122,6 +122,7 @@ What the system is and why, as it stands. The design's measurements are in `desi
 - **No lines inside menus, panels or app bars** (owner, 19 Dec 2026): space parts things; a line is only a frame.
 - **Questions ("Save Document?"):** framed like a window, the question, then buttons 8 px apart, the default one green (owner, 19 Dec 2026).
 - **Music:** rmpc in the desktop's look: no boxes, the title in the middle, one thin green line for the time (owner, 19 Dec 2026).
+- **LibreOffice** opens on a page: no logo, no welcome; plain white icons. **LocalSend** is black and takes its green from the GTK theme.
 - **Qt apps** (Syncplay) take the GTK colours and font (`QT_QPA_PLATFORMTHEME=gtk3`).
 
 ## Learning site

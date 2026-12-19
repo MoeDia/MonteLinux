@@ -71,3 +71,5 @@ what they saw.
   - Syncplay was white; LibreOffice flashed its logo for one frame;
   - reopening a torrent's file list cancelled the torrent; its list used under half its window;
   - Arabic was blank in the terminal and in an ill-matched font in notices.
+  - the installer stayed with a download server that had turned slow (10 minutes for 1 %);
+  - a fresh install: LibreOffice opened with a white welcome box, LocalSend was pink, the home folder was readable by every account.

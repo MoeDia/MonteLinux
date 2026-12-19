@@ -36,3 +36,4 @@ Each rule comes from a correction by the owner or an incident; the newest are la
 - **Each program reads its own font syntax.** A fallback list that foot understands gave the notices a letter size of 0; fallbacks belong in `/etc/fonts/local.conf`, for every program at once.
 - **A speed measured once is not a speed kept.** A mirror won the 4-second test at 22 MB/s, then gave 0.2 MB/s for ten minutes; the installer now watches the download and changes mirrors.
 - **The copy of a folder brings its mode.** `cp -a home/. ~/` made the home folder 775; the mode is set after the copy.
+- **Look at a fresh install, not only at this PC.** The welcome box and the pink app showed only where nobody had been before.

@@ -4,7 +4,7 @@
 @define-color theme_base_color #000000;
 @define-color theme_fg_color #8f8f8f;
 @define-color theme_text_color #cccccc;
-@define-color theme_selected_bg_color transparent;
+@define-color theme_selected_bg_color alpha(#62b086, 0);   /* nothing to see; LocalSend takes its hue */
 @define-color theme_selected_fg_color #62b086;
 @define-color theme_unfocused_selected_bg_color transparent;
 @define-color theme_unfocused_selected_fg_color #62b086;

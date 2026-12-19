@@ -5,4 +5,4 @@ Comment=Send files to and from phones and PCs on the home network
 Exec=sh -c "exec ~/.local/bin/localsend"
 Icon=localsend
 Categories=Network;FileTransfer;
-StartupWMClass=localsend_app
+StartupWMClass=org.localsend.localsend_app
