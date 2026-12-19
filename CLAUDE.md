@@ -61,7 +61,7 @@ rules learned from corrections; `PROGRESS.md` holds where the work stands.
 - Changes to the site: edit `site/`, run `make site`, then `pc-apply`. The site lives in
   `rootfs/usr/local/share/learn`.
 - Package list changes (`install/packages.txt`): also `sudo xbps-install -S <pkg>` here.
-- `make check` needs `sudo xbps-install -S ShellCheck` once. It must exit 0 before every
+- `make check` needs `sudo xbps-install -S shellcheck` once. It must exit 0 before every
   commit. On Linux it also runs the lights unit tests.
 - `sh tools/apptest-guest.sh`, from a terminal in the desktop, starts every app and runs
   every tool once (PASS/FAIL). It is a repo tool: it never ships.

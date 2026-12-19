@@ -7,12 +7,13 @@ Commands go in a terminal (Super+Enter). Lines starting with `sudo` ask for your
 
 ## 0. Before the first session on the PC
 - [ ] Network cable in; `ping -c 3 voidlinux.org` answers.
-- [ ] Your git name and email: `git config --global user.name "…"` and `git config --global user.email "…"`.
+- [ ] Your git name and email: `git config --global user.name "…"` and `git config --global user.email "…"`
+      (GitHub's private "noreply" address from github.com/settings/emails keeps your real one out).
 - [ ] A key for GitHub: `ssh-keygen -t ed25519`, then `cat ~/.ssh/id_ed25519.pub`. Paste it at
-      github.com/settings/ssh/new (in Firefox).
+      github.com/settings/ssh/new (in Firefox). `ssh -T git@github.com` greets you by your user name.
 - [ ] `mkdir -p ~/repos && git clone <this repo's SSH address from GitHub> ~/repos/ma && cd ~/repos/ma`.
 - [ ] `claude` starts and you log in.
-- [ ] `sudo xbps-install -S ShellCheck`, then `make check` ends with "make check: all passed".
+- [ ] `sudo xbps-install -S shellcheck`, then `make check` ends with "make check: all passed".
 - [ ] Start Claude Code in `~/repos/ma`. It reads `CLAUDE.md` and reminds you about updates.
 
 ## 1. The install itself (from memory, or on the final ISO)
@@ -219,7 +220,7 @@ Nothing that checks or tests may ship. The repo's own test tools stay in the rep
       (a) **Reinstall from the final ISO** (recommended): the PC ends exactly as shipped, with no clone, no build
       tools and no session history. You lose what you made on the PC unless you copy it to a stick first.
       (b) **Keep this install**: remove `~/repos/ma`, `/var/tmp/iso`, `~/.claude/projects`, and the build
-      tools (`sudo xbps-remove -R squashfs-tools xorriso mtools ShellCheck`). It keeps your files, but this PC
+      tools (`sudo xbps-remove -R squashfs-tools xorriso mtools shellcheck`). It keeps your files, but this PC
       was set up from the earlier ISO plus fixes, not from the final one.
 - [ ] Then decide about the GitHub repo (public now), the old working folder and the test VMs on the Mac.
 - [ ] **The very last step (owner, 19 Dec 2026):** the repo keeps only what builds the ISO and the system.

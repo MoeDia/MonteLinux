@@ -31,6 +31,9 @@ Done when: every box in `docs/pc-checklist.md` is ticked with proof, every repor
 and proven on the PC, nothing that checks ships (checklist § 15), `make check` exits 0, and the
 final ISO is built on the PC and scanned by hand. Start with `CLAUDE.md` § Start here; the first
 step is the reminder to discuss updating (checklist § 13).
+Not yet seen on a screen (19 Dec 2026, stopped when the owner moved to the PC): the wallpaper
+picker with the paintings now stored in the repo under their titles, and an ISO built with them.
+Check both on the PC first (checklist § 7, Wallpapers).
 
 ## Done (19 Dec 2026, hardening pass asked by the owner)
 - Fixed and committed tonight (each proven on the test PC unless noted):
