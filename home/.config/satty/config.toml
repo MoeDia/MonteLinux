@@ -1,0 +1,15 @@
+# the screenshot editor: Enter copies and Ctrl+S saves; either one closes it
+[general]
+early-exit = true
+copy-command = "wl-copy"
+actions-on-enter = ["save-to-clipboard"]
+actions-on-escape = ["exit"]
+initial-tool = "arrow"
+corner-roundness = 0
+
+[font]
+family = "IBM Plex Sans"
+
+[color-palette]
+palette = ["#f58e84", "#62b086", "#e2b540", "#cccccc", "#000000"]
+custom = ["#f58e84", "#62b086", "#e2b540", "#cccccc", "#000000"]

@@ -73,3 +73,4 @@ what they saw.
   - Arabic was blank in the terminal and in an ill-matched font in notices.
   - the installer stayed with a download server that had turned slow (10 minutes for 1 %);
   - a fresh install: LibreOffice opened with a white welcome box, LocalSend was pink, the home folder was readable by every account.
+  - Enter in the screenshot editor did nothing; now it copies and closes, as the lesson says.
